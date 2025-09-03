@@ -1,0 +1,74 @@
+/**
+ * Utility functions for converting Cloudinary URLs to public IDs in data files
+ */
+
+import { extractPublicId } from "./cloudinary";
+
+/**
+ * Converts a Cloudinary URL to a public ID
+ * @param url - Full Cloudinary URL
+ * @returns Public ID or original URL if conversion fails
+ */
+export function convertToPublicId(url: string): string {
+  const publicId = extractPublicId(url);
+  return publicId || url;
+}
+
+/**
+ * Converts an array of objects with Cloudinary URLs to use public IDs
+ * @param data - Array of objects
+ * @param imageKey - Key containing the image URL (default: 'image')
+ * @returns Array with converted image URLs
+ */
+export function convertDataToPublicIds<T extends Record<string, unknown>>(
+  data: T[],
+  imageKey: string = "image"
+): T[] {
+  return data.map((item) => ({
+    ...item,
+    [imageKey]: convertToPublicId(item[imageKey] as string),
+  }));
+}
+
+/**
+ * Converts a single object with Cloudinary URLs to use public IDs
+ * @param item - Object with image URLs
+ * @param imageKeys - Array of keys containing image URLs
+ * @returns Object with converted image URLs
+ */
+export function convertItemToPublicIds<T extends Record<string, unknown>>(
+  item: T,
+  imageKeys: string[] = ["image"]
+): T {
+  const converted = { ...item };
+
+  imageKeys.forEach((key) => {
+    if (converted[key] && typeof converted[key] === "string") {
+      (converted as Record<string, unknown>)[key] = convertToPublicId(
+        converted[key] as string
+      );
+    }
+  });
+
+  return converted;
+}
+
+/**
+ * Cloudinary configuration for the project
+ */
+export const CLOUDINARY_CONFIG = {
+  cloudName: "dmkku8emk",
+  version: "v1756073368", // Most common version found in the data
+};
+
+/**
+ * Common image transformations for different use cases
+ */
+export const IMAGE_TRANSFORMATIONS = {
+  publication: "f_auto,q_auto,w_600,h_400,c_fill",
+  patent: "f_auto,q_auto,w_500,h_300,c_fill",
+  logo: "f_auto,q_auto,w_200,h_200,c_pad,b_white",
+  gallery: "f_auto,q_auto,w_800,h_600,c_fill",
+  hero: "f_auto,q_auto,w_1200,h_600,c_fill",
+  thumbnail: "f_auto,q_auto,w_150,h_150,c_thumb,g_face",
+};

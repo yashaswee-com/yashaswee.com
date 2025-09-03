@@ -1,0 +1,139 @@
+"use client";
+
+import { useState } from "react";
+
+import { Avatar, AvatarFallback, AvatarImage } from "../ui/avatar";
+import { AvatarGroup, AvatarGroupTooltip } from "../ui/shadcn-io/avatar-group";
+
+import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from "@/components/ui/accordion";
+import { PROJECT, Project } from "@/data/project";
+import { CldImageWrapper } from "@/components/ui/cld-image";
+interface ProjectProps {
+  projects?: Project[];
+}
+
+const Projects = ({ projects = PROJECT }: ProjectProps) => {
+  const [activeTabId, setActiveTabId] = useState<number | null>(1);
+  const [activeImage, setActiveImage] = useState(projects[0].image);
+
+  return (
+    <section className="py-8">
+      <div className="container mx-auto">
+        <div className="mb-12 flex w-full items-start justify-between gap-12">
+          <div className="w-full md:w-1/2">
+            <Accordion type="single" className="w-full" defaultValue="item-1">
+              {projects
+                .filter((a) => a.featured)
+                .sort((a, b) => b.priority - a.priority)
+                .map((tab) => (
+                  <AccordionItem key={tab.id} value={`item-${tab.id}`}>
+                    <AccordionTrigger
+                      onClick={() => {
+                        setActiveImage(tab.image);
+                        setActiveTabId(tab.id);
+                      }}
+                      className="cursor-pointer py-5 no-underline! transition"
+                    >
+                      <h6
+                        className={`text-xl font-semibold ${
+                          tab.id === activeTabId
+                            ? "text-foreground"
+                            : "text-muted-foreground"
+                        }`}
+                      >
+                        {tab.title}
+                      </h6>
+                    </AccordionTrigger>
+                    <AccordionContent>
+                      <AvatarGroup variant="motion" className="h-12 -space-x-3">
+                        {tab.collaborators.map((avatar, index) => (
+                          <Avatar
+                            key={index}
+                            className="size-12 border-3 border-background"
+                          >
+                            <AvatarImage src={avatar.avatar} />
+                            <AvatarFallback>
+                              {avatar.name.charAt(0)}
+                            </AvatarFallback>
+                            <AvatarGroupTooltip className="text-white italic">
+                              <p>{avatar.role}</p>
+                            </AvatarGroupTooltip>
+                          </Avatar>
+                        ))}
+                      </AvatarGroup>
+
+                      <p className="mt-3 text-muted-foreground">
+                        {tab.description}
+                      </p>
+                      <Accordion
+                        type="single"
+                        className="w-full"
+                        defaultValue="item-1"
+                      >
+                        {tab.accordion?.map((acc, index) => (
+                          <AccordionItem
+                            key={index}
+                            value={`item-${tab.id}-acc-${index}}`}
+                          >
+                            <AccordionTrigger
+                              onClick={() => {
+                                setActiveTabId(index);
+                              }}
+                              className="cursor-pointer py-5 no-underline! transition"
+                            >
+                              <h6
+                                className={`text-xl font-semibold ${
+                                  tab.id === activeTabId
+                                    ? "text-foreground"
+                                    : "text-muted-foreground"
+                                }`}
+                              >
+                                {acc.title}
+                              </h6>
+                            </AccordionTrigger>
+                            <AccordionContent>
+                              <p className="mt-3 text-muted-foreground">
+                                {acc.content}
+                              </p>
+                            </AccordionContent>
+                          </AccordionItem>
+                        ))}
+                      </Accordion>
+
+                      <div className="mt-4 md:hidden">
+                        <CldImageWrapper
+                          src={tab.image}
+                          alt={tab.title}
+                          className="h-full max-h-80 w-full rounded-md object-cover object-center"
+                          preset="medium"
+                          width={400}
+                          height={320}
+                        />
+                      </div>
+                    </AccordionContent>
+                  </AccordionItem>
+                ))}
+            </Accordion>
+          </div>
+          <div className="relative m-auto hidden w-1/2 overflow-hidden rounded-xl bg-muted md:block">
+            <CldImageWrapper
+              src={activeImage}
+              alt="Project preview"
+              className="aspect-4/3 rounded-md object-cover pl-4"
+              preset="medium"
+              width={600}
+              height={450}
+            />
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+};
+
+export { Projects };

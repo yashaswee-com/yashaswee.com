@@ -1,0 +1,301 @@
+import { Book, Menu } from "lucide-react";
+import { getCldImageUrl } from "next-cloudinary";
+
+import { RainbowButton } from "../magicui/rainbow-button";
+import { AnimatedThemeToggler } from "../magicui/animated-theme-toggler";
+import { AvatarCircles } from "../magicui/avatar-circles";
+
+import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from "@/components/ui/accordion";
+import { Button } from "@/components/ui/button";
+import {
+  NavigationMenu,
+  NavigationMenuContent,
+  NavigationMenuItem,
+  NavigationMenuLink,
+  NavigationMenuList,
+  NavigationMenuTrigger,
+} from "@/components/ui/navigation-menu";
+import {
+  Sheet,
+  SheetContent,
+  SheetHeader,
+  SheetTitle,
+  SheetTrigger,
+} from "@/components/ui/sheet";
+import { EDUCATOR, SITE } from "@/data/constants";
+import { FEATURED_PROJECT } from "@/data/project";
+import { Publication, PUBLICATIONS } from "@/data/publications";
+
+interface MenuItem {
+  title: string;
+  url: string;
+  description?: string;
+  icon?: React.ReactNode;
+  items?: MenuItem[];
+}
+
+interface Project {
+  title: string;
+  tagline?: string;
+  description?: string;
+}
+
+interface Navbar1Props {
+  logo?: {
+    url: string;
+    src: string;
+    alt: string;
+    title: string;
+  };
+  menu?: MenuItem[];
+  auth?: {
+    login: {
+      title: string;
+      url: string;
+    };
+    signup: {
+      title: string;
+      url: string;
+    };
+  };
+}
+
+const avatar = [
+  {
+    imageUrl: getCldImageUrl({
+      src: EDUCATOR.image,
+      width: 40,
+      height: 40,
+      crop: "fill",
+      gravity: "face",
+    }),
+    profileUrl: EDUCATOR.socialLinks[0].href,
+  },
+];
+
+// Helper: map project to menu item
+const projectToMenuItem = (project: Project): MenuItem => ({
+  title: project.title,
+  url: "#projects", // All go to #projects section
+  description: project.tagline || project.description,
+  icon: <Book className="size-5 shrink-0" />,
+});
+
+const publicationToMenuItem = (publication: Publication): MenuItem => ({
+  title: publication.title,
+  url: "#publications",
+  description: publication.abstract,
+});
+
+const Navbar = ({
+  logo = {
+    url: SITE.url,
+    src: EDUCATOR.image,
+    alt: "logo",
+    title: EDUCATOR.fullName,
+  },
+  // menu is now generated below, not passed as prop
+  auth = {
+    login: { title: "Contact Me", url: "#" },
+    signup: { title: "Download CV", url: "#" },
+  },
+}: Navbar1Props) => {
+  // Build menu dynamically
+  const menu: MenuItem[] = [
+    { title: "Home", url: "#" },
+    {
+      title: "Projects",
+      url: "#projects",
+      items: FEATURED_PROJECT.map(projectToMenuItem),
+    },
+    // You can add similar dynamic sections for Achievements, Publications, etc.
+    // For now, keep them as static or empty
+    {
+      title: "Achievements",
+      url: "#achievements",
+      // items: ACHIEVEMENTS.map(...), // If you have ACHIEVEMENTS data, map here
+    },
+    {
+      title: "Publications",
+      url: "#publications",
+      items: PUBLICATIONS.map(publicationToMenuItem),
+    },
+    {
+      title: "Testimonials",
+      url: "#testimonials",
+    },
+    {
+      title: "FAQ",
+      url: "#faq",
+    },
+  ];
+
+  return (
+    <section className="p-4">
+      <div className="container">
+        {/* Desktop Menu */}
+        <nav className="hidden justify-between lg:flex">
+          <div className="flex items-center gap-6">
+            {/* Logo */}
+            <div className="flex items-center gap-2">
+              <AvatarCircles
+                numPeople={0}
+                avatarUrls={avatar}
+                className="max-h-8"
+              />
+
+              <span className="text-lg font-semibold tracking-tighter">
+                {logo.title}
+              </span>
+            </div>
+            <div className="flex items-center">
+              <NavigationMenu>
+                <NavigationMenuList>
+                  {menu.map((item) => renderMenuItem(item))}
+                </NavigationMenuList>
+              </NavigationMenu>
+            </div>
+          </div>
+          <div className="flex gap-2">
+            <Button asChild variant="outline" size="sm">
+              <a href={auth.login.url}>{auth.login.title}</a>
+            </Button>
+            <RainbowButton asChild size="sm" className="border-sm">
+              <a href={auth.signup.url}>{auth.signup.title}</a>
+            </RainbowButton>
+            <AnimatedThemeToggler />
+          </div>
+        </nav>
+
+        {/* Mobile Menu */}
+        <div className="block lg:hidden">
+          <div className="flex items-center justify-between">
+            {/* Logo */}
+            <a href={logo.url} className="flex items-center gap-2">
+              <img
+                src={logo.src}
+                className="max-h-8 dark:invert"
+                alt={logo.alt}
+              />
+            </a>
+            <Sheet>
+              <SheetTrigger asChild>
+                <Button variant="outline" size="icon">
+                  <Menu className="size-4" />
+                </Button>
+              </SheetTrigger>
+              <SheetContent className="overflow-y-auto">
+                <SheetHeader>
+                  <SheetTitle>
+                    <a href={logo.url} className="flex items-center gap-2">
+                      <img
+                        src={logo.src}
+                        className="max-h-8 dark:invert"
+                        alt={logo.alt}
+                      />
+                    </a>
+                  </SheetTitle>
+                </SheetHeader>
+                <div className="flex flex-col gap-6 p-4">
+                  <Accordion
+                    type="single"
+                    collapsible
+                    className="flex w-full flex-col gap-4"
+                  >
+                    {menu.map((item) => renderMobileMenuItem(item))}
+                  </Accordion>
+
+                  <div className="flex flex-col gap-3">
+                    <Button asChild variant="outline">
+                      <a href={auth.login.url}>{auth.login.title}</a>
+                    </Button>
+                    <Button asChild>
+                      <a href={auth.signup.url}>{auth.signup.title}</a>
+                    </Button>
+                  </div>
+                </div>
+              </SheetContent>
+            </Sheet>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+};
+
+const renderMenuItem = (item: MenuItem) => {
+  if (item.items && item.items.length > 0) {
+    return (
+      <NavigationMenuItem key={item.title}>
+        <NavigationMenuTrigger>{item.title}</NavigationMenuTrigger>
+        <NavigationMenuContent className="bg-popover text-popover-foreground">
+          {item.items.map((subItem) => (
+            <NavigationMenuLink asChild key={subItem.title} className="w-80">
+              <SubMenuLink item={subItem} />
+            </NavigationMenuLink>
+          ))}
+        </NavigationMenuContent>
+      </NavigationMenuItem>
+    );
+  }
+
+  return (
+    <NavigationMenuItem key={item.title}>
+      <NavigationMenuLink
+        href={item.url}
+        className="bg-background hover:bg-muted hover:text-accent-foreground group inline-flex h-10 w-max items-center justify-center rounded-md px-4 py-2 text-sm font-medium transition-colors"
+      >
+        {item.title}
+      </NavigationMenuLink>
+    </NavigationMenuItem>
+  );
+};
+
+const renderMobileMenuItem = (item: MenuItem) => {
+  if (item.items && item.items.length > 0) {
+    return (
+      <AccordionItem key={item.title} value={item.title} className="border-b-0">
+        <AccordionTrigger className="text-md py-0 font-semibold hover:no-underline">
+          {item.title}
+        </AccordionTrigger>
+        <AccordionContent className="mt-2">
+          {item.items.map((subItem) => (
+            <SubMenuLink key={subItem.title} item={subItem} />
+          ))}
+        </AccordionContent>
+      </AccordionItem>
+    );
+  }
+
+  return (
+    <a key={item.title} href={item.url} className="text-md font-semibold">
+      {item.title}
+    </a>
+  );
+};
+
+const SubMenuLink = ({ item }: { item: MenuItem }) => {
+  return (
+    <a
+      className="hover:bg-muted hover:text-accent-foreground flex select-none flex-row gap-4 rounded-md p-3 leading-none no-underline outline-none transition-colors"
+      href={item.url}
+    >
+      <div className="text-foreground">{item.icon}</div>
+      <div>
+        <div className="text-sm font-semibold">{item.title}</div>
+        {item.description && (
+          <p className="text-muted-foreground text-sm leading-snug">
+            {item.description}
+          </p>
+        )}
+      </div>
+    </a>
+  );
+};
+
+export { Navbar };

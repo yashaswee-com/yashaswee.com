@@ -1,0 +1,100 @@
+import { TextAnimate } from "../magicui/text-animate";
+import { CountingNumber } from "../ui/shadcn-io/counting-number";
+
+import { CldImageWrapper, CldLogoImage } from "@/components/ui/cld-image";
+import { Separator } from "@/components/ui/separator";
+import { SITE } from "@/data/constants";
+import { MENTORSHIP, MentorshipItem } from "@/data/mentorship";
+
+interface MentorshipImpactProps {
+  title?: string;
+  description?: string;
+  mentorshipItems?: MentorshipItem[];
+}
+
+const MentorshipImpact = ({
+  title = SITE.section.mentorshipImpact.title,
+  description = SITE.section.mentorshipImpact.description,
+  mentorshipItems = MENTORSHIP,
+}: MentorshipImpactProps) => {
+  return (
+    <section className="py-8">
+      <div className="container">
+        <div className="flex flex-col gap-6 text-center">
+          <h2 className="text-4xl font-medium md:text-5xl">
+            <TextAnimate animation="blurInUp" by="character" once>
+              {title}
+            </TextAnimate>
+          </h2>
+          <p className="text-muted-foreground">{description}</p>
+        </div>
+        <div className="mt-20">
+          {mentorshipItems
+            .filter((a) => a.featured)
+            .sort((a, b) => b.priority - a.priority)
+            .map((item) => (
+              <div key={item.id}>
+                <div className="grid gap-16 lg:grid-cols-3 xl:gap-24">
+                  <div className="flex flex-col gap-10 border-border sm:flex-row lg:col-span-2 lg:border-r lg:pr-16 xl:pr-24">
+                    <CldImageWrapper
+                      src={
+                        item.image ||
+                        "https://res.cloudinary.com/dmkku8emk/image/upload/v1756084444/mentorship-6_fgcv0z.png"
+                      }
+                      alt={item.author}
+                      className="aspect-29/35 h-full w-full max-w-60 rounded-2xl object-cover"
+                      preset="medium"
+                      width={240}
+                      height={350}
+                    />
+                    <div className="flex h-full flex-col justify-between gap-10">
+                      <span className="sm:text-xl italic">
+                        {item.content.length > 200
+                          ? `${item.content.substring(0, 200)}...`
+                          : item.content}
+                      </span>
+                      <div className="flex items-end gap-6">
+                        <div className="flex flex-col gap-1">
+                          <p className="text-lg font-semibold text-primary">
+                            {item.author}
+                          </p>
+                          <p className="text-muted-foreground">{item.role}</p>
+                        </div>
+                        <CldLogoImage src={item.logo} alt="logo" />
+                      </div>
+                    </div>
+                  </div>
+                  <div className="flex gap-10 self-center lg:flex-col">
+                    {item.metrics.map((metric) => (
+                      <div key={metric.label} className="flex flex-col gap-2">
+                        <p className="text-4xl font-medium text-foreground sm:text-6xl">
+                          <CountingNumber
+                            number={metric.value}
+                            inView={true}
+                            transition={{ stiffness: 100, damping: 30 }}
+                          />
+                          <span className="text-muted-foreground text-4xl">
+                            {metric.unit}
+                          </span>
+                        </p>
+                        <p className="font-semibold text-primary">
+                          {metric.label}
+                        </p>
+                        <p className="text-muted-foreground">
+                          {metric.description}
+                        </p>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+                {mentorshipItems.indexOf(item) !==
+                  mentorshipItems.length - 1 && <Separator className="my-20" />}
+              </div>
+            ))}
+        </div>
+      </div>
+    </section>
+  );
+};
+
+export { MentorshipImpact };
