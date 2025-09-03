@@ -118,17 +118,23 @@ const Navbar = ({
     {
       title: "Projects",
       url: "#projects",
-      items: FEATURED_PROJECT.map(projectToMenuItem),
+      items: FEATURED_PROJECT.filter(
+        (project) => project.featured === true
+      ).map(projectToMenuItem),
     },
     {
       title: "Achievements",
       url: "#achievements",
-      items: ACHIEVEMENTS.map(achievementToMenuItem),
+      items: ACHIEVEMENTS.filter(
+        (achievement) => achievement.featured === true
+      ).map(achievementToMenuItem),
     },
     {
       title: "Highlights",
       url: "#highlights",
-      items: HIGHLIGHTS.map(highightToMenuItem),
+      items: HIGHLIGHTS.filter((highlight) => highlight.featured === true).map(
+        highightToMenuItem
+      ),
     },
     {
       title: "Testimonials",
@@ -238,12 +244,16 @@ const renderMenuItem = (item: MenuItem) => {
     return (
       <NavigationMenuItem key={item.title}>
         <NavigationMenuTrigger>{item.title}</NavigationMenuTrigger>
-        <NavigationMenuContent className="bg-popover text-popover-foreground">
-          {item.items.map((subItem) => (
-            <NavigationMenuLink asChild key={subItem.title} className="w-80">
-              <SubMenuLink item={subItem} />
-            </NavigationMenuLink>
-          ))}
+        <NavigationMenuContent>
+          <ul className="grid w-[400px] gap-3 p-4 md:w-[500px] md:grid-cols-2 lg:w-[600px]">
+            {item.items.map((subItem) => (
+              <li key={subItem.title}>
+                <NavigationMenuLink asChild>
+                  <SubMenuLink item={subItem} />
+                </NavigationMenuLink>
+              </li>
+            ))}
+          </ul>
         </NavigationMenuContent>
       </NavigationMenuItem>
     );

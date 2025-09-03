@@ -5,7 +5,6 @@ import { BlurFade } from "../magicui/blur-fade";
 import { LinkPreview } from "../aceternity/link-preview";
 
 import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
 import { SITE } from "@/data/constants";
 import { TIMELINE_ITEMS, TimelineEntry } from "@/data/timeline";
 import { CldImageWrapper } from "@/components/ui/cld-image";
@@ -83,21 +82,15 @@ const Timeline = ({
                   </BlurFade>
                 )}
                 {entry.button && (
-                  <Button
-                    variant="link"
-                    className="mt-4 self-end text-foreground"
-                    asChild
+                  <LinkPreview
+                    url={entry.button.url}
+                    className="mt-4 self-end text-foreground font-semibold italic"
                   >
-                    <LinkPreview
-                      url={entry.button.url}
-                      className="font-semibold italic"
-                    >
-                      <div className="flex items-center">
-                        {entry.button.text}
-                        <ArrowUpRight className="h-4 w-4" />
-                      </div>
-                    </LinkPreview>{" "}
-                  </Button>
+                    <div className="flex items-center">
+                      {entry.button.text}
+                      <ArrowUpRight className="h-4 w-4" />
+                    </div>
+                  </LinkPreview>
                 )}
               </div>
             </div>

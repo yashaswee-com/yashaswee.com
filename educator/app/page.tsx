@@ -22,6 +22,7 @@ import {
   Certifications,
   Highlights,
   FeaturedHighlight,
+  Timeline,
 } from "@/components/folio";
 import { Loading } from "@/components/ui/loading";
 import { ScrollProgress } from "@/components/magicui/scroll-progress";
@@ -45,7 +46,7 @@ function HomeContent() {
       <div className="py-16 pb-24 my-12 bg-muted">
         <Statistics />
       </div>
-      {/* <Timeline /> */}
+      <Timeline />
       <FeaturedProjects />
       <Projects />
       <FeaturedAchievements />
