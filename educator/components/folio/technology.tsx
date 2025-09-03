@@ -3,7 +3,7 @@ import { ArrowUpRight } from "lucide-react";
 import { TextAnimate } from "../magicui/text-animate";
 import { LinkPreview } from "../aceternity/link-preview";
 
-import { TECHNOLOGY } from "@/data/technology";
+import { TECHNOLOGIES } from "@/data/technology";
 import { SITE } from "@/data/constants";
 
 // Mapping technology names to Devicon class names
@@ -25,13 +25,13 @@ const getDeviconClass = (iconName: string): string => {
 };
 
 interface TechnologyProps {
-  technologies?: typeof TECHNOLOGY;
+  technologies?: typeof TECHNOLOGIES;
   title?: string;
   description?: string;
 }
 
 const Technology = ({
-  technologies = TECHNOLOGY,
+  technologies = TECHNOLOGIES,
   title = SITE.section.technology.title,
   description = SITE.section.technology.description,
 }: TechnologyProps) => {
@@ -58,7 +58,7 @@ const Technology = ({
             >
               <div className="flex items-center justify-between gap-4">
                 <div className="flex items-center gap-3">
-                  <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-primary/10">
+                  <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-primary">
                     <i className={`${getDeviconClass(tech.icon)} text-2xl`}></i>
                   </div>
                   <span className="text-sm font-medium text-muted-foreground">

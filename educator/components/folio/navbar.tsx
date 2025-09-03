@@ -28,7 +28,7 @@ import {
   SheetTrigger,
 } from "@/components/ui/sheet";
 import { EDUCATOR, SITE } from "@/data/constants";
-import { FEATURED_PROJECT } from "@/data/project";
+import { FEATURED_PROJECTS } from "@/data/project";
 import { Highlight, HIGHLIGHTS } from "@/data/highlights";
 import { Achievement, ACHIEVEMENTS } from "@/data/achievements";
 
@@ -118,7 +118,7 @@ const Navbar = ({
     {
       title: "Projects",
       url: "#projects",
-      items: FEATURED_PROJECT.filter(
+      items: FEATURED_PROJECTS.filter(
         (project) => project.featured === true
       ).map(projectToMenuItem),
     },

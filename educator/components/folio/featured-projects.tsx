@@ -8,7 +8,7 @@ import { RainbowButton } from "../magicui/rainbow-button";
 
 import { Card, CardContent } from "@/components/ui/card";
 import { SITE } from "@/data/constants";
-import { FEATURED_PROJECT } from "@/data/project";
+import { FEATURED_PROJECTS } from "@/data/project";
 
 const hasValidImage = (image: string | undefined | null): boolean => {
   return (
@@ -21,7 +21,7 @@ const hasValidImage = (image: string | undefined | null): boolean => {
 
 // Get top 5 featured projects with images, sorted by priority
 const getTopFeaturedProjects = () => {
-  return FEATURED_PROJECT.filter((project) => {
+  return FEATURED_PROJECTS.filter((project) => {
     const isFeatured = project.featured === true || project.featured;
     return isFeatured && hasValidImage(project.image);
   })

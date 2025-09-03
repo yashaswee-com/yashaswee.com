@@ -12,7 +12,7 @@ export interface OutreachItem {
   category: string;
 }
 
-export const CERTIFICATION: CertificationItem[] = [
+export const CERTIFICATIONS: CertificationItem[] = [
   {
     id: 1,
     priority: 1,

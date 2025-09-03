@@ -15,7 +15,7 @@ export interface Post {
   tags?: string[];
 }
 
-export const MEDIAPRESS: Post[] = [
+export const MEDIA_PRESS: Post[] = [
   {
     id: 1,
     priority: 6,

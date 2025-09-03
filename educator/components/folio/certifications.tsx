@@ -1,5 +1,5 @@
 import { SITE } from "@/data/constants";
-import { CERTIFICATION, CertificationItem } from "@/data/certifications";
+import { CERTIFICATIONS, CertificationItem } from "@/data/certifications";
 import { CldLogoImage } from "@/components/ui/cld-image";
 interface StudentOutreachProps {
   heading?: string;
@@ -11,7 +11,7 @@ interface StudentOutreachProps {
 const Certifications = ({
   heading = SITE.section.studentOutreach.title,
   description = SITE.section.studentOutreach.description,
-  certificationItems = CERTIFICATION,
+  certificationItems = CERTIFICATIONS,
 }: StudentOutreachProps) => {
   return (
     <section className="py-8">

@@ -1,4 +1,4 @@
-export const PROJECT: Project[] = [
+export const PROJECTS: Project[] = [
   {
     id: 1,
     priority: 20,
@@ -223,7 +223,7 @@ export const PROJECT: Project[] = [
   },
 ];
 
-export const FEATURED_PROJECT: Project[] = [
+export const FEATURED_PROJECTS: Project[] = [
   {
     id: 1,
     priority: 20,

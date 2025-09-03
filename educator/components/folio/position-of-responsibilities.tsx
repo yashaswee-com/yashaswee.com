@@ -6,7 +6,7 @@ import { Separator } from "@/components/ui/separator";
 import { SITE } from "@/data/constants";
 import {
   PositionOfResponsibilityItem,
-  PositionsOfResponsibility,
+  POSITIONS_OF_RESPONSIBILITY,
 } from "@/data/mentorship";
 
 interface PositionOfResponsibilitiesProps {
@@ -18,7 +18,7 @@ interface PositionOfResponsibilitiesProps {
 const PositionOfResponsibilities = ({
   title = SITE.section.mentorshipImpact.title,
   description = SITE.section.mentorshipImpact.description,
-  positionItems = PositionsOfResponsibility,
+  positionItems = POSITIONS_OF_RESPONSIBILITY,
 }: PositionOfResponsibilitiesProps) => {
   // Filter and sort once, so we can use the array and its length for separator logic
   const featuredItems = positionItems

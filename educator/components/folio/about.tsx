@@ -11,7 +11,7 @@ import { AvatarGroup, AvatarGroupTooltip } from "../ui/shadcn-io/avatar-group";
 // import { FlickeringGrid } from "@/components/magicui/flickering-grid";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Card, CardContent } from "@/components/ui/card";
-import { TESTIMONIAL } from "@/data/testimonial";
+import { TESTIMONIALS } from "@/data/testimonial";
 // import { CldImageWrapper } from "@/components/ui/cld-image";
 
 const About = () => {
@@ -115,7 +115,7 @@ const About = () => {
                 Professional Projects
               </p>
               <div className="flex -space-x-2">
-                {/* {TESTIMONIAL.map((testimonial) => (
+                {/* {TESTIMONIALS.map((testimonial) => (
                   <Avatar
                     key={testimonial.id}
                     className="border-border h-8 w-8 border-2 md:h-8 md:w-8 lg:h-10 lg:w-10"
@@ -127,7 +127,7 @@ const About = () => {
                   </Avatar>
                 ))} */}
                 <AvatarGroup variant="motion" className="h-12 -space-x-3">
-                  {TESTIMONIAL.map((avatar, index) => (
+                  {TESTIMONIALS.map((avatar, index) => (
                     <Avatar
                       key={index}
                       className="size-12 border-3 border-background"

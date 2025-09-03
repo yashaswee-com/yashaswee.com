@@ -37,12 +37,12 @@ const eslintConfig = [
     },
     plugins: {
       "@typescript-eslint": typescriptEslint,
-      "react": reactPlugin,
+      react: reactPlugin,
       "react-hooks": reactHooksPlugin,
-      "import": importPlugin,
-      "unicorn": unicornPlugin,
-      "promise": promisePlugin,
-      "prettier": prettierPlugin,
+      import: importPlugin,
+      unicorn: unicornPlugin,
+      promise: promisePlugin,
+      prettier: prettierPlugin,
     },
     rules: {
       // TypeScript rules
@@ -50,40 +50,40 @@ const eslintConfig = [
       "@typescript-eslint/no-explicit-any": "warn",
       "@typescript-eslint/explicit-function-return-type": "off",
       "@typescript-eslint/explicit-module-boundary-types": "off",
-      
+
       // React rules
       "react/react-in-jsx-scope": "off",
       "react/prop-types": "off",
       "react/jsx-uses-react": "off",
-      
+
       // React Hooks rules
       "react-hooks/rules-of-hooks": "error",
       "react-hooks/exhaustive-deps": "warn",
-      
+
       // Import rules
       "import/order": [
         "error",
         {
-          "groups": [
+          groups: [
             "builtin",
             "external",
             "internal",
             "parent",
             "sibling",
-            "index"
+            "index",
           ],
-          "newlines-between": "always"
-        }
+          "newlines-between": "always",
+        },
       ],
-      
+
       // Unicorn rules
       "unicorn/prefer-module": "off",
       "unicorn/no-null": "off",
-      
+
       // Promise rules
       "promise/always-return": "error",
       "promise/no-return-wrap": "error",
-      
+
       // Prettier
       "prettier/prettier": "error",
     },

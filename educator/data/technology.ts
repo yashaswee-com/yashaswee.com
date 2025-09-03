@@ -8,7 +8,7 @@ export interface TechnologyItem {
   href: string;
 }
 
-export const TECHNOLOGY: TechnologyItem[] = [
+export const TECHNOLOGIES: TechnologyItem[] = [
   {
     id: 1,
     featured: true,

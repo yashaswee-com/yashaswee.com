@@ -7,7 +7,7 @@ import {
   AccordionTrigger,
 } from "@/components/ui/accordion";
 import { SITE } from "@/data/constants";
-import { FAQ, FaqItem } from "@/data/faq";
+import { FAQS, FaqItem } from "@/data/faq";
 interface FaqProps {
   heading?: string;
   description?: string;
@@ -17,7 +17,7 @@ interface FaqProps {
 const Faq = ({
   heading = SITE.section.faq.title,
   description = SITE.section.faq.description,
-  items = FAQ,
+  items = FAQS,
 }: FaqProps) => {
   return (
     <section className="py-8">

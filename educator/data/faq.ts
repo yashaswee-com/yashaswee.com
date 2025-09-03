@@ -4,7 +4,7 @@ export interface FaqItem {
   answer: string;
 }
 
-export const FAQ: FaqItem[] = [
+export const FAQS: FaqItem[] = [
   {
     id: "faq-1",
     question: "What makes Yashaswee stand out as a software engineer?",

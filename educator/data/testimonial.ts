@@ -1,4 +1,4 @@
-export const TESTIMONIAL = [
+export const TESTIMONIALS = [
   {
     id: 1,
     featured: true,

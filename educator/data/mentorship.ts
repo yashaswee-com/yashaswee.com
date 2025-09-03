@@ -1,4 +1,4 @@
-export const PositionsOfResponsibility: PositionOfResponsibilityItem[] = [
+export const POSITIONS_OF_RESPONSIBILITY: PositionOfResponsibilityItem[] = [
   {
     id: 1,
     title: "Head of Divisions at Wissen",

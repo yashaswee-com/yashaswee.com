@@ -11,13 +11,13 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
-import { PROJECT, Project } from "@/data/project";
+import { PROJECTS, Project } from "@/data/project";
 import { CldImageWrapper } from "@/components/ui/cld-image";
 interface ProjectProps {
   projects?: Project[];
 }
 
-const Projects = ({ projects = PROJECT }: ProjectProps) => {
+const Projects = ({ projects = PROJECTS }: ProjectProps) => {
   const [activeTabId, setActiveTabId] = useState<number | null>(1);
   const [activeImage, setActiveImage] = useState(projects[0].image);
 

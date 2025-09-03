@@ -3,7 +3,7 @@ import { getCldImageUrl } from "next-cloudinary";
 import { Avatar, AvatarImage } from "@/components/ui/avatar";
 import { Card, CardContent, CardFooter } from "@/components/ui/card";
 import { SITE } from "@/data/constants";
-import { TESTIMONIAL, TestimonialItem } from "@/data/testimonial";
+import { TESTIMONIALS, TestimonialItem } from "@/data/testimonial";
 import { CldImageWrapper } from "@/components/ui/cld-image";
 interface TestimonialProps {
   heading?: string;
@@ -14,7 +14,7 @@ interface TestimonialProps {
 const Testimonial = ({
   heading = SITE.section.testimonial.title,
   description = SITE.section.testimonial.description,
-  testimonials = TESTIMONIAL,
+  testimonials = TESTIMONIALS,
 }: TestimonialProps) => {
   return (
     <section className="py-8">

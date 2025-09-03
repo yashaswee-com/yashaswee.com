@@ -5,7 +5,7 @@ import { LinkPreview } from "../aceternity/link-preview";
 import { Avatar, AvatarFallback, AvatarImage } from "../ui/avatar";
 
 import { CldImageWrapper } from "@/components/ui/cld-image";
-import { MEDIAPRESS, Post } from "@/data/mediapress";
+import { MEDIA_PRESS, Post } from "@/data/media-press";
 import { SITE } from "@/data/constants";
 import { Card } from "@/components/ui/card";
 interface MediaPressProps {
@@ -17,7 +17,7 @@ interface MediaPressProps {
 const MediaPress = ({
   heading = SITE.section.mediaPress.title,
   description = SITE.section.mediaPress.description,
-  posts = MEDIAPRESS,
+  posts = MEDIA_PRESS,
 }: MediaPressProps) => {
   return (
     <section className="py-8">
