@@ -1,20 +1,5 @@
-import { ACHIEVEMENTS } from "@/data/achievements";
+import { ACHIEVEMENTS, Achievement } from "@/data/achievements";
 import { CldImageWrapper } from "@/components/ui/cld-image";
-interface Achievement {
-  id: number;
-  priority: number;
-  featured: boolean | string;
-  title: string;
-  tagline: string;
-  description: string;
-  year: number;
-  category: string;
-  icon: string;
-  image: string;
-  rank: number;
-  cashPrize: number;
-  currency: string;
-}
 
 interface AchievementsProps {
   achievements?: Achievement[];
@@ -37,8 +22,7 @@ const layoutAchievements = (achievements: Achievement[]) => {
 
   achievements.forEach((achievement) => {
     const hasImage = hasValidImage(achievement.image);
-    const isFeatured =
-      achievement.featured === true || achievement.featured === "true";
+    const isFeatured = achievement.featured === true;
 
     if (isFeatured && hasImage) {
       // Rule 1: Featured achievements with valid image go to first row
@@ -70,12 +54,9 @@ type RowType =
       achievement2: Achievement | null;
     };
 
-const Achievements = ({
-  achievements = ACHIEVEMENTS as Achievement[],
-}: AchievementsProps) => {
-  const { firstRowAchievements, secondRowAchievements } = layoutAchievements(
-    achievements as Achievement[]
-  );
+const Achievements = ({ achievements = ACHIEVEMENTS }: AchievementsProps) => {
+  const { firstRowAchievements, secondRowAchievements } =
+    layoutAchievements(achievements);
 
   // Create alternating rows
   const rows: RowType[] = [];
@@ -138,7 +119,7 @@ const Achievements = ({
                           {row.achievement.title}
                         </h2>
                         <p className="text-muted-foreground mt-2">
-                          {row.achievement.tagline}
+                          {row.achievement.number}
                         </p>
                         <p className="text-muted-foreground mt-4 italic">
                           {row.achievement.description}
@@ -165,7 +146,7 @@ const Achievements = ({
                           {row.achievement1.title}
                         </h2>
                         <p className="text-muted-foreground mt-2">
-                          {row.achievement1.tagline}
+                          {row.achievement1.number}
                         </p>
                         <p className="text-muted-foreground mt-4">
                           {row.achievement1.description}
@@ -179,7 +160,7 @@ const Achievements = ({
                             {row.achievement2.title}
                           </h2>
                           <p className="text-muted-foreground mt-2">
-                            {row.achievement2.tagline}
+                            {row.achievement2.number}
                           </p>
                           <p className="text-muted-foreground mt-4">
                             {row.achievement2.description}

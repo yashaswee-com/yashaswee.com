@@ -36,7 +36,7 @@ export interface CldImageWrapperProps extends Omit<CldImageProps, "src"> {
  * Parses transformation string into Cloudinary transformation object
  */
 function parseTransformations(transformationString: string) {
-  const transformations: any = {};
+  const transformations: any = {}; // eslint-disable-line @typescript-eslint/no-explicit-any
 
   if (!transformationString) return transformations;
 

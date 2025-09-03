@@ -127,10 +127,10 @@ export const SITE = {
     },
     banner: {
       title:
-        "Yashaswee Kesharwani is granted 100% Study Scholarship for pursuing Under Graduation based on exceptional Performance in A.I.U’s Anveshan",
+        "Yashaswee Kesharwani is granted 100% Study Scholarship for pursuing Under Graduation based on exceptional Performance in A.I.U's Anveshan",
       description:
-        "Yashaswee Kesharwani is granted 100% Study Scholarship for pursuing Under Graduation based on exceptional Performance in A.I.U’s Anveshan",
-      // linkText: "Read Letter",
+        "Yashaswee Kesharwani is granted 100% Study Scholarship for pursuing Under Graduation based on exceptional Performance in A.I.U's Anveshan",
+      linkText: "Read Letter",
       linkUrl: "/contact", //todo: Add the linkedin-post after posting it.
     },
     logos: {

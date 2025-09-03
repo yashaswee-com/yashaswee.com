@@ -1,4 +1,4 @@
-export const LOGOS_OPTIMIZED = [
+export const LOGOS = [
   {
     id: "logo-1",
     description: "Final Take",
@@ -49,9 +49,9 @@ export const LOGOS_OPTIMIZED = [
   },
 ];
 
-export interface LogoOptimized {
+export interface Logo {
   id: string;
   description: string;
-  image: string;
+  image: string; // Now contains Cloudinary public ID instead of full URL
   className?: string;
 }

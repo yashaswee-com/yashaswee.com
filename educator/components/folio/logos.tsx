@@ -10,7 +10,7 @@ import {
   CarouselItem,
 } from "@/components/ui/carousel";
 import { SITE } from "@/data/constants";
-import { LOGOS_OPTIMIZED } from "@/data/logos-optimized";
+import { LOGOS } from "@/data/logos";
 import { CldLogoImage } from "@/components/ui/cld-image";
 
 interface Logo {
@@ -28,7 +28,7 @@ interface LogosProps {
 
 const Logos = ({
   heading = SITE.section.logos.heading,
-  logos = LOGOS_OPTIMIZED,
+  logos = LOGOS,
 }: LogosProps) => {
   return (
     <section className="py-8">

@@ -1,4 +1,4 @@
-export const PATENT_OPTIMIZED = [
+export const PATENT = [
   {
     id: 1,
     priority: 5,
@@ -86,7 +86,7 @@ export const PATENT_OPTIMIZED = [
   },
 ];
 
-export interface PatentOptimized {
+export interface Patent {
   id: number;
   title: string;
   description: string;

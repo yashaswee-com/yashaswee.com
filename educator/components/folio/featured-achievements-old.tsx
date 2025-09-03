@@ -36,17 +36,17 @@ const hasValidImage = (image: string): boolean => {
 // Convert achievement to achievement item
 const achievementToItem = (achievement: {
   category?: string;
-  year?: number;
+  date?: string;
   title: string;
-  tagline: string;
+  number: string;
   image?: string;
 }): AchievementItem => {
   return {
     logo: "https://deifkwefumgah.cloudfront.net/shadcnblocks/block/block-1.svg", // Default logo
     company: achievement.category || "Achievement",
-    tags: `${achievement.category?.toUpperCase()} / ${achievement.year}`,
+    tags: `${achievement.category?.toUpperCase()} / ${achievement.date}`,
     title: achievement.title,
-    subtitle: achievement.tagline,
+    subtitle: achievement.number,
     image:
       achievement.image && hasValidImage(achievement.image)
         ? achievement.image

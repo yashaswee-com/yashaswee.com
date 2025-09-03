@@ -5,7 +5,7 @@ export const TESTIMONIALS = [
     name: "Yashaswee Kesharwani",
     role: "Student, Lovely Professional University",
     content:
-      "Ruhul Sir’s mentorship has been a game-changer in my academic journey. Under his guidance, I had the opportunity to participate and win in multiple national and international competitions. His strategic thinking and constant encouragement kept our team focused and confident.",
+      "Ruhul Sir's mentorship has been a game-changer in my academic journey. Under his guidance, I had the opportunity to participate and win in multiple national and international competitions. His strategic thinking and constant encouragement kept our team focused and confident.",
     rating: 5,
     image: "yashaswee-obbbgr_zbueuh",
     type: "text",
@@ -27,7 +27,7 @@ export const TESTIMONIALS = [
     name: "Smita Rani Satapathy",
     role: "Student, Lovely Professional University",
     content:
-      "Ruhul Sir’s guidance has truly transformed my learning experience. With his support, I was able to take part in several prestigious competitions at both national and international levels and achieve remarkable success.",
+      "Ruhul Sir's guidance has truly transformed my learning experience. With his support, I was able to take part in several prestigious competitions at both national and international levels and achieve remarkable success.",
     rating: 5,
     image: "smita_vvlocu",
     type: "text",
@@ -63,6 +63,6 @@ export interface TestimonialItem {
   role: string;
   content: string;
   rating: number;
-  image: string;
+  image: string; // Now contains Cloudinary public ID instead of full URL
   type: string;
 }

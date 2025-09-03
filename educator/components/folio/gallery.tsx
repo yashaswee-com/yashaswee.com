@@ -12,19 +12,19 @@ import {
   CarouselContent,
   CarouselItem,
 } from "@/components/ui/carousel";
-import { GALLERY_ITEMS_OPTIMIZED } from "@/data/gallery-optimized";
+import { GALLERY_ITEMS } from "@/data/gallery";
 import { CldImageWrapper } from "@/components/ui/cld-image";
 
 export interface GalleryProps {
   heading?: string;
   demoUrl?: string;
-  items?: typeof GALLERY_ITEMS_OPTIMIZED;
+  items?: typeof GALLERY_ITEMS;
 }
 
 const Gallery = ({
   heading = "Gallery",
   demoUrl = "https://www.shadcnblocks.com",
-  items = GALLERY_ITEMS_OPTIMIZED,
+  items = GALLERY_ITEMS,
 }: GalleryProps) => {
   const [carouselApi, setCarouselApi] = useState<CarouselApi>();
   const [canScrollPrev, setCanScrollPrev] = useState(false);
