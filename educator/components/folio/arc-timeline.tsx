@@ -6,7 +6,7 @@ import {
 } from "@/components/magicui/arc-timeline";
 import { cn } from "@/lib/utils";
 
-export function ArcTimelineDemo() {
+export function ARCTimeline() {
   return (
     <ArcTimeline
       className={cn(

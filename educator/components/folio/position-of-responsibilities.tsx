@@ -4,10 +4,11 @@ import { CountingNumber } from "../ui/shadcn-io/counting-number";
 import { CldImageWrapper, CldLogoImage } from "@/components/ui/cld-image";
 import { Separator } from "@/components/ui/separator";
 import { SITE } from "@/data/constants";
+import { Metric } from "@/data/position-of-responsibility";
 import {
   PositionOfResponsibilityItem,
   POSITIONS_OF_RESPONSIBILITY,
-} from "@/data/mentorship";
+} from "@/data/position-of-responsibility";
 
 interface PositionOfResponsibilitiesProps {
   title?: string;
@@ -70,7 +71,7 @@ const PositionOfResponsibilities = ({
                   </div>
                 </div>
                 <div className="flex gap-10 self-center lg:flex-col">
-                  {item.metrics.map((metric) => (
+                  {item.metrics.map((metric: Metric) => (
                     <div key={metric.label} className="flex flex-col gap-2">
                       <p className="text-4xl font-medium text-foreground sm:text-6xl">
                         <CountingNumber

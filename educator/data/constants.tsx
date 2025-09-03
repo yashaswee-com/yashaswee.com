@@ -100,7 +100,7 @@ export const SITE = {
       description: "These are the Hats I've juggled in the past",
     },
     featuredProject: {
-      title: "Featured Projects",
+      title: "Projects",
       description: "Discover the latest projects that we have worked on.",
     },
     statistic: {

@@ -4,7 +4,7 @@ import { Status, StatusIndicator, StatusLabel } from "../ui/shadcn-io/status";
 
 import { Button } from "@/components/ui/button";
 import { SITE } from "@/data/constants";
-import { PATENT, Patent } from "@/data/patent";
+import { PATENT, Patent } from "@/data/archive/patent";
 import { formatText } from "@/lib/utils";
 import { CldImageWrapper } from "@/components/ui/cld-image";
 

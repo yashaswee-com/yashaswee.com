@@ -6,7 +6,7 @@ export const FEATURED_HIGHLIGHT: Highlight = {
   featured: true,
   title: "2 Open Source Contribution, Checkmate",
   description: "Description 1",
-  image: "contribution_yn2svf",
+  image: "",
   related: [
     {
       name: "Bluewave Labs",

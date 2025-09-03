@@ -47,6 +47,18 @@ export const LOGOS = [
     image: "aiu_uvfst2",
     className: "h-24 w-auto",
   },
+  {
+    id: "logo-9",
+    description: "Wissen",
+    image: "wissen_1_iwhdub",
+    className: "h-24 w-auto",
+  },
+  {
+    id: "logo-10",
+    description: "Saint John's Academy",
+    image: "saint-johns-academy_lglmb7",
+    className: "h-24 w-auto",
+  },
 ];
 
 export interface Logo {

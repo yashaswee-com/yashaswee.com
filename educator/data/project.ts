@@ -8,7 +8,7 @@ export const PROJECTS: Project[] = [
     description:
       "Innoseum is the Museum of Innovation in Lovely Professional University, setup by Department of Student Research and Project under the 2025's flagship EDU Revolution initiative. It showcases student-led innovations across various moment classes, highlighting practical solutions and technological advancements while promoting creativity, research, and hands-on learning among students. The platform features achievements, projects, teams, mentors, and moments that demonstrate the university's commitment to fostering innovation and entrepreneurship.",
     image:
-      "https://res.cloudinary.com/dmkku8emk/image/upload/v1756910440/innoseum_museum_innovation.png",
+      "https://res.cloudinary.com/dmkku8emk/image/upload/v1756927461/clever-fab-proj_kbnckk.png",
     video: "https://youtu.be/innoseum-demo",
     technologies: [
       { name: "Next.js", icon: "nextjs" },
@@ -58,7 +58,7 @@ export const PROJECTS: Project[] = [
     description:
       "CleverFAB is a modern, feature-rich AI chatbot component for React applications that transforms your landing page into an interactive conversation hub. Built with React 19, TypeScript, and Google's Gemini AI, it provides a complete solution for integrating conversational AI into web applications with voice input, text-to-speech, file upload, and seamless AI interactions.",
     image:
-      "https://res.cloudinary.com/dmkku8emk/image/upload/v1756910440/clever-fab_dm4zag.png",
+      "https://res.cloudinary.com/dmkku8emk/image/upload/v1756927461/clever-fab-proj_kbnckk.png",
     video: "https://youtu.be/clever-fab-demo",
     technologies: [
       { name: "React 19", icon: "react" },
@@ -108,7 +108,7 @@ export const PROJECTS: Project[] = [
     description:
       "CareerPlus is an adaptive career GPS combining real-time analytics, VR simulations, and AI-driven diagnostics to guide India’s youth into the right careers in the right ways. It features 360° career assistants, bias-aware evaluations, and NSQF-mapped skill ontologies, reimagining employability through immersive learning and data intelligence.",
     image:
-      "https://res.cloudinary.com/dtsszxj03/image/upload/v1750413806/career_plus_nwtrzo.png",
+      "https://res.cloudinary.com/dmkku8emk/image/upload/v1756927461/clever-fab-proj_kbnckk.png",
     video: "https://youtu.be/promo_video_link",
     technologies: [
       { name: "VR Simulations", icon: "view_in_ar" },
@@ -172,7 +172,7 @@ export const PROJECTS: Project[] = [
     description:
       "Classing is a real-time engagement-first multi-sensory assistive learning companion for K-12 students across India’s rural and infrastructure-limited schools. It combines spaced repetition, visual simulations, Socratic questioning, and multilingual content generation to enhance STEM learning outcomes—especially for students with disabilities, poor internet access, or learning differences.",
     image:
-      "https://res.cloudinary.com/dtsszxj03/image/upload/v1750413806/classing_ezdxg8.png",
+      "https://res.cloudinary.com/dmkku8emk/image/upload/v1756927461/clever-fab-proj_kbnckk.png",
     video: "https://youtu.be/classing_demo_video",
     technologies: [
       { name: "Embedded Systems", icon: "developer_board" },
@@ -233,7 +233,7 @@ export const FEATURED_PROJECTS: Project[] = [
     description:
       "Innoseum is the Museum of Innovation in Lovely Professional University, setup by Department of Student Research and Project under the 2025's flagship EDU Revolution initiative. It showcases student-led innovations across various moment classes, highlighting practical solutions and technological advancements while promoting creativity, research, and hands-on learning among students. The platform features achievements, projects, teams, mentors, and moments that demonstrate the university's commitment to fostering innovation and entrepreneurship.",
     image:
-      "https://res.cloudinary.com/dmkku8emk/image/upload/v1756910440/innoseum_museum_innovation.png",
+      "https://res.cloudinary.com/dmkku8emk/image/upload/v1756923412/clever-fab-b_rbx8bo.png",
     video: "https://youtu.be/innoseum-demo",
     technologies: [
       { name: "Next.js", icon: "nextjs" },
@@ -283,7 +283,7 @@ export const FEATURED_PROJECTS: Project[] = [
     description:
       "CleverFAB is a modern, feature-rich AI chatbot component for React applications that transforms your landing page into an interactive conversation hub. Built with React 19, TypeScript, and Google's Gemini AI, it provides a complete solution for integrating conversational AI into web applications with voice input, text-to-speech, file upload, and seamless AI interactions.",
     image:
-      "https://res.cloudinary.com/dtsszxj03/image/upload/v1750413806/clever-fab_demo.png",
+      "https://res.cloudinary.com/dmkku8emk/image/upload/v1756923412/clever-fab-b_rbx8bo.png",
     video: "https://youtu.be/clever-fab-demo",
     technologies: [
       { name: "React 19", icon: "react" },
@@ -333,7 +333,7 @@ export const FEATURED_PROJECTS: Project[] = [
     description:
       "CareerPlus is an adaptive career GPS combining real-time analytics, VR simulations, and AI-driven diagnostics to guide India’s youth into the right careers in the right ways. It features 360° career assistants, bias-aware evaluations, and NSQF-mapped skill ontologies, reimagining employability through immersive learning and data intelligence.",
     image:
-      "https://res.cloudinary.com/dtsszxj03/image/upload/v1750413806/career_plus_nwtrzo.png",
+      "https://res.cloudinary.com/dmkku8emk/image/upload/v1756923412/clever-fab-b_rbx8bo.png",
     video: "https://youtu.be/promo_video_link",
     technologies: [
       { name: "VR Simulations", icon: "view_in_ar" },
@@ -397,7 +397,7 @@ export const FEATURED_PROJECTS: Project[] = [
     description:
       "Classing is a real-time engagement-first multi-sensory assistive learning companion for K-12 students across India’s rural and infrastructure-limited schools. It combines spaced repetition, visual simulations, Socratic questioning, and multilingual content generation to enhance STEM learning outcomes—especially for students with disabilities, poor internet access, or learning differences.",
     image:
-      "https://res.cloudinary.com/dtsszxj03/image/upload/v1750413806/classing_ezdxg8.png",
+      "https://res.cloudinary.com/dmkku8emk/image/upload/v1756923412/clever-fab-b_rbx8bo.png",
     video: "https://youtu.be/classing_demo_video",
     technologies: [
       { name: "Embedded Systems", icon: "developer_board" },
