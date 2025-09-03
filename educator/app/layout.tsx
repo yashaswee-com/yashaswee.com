@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import localFont from "next/font/local";
 
 import "./globals.css";
+import "devicon/devicon.min.css";
 import { ThemeProvider } from "@/components/theme-provider";
 
 const TestDomaineDisplayNarrow = localFont({
@@ -83,9 +84,8 @@ const TestDomaineDisplayNarrow = localFont({
 // });
 
 export const metadata: Metadata = {
-  title: "Ruhul Amin Choudhury",
-  description:
-    "Ruhul Amin Choudhury's Portfolio - made with ❤️ by Yashaswee Kesharwani",
+  title: "Yashaswee Kesharwani",
+  description: "Yashaswee's Portfolio - made with ❤️ by Yashaswee Kesharwani",
 };
 
 export default function RootLayout({

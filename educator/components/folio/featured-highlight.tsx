@@ -7,33 +7,30 @@ import { Avatar, AvatarFallback, AvatarImage } from "../ui/avatar";
 import { AvatarGroup, AvatarGroupTooltip } from "../ui/shadcn-io/avatar-group";
 
 import { CldImageWrapper } from "@/components/ui/cld-image";
-import { Author, PUBLICATIONS } from "@/data/publications";
+import { FEATURED_HIGHLIGHT } from "@/data/featured-highlight";
+import { Related } from "@/data/highlights";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
-const DATA = PUBLICATIONS[0];
+const DATA = FEATURED_HIGHLIGHT;
 
-interface FeaturedPublicationProps {
+interface FeaturedHighlightProps {
   title?: string;
-  journal?: string;
-  year?: number;
-  doi?: string;
   category?: string;
-  abstract?: string;
+  description?: string;
   image?: string;
-  authors?: Author[];
+  related?: Related[];
+  url?: string;
 }
 
-const FeaturedPublication = ({
+const FeaturedHighlight = ({
   title = DATA.title,
-  journal = DATA.journal,
-  year = DATA.year,
-  doi = DATA.doi,
-  category = DATA.category,
-  abstract = DATA.abstract,
+  category = "Open Source",
+  description = DATA.description,
   image = DATA.image,
-  authors = DATA.authors,
-}: FeaturedPublicationProps) => {
+  related = DATA.related,
+  url = DATA.url,
+}: FeaturedHighlightProps) => {
   return (
     <section className="bg-background py-32">
       <div className="px-0! container relative flex flex-col items-center lg:pt-8">
@@ -61,7 +58,7 @@ const FeaturedPublication = ({
               </h1>
 
               <AvatarGroup variant="motion" className="h-12 -space-x-3">
-                {authors.map((avatar, index) => (
+                {related.map((avatar, index) => (
                   <Avatar
                     key={index}
                     className="size-12 border-3 border-background"
@@ -75,11 +72,11 @@ const FeaturedPublication = ({
                 ))}
               </AvatarGroup>
               <p className="text-muted-foreground tracking-tight md:text-xl">
-                {abstract}
+                {description}
               </p>
               <div className="flex w-full gap-2">
                 <RainbowButton className="text-md bg-primary text-primary-foreground h-12 w-fit rounded-full px-10">
-                  Read Publication
+                  View Highlight
                 </RainbowButton>
                 <Button
                   variant="outline"
@@ -96,7 +93,7 @@ const FeaturedPublication = ({
                 <div className="relative h-full w-full overflow-hidden rounded-3xl ">
                   <CldImageWrapper
                     src={image}
-                    alt="Publication image"
+                    alt="Highlight image"
                     className="h-full w-full object-cover"
                     preset="large"
                     width={800}
@@ -107,24 +104,24 @@ const FeaturedPublication = ({
 
                 <div className="absolute top-4 -ml-4 flex h-full w-full flex-col items-center justify-between p-10">
                   <p className="text-white flex w-full items-center text-xl tracking-tighter">
-                    {year} <span className="bg-background mx-2 h-2.5 w-[1px]" />
-                    {doi}
+                    Open Source{" "}
+                    <span className="bg-background mx-2 h-2.5 w-[1px]" />
+                    GitHub
                   </p>
                   <div className="flex flex-col items-center justify-center">
                     <h2 className="text-white text-center text-5xl font-bold tracking-tight italic">
-                      {journal}
+                      Contribution
                     </h2>
                     <div className="bg-background mt-2 h-1 w-6 rounded-full" />
                     <p className="text-white/80 mt-10 max-w-sm px-2 text-center text-lg font-light leading-5 tracking-tighter">
-                      Archives of Computational Methods in Engineering is a
-                      scholarly journal that provides a forum for spreading
-                      results of research and advanced industrial practice in
-                      computational engineering with particular emphasis on
-                      mechanics and its related areas.
+                      This highlight showcases significant open source
+                      contributions to the Checkmate project, demonstrating
+                      expertise in collaborative development and community
+                      engagement.
                     </p>
                   </div>
                   <a
-                    href="#"
+                    href={url}
                     className="text-background group mb-6 flex cursor-pointer flex-col items-center justify-center"
                   >
                     <ChevronUp
@@ -132,7 +129,7 @@ const FeaturedPublication = ({
                       className="transition-all ease-in-out group-hover:-translate-y-2 text-white"
                     />
                     <p className="text-white text-xl tracking-tight">
-                      View Journal
+                      View Project
                     </p>
                   </a>
                 </div>
@@ -145,7 +142,7 @@ const FeaturedPublication = ({
   );
 };
 
-export { FeaturedPublication };
+export { FeaturedHighlight };
 
 const DottedDiv = ({
   children,

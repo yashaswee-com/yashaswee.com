@@ -1,67 +1,127 @@
-export const MENTORSHIP = [
+export const PositionsOfResponsibility: PositionOfResponsibilityItem[] = [
   {
     id: 1,
-    title: "Beyond Stars to the Stellar Six",
-    priority: 2,
+    title: "Head of Divisions at Wissen",
+    priority: 1,
     featured: true,
     description:
-      "Team Stellar Six flourished under Ruhul Sir’s mentorship, securing recognition in competitions and delivering impactful projects.",
+      "Led a 105+ membered student organization, driving academic and technical innovation through large-scale events.",
     image:
       "https://deifkwefumgah.cloudfront.net/shadcnblocks/block/placeholder-1.svg",
     content:
-      "Under Ruhul Sir’s visionary mentorship, Team Stellar Six embarked on a transformative journey that redefined their capabilities. With his constant guidance and encouragement, the team was able to channel their creativity and technical expertise into winning national and international competitions.",
+      "As Head of Divisions at Wissen, Yashaswee spearheaded a 105+ membered team, successfully organizing 5+ mega events that impacted the academic and technical interests of 30,000+ students on campus. His leadership not only fostered collaboration but also created a vibrant ecosystem for innovation and student engagement, strengthening the university’s technical culture.",
+    author: "Yashaswee Kesharwani",
+    role: "Head of Divisions",
+    organization: "Wissen",
+    logo: "https://deifkwefumgah.cloudfront.net/shadcnblocks/block/logos/company/fictional-company-logo-2.svg",
+    metrics: [
+      {
+        value: 105,
+        unit: "+",
+        label: "team members led",
+        description: "Coordinated across multiple technical divisions",
+      },
+      {
+        value: 30,
+        unit: "K+",
+        label: "students impacted",
+        description: "Benefited through academic & technical events",
+      },
+    ],
+  },
+  {
+    id: 2,
+    title: "Delegate at Internnation",
+    priority: 4,
+    featured: false,
+    description:
+      "Represented as a delegate in global forums, contributing to innovation-driven discussions and collaborations.",
+    image:
+      "https://deifkwefumgah.cloudfront.net/shadcnblocks/block/placeholder-1.svg",
+    content:
+      "Yashaswee served as a delegate at Internnation, engaging in international-level dialogues and collaborations on innovation and technology. This experience broadened his global perspective, expanded his professional network, and helped him represent student voices in the larger research and technology ecosystem.",
+    author: "Yashaswee Kesharwani",
+    role: "Delegate",
+    organization: "Internnation",
+    logo: "https://deifkwefumgah.cloudfront.net/shadcnblocks/block/logos/company/fictional-company-logo-2.svg",
+    metrics: [
+      {
+        value: 1,
+        unit: "",
+        label: "global representation",
+        description: "Contributed to international dialogues",
+      },
+      {
+        value: 10,
+        unit: "+",
+        label: "collaborations initiated",
+        description: "Across research and innovation communities",
+      },
+    ],
+  },
+  {
+    id: 3,
+    title: "Founder of Final Take",
+    priority: 2,
+    featured: true,
+    description:
+      "Built and scaled a data-driven marketing venture, generating INR 300K+ revenue within a year.",
+    image:
+      "https://deifkwefumgah.cloudfront.net/shadcnblocks/block/placeholder-1.svg",
+    content:
+      "As Founder of Final Take (Data First Marketing), Yashaswee empowered startups and content creators by leveraging customer segmentation, sentiment analysis, and advertisement optimization strategies. Within a year, the venture generated INR 300K+ in revenue, serving international clients and consistently improving conversion rates and ROAS for partners.",
+    author: "Yashaswee Kesharwani",
+    role: "Founder",
+    organization: "Final Take",
+    logo: "https://deifkwefumgah.cloudfront.net/shadcnblocks/block/logos/company/fictional-company-logo-2.svg",
+    metrics: [
+      {
+        value: 20,
+        unit: "%",
+        label: "revenue growth",
+        description: "Achieved through data-driven marketing",
+      },
+      {
+        value: 300,
+        unit: "K+ INR",
+        label: "revenue generated",
+        description: "In one year serving global clientele",
+      },
+    ],
+  },
+  {
+    id: 4,
+    title: "Leader of Stellar Six",
+    priority: 3,
+    featured: true,
+    description:
+      "Led the Stellar Six team to national recognition, winning Smart India Hackathon 2024 among 500+ teams.",
+    image:
+      "https://deifkwefumgah.cloudfront.net/shadcnblocks/block/placeholder-1.svg",
+    content:
+      "As Leader of Stellar Six, Yashaswee guided the team to victory at Smart India Hackathon 2024 Senior Software Edition, competing against 500+ national teams. Through his leadership, the team delivered scalable, high-impact software solutions under pressure, earning recognition as one of the top-performing teams in the nation.",
     author: "Yashaswee Kesharwani",
     role: "Leader",
     organization: "Stellar Six",
     logo: "https://deifkwefumgah.cloudfront.net/shadcnblocks/block/logos/company/fictional-company-logo-2.svg",
     metrics: [
       {
-        value: 5,
+        value: 500,
         unit: "+",
-        label: "national & international competitions won",
-        description: "Recognized across prestigious platforms",
+        label: "teams outperformed",
+        description: "At Smart India Hackathon 2024",
       },
       {
-        value: 3,
+        value: 1,
         unit: "",
-        label: "innovative projects delivered",
-        description: "Designed with precision and impact",
-      },
-    ],
-  },
-  {
-    id: 2,
-    title: "Innovating the Future with Team Innovortex",
-    priority: 1,
-    featured: true,
-    description:
-      "Team Innovortex, led by Bhanu and Mansa, scaled new heights with funding support and global competition success.",
-    image:
-      "https://deifkwefumgah.cloudfront.net/shadcnblocks/block/placeholder-1.svg",
-    content:
-      "Ruhul Sir’s mentorship empowered Team Innovortex to grow from a passionate group of innovators into a high-impact force in the student research ecosystem. With his strategic direction, the team successfully generated substantial funding that strengthened their ability to pursue ambitious ideas and execute them at scale. Their participation and victories in multiple national and international competitions stand as a testament to their commitment, perseverance, and the invaluable guidance they received. For Bhanu and Mansa, mentorship was not just about professional growth, but about cultivating the confidence and leadership needed to compete at a global level, turning challenges into opportunities for excellence.",
-    author: "Bhanu Mahesh",
-    role: "Leader",
-    organization: "Team Innovortex",
-    logo: "https://deifkwefumgah.cloudfront.net/shadcnblocks/block/logos/company/fictional-company-logo-2.svg",
-    metrics: [
-      {
-        value: 10,
-        unit: "L INR",
-        label: "funding generated",
-        description: "Secured through innovation and projects",
-      },
-      {
-        value: 15,
-        unit: "+",
-        label: "national & international competitions won",
-        description: "Achievements across global stages",
+        label: "national hackathon victory",
+        description: "Recognized at prestigious national level",
       },
     ],
   },
 ];
 
-export interface MentorshipItem {
+export interface PositionOfResponsibilityItem {
   id: number;
   title: string;
   priority: number;
@@ -73,10 +133,12 @@ export interface MentorshipItem {
   role: string;
   organization: string;
   logo: string;
-  metrics: {
-    value: number;
-    unit: string;
-    label: string;
-    description: string;
-  }[];
+  metrics: Metric[];
+}
+
+export interface Metric {
+  value: number;
+  unit: string;
+  label: string;
+  description: string;
 }

@@ -4,6 +4,7 @@ import {
   FaGithub,
   FaLinkedinIn,
   FaPhone,
+  FaMedium,
 } from "react-icons/fa";
 
 export const EDUCATOR = {
@@ -17,7 +18,7 @@ export const EDUCATOR = {
   state: "Punjab",
   zip: "144401",
   country: "INDIA",
-  bio: "Yashaswee Kesharwani is a dynamic academic leader and robotics expert currently serving as an Officer in Research & Innovation at Lovely Professional University. With over 5 years of experience, he has led numerous interdisciplinary projects blending artificial intelligence, robotics, and clean energy. He is a mentor of several Smart India Hackathon winning teams and has authored impactful research publications and patents in AI, IoT, and renewable energy.",
+  bio: "Yashaswee Kesharwani is a driven and versatile software engineer, entrepreneur, and innovator with a strong foundation in computer science and a proven track record of building impactful solutions. As the founder of Data First Marketing, he helped startups and creators grow revenues through data-driven strategies, while also excelling in competitive hackathons and international research conventions, winning national and global recognition. His projects span AI-powered platforms, interactive education tools, and accessible therapy applications, showcasing both technical depth and social impact. Yashaswee combines problem-solving, leadership, and teamwork to deliver meaningful results.",
   image: "ruhul-upscale_iujpvx",
   socialLinks: [
     {
@@ -49,6 +50,12 @@ export const EDUCATOR = {
       label: "Website",
       description: "This is where you are!",
       href: "yashaswee.in",
+    },
+    {
+      icon: <FaMedium />,
+      label: "Medium",
+      href: "https://medium.com/@yashaswee",
+      description: "Follow me on Medium",
     },
   ],
   designation: "Student",
@@ -86,11 +93,11 @@ export const SITE = {
     },
     mediaPress: {
       title: "Media and Press",
-      description: "Media and Press Description",
+      description: "My Footprints in the Media, you should follow",
     },
     mentorshipImpact: {
-      title: "Mentorship Impact",
-      description: "Mentorship Impact Description",
+      title: "Positions of Responsibility",
+      description: "These are the Hats I've juggled in the past",
     },
     featuredProject: {
       title: "Featured Projects",
@@ -98,15 +105,15 @@ export const SITE = {
     },
     statistic: {
       title: "Statistics",
-      description: "Discover the latest statistics about our projects.",
+      description: "Here is I am, summarised in numbers",
       link: {
         text: "Read the full impact report",
         url: "https://www.shadcnblocks.com",
       },
     },
     featuredPatent: {
-      title: "Featured Patents",
-      description: "Discover the latest patents that we have worked on.",
+      title: "Featured Achievements",
+      description: "Achievements, that I'm proud of",
       buttons: {
         primary: {
           text: "Learn More",
@@ -140,12 +147,22 @@ export const SITE = {
     },
     achievement: {
       title: "Featured Achievements",
-      description: "Discover the latest achievements that we have worked on.",
+      description: "Achievements, that I'm proud of",
+      buttons: {
+        primary: {
+          text: "Learn More",
+          url: "#",
+        },
+        secondary: {
+          text: "View All Achievements",
+          url: "#",
+        },
+      },
     },
     studentOutreach: {
-      title: "Student Outreach",
+      title: "Certifications",
       description:
-        "Discover the latest student outreach that we have worked on.",
+        "Here are my valuable certifications and professional achievements.",
     },
     testimonial: {
       title: "Testimonials",
@@ -154,6 +171,11 @@ export const SITE = {
     patents: {
       title: "Patents",
       description: "Discover the latest patents that we have worked on.",
+    },
+    technology: {
+      title: "Technology Stack",
+      description:
+        "Technologies and tools I use to build innovative solutions.",
     },
   },
 };

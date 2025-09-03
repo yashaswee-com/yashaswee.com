@@ -1,228 +1,94 @@
-import { MoveRight } from "lucide-react";
-import React from "react";
-
+import { RainbowButton } from "../magicui/rainbow-button";
 import { TextAnimate } from "../magicui/text-animate";
+import { Status, StatusIndicator, StatusLabel } from "../ui/shadcn-io/status";
 
-import { CldImageWrapper, CldLogoImage } from "@/components/ui/cld-image";
-import { ACHIEVEMENTS } from "@/data/achievements";
+import { Button } from "@/components/ui/button";
 import { SITE } from "@/data/constants";
-interface AchievementItem {
-  logo: string;
-  company: string;
-  tags: string;
-  title: string;
-  subtitle: string;
-  image: string;
-  link?: string;
-}
+import { ACHIEVEMENTS, Achievement } from "@/data/achievements";
+import { formatText } from "@/lib/utils";
+import { CldImageWrapper } from "@/components/ui/cld-image";
 
 interface FeaturedAchievementsProps {
-  featuredAchievement?: AchievementItem;
-  achievements?: AchievementItem[];
-  title?: string;
+  heading?: string;
   description?: string;
-}
-
-// Helper function to check if image URL is valid
-const hasValidImage = (image: string): boolean => {
-  return (
-    typeof image === "string" &&
-    image.trim() !== "" &&
-    image !== "null" &&
-    image !== "undefined"
-  );
-};
-
-// Convert achievement to achievement item
-const achievementToItem = (achievement: {
-  category?: string;
-  year?: number;
-  title: string;
-  tagline: string;
-  image?: string;
-}): AchievementItem => {
-  return {
-    logo: "https://deifkwefumgah.cloudfront.net/shadcnblocks/block/block-1.svg", // Default logo
-    company: achievement.category || "Achievement",
-    tags: `${achievement.category?.toUpperCase()} / ${achievement.year}`,
-    title: achievement.title,
-    subtitle: achievement.tagline,
-    image:
-      achievement.image && hasValidImage(achievement.image)
-        ? achievement.image
-        : "https://deifkwefumgah.cloudfront.net/shadcnblocks/block/placeholder-1.svg",
-    link: "#", // Default link
+  buttons?: {
+    primary: {
+      text: string;
+      url: string;
+    };
+    secondary: {
+      text: string;
+      url: string;
+    };
   };
-};
-
-// Get featured and non-featured achievements
-const getFeaturedAndNonFeatured = () => {
-  const featured = ACHIEVEMENTS.filter((achievement) => {
-    const isFeatured = achievement.featured === true || achievement.featured;
-    return isFeatured;
-  }).sort((a, b) => a.priority - b.priority);
-
-  const nonFeatured = ACHIEVEMENTS.filter((achievement) => {
-    const isFeatured = achievement.featured === true || achievement.featured;
-    return !isFeatured;
-  }).sort((a, b) => a.priority - b.priority);
-
-  return { featured, nonFeatured };
-};
-
-const defaultFeaturedAchievement: AchievementItem = {
-  logo: "https://deifkwefumgah.cloudfront.net/shadcnblocks/block/block-1.svg",
-  company: "Acme",
-  tags: "ARTIFICIAL INTELLIGENCE / ENTERPRISE SOLUTIONS",
-  title: "Workflow Automation for the Digital Age.",
-  subtitle: "How to automate your workflow with AI.",
-  image:
-    "https://deifkwefumgah.cloudfront.net/shadcnblocks/block/placeholder-1.svg",
-  link: "https://shadcnblocks.com",
-};
-
-const defaultAchievements: AchievementItem[] = [
-  {
-    logo: "https://deifkwefumgah.cloudfront.net/shadcnblocks/block/block-2.svg",
-    company: "Super",
-    tags: "DATA MIGRATION / SOFTWARE SOLUTIONS",
-    title: "Enhance data migration with AI.",
-    subtitle: "A data migration platform toward a data-driven future.",
-    image:
-      "https://deifkwefumgah.cloudfront.net/shadcnblocks/block/placeholder-1.svg",
-    link: "https://shadcnblocks.com",
-  },
-  {
-    logo: "https://deifkwefumgah.cloudfront.net/shadcnblocks/block/block-3.svg",
-    company: "Advent",
-    tags: "ARTIFICIAL INTELLIGENCE / DATA SOLUTIONS",
-    title: "Strategic AI for a future-proof business.",
-    subtitle: "Mastering AI for more efficient operations.",
-    image:
-      "https://deifkwefumgah.cloudfront.net/shadcnblocks/block/placeholder-1.svg",
-    link: "https://shadcnblocks.com",
-  },
-];
-
+  achievements?: Achievement[];
+}
+// TODO: Add Achievement Number and Year to this Component
 const FeaturedAchievements = ({
-  title = SITE.section.achievement.title,
+  heading = SITE.section.achievement.title,
   description = SITE.section.achievement.description,
-  featuredAchievement,
-  achievements,
+  buttons = SITE.section.achievement.buttons,
+  achievements = ACHIEVEMENTS,
 }: FeaturedAchievementsProps) => {
-  // Get achievements data
-  const { featured, nonFeatured } = getFeaturedAndNonFeatured();
-
-  // Use provided props or fall back to achievements data
-  const finalFeaturedAchievement =
-    featuredAchievement ||
-    (featured.length > 0
-      ? achievementToItem(featured[0])
-      : defaultFeaturedAchievement);
-
-  const finalAchievements =
-    achievements ||
-    (nonFeatured.length >= 2
-      ? nonFeatured.slice(0, 2).map(achievementToItem)
-      : defaultAchievements);
-
   return (
     <section className="py-8">
-      <div className="container">
-        <div className="flex flex-col gap-4">
-          <h2 className="text-3xl font-medium md:text-4xl lg:text-5xl">
-            <TextAnimate animation="blurInUp" by="character" once>
-              {title}
-            </TextAnimate>
-          </h2>
-          <p className="max-w-lg text-muted-foreground">{description}</p>
-        </div>
-        <div className="border-border border">
-          <a
-            href={finalFeaturedAchievement.link || "#"}
-            className="hover:bg-muted/40 group grid gap-4 overflow-hidden px-6 transition-colors duration-500 ease-out lg:grid-cols-2 xl:px-28"
-          >
-            <div className="flex flex-col justify-between gap-4 pt-8 md:pt-16 lg:pb-16">
-              <div className="flex items-center gap-2 text-2xl font-medium">
-                <CldLogoImage
-                  src={finalFeaturedAchievement.logo}
-                  alt="logo"
-                  className="h-9"
-                />
-                {finalFeaturedAchievement.company}
-              </div>
-              <div>
-                <span className="text-muted-foreground text-xs sm:text-sm">
-                  {finalFeaturedAchievement.tags}
-                </span>
-                <h2 className="mb-5 mt-4 text-balance text-2xl font-semibold sm:text-3xl sm:leading-10">
-                  {finalFeaturedAchievement.title}
-                  <span className="text-primary group-hover:text-primary/70 font-medium transition-colors duration-500 ease-out italic">
-                    {" "}
-                    {finalFeaturedAchievement.subtitle}
-                  </span>
-                </h2>
-                <div className="flex items-center gap-2 font-medium">
-                  Read case study
-                  <MoveRight className="h-4 w-4 transition-transform duration-500 ease-out group-hover:translate-x-1" />
-                </div>
-              </div>
+      <div className="container max-w-6xl">
+        <div className="relative grid gap-16 md:grid-cols-2">
+          <div className="top-40 h-fit md:sticky">
+            <h2 className="mt-4 mb-6 text-4xl font-semibold md:text-5xl">
+              <TextAnimate animation="blurInUp" by="character" once>
+                {heading}
+              </TextAnimate>
+            </h2>
+            <p className="font-medium text-muted-foreground md:text-xl">
+              {description}
+            </p>
+            <div className="mt-8 flex flex-col gap-4 lg:flex-row">
+              <RainbowButton className="gap-2" size="lg" asChild>
+                <a href={buttons.primary.url}>{buttons.primary.text}</a>
+              </RainbowButton>
+              <Button variant="outline" size="lg" className="gap-2" asChild>
+                <a href={buttons.secondary.url}>{buttons.secondary.text}</a>
+              </Button>
             </div>
-            <div className="relative isolate py-16">
-              <div className="border-border bg-background relative isolate h-full border p-2">
-                <div className="h-full overflow-hidden">
+          </div>
+          <div className="flex flex-col gap-12 md:gap-20">
+            {achievements
+              .slice() // avoid mutating the original array
+              .sort((a, b) => b.priority - a.priority)
+              .filter((a) => a.featured)
+              .map((achievement, index) => (
+                <div key={index} className="rounded-xl border p-2">
                   <CldImageWrapper
-                    src={
-                      finalFeaturedAchievement.image ||
-                      "https://res.cloudinary.com/dmkku8emk/image/upload/v1756106041/india-skill-fa_tzrwx4.png"
-                    }
-                    alt={finalFeaturedAchievement.title}
-                    className="aspect-14/9 h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-105"
+                    src={achievement.image}
+                    alt={achievement.title}
+                    className="aspect-video w-full rounded-xl border border-dashed object-cover object-top"
                     preset="medium"
-                    width={800}
-                    height={600}
                   />
-                </div>
-              </div>
-            </div>
-          </a>
-          <div className="border-border flex border-t">
-            <div className="hidden w-28 shrink-0 bg-[radial-gradient(var(--muted-foreground)_1px,transparent_1px)] opacity-15 [background-size:10px_10px] xl:block"></div>
-            <div className="grid lg:grid-cols-2">
-              {finalAchievements.map((item, idx) => (
-                <a
-                  key={item.company}
-                  href={item.link || "#"}
-                  className={`border-border bg-background hover:bg-muted/40 group flex flex-col justify-between gap-12 px-6 py-8 transition-colors duration-500 ease-out md:py-16 lg:pb-16 xl:gap-16 ${
-                    idx === 0
-                      ? "xl:border-l xl:pl-8"
-                      : "border-t lg:border-l lg:border-t-0 xl:border-r xl:pl-8"
-                  }`}
-                >
-                  <div className="flex items-center gap-2 text-2xl font-medium">
-                    <CldLogoImage src={item.logo} alt="logo" className="h-9" />
-                    {item.company}
-                  </div>
-                  <div>
-                    <span className="text-muted-foreground text-xs sm:text-sm">
-                      {item.tags}
-                    </span>
-                    <h2 className="mb-5 mt-4 text-balance text-2xl font-semibold sm:text-3xl sm:leading-10">
-                      {item.title}
-                      <span className="text-primary group-hover:text-primary/70 font-medium transition-colors duration-500 ease-out italic text-primary ">
-                        {" "}
-                        {item.subtitle}
+                  <div className="p-6">
+                    {achievement.status == "Winner" ||
+                    achievement.status == "Top 0.2%" ? (
+                      <Status status="granted" className="mb-2">
+                        <StatusIndicator />
+                        <StatusLabel />
+                        in
+                        <span className="font-normal">{achievement.date}</span>
+                      </Status>
+                    ) : null}
+
+                    <h3 className="mb-1 text-2xl font-semibold">
+                      {achievement.title}
+                      <span className="ml-2 inline-flex select-none items-center gap-1 rounded border bg-muted px-1.5 align-middle font-medium font-mono text-[10px] text-muted-foreground leading-loose">
+                        <kbd>{` #${achievement.number}`}</kbd>
                       </span>
-                    </h2>
-                    <div className="flex items-center gap-2 font-medium">
-                      Read case study
-                      <MoveRight className="h-4 w-4 transition-transform duration-500 ease-out group-hover:translate-x-1" />
-                    </div>
+                    </h3>
+
+                    <p className="text-muted-foreground">
+                      {formatText(achievement.description, 200)}
+                    </p>
                   </div>
-                </a>
+                </div>
               ))}
-            </div>
-            <div className="hidden w-28 shrink-0 bg-[radial-gradient(var(--muted-foreground)_1px,transparent_1px)] opacity-15 [background-size:10px_10px] xl:block"></div>
           </div>
         </div>
       </div>

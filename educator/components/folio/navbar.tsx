@@ -29,7 +29,8 @@ import {
 } from "@/components/ui/sheet";
 import { EDUCATOR, SITE } from "@/data/constants";
 import { FEATURED_PROJECT } from "@/data/project";
-import { Publication, PUBLICATIONS } from "@/data/publications";
+import { Highlight, HIGHLIGHTS } from "@/data/highlights";
+import { Achievement, ACHIEVEMENTS } from "@/data/achievements";
 
 interface MenuItem {
   title: string;
@@ -86,10 +87,16 @@ const projectToMenuItem = (project: Project): MenuItem => ({
   icon: <Book className="size-5 shrink-0" />,
 });
 
-const publicationToMenuItem = (publication: Publication): MenuItem => ({
-  title: publication.title,
-  url: "#publications",
-  description: publication.abstract,
+const highightToMenuItem = (highlight: Highlight): MenuItem => ({
+  title: highlight.title,
+  url: "#highlights",
+  description: highlight.description,
+});
+
+const achievementToMenuItem = (achievement: Achievement): MenuItem => ({
+  title: achievement.title,
+  url: "#achievements",
+  description: achievement.description,
 });
 
 const Navbar = ({
@@ -113,17 +120,15 @@ const Navbar = ({
       url: "#projects",
       items: FEATURED_PROJECT.map(projectToMenuItem),
     },
-    // You can add similar dynamic sections for Achievements, Publications, etc.
-    // For now, keep them as static or empty
     {
       title: "Achievements",
       url: "#achievements",
-      // items: ACHIEVEMENTS.map(...), // If you have ACHIEVEMENTS data, map here
+      items: ACHIEVEMENTS.map(achievementToMenuItem),
     },
     {
-      title: "Publications",
-      url: "#publications",
-      items: PUBLICATIONS.map(publicationToMenuItem),
+      title: "Highlights",
+      url: "#highlights",
+      items: HIGHLIGHTS.map(highightToMenuItem),
     },
     {
       title: "Testimonials",
@@ -214,9 +219,9 @@ const Navbar = ({
                     <Button asChild variant="outline">
                       <a href={auth.login.url}>{auth.login.title}</a>
                     </Button>
-                    <Button asChild>
+                    <RainbowButton asChild size="sm" className="border-sm">
                       <a href={auth.signup.url}>{auth.signup.title}</a>
-                    </Button>
+                    </RainbowButton>
                   </div>
                 </div>
               </SheetContent>

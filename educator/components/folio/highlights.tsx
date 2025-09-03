@@ -14,18 +14,18 @@ import {
   CarouselContent,
   CarouselItem,
 } from "@/components/ui/carousel";
-import { PUBLICATIONS } from "@/data/publications";
+import { HIGHLIGHTS } from "@/data/highlights";
 import { CldImageWrapper } from "@/components/ui/cld-image";
 
-interface PublicationProps {
+interface HighlightsProps {
   title?: string;
   description?: string;
 }
 
-const Publications = ({
-  title = "Publications",
-  description = "Discover the latest research publications and academic contributions.",
-}: PublicationProps) => {
+const Highlights = ({
+  title = "Highlights",
+  description = "Discover the latest achievements and notable contributions.",
+}: HighlightsProps) => {
   const [carouselApi, setCarouselApi] = useState<CarouselApi>();
   const [canScrollPrev, setCanScrollPrev] = useState(false);
   const [canScrollNext, setCanScrollNext] = useState(false);
@@ -97,50 +97,55 @@ const Publications = ({
           }}
         >
           <CarouselContent className="ml-0 2xl:mr-[max(0rem,calc(50vw-700px))] 2xl:ml-[max(8rem,calc(50vw-700px))]">
-            {PUBLICATIONS.map((publication) => (
+            {HIGHLIGHTS.map((highlight) => (
               <CarouselItem
-                key={publication.id}
+                key={highlight.id}
                 className="max-w-[320px] pl-[20px] lg:max-w-[360px]"
               >
-                <a href={publication.doi} className="group rounded-xl">
+                <a href={highlight.url} className="group rounded-xl">
                   <div className="group relative h-full min-h-[27rem] max-w-full overflow-hidden rounded-xl md:aspect-5/4 lg:aspect-16/9">
                     <CldImageWrapper
-                      src={publication.image}
-                      alt={publication.title}
-                      className="absolute h-full w-full object-cover object-center transition-transform duration-300 group-hover:scale-105"
+                      src={highlight.image}
+                      alt={highlight.title}
+                      className="absolute h-full w-full object-cover object-top transition-transform duration-300 group-hover:scale-105"
                       preset="medium"
                       width={360}
                       height={270}
                     />
                     <div className="absolute inset-0 h-full bg-[linear-gradient(transparent_20%,var(--primary)_100%)] mix-blend-multiply" />
                     <div className="absolute inset-x-0 bottom-0 flex flex-col items-start p-4 py-2 text-white md:p- md:py-2">
-                      <AvatarGroup variant="motion" className="h-12 mb-4">
-                        {publication.authors.map((avatar, index) => (
-                          <Avatar
-                            key={index}
-                            className="size-12 border-3 border-background"
-                          >
-                            <AvatarImage src={avatar.avatar} />
-                            <AvatarFallback>
-                              {avatar.name.charAt(0)}
-                            </AvatarFallback>
-                            <AvatarGroupTooltip className="text-white italic">
-                              <p>{avatar.name}</p>
-                            </AvatarGroupTooltip>
-                          </Avatar>
-                        ))}
-                      </AvatarGroup>
+                      {highlight.related.length > 0 && (
+                        <AvatarGroup variant="motion" className="h-12 mb-4">
+                          {highlight.related.map((related, index) => (
+                            <Avatar
+                              key={index}
+                              className="size-12 border-3 border-background"
+                            >
+                              <AvatarImage src={related.avatar} />
+                              <AvatarFallback>
+                                {related.name.charAt(0)}
+                              </AvatarFallback>
+                              <AvatarGroupTooltip className="text-white italic">
+                                <p>{related.name}</p>
+                                <p className="text-xs opacity-80">
+                                  {related.affiliation}
+                                </p>
+                              </AvatarGroupTooltip>
+                            </Avatar>
+                          ))}
+                        </AvatarGroup>
+                      )}
 
                       <div className="flex items-center text-sm font-semibold">
                         Read more{" "}
                         <ArrowRight className="ml-2 size-5 transition-transform group-hover:translate-x-1" />
                       </div>
                       <div className="mb-2 pt-4 text-xl md:mb-3 md:pt-4 lg:pt-4 italic">
-                        {publication.title}
+                        {highlight.title}
                       </div>
-                      {/* <div className="mb-8 line-clamp-2 md:mb-12 lg:mb-9">
-                        {publication.abstract}
-                      </div> */}
+                      <div className="mb-8 line-clamp-2 md:mb-12 lg:mb-9 text-sm opacity-90">
+                        {highlight.description}
+                      </div>
                     </div>
                   </div>
                 </a>
@@ -149,7 +154,7 @@ const Publications = ({
           </CarouselContent>
         </Carousel>
         <div className="mt-8 flex justify-center gap-2">
-          {PUBLICATIONS.map((_, index) => (
+          {HIGHLIGHTS.map((_, index) => (
             <button
               key={index}
               className={`h-2 w-2 rounded-full transition-colors ${
@@ -165,4 +170,4 @@ const Publications = ({
   );
 };
 
-export { Publications };
+export { Highlights };

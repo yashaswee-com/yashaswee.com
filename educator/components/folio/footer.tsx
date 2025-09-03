@@ -73,7 +73,8 @@ const defaultLegalLinks = [
 
 const avatar = [
   {
-    imageUrl: EDUCATOR.image,
+    imageUrl:
+      "https://res.cloudinary.com/dmkku8emk/image/upload/v1756879983/yashaswee-obbbgr_bbmtks.png",
     profileUrl: EDUCATOR.socialLinks[0].href,
   },
 ];

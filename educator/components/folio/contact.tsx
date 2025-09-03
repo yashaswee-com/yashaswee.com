@@ -15,10 +15,7 @@ interface ContactProps {
 const CONTACT = {
   title: "Contact Me",
   description:
-    "We are available for questions, feedback, or collaboration opportunities. Let me know how can I help!",
-  phone: "(123) 34567890",
-  email: "email@example.com",
-  web: { label: "shadcnblocks.com", url: "https://shadcnblocks.com" },
+    "I am available for questions, feedback, or collaboration opportunities. Let me know how can I help!",
 };
 
 const Contact = ({

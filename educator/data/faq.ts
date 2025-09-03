@@ -7,44 +7,44 @@ export interface FaqItem {
 export const FAQ: FaqItem[] = [
   {
     id: "faq-1",
-    question: "How can Ruhul Sir help students with innovation and research?",
+    question: "What makes Yashaswee stand out as a software engineer?",
     answer:
-      "Ruhul Sir mentors students by guiding them in innovation-driven projects, research competitions, and hands-on prototyping. His mentorship has led teams to win national and international hackathons, including Smart India Hackathon and NASA Rover Challenge.",
+      "Yashaswee blends strong technical expertise with a proven ability to deliver real-world impact. From winning national and international hackathons to building SaaS platforms and AI-powered tools, his work consistently bridges innovation with practical application.",
   },
   {
     id: "faq-2",
-    question: "What kind of research areas does Ruhul Sir specialize in?",
+    question: "What kind of projects has Yashaswee built?",
     answer:
-      "He works across Renewable Energy, Robotics & Automation, Artificial Intelligence, Deep Learning, IoT, and Energy Storage. His expertise lies in merging advanced technologies to solve practical problems in industries and society.",
+      "He has developed full-stack SaaS platforms, AI-based video interview systems, interactive education tools, and accessibility-focused applications. These include CareerPlus, Classing, and Bolchaal—projects that have won Smart India Hackathon, Anveshan International, and other global competitions.",
   },
   {
     id: "faq-3",
-    question: "How many patents and research publications does Ruhul Sir have?",
+    question: "Has Yashaswee received recognition for his work?",
     answer:
-      "He holds 12 granted patents, 5 international patents, and over 150 published Indian patents. Additionally, he has authored 18+ research articles in reputed journals and conferences, covering areas like AI in transportation, renewable energy, and healthcare.",
+      "Yes, his achievements include leading a team to victory at Smart India Hackathon 2024, becoming an International Winner at A.I.U Anveshan 2024, and ranking among the top 0.2% at Google Cloud Agentic AI Day 2025. His contributions have been recognized nationally and globally.",
   },
   {
     id: "faq-4",
-    question: "What industry collaborations has Ruhul Sir been part of?",
+    question: "What technologies and skills does Yashaswee specialize in?",
     answer:
-      "He has led projects with organizations like AIIMS and Impact Engineers Pvt. Ltd. Examples include a Bone Plating project for medical use and a Band Saw Machine for fitness equipment manufacturing.",
+      "He is skilled in modern stacks including React, Node.js, Next.js, Docker, AWS, and GCP, with expertise in building scalable SaaS applications, real-time systems, and AI-driven solutions. His core strengths also lie in problem-solving, leadership, and teamwork.",
   },
   {
     id: "faq-5",
-    question: "Has Ruhul Sir’s work been recognized in the media?",
+    question: "How does Yashaswee balance technical work with leadership?",
     answer:
-      "Yes, several of his innovations such as the UV Racket, UV-based AC purifier, Flying Farmer drone, and IoT-based handwashing systems have been covered by Outlook India, Business Standard, The Economic Times, CNBCTV18, and Indiatimes.",
+      "Beyond engineering, he has led student organizations of 100+ members, hosted events for 7,000+ students, and mentored peers in technical and research projects. This balance of leadership and innovation allows him to deliver results while building strong collaborative teams.",
   },
   {
     id: "faq-6",
-    question: "What are some of Ruhul Sir’s most impactful projects?",
+    question: "What drives Yashaswee’s work beyond academics?",
     answer:
-      "Notable projects include the Autonomous Solar Bus, Flying Farmer Drone, NASA Rover, IoT-based 20Sec4Life handwashing system, and UV Racket. These innovations address real-world challenges in agriculture, healthcare, energy, and public safety.",
+      "He is deeply motivated by creating technology that benefits society. For example, his project Bolchaal used AI to make speech therapy more accessible for children with cognitive impairments, helping 25+ students. He also engages in community volunteering and awareness initiatives.",
   },
   {
     id: "faq-7",
-    question: "Why is Ruhul Sir considered a valuable mentor for students?",
+    question: "Why should someone collaborate or work with Yashaswee?",
     answer:
-      "His guidance has enabled students to win prestigious competitions, publish research, and file patents. By combining technical knowledge with practical problem-solving, he empowers students to transform ideas into scalable innovations.",
+      "Because he combines innovation, execution, and impact. Whether it’s building scalable tech, winning hackathons, or leading community-driven initiatives, Yashaswee consistently turns ideas into tangible results that benefit both organizations and society.",
   },
 ];

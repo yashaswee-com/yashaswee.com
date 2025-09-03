@@ -12,9 +12,10 @@ interface Cta4Props {
 export const CTA: Cta4Props = {
   title: "Download Resume",
   description:
-    "Download my resume to learn more about my skills and experience.",
+    "Download my resume to learn more about my experience and skills",
   buttonText: "Download Resume",
-  buttonUrl: "https://ruhulamin.com/resume.pdf",
-  items: ["Achievements", "Projects", "Patents", "Publications", "Outreach"],
+  buttonUrl:
+    "https://drive.google.com/drive/folders/1an6MOTzWrWadL2qJhm_nP0yBu7q-O16W?usp=sharing",
+  items: ["Experience", "Projects", "Achievements", "Skills", "Education"],
   buttonIcon: <FaDownload className="size-4" />,
 };

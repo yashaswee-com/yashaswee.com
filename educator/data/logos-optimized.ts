@@ -1,5 +1,29 @@
 export const LOGOS_OPTIMIZED = [
   {
+    id: "logo-1",
+    description: "Final Take",
+    image: "final-take_grviqs",
+    className: "h-24 w-auto",
+  },
+  {
+    id: "logo-2",
+    description: "Topmate",
+    image: "topmate_bx005n",
+    className: "h-24 w-auto",
+  },
+  {
+    id: "logo-3",
+    description: "Chhatra Sansad India",
+    image: "chhatra-sansad_cvthi1",
+    className: "h-24 w-auto",
+  },
+  {
+    id: "logo-4",
+    description: "Internnation",
+    image: "internnation_h2fpt3",
+    className: "h-24 w-auto",
+  },
+  {
     id: "logo-5",
     description: "Indian Army HQ 11 Corps",
     image: "xi-corps_ndvfow",

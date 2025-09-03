@@ -15,19 +15,19 @@ import {
   CarouselContent,
   CarouselItem,
 } from "@/components/ui/carousel";
-import { GALLERY_ITEMS } from "@/data/gallery";
+import { HERO_ITEMS } from "@/data/hero";
 import { cn } from "@/lib/utils";
 import { EDUCATOR } from "@/data/constants";
 
 export interface GalleryProps {
   tagline?: string;
   demoUrl?: string;
-  items?: typeof GALLERY_ITEMS;
+  items?: typeof HERO_ITEMS;
 }
 
 const CarouselHero = ({
   tagline = "Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has",
-  items = GALLERY_ITEMS,
+  items = HERO_ITEMS,
 }: GalleryProps) => {
   const [carouselApi, setCarouselApi] = useState<CarouselApi>();
   const [canScrollPrev, setCanScrollPrev] = useState(false);

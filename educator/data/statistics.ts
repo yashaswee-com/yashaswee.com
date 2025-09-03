@@ -1,29 +1,28 @@
 export const STATISTICS: Stat[] = [
   {
     id: "stat-1",
-    value: 300,
+    value: 4,
     unit: "+",
-    label: "students successfully mentored",
+    label: "National & International Hackathons Won",
   },
   {
     id: "stat-2",
-    value: 185,
+    value: 1000,
     unit: "+",
-    label: "granted patents and publications",
+    label: "Users Scaled Across Platforms",
   },
   {
     id: "stat-3",
-    value: 15,
+    value: 300,
     prefix: "INR",
-    unit: "L",
-    label: "funding generated through projects",
+    unit: "K+",
+    label: "Corpus Generated Through Entrepreneurship",
   },
   {
     id: "stat-4",
-    value: 1.1,
-    prefix: "INR",
-    unit: "Cr+",
-    label: "highest student package secured",
+    value: 0.2,
+    unit: "%",
+    label: "Global Ranking at Google Cloud Agentic AI Day",
   },
 ];
 

@@ -1,0 +1,42 @@
+export const EDUCATION: EducationItem[] = [
+  {
+    id: 1,
+    featured: true,
+    title: "Bachelors of Technology in Computer Science and Engineering",
+    description:
+      "Pursuing undergraduate studies with coursework in Probability and Statistics, Predictive Analytics, Data Management, and Generative Artificial Intelligence.",
+    organization: "Lovely Professional University",
+    icon: "lovely-professional-university_qo3y9i",
+    duration: "Aug 2022 – Jul 2026",
+  },
+  {
+    id: 2,
+    featured: true,
+    title: "Intermediate, Non-Medical, Computer Science (I.S.C)",
+    description:
+      "Completed senior secondary education in the science stream with a focus on Computer Science.",
+    organization: "Saint John’s Academy, Prayagraj",
+    icon: "saint-john_s-academy_b9nvs4",
+    duration: "Aug 2021",
+  },
+  {
+    id: 3,
+    featured: true,
+    title: "Matriculation (I.C.S.E)",
+    description:
+      "Completed secondary school education with a comprehensive academic foundation.",
+    organization: "Saint John’s Academy, Prayagraj",
+    icon: "saint-john_s-academy_b9nvs4",
+    duration: "Aug 2019",
+  },
+];
+
+export interface EducationItem {
+  id: number;
+  featured: boolean;
+  title: string;
+  description: string;
+  organization: string;
+  icon: string;
+  duration: string;
+}

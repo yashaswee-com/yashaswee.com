@@ -46,7 +46,7 @@ const TIMELINE: ArcTimelineItem[] = [
     steps: [
       {
         icon: <StarIcon width={20} height={20} />,
-        content: "January 1 : Founded Final Take",
+        content: "Founded Final Take on January 1",
       },
     ],
   },
@@ -56,7 +56,7 @@ const TIMELINE: ArcTimelineItem[] = [
       {
         icon: <StarIcon width={20} height={20} />,
         content:
-          "December 12 : Won Smart India Hackathon Senior Software Edition '24",
+          "Won Smart India Hackathon Senior Software Edition '24 December 12",
       },
     ],
   },

@@ -13,7 +13,7 @@ interface MediaPressProps {
   description?: string;
   posts?: Post[];
 }
-
+//TODO: add only paper cut links only of newspaper
 const MediaPress = ({
   heading = SITE.section.mediaPress.title,
   description = SITE.section.mediaPress.description,
