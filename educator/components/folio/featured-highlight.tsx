@@ -1,7 +1,7 @@
 import { ArrowUpRight, ChevronRight, ChevronUp } from "lucide-react";
 import React from "react";
 
-import { CldImageWrapper } from "@/components/ui/cld-image";
+// import { CldImageWrapper } from "@/components/ui/cld-image";
 import { HIGHLIGHTS } from "@/data/highlights";
 import { Related } from "@/types";
 import { Badge } from "@/components/ui/badge";
@@ -30,7 +30,7 @@ const FeaturedHighlight = ({
   title = DATA?.title,
   category = "Open Source",
   description = DATA?.description,
-  image = DATA?.image,
+  // image = DATA?.image,
   related = DATA?.related,
   url = DATA?.url,
 }: FeaturedHighlightProps) => {
@@ -99,14 +99,14 @@ const FeaturedHighlight = ({
               <div className="bg-muted/50 group-hover:bg-muted relative h-full w-full p-4 transition-all ease-in-out">
                 {/* Bg Image div */}
                 <div className="relative h-full w-full overflow-hidden rounded-3xl ">
-                  <CldImageWrapper
+                  {/* <CldImageWrapper
                     src={image}
                     alt="Highlight image"
                     className="h-full w-full object-cover"
                     preset="large"
                     width={800}
                     height={600}
-                  />
+                  /> */}
                   <div className="absolute inset-0 h-full bg-[linear-gradient(transparent_-100%,var(--primary)_100%)] mix-blend-multiply" />
                 </div>
 

@@ -35,7 +35,8 @@ export const AvatarCircles = ({
             alt={`Avatar ${index + 1}`}
             onError={(e) => {
               const target = e.target as HTMLImageElement;
-              target.src = "https://via.placeholder.com/40x40/6366f1/ffffff?text=YK";
+              target.src =
+                "https://via.placeholder.com/40x40/6366f1/ffffff?text=YK";
             }}
           />
         </a>

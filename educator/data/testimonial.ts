@@ -13,7 +13,7 @@ export const TESTIMONIALS: TestimonialItem[] = [
     content:
       "Ruhul Sir's mentorship has been a game-changer in my academic journey. Under his guidance, I had the opportunity to participate and win in multiple national and international competitions. His strategic thinking and constant encouragement kept our team focused and confident.",
     rating: 5,
-    image: "yashaswee-obbbgr_zbueuh",
+    image: "yashaswee-obbbgr_bbmtks",
     type: "text",
   },
   {

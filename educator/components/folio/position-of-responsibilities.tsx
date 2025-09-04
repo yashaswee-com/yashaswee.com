@@ -1,4 +1,4 @@
-import { CldLogoImage } from "@/components/ui/cld-image";
+import { CldImageWrapper, CldLogoImage } from "@/components/ui/cld-image";
 import { Separator } from "@/components/ui/separator";
 import { SITE } from "@/data/constants";
 import { Metric } from "@/data/position-of-responsibility";
@@ -46,7 +46,18 @@ const PositionOfResponsibilities = ({
           {featuredItems.map((item, idx) => (
             <div key={item.id}>
               <div className="grid gap-16 lg:grid-cols-3 xl:gap-24">
-                <div className="flex flex-col gap-10 border-border lg:col-span-2 lg:border-r lg:pr-16 xl:pr-24">
+                <div className="flex flex-col gap-10 border-border lg:col-span-2 lg:border-r lg:pr-16 xl:pr-24 sm:flex-row">
+                  <CldImageWrapper
+                    src={
+                      item.image ||
+                      "https://res.cloudinary.com/dmkku8emk/image/upload/v1756084444/mentorship-6_fgcv0z.png"
+                    }
+                    alt={item.author}
+                    className="aspect-29/35 h-full w-full max-w-60 rounded-2xl object-cover"
+                    preset="medium"
+                    width={240}
+                    height={350}
+                  />
                   <div className="flex h-full flex-col justify-between gap-10">
                     <span className="sm:text-xl italic">
                       {item.content.length > 200

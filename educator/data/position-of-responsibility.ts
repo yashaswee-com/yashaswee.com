@@ -17,7 +17,7 @@ export const POSITIONS_OF_RESPONSIBILITY: PositionOfResponsibilityItem[] = [
     author: "Yashaswee Kesharwani",
     role: "Head of Divisions",
     organization: "Wissen",
-    logo: "https://deifkwefumgah.cloudfront.net/shadcnblocks/block/logos/company/fictional-company-logo-2.svg",
+    logo: "wissen_1_iwhdub",
     metrics: [
       {
         value: 105,
@@ -47,7 +47,7 @@ export const POSITIONS_OF_RESPONSIBILITY: PositionOfResponsibilityItem[] = [
     author: "Yashaswee Kesharwani",
     role: "Delegate",
     organization: "Internnation",
-    logo: "https://deifkwefumgah.cloudfront.net/shadcnblocks/block/logos/company/fictional-company-logo-2.svg",
+    logo: "internnation_h2fpt3",
     metrics: [
       {
         value: 1,
@@ -77,7 +77,7 @@ export const POSITIONS_OF_RESPONSIBILITY: PositionOfResponsibilityItem[] = [
     author: "Yashaswee Kesharwani",
     role: "Founder",
     organization: "Final Take",
-    logo: "https://deifkwefumgah.cloudfront.net/shadcnblocks/block/logos/company/fictional-company-logo-2.svg",
+    logo: "final-take_grviqs",
     metrics: [
       {
         value: 20,

@@ -82,7 +82,7 @@ const Contact = ({
               <Label htmlFor="message">Message</Label>
               <Textarea placeholder="Type your message here." id="message" />
             </div>
-            <RainbowButton className="w-full text-foreground dark:text-foreground">
+            <RainbowButton className="w-full">
               Send Message
               <FaPaperPlane className="size-3 ml-1" />
             </RainbowButton>

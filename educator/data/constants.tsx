@@ -21,7 +21,8 @@ export const EDUCATOR: Person = {
   zip: "144401",
   country: "INDIA",
   bio: "Yashaswee Kesharwani is a driven and versatile software engineer, entrepreneur, and innovator with a strong foundation in computer science and a proven track record of building impactful solutions. As the founder of Data First Marketing, he helped startups and creators grow revenues through data-driven strategies, while also excelling in competitive hackathons and international research conventions, winning national and global recognition. His projects span AI-powered platforms, interactive education tools, and accessible therapy applications, showcasing both technical depth and social impact. Yashaswee combines problem-solving, leadership, and teamwork to deliver meaningful results.",
-  image: "yashaswee-profile",
+  image:
+    "https://res.cloudinary.com/dmkku8emk/image/upload/v1756879983/yashaswee-obbbgr_bbmtks.png",
   socialLinks: [
     {
       icon: <FaLinkedinIn />,
@@ -133,10 +134,6 @@ export const SITE: SiteConfig = {
         "Yashaswee Kesharwani is granted 100% Study Scholarship for pursuing Under Graduation based on exceptional Performance in A.I.U's Anveshan",
       description:
         "Yashaswee Kesharwani is granted 100% Study Scholarship for pursuing Under Graduation based on exceptional Performance in A.I.U's Anveshan",
-      link: {
-        text: "Read Letter",
-        url: "/contact",
-      },
     },
     logos: {
       title: "Trusted by these institutions",
