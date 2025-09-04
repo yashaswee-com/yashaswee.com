@@ -102,7 +102,7 @@ const Footer = ({
               <AvatarCircles numPeople={0} avatarUrls={avatar} />
               <h2 className="text-xl font-semibold">{logo.title}</h2>
             </div>
-            <p className="text-muted-foreground max-w-[70%] text-sm italic">
+            <p className="text-muted-foreground lg:max-w-[70%] text-sm italic">
               {description}
             </p>
             <ul className="text-muted-foreground flex items-center space-x-6">
