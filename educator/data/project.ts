@@ -227,7 +227,61 @@ export const PROJECTS: Project[] = [
       },
     ],
   },
+  {
+    id: "project-folio",
+    public: true,
+    priority: 25,
+    featured: true,
+    title: "Folio",
+    tagline: "Modern Portfolio Website",
+    description:
+      "A modern, responsive portfolio website built with Next.js, TypeScript, and Tailwind CSS. Features include smooth animations, dark/light mode, responsive design, and optimized performance. Showcases projects, achievements, and professional experience with a clean, modern interface.",
+    image:
+      "https://res.cloudinary.com/dmkku8emk/image/upload/v1756927461/clever-fab-proj_kbnckk.png",
+    video: "https://youtu.be/folio-demo",
+    technologies: [
+      { name: "Next.js", icon: "nextjs" },
+      { name: "React", icon: "react" },
+      { name: "TypeScript", icon: "typescript" },
+      { name: "Tailwind CSS", icon: "tailwindcss" },
+      { name: "Framer Motion", icon: "animation" },
+      { name: "Responsive Design", icon: "responsive" },
+      { name: "Modern UI/UX", icon: "design" },
+      { name: "Performance Optimized", icon: "speed" },
+    ],
+    status: "published",
+    year: "2025",
+    collaborators: [
+      {
+        name: "Yashaswee Kesharwani",
+        avatar: "yashaswee.jpg",
+        role: "Full Stack Developer & Designer",
+      },
+    ],
+    link: "https://yashaswee.in",
+    progress: 100,
+    accordion: [
+      {
+        title: "Project Overview",
+        content:
+          "Folio is a modern, responsive portfolio website designed to showcase professional achievements, projects, and skills. Built with Next.js 14 and TypeScript, it features smooth animations, dark/light mode toggle, responsive design, and optimized performance. The website includes sections for hero, about, projects, achievements, timeline, testimonials, and contact information.",
+      },
+      {
+        title: "Key Features",
+        content:
+          "• Responsive Design with mobile-first approach\n• Dark/Light Mode toggle with smooth transitions\n• Smooth animations using Framer Motion\n• Optimized performance with Next.js 14\n• TypeScript for type safety\n• Tailwind CSS for styling\n• SEO optimized with metadata\n• Contact form with email integration\n• Project showcase with detailed descriptions\n• Achievement timeline and statistics",
+      },
+      {
+        title: "Technical Implementation",
+        content:
+          "The website is built using Next.js 14 with App Router, TypeScript for type safety, and Tailwind CSS for styling. It includes custom components for animations, responsive design, and interactive elements. The site is optimized for performance with image optimization, lazy loading, and efficient rendering. It also includes proper SEO meta tags and structured data for better search engine visibility.",
+      },
+    ],
+  },
 ];
 
-// Featured projects are just the first two projects from the main array
-export const FEATURED_PROJECTS: Project[] = PROJECTS.slice(0, 2);
+// Featured projects are the first two projects plus Folio
+export const FEATURED_PROJECTS: Project[] = [
+  ...PROJECTS.slice(0, 2),
+  PROJECTS[PROJECTS.length - 1],
+];

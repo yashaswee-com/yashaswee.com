@@ -9,7 +9,8 @@ export const HIGHLIGHTS: Highlight[] = [
     priority: 1,
     featured: true,
     title: "2 Open Source Contribution, Checkmate",
-    description: "Description 1",
+    description:
+      "Contributed to Checkmate, an open-source project by Bluewave Labs, making significant improvements to the codebase and enhancing functionality for the developer community.",
     image: "contribution_yn2svf",
     related: [
       {
@@ -31,7 +32,8 @@ export const HIGHLIGHTS: Highlight[] = [
     priority: 2,
     featured: true,
     title: "Internnation",
-    description: "Description 2",
+    description:
+      "Represented as a delegate in global forums, contributing to innovation-driven discussions and collaborations at the international level.",
     image: "internnation_abys9s",
     related: [],
     url: "#",
@@ -42,7 +44,8 @@ export const HIGHLIGHTS: Highlight[] = [
     priority: 3,
     featured: true,
     title: "Medium Article",
-    description: "Description 3",
+    description:
+      "Published technical articles on Medium, sharing knowledge and insights about software development, AI, and technology trends with the developer community.",
     image: "medium_lvqahe",
     related: [],
     url: "#",

@@ -14,6 +14,7 @@ import { GALLERY_ITEMS } from "@/data/gallery";
 import { CldImageWrapper } from "@/components/ui/cld-image";
 import { formatText } from "@/lib/utils";
 import { config } from "@/lib/config";
+import { SITE } from "@/data/constants";
 
 import { TextAnimate } from "../magicui/text-animate";
 
@@ -62,6 +63,9 @@ const Gallery = ({
                 {heading}
               </TextAnimate>
             </h2>
+            <p className="mb-4 text-muted-foreground italic">
+              {SITE.section.gallery.description}
+            </p>
             <a
               href={demoUrl}
               className="group flex items-center gap-1 text-sm font-medium md:text-base lg:text-lg"

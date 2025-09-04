@@ -44,7 +44,10 @@ const Cta = ({
                   </TextAnimate>
                 </h4>
                 <p className="text-muted-foreground italic">{description}</p>
-                <RainbowButton className="mt-6 text-black" asChild>
+                <RainbowButton
+                  className="mt-6 text-foreground dark:text-foreground"
+                  asChild
+                >
                   <a href={buttonUrl} target="_blank">
                     {buttonText} {buttonIcon}
                   </a>

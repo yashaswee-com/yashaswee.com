@@ -1,6 +1,7 @@
 import { Book, Menu } from "lucide-react";
 import { getCldImageUrl } from "next-cloudinary";
 
+import { formatText } from "@/lib/utils";
 import {
   Accordion,
   AccordionContent,
@@ -74,6 +75,8 @@ const avatar = [
       height: 40,
       crop: "fill",
       gravity: "face",
+      quality: "auto",
+      format: "auto",
     }),
     profileUrl: EDUCATOR.socialLinks[0].href,
   },
@@ -108,8 +111,8 @@ const Navbar = ({
   },
   // menu is now generated below, not passed as prop
   auth = {
-    login: { title: "Contact Me", url: "#" },
-    signup: { title: "Download CV", url: "#" },
+    login: { title: "Contact Me", url: "#contact" },
+    signup: { title: "Download CV", url: "/Yashaswee_Kesharwani_CV.pdf" },
   },
 }: Navbar1Props) => {
   // Build menu dynamically
@@ -177,7 +180,9 @@ const Navbar = ({
               <a href={auth.login.url}>{auth.login.title}</a>
             </Button>
             <RainbowButton asChild size="sm" className="border-sm">
-              <a href={auth.signup.url}>{auth.signup.title}</a>
+              <a href={auth.signup.url} download>
+                {auth.signup.title}
+              </a>
             </RainbowButton>
             <AnimatedThemeToggler />
           </div>
@@ -226,7 +231,9 @@ const Navbar = ({
                       <a href={auth.login.url}>{auth.login.title}</a>
                     </Button>
                     <RainbowButton asChild size="sm" className="border-sm">
-                      <a href={auth.signup.url}>{auth.signup.title}</a>
+                      <a href={auth.signup.url} download>
+                        {auth.signup.title}
+                      </a>
                     </RainbowButton>
                   </div>
                 </div>
@@ -305,7 +312,7 @@ const SubMenuLink = ({ item }: { item: MenuItem }) => {
         <div className="text-sm font-semibold">{item.title}</div>
         {item.description && (
           <p className="text-muted-foreground text-sm leading-snug">
-            {item.description}
+            {formatText(item.description, 100)}
           </p>
         )}
       </div>

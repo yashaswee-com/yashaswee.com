@@ -108,7 +108,7 @@ export const SITE: SiteConfig = {
     },
     statistic: {
       title: "Statistics",
-      description: "Here is I am, summarised in numbers",
+      description: "Here I am, Summarised in Numbers",
       link: {
         text: "Read the full impact report",
         url: "https://www.shadcnblocks.com",
@@ -149,7 +149,7 @@ export const SITE: SiteConfig = {
     },
     timeline: {
       title: "Timeline",
-      description: "Get the latest updates and improvements to our platform.",
+      description: "Here are the Recent Moments I am engaged in.",
     },
     achievement: {
       title: "Featured Achievements",

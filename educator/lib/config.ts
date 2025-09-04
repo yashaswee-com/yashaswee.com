@@ -109,7 +109,7 @@ export const textLengths = {
   // Achievement descriptions
   achievementDescription: 180,
   // FAQ answers
-  faqAnswer: 250,
+  faqAnswer: 500,
   // Timeline content
   timelineContent: 100,
   // Accordion content

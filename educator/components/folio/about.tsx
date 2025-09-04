@@ -5,7 +5,7 @@ import { FaDownload } from "react-icons/fa";
 
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Card, CardContent } from "@/components/ui/card";
-import { TESTIMONIALS } from "@/data/testimonial";
+import { FEATURED_PROJECTS } from "@/data/project";
 
 import { AppleHelloEnglishEffect } from "../ui/shadcn-io/apple-hello-effect";
 import { RainbowButton } from "../magicui/rainbow-button";
@@ -116,27 +116,17 @@ const About = () => {
                 Professional Projects
               </p>
               <div className="flex -space-x-2">
-                {/* {TESTIMONIALS.map((testimonial) => (
-                  <Avatar
-                    key={testimonial.id}
-                    className="border-border h-8 w-8 border-2 md:h-8 md:w-8 lg:h-10 lg:w-10"
-                  >
-                    <AvatarImage src={testimonial.image} />
-                    <AvatarFallback>
-                      {testimonial.name.charAt(0)}
-                    </AvatarFallback>
-                  </Avatar>
-                ))} */}
                 <AvatarGroup variant="motion" className="h-12 -space-x-3">
-                  {TESTIMONIALS.map((avatar, index) => (
+                  {FEATURED_PROJECTS.map((project) => (
                     <Avatar
-                      key={index}
+                      key={project.id}
                       className="size-12 border-3 border-background"
                     >
-                      <AvatarImage src={avatar.image} />
-                      <AvatarFallback>{avatar.name.charAt(0)}</AvatarFallback>
+                      <AvatarImage src={project.image} />
+                      <AvatarFallback>{project.title.charAt(0)}</AvatarFallback>
                       <AvatarGroupTooltip className="text-white italic">
-                        <p>{avatar.role}</p>
+                        <p>{project.title}</p>
+                        <p className="text-xs">{project.tagline}</p>
                       </AvatarGroupTooltip>
                     </Avatar>
                   ))}
@@ -146,11 +136,9 @@ const About = () => {
           </Card>
 
           <Card className="relative col-span-1 h-60 overflow-hidden rounded-3xl md:col-span-3 md:row-span-1 md:h-[300px] lg:col-span-5">
-            <div className="flex h-full flex-col items-center justify-center p-6">
-              <div className="flex w-full h-screen flex-col justify-center items-center gap-16">
-                <AppleHelloEnglishEffect speed={1.1} />
-              </div>
-            </div>
+            <CardContent className="flex h-full flex-col items-center justify-center p-6">
+              <AppleHelloEnglishEffect speed={1.1} />
+            </CardContent>
           </Card>
 
           <Card className="bg-muted relative col-span-1 h-60 rounded-3xl md:col-span-2 md:row-span-1 md:h-[300px] lg:col-span-4">
@@ -158,8 +146,10 @@ const About = () => {
               <p className="text-muted-foreground mb-4 text-left text-sm md:text-sm italic">
                 Check out my CV
               </p>
-              <RainbowButton>
-                Download Resume <FaDownload />
+              <RainbowButton asChild>
+                <a href="/Yashaswee_Kesharwani_CV.pdf" download>
+                  Download Resume <FaDownload />
+                </a>
               </RainbowButton>
             </CardContent>
           </Card>

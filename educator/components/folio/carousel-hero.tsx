@@ -27,7 +27,7 @@ export interface GalleryProps {
 }
 
 const CarouselHero = ({
-  tagline = "Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has",
+  tagline = "Driven software engineer, entrepreneur, and innovator building impactful solutions through technology and data-driven strategies.",
   items = HERO_ITEMS,
 }: GalleryProps) => {
   const [carouselApi, setCarouselApi] = useState<CarouselApi>();

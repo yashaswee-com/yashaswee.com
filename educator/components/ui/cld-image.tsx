@@ -3,11 +3,7 @@
 import { CldImage as NextCldImage, CldImageProps } from "next-cloudinary";
 import { useState } from "react";
 
-import {
-  extractPublicId,
-  TRANSFORMATION_PRESETS,
-  getResponsiveSizes,
-} from "@/lib/cloudinary";
+import { extractPublicId, getResponsiveSizes } from "@/lib/cloudinary";
 
 export interface CldImageWrapperProps extends Omit<CldImageProps, "src"> {
   src: string;
@@ -19,7 +15,6 @@ export interface CldImageWrapperProps extends Omit<CldImageProps, "src"> {
   format?: "auto" | "webp" | "avif" | "jpg" | "png";
   placeholder?: "blur" | "empty";
   loading?: "lazy" | "eager";
-  transformation?: string;
   preset?:
     | "thumbnail"
     | "small"
@@ -32,32 +27,7 @@ export interface CldImageWrapperProps extends Omit<CldImageProps, "src"> {
   height?: number;
 }
 
-/**
- * Parses transformation string into Cloudinary transformation object
- */
-function parseTransformations(transformationString: string) {
-  const transformations: any = {}; // eslint-disable-line @typescript-eslint/no-explicit-any
-
-  if (!transformationString) return transformations;
-
-  const parts = transformationString.split(",");
-
-  parts.forEach((part) => {
-    const [key, value] = part.split("_");
-    if (key && value) {
-      // Handle special cases
-      if (key === "w") transformations.width = parseInt(value);
-      else if (key === "h") transformations.height = parseInt(value);
-      else if (key === "c") transformations.crop = value;
-      else if (key === "g") transformations.gravity = value;
-      else if (key === "b") transformations.background = value;
-      else if (key === "q") transformations.quality = parseInt(value);
-      else transformations[key] = value;
-    }
-  });
-
-  return transformations;
-}
+// Note: parseTransformations function removed as it's not used in current implementation
 
 /**
  * Wrapper component for next-cloudinary CldImage with consistent props and optimization
@@ -72,7 +42,6 @@ export function CldImageWrapper({
   format = "auto",
   placeholder = "empty",
   loading = "lazy",
-  transformation = "",
   preset,
   width,
   height,
@@ -87,7 +56,7 @@ export function CldImageWrapper({
   if (src.startsWith("http")) {
     const extractedId = extractPublicId(src);
     if (!extractedId) {
-      // Fallback to regular img tag for non-Cloudinary URLs (no warning for non-Cloudinary URLs)
+      // Fallback to regular img tag for non-Cloudinary URLs with error handling
       return (
         <img
           src={src}
@@ -96,6 +65,11 @@ export function CldImageWrapper({
           width={width || 800}
           height={height || 600}
           loading={loading}
+          onError={(e) => {
+            const target = e.target as HTMLImageElement;
+            target.src =
+              "https://via.placeholder.com/400x300/6366f1/ffffff?text=Image+Not+Available";
+          }}
           {...props}
         />
       );
@@ -104,13 +78,10 @@ export function CldImageWrapper({
   }
 
   // Apply preset transformations if specified
-  let finalTransformation = transformation;
   if (preset) {
-    finalTransformation = TRANSFORMATION_PRESETS[preset];
+    // Note: preset is accepted but not currently used in the implementation
+    // This maintains API compatibility while the preset logic is not implemented
   }
-
-  // Parse transformations into proper object format
-  const parsedTransformations = parseTransformations(finalTransformation);
 
   // Generate responsive sizes if width/height provided
   let responsiveWidth = width;
@@ -126,27 +97,18 @@ export function CldImageWrapper({
   const finalWidth = responsiveWidth || width || 800;
   const finalHeight = responsiveHeight || height || 600;
 
-  // Merge parsed transformations with width/height
-  const finalTransformations = {
-    ...parsedTransformations,
-    width: finalWidth,
-    height: finalHeight,
-    quality: quality,
-    format: format,
-  };
+  // Note: Individual props are used instead of merged transformations object
 
-  // If there was an error, fallback to regular img tag
+  // If there was an error, fallback to placeholder image
   if (hasError) {
     return (
       <img
-        {...finalTransformations}
-        src={src}
+        src="https://via.placeholder.com/400x300/6366f1/ffffff?text=Image+Not+Available"
         alt={alt}
         className={className}
         width={finalWidth}
         height={finalHeight}
         loading={loading}
-        onError={() => setHasError(true)}
         {...props}
       />
     );
