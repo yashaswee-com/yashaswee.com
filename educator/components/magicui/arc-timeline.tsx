@@ -1,7 +1,8 @@
 "use client";
 import { ComponentPropsWithoutRef, ReactNode, useState } from "react";
 
-import { cn } from "@/lib/utils";
+import { cn, formatText } from "@/lib/utils";
+import { config } from "@/lib/config";
 
 export interface ArcTimelineItem {
   time: ReactNode;
@@ -190,7 +191,10 @@ export function ArcTimeline(props: ArcTimelineProps) {
                             isActive ? "opacity-100" : "opacity-0"
                           )}
                         >
-                          {step.content}
+                          {typeof step.content === 'string' 
+                            ? formatText(step.content, config.textLengths.timelineContent)
+                            : step.content
+                          }
                         </p>
                       </div>
                       {stepIndex === 0 && (

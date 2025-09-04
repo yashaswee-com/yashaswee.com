@@ -90,6 +90,32 @@ export const content = {
   enableOGImages: true,
 } as const;
 
+// Text length configuration for UI components
+export const textLengths = {
+  // Short text (titles, labels)
+  short: 50,
+  // Medium text (descriptions, summaries)
+  medium: 150,
+  // Long text (content, detailed descriptions)
+  long: 300,
+  // Extra long text (full content, detailed explanations)
+  extraLong: 500,
+  // Card descriptions
+  cardDescription: 120,
+  // Testimonial content
+  testimonial: 200,
+  // Project descriptions
+  projectDescription: 200,
+  // Achievement descriptions
+  achievementDescription: 180,
+  // FAQ answers
+  faqAnswer: 250,
+  // Timeline content
+  timelineContent: 100,
+  // Accordion content
+  accordionContent: 400,
+} as const;
+
 // Utility function to generate metadata
 export function generateMetadata({
   title,
@@ -166,6 +192,7 @@ export const config = {
   socialSharing,
   analytics,
   content,
+  textLengths,
 } as const;
 
 export type Config = typeof config;

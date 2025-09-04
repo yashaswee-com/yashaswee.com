@@ -2,6 +2,8 @@ import { ACHIEVEMENTS } from "@/data/achievements";
 import { Achievement } from "@/types";
 import { CldImageWrapper } from "@/components/ui/cld-image";
 import { getPublicItems } from "@/lib/filtering";
+import { formatText } from "@/lib/utils";
+import { config } from "@/lib/config";
 
 interface AchievementsProps {
   achievements?: Achievement[];
@@ -126,13 +128,22 @@ const Achievements = ({ achievements = ACHIEVEMENTS }: AchievementsProps) => {
                     <div className="border-muted2 flex flex-col justify-between p-10 lg:w-full">
                       <div>
                         <h2 className="text-xl font-semibold">
-                          {row.achievement.title}
+                          {formatText(
+                            row.achievement.title,
+                            config.textLengths.medium
+                          )}
                         </h2>
                         <p className="text-muted-foreground mt-2">
-                          {row.achievement.number}
+                          {formatText(
+                            row.achievement.number,
+                            config.textLengths.short
+                          )}
                         </p>
                         <p className="text-muted-foreground mt-4 italic">
-                          {row.achievement.description}
+                          {formatText(
+                            row.achievement.description,
+                            config.textLengths.achievementDescription
+                          )}
                         </p>
                       </div>
                       {hasValidImage(row.achievement.image) && (
@@ -153,13 +164,22 @@ const Achievements = ({ achievements = ACHIEVEMENTS }: AchievementsProps) => {
                     <div className="border-muted2 flex flex-col justify-between border-b border-solid p-10 lg:w-1/2 lg:border-r lg:border-b-0">
                       <div>
                         <h2 className="text-xl font-semibold">
-                          {row.achievement1.title}
+                          {formatText(
+                            row.achievement1.title,
+                            config.textLengths.medium
+                          )}
                         </h2>
                         <p className="text-muted-foreground mt-2">
-                          {row.achievement1.number}
+                          {formatText(
+                            row.achievement1.number,
+                            config.textLengths.short
+                          )}
                         </p>
                         <p className="text-muted-foreground mt-4">
-                          {row.achievement1.description}
+                          {formatText(
+                            row.achievement1.description,
+                            config.textLengths.achievementDescription
+                          )}
                         </p>
                       </div>
                     </div>
@@ -167,13 +187,22 @@ const Achievements = ({ achievements = ACHIEVEMENTS }: AchievementsProps) => {
                       <div className="flex flex-col justify-between p-10 lg:w-1/2">
                         <div>
                           <h2 className="text-xl font-semibold">
-                            {row.achievement2.title}
+                            {formatText(
+                              row.achievement2.title,
+                              config.textLengths.medium
+                            )}
                           </h2>
                           <p className="text-muted-foreground mt-2">
-                            {row.achievement2.number}
+                            {formatText(
+                              row.achievement2.number,
+                              config.textLengths.short
+                            )}
                           </p>
                           <p className="text-muted-foreground mt-4">
-                            {row.achievement2.description}
+                            {formatText(
+                              row.achievement2.description,
+                              config.textLengths.achievementDescription
+                            )}
                           </p>
                         </div>
                       </div>

@@ -4,64 +4,63 @@ export type { TimelineEntry };
 
 export const TIMELINE_ITEMS: TimelineEntry[] = [
   {
-    version: "Innovation Officer",
-    date: "24 August 2025",
-    title: "Innovation Officer at SIH25",
+    version: "Smart India Hackathon 2024",
+    date: "June 2024",
+    title: "Smart India Hackathon 2024 Winner",
     description:
-      "Served as the SPOC and Jury member for Smart India Hackathon (SIH) 2021 with 3 software and 7 hardware teams selected for the grand finale.",
+      "Led and won the Smart India Hackathon 2024 Senior Software Edition among 500+ teams across the nation. Delivered an innovative, scalable software solution under tight deadlines, showcasing strong leadership and problem-solving abilities.",
     items: [
-      "Interactive data visualizations with real-time updates",
-      "Customizable dashboard widgets",
-      "Export analytics in multiple formats (CSV, PDF, Excel)",
-      "New reporting templates for common use cases",
-      "Improved data filtering and segmentation options",
+      "Competed among 500+ teams nationwide",
+      "Delivered innovative software solution",
+      "Demonstrated strong leadership skills",
+      "Showcased problem-solving abilities",
+      "Won Senior Software Edition",
     ],
     image:
-      "https://deifkwefumgah.cloudfront.net/shadcnblocks/block/placeholder-aspect-video-1.svg",
+      "https://res.cloudinary.com/dmkku8emk/image/upload/v1756927461/sih_ufgnbu.jpg",
     button: {
-      url: "https://shadcnblocks.com",
-      text: "Learn more",
+      url: "https://www.linkedin.com/posts/lovely-professional-university_proudvertos-smartindiahackathon2024-lpuinnovation-ugcPost-7280563249010429953-dveH",
+      text: "View Achievement",
     },
   },
   {
-    version: "Version 1.2.5",
-    date: "7 October 2024",
-    title: "Mobile App Launch",
+    version: "AIU Anveshan 2024",
+    date: "March 2024",
+    title: "International Winner at A.I.U's Anveshan 2024",
     description:
-      "We're excited to announce the launch of our mobile application, available now on iOS and Android platforms.",
+      "Achieved international recognition by winning at A.I.U's Anveshan 2024 Student Research Convention, competing across 100+ universities. Awarded a 100% study scholarship for exceptional performance and contribution to research-driven innovation.",
     items: [
-      "Native mobile experience for on-the-go productivity",
-      "Offline mode support for working without internet connection",
-      "Push notifications for important updates",
-      "Biometric authentication for enhanced security",
-    ],
-  },
-  {
-    version: "Version 1.2.1",
-    date: "23 September 2024",
-    title: "New features and improvements",
-    description:
-      "Here are the latest updates and improvements to our platform. We are always working to improve our platform and your experience.",
-    items: [
-      "Added new feature to export data",
-      "Improved performance and speed",
-      "Fixed minor bugs and issues",
-      "Added new feature to import data",
+      "Competed across 100+ universities",
+      "International recognition achieved",
+      "Awarded 100% study scholarship",
+      "Exceptional research contribution",
+      "Student Research Convention winner",
     ],
     image:
-      "https://deifkwefumgah.cloudfront.net/shadcnblocks/block/placeholder-aspect-video-1.svg",
-  },
-  {
-    version: "Version 1.0.0",
-    date: "31 August 2024",
-    title: "First version of our platform",
-    description:
-      "Introducing a new platform to help you manage your projects and tasks. We are excited to launch our platform and help you get started. We are always working to improve our platform and your experience.",
-    image:
-      "https://deifkwefumgah.cloudfront.net/shadcnblocks/block/placeholder-aspect-video-1.svg",
+      "https://res.cloudinary.com/dmkku8emk/image/upload/v1756927461/aiu-anveshan_gdpggr.jpg",
     button: {
-      url: "https://shadcnblocks.com",
-      text: "Learn more",
+      url: "https://devfolio.co/projects/classing-9f7b",
+      text: "View Project",
+    },
+  },
+  {
+    version: "Google Cloud Agentic AI Day 2025",
+    date: "January 2025",
+    title: "Top 0.2% at Google Cloud Agentic AI Day 2025",
+    description:
+      "Ranked in the top 0.2% among 56,000+ entries at Google Cloud Agentic AI Day 2025. Demonstrated advanced skills in applying generative AI and cloud-based technologies to solve complex, real-world problems at scale.",
+    items: [
+      "Ranked top 0.2% among 56,000+ entries",
+      "Advanced generative AI skills",
+      "Cloud-based technology expertise",
+      "Complex problem-solving at scale",
+      "Global competition recognition",
+    ],
+    image:
+      "https://res.cloudinary.com/dmkku8emk/image/upload/v1756927461/agentic-ai_pypeqd.jpg",
+    button: {
+      url: "https://www.linkedin.com/posts/activity-7285332758158090240-eU_5",
+      text: "View Achievement",
     },
   },
 ];

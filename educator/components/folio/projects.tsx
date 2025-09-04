@@ -12,6 +12,8 @@ import { PROJECTS } from "@/data/project";
 import { Project } from "@/types";
 import { CldImageWrapper } from "@/components/ui/cld-image";
 import { getPublicItems } from "@/lib/filtering";
+import { formatText } from "@/lib/utils";
+import { config } from "@/lib/config";
 
 import { AvatarGroup, AvatarGroupTooltip } from "../ui/shadcn-io/avatar-group";
 import { Avatar, AvatarFallback, AvatarImage } from "../ui/avatar";
@@ -83,7 +85,10 @@ const Projects = ({ projects = PROJECTS }: ProjectProps) => {
                       </AvatarGroup>
 
                       <p className="mt-3 text-muted-foreground">
-                        {tab.description}
+                        {formatText(
+                          tab.description,
+                          config.textLengths.projectDescription
+                        )}
                       </p>
                       <Accordion
                         type="single"
@@ -108,12 +113,18 @@ const Projects = ({ projects = PROJECTS }: ProjectProps) => {
                                     : "text-muted-foreground"
                                 }`}
                               >
-                                {acc.title}
+                                {formatText(
+                                  acc.title,
+                                  config.textLengths.medium
+                                )}
                               </h6>
                             </AccordionTrigger>
                             <AccordionContent>
                               <p className="mt-3 text-muted-foreground">
-                                {acc.content}
+                                {formatText(
+                                  acc.content,
+                                  config.textLengths.accordionContent
+                                )}
                               </p>
                             </AccordionContent>
                           </AccordionItem>

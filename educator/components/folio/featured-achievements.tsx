@@ -3,6 +3,7 @@ import { SITE } from "@/data/constants";
 import { ACHIEVEMENTS, Achievement } from "@/data/achievements";
 import { formatText } from "@/lib/utils";
 import { CldImageWrapper } from "@/components/ui/cld-image";
+import { config } from "@/lib/config";
 
 import { Status, StatusIndicator, StatusLabel } from "../ui/shadcn-io/status";
 import { TextAnimate } from "../magicui/text-animate";
@@ -90,7 +91,10 @@ const FeaturedAchievements = ({
                     </h3>
 
                     <p className="text-muted-foreground">
-                      {formatText(achievement.description, 200)}
+                      {formatText(
+                        achievement.description,
+                        config.textLengths.achievementDescription
+                      )}
                     </p>
                   </div>
                 </div>

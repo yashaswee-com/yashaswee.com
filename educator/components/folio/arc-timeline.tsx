@@ -37,7 +37,7 @@ const TIMELINE: ArcTimelineItem[] = [
     steps: [
       {
         icon: <RocketIcon width={20} height={20} />,
-        content: "August 3 : Joined Lovely Professional University",
+        content: "5th August: Joined Lovely Professional University",
       },
     ],
   },
@@ -46,7 +46,8 @@ const TIMELINE: ArcTimelineItem[] = [
     steps: [
       {
         icon: <StarIcon width={20} height={20} />,
-        content: "Founded Final Take on January 1",
+        content:
+          "13th April: Short Film 'Xpressions' secured First Runner Up at LPU",
       },
     ],
   },
@@ -55,8 +56,7 @@ const TIMELINE: ArcTimelineItem[] = [
     steps: [
       {
         icon: <StarIcon width={20} height={20} />,
-        content:
-          "Won Smart India Hackathon Senior Software Edition '24 December 12",
+        content: "Won Smart India Hackathon Senior Software Edition '24",
       },
     ],
   },
@@ -65,8 +65,19 @@ const TIMELINE: ArcTimelineItem[] = [
     steps: [
       {
         icon: <StarIcon width={20} height={20} />,
-        content:
-          "March 11 : Won AIU International Student Research Convention Anveshan '24",
+        content: "31st January: Selected for IDE Bootcamp",
+      },
+      {
+        icon: <StarIcon width={20} height={20} />,
+        content: "22nd June: Internnation",
+      },
+      {
+        icon: <StarIcon width={20} height={20} />,
+        content: "26th July: Agentic AI Day",
+      },
+      {
+        icon: <StarIcon width={20} height={20} />,
+        content: "11th August: Panel Discussion",
       },
     ],
   },

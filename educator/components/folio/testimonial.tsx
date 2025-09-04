@@ -5,6 +5,8 @@ import { Card, CardContent, CardFooter } from "@/components/ui/card";
 import { SITE } from "@/data/constants";
 import { TESTIMONIALS, TestimonialItem } from "@/data/testimonial";
 import { CldImageWrapper } from "@/components/ui/cld-image";
+import { formatText } from "@/lib/utils";
+import { config } from "@/lib/config";
 interface TestimonialProps {
   heading?: string;
   description?: string;
@@ -44,7 +46,10 @@ const Testimonial = ({
             <Card className="col-span-2 flex items-center justify-center p-6">
               <div className="flex flex-col gap-4">
                 <q className="text-xl font-medium lg:text-3xl italic">
-                  {testimonials[0].content}
+                  {formatText(
+                    testimonials[0].content,
+                    config.textLengths.testimonial
+                  )}
                 </q>
                 <div className="flex flex-col items-start">
                   <p className="font-medium">
@@ -63,7 +68,12 @@ const Testimonial = ({
             {testimonials.slice(1).map((testimonial) => (
               <Card key={testimonial.id}>
                 <CardContent className="px-6 pt-6 leading-7 text-foreground/70 italic">
-                  <q>{testimonial.content}</q>
+                  <q>
+                    {formatText(
+                      testimonial.content,
+                      config.textLengths.testimonial
+                    )}
+                  </q>
                 </CardContent>
                 <CardFooter>
                   <div className="flex gap-4 leading-5">

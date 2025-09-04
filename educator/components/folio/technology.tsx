@@ -11,7 +11,7 @@ import { TextAnimate } from "../magicui/text-animate";
 const getDeviconClass = (iconName: string): string => {
   const iconMap: Record<string, string> = {
     react: "devicon-react-original",
-    nextjs: "devicon-nextjs-original",
+    nextjs: "devicon-nextjs-plain",
     nodejs: "devicon-nodejs-plain",
     mongodb: "devicon-mongodb-plain",
     docker: "devicon-docker-plain",
@@ -20,6 +20,16 @@ const getDeviconClass = (iconName: string): string => {
     postgresql: "devicon-postgresql-plain",
     aws: "devicon-amazonwebservices-original",
     gcp: "devicon-googlecloud-plain",
+    redis: "devicon-redis-plain",
+    python: "devicon-python-plain",
+    java: "devicon-java-plain",
+    tanstack: "devicon-tanstack-plain",
+    node: "devicon-nodejs-plain",
+    langgraph: "devicon-langgraph-original",
+    langchain: "devicon-langchain-original",
+    typescript: "devicon-typescript-plain",
+    tailwindcss: "devicon-tailwindcss-plain",
+    javascript: "devicon-javascript-plain",
   };
 
   return iconMap[iconName] || "devicon-javascript-plain";
@@ -57,9 +67,7 @@ const Technology = ({
             {title}
           </TextAnimate>{" "}
         </h2>
-        <p className="font-medium text-muted-foreground md:text-xl italic">
-          {description}
-        </p>
+        <p className="text-lg italic text-muted-foreground">{description}</p>
 
         <div className="mt-10 grid grid-cols-1 gap-3 md:grid-cols-2 lg:grid-cols-3">
           {featuredTechnologies.map((tech) => (

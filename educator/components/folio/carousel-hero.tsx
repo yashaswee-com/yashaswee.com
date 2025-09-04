@@ -12,8 +12,9 @@ import {
   CarouselItem,
 } from "@/components/ui/carousel";
 import { HERO_ITEMS } from "@/data/hero";
-import { cn } from "@/lib/utils";
+import { cn, formatText } from "@/lib/utils";
 import { EDUCATOR } from "@/data/constants";
+import { config } from "@/lib/config";
 
 import { AuroraText } from "../magicui/aurora-text";
 import { Lens } from "../magicui/lens";
@@ -157,10 +158,15 @@ const CarouselHero = ({
                     </div>
                   </div>
                   <div className="mb-2 line-clamp-3 break-words pt-4 text-lg font-semibold md:mb-3 md:pt-4 md:text-xl lg:pt-4 lg:text-2xl text-primary">
-                    <AuroraText>{item.title}</AuroraText>
+                    <AuroraText>
+                      {formatText(item.title, config.textLengths.medium)}
+                    </AuroraText>
                   </div>
                   <div className="text-muted-foreground mb-8 line-clamp-2 text-sm md:mb-12 md:text-base lg:mb-9 italic">
-                    {item.description}
+                    {formatText(
+                      item.description || "",
+                      config.textLengths.cardDescription
+                    )}
                   </div>
                   <div className="flex items-center text-sm">
                     Read more{" "}

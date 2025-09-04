@@ -12,6 +12,8 @@ import {
 } from "@/components/ui/carousel";
 import { GALLERY_ITEMS } from "@/data/gallery";
 import { CldImageWrapper } from "@/components/ui/cld-image";
+import { formatText } from "@/lib/utils";
+import { config } from "@/lib/config";
 
 import { TextAnimate } from "../magicui/text-animate";
 
@@ -130,10 +132,13 @@ const Gallery = ({
                     </div>
                   </div>
                   <div className="mb-2 line-clamp-3 break-words pt-4 text-lg font-medium md:mb-3 md:pt-4 md:text-xl lg:pt-4 lg:text-2xl">
-                    {item.title}
+                    {formatText(item.title, config.textLengths.medium)}
                   </div>
                   <div className="text-muted-foreground mb-8 line-clamp-2 text-sm md:mb-12 md:text-base lg:mb-9">
-                    {item.description}
+                    {formatText(
+                      item.description || "",
+                      config.textLengths.cardDescription
+                    )}
                   </div>
                   <div className="flex items-center text-sm">
                     Read more{" "}
