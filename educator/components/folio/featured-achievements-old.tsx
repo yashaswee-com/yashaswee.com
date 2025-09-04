@@ -209,7 +209,7 @@ const FeaturedAchievements = ({
                     </span>
                     <h2 className="mb-5 mt-4 text-balance text-2xl font-semibold sm:text-3xl sm:leading-10">
                       {item.title}
-                      <span className="text-primary group-hover:text-primary/70 font-medium transition-colors duration-500 ease-out italic text-primary ">
+                      <span className="text-primary group-hover:text-primary/70 font-medium transition-colors duration-500 ease-out italic">
                         {" "}
                         {item.subtitle}
                       </span>

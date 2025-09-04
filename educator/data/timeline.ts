@@ -1,15 +1,6 @@
-export type TimelineEntry = {
-  version: string;
-  date: string;
-  title: string;
-  description: string;
-  items?: string[];
-  image?: string;
-  button?: {
-    url: string;
-    text: string;
-  };
-};
+import { TimelineEntry } from "./types";
+
+export type { TimelineEntry };
 
 export const TIMELINE_ITEMS: TimelineEntry[] = [
   {

@@ -3,20 +3,25 @@ import React from "react";
 import { TextAnimate } from "../magicui/text-animate";
 
 import { CldLogoImage } from "@/components/ui/cld-image";
-import { EducationItem, EDUCATION } from "@/data/education";
+import { EDUCATION } from "@/data/education";
+import { EducationItem } from "@/data/types";
+import { getPublicItems } from "@/lib/filtering";
 
 interface EducationProps {
   title?: string;
-  data?: EducationItem[];
+  filteredData?: EducationItem[];
   gridCols?: string;
 }
 
 const Education = ({
   title = "Education",
-  data = EDUCATION,
+  filteredData = EDUCATION,
 }: EducationProps) => {
-  // Don't render if no data
-  if (!data || data.length === 0) {
+  // Filter education using the three-level filtering system
+  const publicEducation = getPublicItems(filteredData);
+
+  // Don't render if no publicEducation after filtering
+  if (!publicEducation || publicEducation.length === 0) {
     return null;
   }
 
@@ -29,7 +34,7 @@ const Education = ({
           </TextAnimate>
         </h1>
         <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
-          {data.map(
+          {publicEducation.map(
             ({ id, icon, title, description, organization, duration }) => (
               <div
                 key={id}

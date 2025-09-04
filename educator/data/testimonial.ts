@@ -1,6 +1,12 @@
-export const TESTIMONIALS = [
+import { TestimonialItem } from "./types";
+
+export type { TestimonialItem };
+
+export const TESTIMONIALS: TestimonialItem[] = [
   {
-    id: 1,
+    id: "testimonial-1",
+    public: true,
+    priority: 1,
     featured: true,
     name: "Yashaswee Kesharwani",
     role: "Student, Lovely Professional University",
@@ -11,7 +17,9 @@ export const TESTIMONIALS = [
     type: "text",
   },
   {
-    id: 2,
+    id: "testimonial-2",
+    public: true,
+    priority: 2,
     featured: true,
     name: "Bhanu Mahesh",
     role: "Student, Lovely Professional University",
@@ -22,7 +30,9 @@ export const TESTIMONIALS = [
     type: "text",
   },
   {
-    id: 3,
+    id: "testimonial-3",
+    public: true,
+    priority: 3,
     featured: true,
     name: "Smita Rani Satapathy",
     role: "Student, Lovely Professional University",
@@ -33,7 +43,9 @@ export const TESTIMONIALS = [
     type: "text",
   },
   {
-    id: 4,
+    id: "testimonial-4",
+    public: true,
+    priority: 4,
     featured: true,
     name: "Manasa Murarisetty",
     role: "Student, Lovely Professional University",
@@ -44,7 +56,9 @@ export const TESTIMONIALS = [
     type: "text",
   },
   {
-    id: 5,
+    id: "testimonial-5",
+    public: true,
+    priority: 5,
     featured: true,
     name: "Manish Kumar Veliboina",
     role: "Student, Lovely Professional University",
@@ -55,14 +69,3 @@ export const TESTIMONIALS = [
     type: "text",
   },
 ];
-
-export interface TestimonialItem {
-  id: number;
-  featured: boolean;
-  name: string;
-  role: string;
-  content: string;
-  rating: number;
-  image: string; // Now contains Cloudinary public ID instead of full URL
-  type: string;
-}

@@ -1,15 +1,8 @@
 import { FaDownload } from "react-icons/fa";
 
-interface Cta4Props {
-  title?: string;
-  description?: string;
-  buttonText?: string;
-  buttonUrl?: string;
-  items?: string[];
-  buttonIcon?: React.ReactNode;
-}
+import { CtaProps } from "./types";
 
-export const CTA: Cta4Props = {
+export const CTA: CtaProps = {
   title: "Download Resume",
   description:
     "Download my resume to learn more about my experience and skills",

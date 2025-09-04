@@ -1,7 +1,11 @@
+import { EducationItem } from "./types";
+
 export const EDUCATION: EducationItem[] = [
   {
-    id: 1,
+    id: "education-1",
+    public: true,
     featured: true,
+    priority: 1,
     title: "Bachelors of Technology in Computer Science and Engineering",
     description:
       "Pursuing undergraduate studies with coursework in Probability and Statistics, Predictive Analytics, Data Management, and Generative Artificial Intelligence.",
@@ -10,8 +14,10 @@ export const EDUCATION: EducationItem[] = [
     duration: "Aug 2022 – Jul 2026",
   },
   {
-    id: 2,
+    id: "education-2",
+    public: true,
     featured: true,
+    priority: 2,
     title: "Bachelors of Sciences in Data Science",
     description:
       "Completed undergraduate studies in Data Science with a focus on data analysis, machine learning, and statistical modeling.",
@@ -20,33 +26,27 @@ export const EDUCATION: EducationItem[] = [
     duration: "Aug 2022 – Jul 2026",
   },
   {
-    id: 2,
+    id: "education-3",
+    public: true,
     featured: true,
+    priority: 3,
     title: "Intermediate, Non-Medical, Computer Science (I.S.C)",
     description:
       "Completed senior secondary education in the science stream with a focus on Computer Science.",
-    organization: "Saint John’s Academy, Prayagraj",
+    organization: "Saint John's Academy, Prayagraj",
     icon: "saint-john_s-academy_b9nvs4",
     duration: "Aug 2021",
   },
   {
-    id: 3,
+    id: "education-4",
+    public: true,
     featured: true,
+    priority: 4,
     title: "Matriculation (I.C.S.E)",
     description:
       "Completed secondary school education with a comprehensive academic foundation.",
-    organization: "Saint John’s Academy, Prayagraj",
+    organization: "Saint John's Academy, Prayagraj",
     icon: "saint-john_s-academy_b9nvs4",
     duration: "Aug 2019",
   },
 ];
-
-export interface EducationItem {
-  id: number;
-  featured: boolean;
-  title: string;
-  description: string;
-  organization: string;
-  icon: string;
-  duration: string;
-}

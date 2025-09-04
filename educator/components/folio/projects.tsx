@@ -11,18 +11,28 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
-import { PROJECTS, Project } from "@/data/project";
+import { PROJECTS } from "@/data/project";
+import { Project } from "@/data/types";
 import { CldImageWrapper } from "@/components/ui/cld-image";
+import { getPublicItems } from "@/lib/filtering";
 interface ProjectProps {
   projects?: Project[];
 }
 
 const Projects = ({ projects = PROJECTS }: ProjectProps) => {
-  const [activeTabId, setActiveTabId] = useState<number | null>(1);
-  const [activeImage, setActiveImage] = useState(projects[0]?.image || "");
+  // Filter projects using the three-level filtering system
+  const filteredProjects = getPublicItems(projects);
 
-  // Don't render if no projects
-  if (!projects || projects.length === 0) {
+  // Initialize state with default values
+  const [activeTabId, setActiveTabId] = useState<string | null>(
+    filteredProjects[0]?.id || null
+  );
+  const [activeImage, setActiveImage] = useState(
+    filteredProjects[0]?.image || ""
+  );
+
+  // Don't render if no projects after filtering
+  if (!filteredProjects || filteredProjects.length === 0) {
     return null;
   }
 
@@ -32,7 +42,7 @@ const Projects = ({ projects = PROJECTS }: ProjectProps) => {
         <div className="mb-12 flex w-full items-start justify-between gap-12">
           <div className="w-full md:w-1/2">
             <Accordion type="single" className="w-full" defaultValue="item-1">
-              {projects
+              {filteredProjects
                 .filter((a) => a.featured)
                 .sort((a, b) => b.priority - a.priority)
                 .map((tab) => (
@@ -87,7 +97,7 @@ const Projects = ({ projects = PROJECTS }: ProjectProps) => {
                           >
                             <AccordionTrigger
                               onClick={() => {
-                                setActiveTabId(index);
+                                setActiveTabId(tab.id);
                               }}
                               className="cursor-pointer py-5 no-underline! transition"
                             >

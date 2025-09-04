@@ -1,5 +1,7 @@
-import { ACHIEVEMENTS, Achievement } from "@/data/achievements";
+import { ACHIEVEMENTS } from "@/data/achievements";
+import { Achievement } from "@/data/types";
 import { CldImageWrapper } from "@/components/ui/cld-image";
+import { getPublicItems } from "@/lib/filtering";
 
 interface AchievementsProps {
   achievements?: Achievement[];
@@ -55,13 +57,16 @@ type RowType =
     };
 
 const Achievements = ({ achievements = ACHIEVEMENTS }: AchievementsProps) => {
-  // Don't render if no achievements
-  if (!achievements || achievements.length === 0) {
+  // Filter achievements using the three-level filtering system
+  const filteredAchievements = getPublicItems(achievements);
+
+  // Don't render if no achievements after filtering
+  if (!filteredAchievements || filteredAchievements.length === 0) {
     return null;
   }
 
   const { firstRowAchievements, secondRowAchievements } =
-    layoutAchievements(achievements);
+    layoutAchievements(filteredAchievements);
 
   // Create alternating rows
   const rows: RowType[] = [];

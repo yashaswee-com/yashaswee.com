@@ -1,20 +1,9 @@
-export interface OutreachItem {
-  id: number;
-  priority: number;
-  featured: boolean;
-  title: string;
-  description: string;
-  image: string;
-  organization: string;
-  logo: string;
-  tagline: string;
-  impact: string;
-  category: string;
-}
+import { CertificationItem } from "./types";
 
 export const CERTIFICATIONS: CertificationItem[] = [
   {
-    id: 1,
+    id: "certification-1",
+    public: true,
     priority: 1,
     featured: true,
     title: "Generative AI and LLMs: Architecture and Data Preparation",
@@ -27,7 +16,8 @@ export const CERTIFICATIONS: CertificationItem[] = [
     dateOfCompletion: "29-08-2025",
   },
   {
-    id: 2,
+    id: "certification-2",
+    public: true,
     priority: 1,
     featured: true,
     title: "Building Generative AI Powered Applications with Python",
@@ -40,7 +30,8 @@ export const CERTIFICATIONS: CertificationItem[] = [
     dateOfCompletion: "29-08-2025",
   },
   {
-    id: 3,
+    id: "certification-3",
+    public: true,
     priority: 1,
     featured: true,
     title: "Naukri Campus Young Turks",
@@ -53,16 +44,3 @@ export const CERTIFICATIONS: CertificationItem[] = [
     dateOfCompletion: "11-10-2024",
   },
 ];
-
-export interface CertificationItem {
-  id: number;
-  priority: number;
-  featured: boolean;
-  title: string;
-  description: string;
-  image: string;
-  organization: string;
-  logo: string;
-  verificationUrl: string;
-  dateOfCompletion: string;
-}

@@ -1,4 +1,6 @@
-export const LOGOS = [
+import { Logo } from "./types";
+
+export const LOGOS: Logo[] = [
   {
     id: "logo-1",
     description: "Final Take",
@@ -60,10 +62,3 @@ export const LOGOS = [
     className: "h-24 w-auto",
   },
 ];
-
-export interface Logo {
-  id: string;
-  description: string;
-  image: string; // Now contains Cloudinary public ID instead of full URL
-  className?: string;
-}

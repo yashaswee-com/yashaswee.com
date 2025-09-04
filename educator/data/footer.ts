@@ -1,4 +1,6 @@
-export const FOOTER_SECTIONS = [
+import { FooterSection } from "./types";
+
+export const FOOTER_SECTIONS: FooterSection[] = [
   {
     title: "Sections",
     links: [

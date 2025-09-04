@@ -1,14 +1,19 @@
+import { PositionOfResponsibilityItem, Metric } from "./types";
+
+export type { PositionOfResponsibilityItem, Metric };
+
 export const POSITIONS_OF_RESPONSIBILITY: PositionOfResponsibilityItem[] = [
   {
-    id: 1,
+    id: "position-1",
     title: "Head of Divisions at Wissen",
+    public: true,
     priority: 1,
     featured: true,
     description:
       "Led a 105+ membered student organization, driving academic and technical innovation through large-scale events.",
     image: "wissen_mmypg6",
     content:
-      "As Head of Divisions at Wissen, Yashaswee spearheaded a 105+ membered team, successfully organizing 5+ mega events that impacted the academic and technical interests of 30,000+ students on campus. His leadership not only fostered collaboration but also created a vibrant ecosystem for innovation and student engagement, strengthening the university’s technical culture.",
+      "As Head of Divisions at Wissen, Yashaswee spearheaded a 105+ membered team, successfully organizing 5+ mega events that impacted the academic and technical interests of 30,000+ students on campus. His leadership not only fostered collaboration but also created a vibrant ecosystem for innovation and student engagement, strengthening the university's technical culture.",
     author: "Yashaswee Kesharwani",
     role: "Head of Divisions",
     organization: "Wissen",
@@ -29,7 +34,8 @@ export const POSITIONS_OF_RESPONSIBILITY: PositionOfResponsibilityItem[] = [
     ],
   },
   {
-    id: 2,
+    id: "position-2",
+    public: true,
     title: "Delegate at Internnation",
     priority: 4,
     featured: true,
@@ -58,7 +64,8 @@ export const POSITIONS_OF_RESPONSIBILITY: PositionOfResponsibilityItem[] = [
     ],
   },
   {
-    id: 3,
+    id: "position-3",
+    public: true,
     title: "Founder of Final Take",
     priority: 2,
     featured: true,
@@ -87,7 +94,8 @@ export const POSITIONS_OF_RESPONSIBILITY: PositionOfResponsibilityItem[] = [
     ],
   },
   {
-    id: 4,
+    id: "position-4",
+    public: true,
     title: "Leader of Stellar Six",
     priority: 3,
     featured: true,
@@ -116,25 +124,3 @@ export const POSITIONS_OF_RESPONSIBILITY: PositionOfResponsibilityItem[] = [
     ],
   },
 ];
-
-export interface PositionOfResponsibilityItem {
-  id: number;
-  title: string;
-  priority: number;
-  featured: boolean;
-  description: string;
-  image: string;
-  content: string;
-  author: string;
-  role: string;
-  organization: string;
-  logo: string;
-  metrics: Metric[];
-}
-
-export interface Metric {
-  value: number;
-  unit: string;
-  label: string;
-  description: string;
-}

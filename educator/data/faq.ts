@@ -1,8 +1,6 @@
-export interface FaqItem {
-  id: string;
-  question: string;
-  answer: string;
-}
+import { FaqItem } from "./types";
+
+export type { FaqItem };
 
 export const FAQS: FaqItem[] = [
   {

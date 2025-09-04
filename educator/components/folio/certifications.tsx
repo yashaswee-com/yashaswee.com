@@ -1,25 +1,35 @@
 import { SITE } from "@/data/constants";
-import { CERTIFICATIONS, CertificationItem } from "@/data/certifications";
+import { CERTIFICATIONS } from "@/data/certifications";
+import { CertificationItem } from "@/data/types";
 import { CldLogoImage } from "@/components/ui/cld-image";
+import { getPublicItems } from "@/lib/filtering";
 interface StudentOutreachProps {
   heading?: string;
   description?: string;
-  certificationItems?: CertificationItem[];
+  filteredCertifications?: CertificationItem[];
 }
 
 //todo: add the date of completion logo of the organisation
 const Certifications = ({
   heading = SITE.section.studentOutreach.title,
   description = SITE.section.studentOutreach.description,
-  certificationItems = CERTIFICATIONS,
+  filteredCertifications = CERTIFICATIONS,
 }: StudentOutreachProps) => {
+  // Filter certifications using the three-level filtering system
+  const publicCertifications = getPublicItems(filteredCertifications);
+
+  // Don't render if no certification items after filtering
+  if (!publicCertifications || publicCertifications.length === 0) {
+    return null;
+  }
+
   return (
     <section className="py-8">
       <div className="container max-w-7xl">
         <h2 className="text-3xl font-medium lg:text-4xl">{heading}</h2>
         <p className="max-w-lg text-muted-foreground">{description}</p>
         <div className="mt-20 grid gap-9 lg:grid-cols-2">
-          {certificationItems
+          {publicCertifications
             .filter((a) => a.featured)
             .sort((a, b) => b.priority - a.priority)
             .map((certificationItem) => (

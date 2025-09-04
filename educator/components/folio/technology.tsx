@@ -5,6 +5,7 @@ import { LinkPreview } from "../aceternity/link-preview";
 
 import { TECHNOLOGIES } from "@/data/technology";
 import { SITE } from "@/data/constants";
+import { getPublicItems } from "@/lib/filtering";
 
 // Mapping technology names to Devicon class names
 const getDeviconClass = (iconName: string): string => {
@@ -35,13 +36,18 @@ const Technology = ({
   title = SITE.section.technology.title,
   description = SITE.section.technology.description,
 }: TechnologyProps) => {
-  // Don't render if no technologies
-  if (!technologies || technologies.length === 0) {
+  // Filter technologies using the three-level filtering system
+  const filteredTechnologies = getPublicItems(technologies);
+
+  // Don't render if no technologies after filtering
+  if (!filteredTechnologies || filteredTechnologies.length === 0) {
     return null;
   }
 
   // Filter featured technologies for display
-  const featuredTechnologies = technologies.filter((tech) => tech.featured);
+  const featuredTechnologies = filteredTechnologies.filter(
+    (tech) => tech.featured
+  );
 
   return (
     <section className="py-8">

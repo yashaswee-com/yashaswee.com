@@ -1,6 +1,9 @@
+import { HeroItem } from "./types";
+
 export const HERO_ITEMS: HeroItem[] = [
   {
-    id: 1,
+    id: "hero-1",
+    public: true,
     image:
       "https://res.cloudinary.com/dmkku8emk/image/upload/v1756888342/internnation_kzqoal.png",
     title: "Internnation National Law Governance Tour",
@@ -10,15 +13,40 @@ export const HERO_ITEMS: HeroItem[] = [
     priority: 1,
     category: "Representation",
   },
+  {
+    id: "hero-2",
+    public: true,
+    image:
+      "https://res.cloudinary.com/dmkku8emk/image/upload/v1756929898/100scholarship_jj2tn2.png",
+    title: "Granted 100% Study Scholrship",
+    description:
+      "Granted 100% Study Scholarship for pursuing Under Graduation based on exceptional Performance in A.I.U's Anveshan",
+    featured: true,
+    priority: 2,
+    category: "Scholarship",
+  },
+  {
+    id: "hero-3",
+    public: true,
+    image:
+      "https://res.cloudinary.com/dmkku8emk/image/upload/v1756929830/sih-2_wiwoxz.png",
+    title: "Smart India Hackathon 2024 Winner",
+    description:
+      "Won the Smart India Hackathon 2024 Senior Software Edition among 500+ teams across the nation. Delivered an innovative, scalable software solution under tight deadlines, showcasing strong leadership and problem-solving abilities.",
+    featured: true,
+    priority: 3,
+    category: "Hackathon",
+  },
+  {
+    id: "hero-4",
+    public: true,
+    image:
+      "https://res.cloudinary.com/dmkku8emk/image/upload/v1756929900/aiu-anveshan_f2xdgb.png",
+    title: "AIU Anveshan 2024 International Winner",
+    description:
+      "International Winner at A.I.U's Anveshan '24 Student Research Convention across 100+ Universities",
+    featured: true,
+    priority: 4,
+    category: "Hackathon",
+  },
 ];
-
-export interface HeroItem {
-  id: number;
-  featured: boolean;
-  priority: number;
-  title: string;
-  description?: string;
-  href?: string;
-  image: string;
-  category: string;
-}

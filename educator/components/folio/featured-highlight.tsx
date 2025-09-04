@@ -7,12 +7,15 @@ import { Avatar, AvatarFallback, AvatarImage } from "../ui/avatar";
 import { AvatarGroup, AvatarGroupTooltip } from "../ui/shadcn-io/avatar-group";
 
 import { CldImageWrapper } from "@/components/ui/cld-image";
-import { FEATURED_HIGHLIGHT } from "@/data/featured-highlight";
-import { Related } from "@/data/highlights";
+import { HIGHLIGHTS } from "@/data/highlights";
+import { Related } from "@/data/types";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
-const DATA = FEATURED_HIGHLIGHT;
+import { getFeaturedItems } from "@/lib/filtering";
+
+// Get the first featured highlight
+const DATA = getFeaturedItems(HIGHLIGHTS, 1)[0];
 
 interface FeaturedHighlightProps {
   title?: string;
@@ -24,13 +27,18 @@ interface FeaturedHighlightProps {
 }
 
 const FeaturedHighlight = ({
-  title = DATA.title,
+  title = DATA?.title,
   category = "Open Source",
-  description = DATA.description,
-  image = DATA.image,
-  related = DATA.related,
-  url = DATA.url,
+  description = DATA?.description,
+  image = DATA?.image,
+  related = DATA?.related,
+  url = DATA?.url,
 }: FeaturedHighlightProps) => {
+  // Don't render if no featured highlight
+  if (!DATA) {
+    return null;
+  }
+
   return (
     <section className="bg-background py-32">
       <div className="px-0! container relative flex flex-col items-center lg:pt-8">

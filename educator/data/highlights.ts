@@ -1,17 +1,11 @@
-export interface Highlight {
-  id: number;
-  priority: number;
-  featured: boolean;
-  title: string;
-  description: string;
-  image: string;
-  related: Related[];
-  url: string;
-}
+import { Highlight } from "./types";
+
+export type { Highlight };
 
 export const HIGHLIGHTS: Highlight[] = [
   {
-    id: 1,
+    id: "highlight-1",
+    public: true,
     priority: 1,
     featured: true,
     title: "2 Open Source Contribution, Checkmate",
@@ -32,7 +26,8 @@ export const HIGHLIGHTS: Highlight[] = [
     url: "https://github.com/bluewave-labs/Checkmate/pull/2617",
   },
   {
-    id: 2,
+    id: "highlight-2",
+    public: true,
     priority: 2,
     featured: true,
     title: "Internnation",
@@ -41,10 +36,18 @@ export const HIGHLIGHTS: Highlight[] = [
     related: [],
     url: "#",
   },
+  {
+    id: "highlight-3",
+    public: true,
+    priority: 3,
+    featured: true,
+    title: "Medium Article",
+    description: "Description 3",
+    image: "medium_lvqahe",
+    related: [],
+    url: "#",
+  },
 ];
 
-export interface Related {
-  name: string;
-  avatar: string;
-  affiliation: string;
-}
+// Featured highlight is now just the first highlight from the array
+export const FEATURED_HIGHLIGHT: Highlight = HIGHLIGHTS[0];

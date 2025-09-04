@@ -1,23 +1,11 @@
-export interface Post {
-  id: number;
-  priority: number;
-  featured: boolean;
-  title: string;
-  summary: string;
-  publisher: string;
-  publisherLogo: string;
-  date: string;
-  author: string;
-  authorAvatar: string;
-  authorRole: string;
-  url: string;
-  image: string;
-  tags?: string[];
-}
+import { Post } from "./types";
+
+export type { Post };
 
 export const MEDIA_PRESS: Post[] = [
   {
-    id: 1,
+    id: "post-1",
+    public: true,
     priority: 6,
     featured: true,
     title:
@@ -35,7 +23,8 @@ export const MEDIA_PRESS: Post[] = [
     image: "aiu-anveshan_f7i3dj",
   },
   {
-    id: 2,
+    id: "post-2",
+    public: true,
     priority: 7,
     featured: true,
     title:

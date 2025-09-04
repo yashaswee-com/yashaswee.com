@@ -16,6 +16,7 @@ import {
 } from "@/components/ui/carousel";
 import { HIGHLIGHTS } from "@/data/highlights";
 import { CldImageWrapper } from "@/components/ui/cld-image";
+import { getPublicItems } from "@/lib/filtering";
 
 interface HighlightsProps {
   title?: string;
@@ -26,6 +27,9 @@ const Highlights = ({
   title = "Highlights",
   description = "Discover the latest achievements and notable contributions.",
 }: HighlightsProps) => {
+  // Filter highlights using the three-level filtering system
+  const filteredHighlights = getPublicItems(HIGHLIGHTS);
+
   const [carouselApi, setCarouselApi] = useState<CarouselApi>();
   const [canScrollPrev, setCanScrollPrev] = useState(false);
   const [canScrollNext, setCanScrollNext] = useState(false);
@@ -48,7 +52,7 @@ const Highlights = ({
   }, [carouselApi]);
 
   // Don't render if no highlights
-  if (!HIGHLIGHTS || HIGHLIGHTS.length === 0) {
+  if (!filteredHighlights || filteredHighlights.length === 0) {
     return null;
   }
 
@@ -102,7 +106,7 @@ const Highlights = ({
           }}
         >
           <CarouselContent className="ml-0 2xl:mr-[max(0rem,calc(50vw-700px))] 2xl:ml-[max(8rem,calc(50vw-700px))]">
-            {HIGHLIGHTS.map((highlight) => (
+            {filteredHighlights.map((highlight) => (
               <CarouselItem
                 key={highlight.id}
                 className="max-w-[320px] pl-[20px] lg:max-w-[360px]"
@@ -159,7 +163,7 @@ const Highlights = ({
           </CarouselContent>
         </Carousel>
         <div className="mt-8 flex justify-center gap-2">
-          {HIGHLIGHTS.map((_, index) => (
+          {filteredHighlights.map((_, index) => (
             <button
               key={index}
               className={`h-2 w-2 rounded-full transition-colors ${

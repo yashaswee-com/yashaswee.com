@@ -1,3 +1,7 @@
+import { Stat } from "./types";
+
+export type { Stat };
+
 export const STATISTICS: Stat[] = [
   {
     id: "stat-1",
@@ -25,11 +29,3 @@ export const STATISTICS: Stat[] = [
     label: "Global Ranking at Google Cloud Agentic AI Day",
   },
 ];
-
-export interface Stat {
-  id: string;
-  value: number;
-  prefix?: string;
-  unit: string;
-  label: string;
-}

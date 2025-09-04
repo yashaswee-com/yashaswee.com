@@ -1,16 +1,9 @@
-export interface TechnologyItem {
-  id: number;
-  featured: boolean;
-  priority: number;
-  icon: string;
-  label: string;
-  description: string;
-  href: string;
-}
+import { TechnologyItem } from "./types";
 
 export const TECHNOLOGIES: TechnologyItem[] = [
   {
-    id: 1,
+    id: "technology-1",
+    public: true,
     featured: true,
     priority: 1,
     icon: "nextjs",
@@ -20,7 +13,8 @@ export const TECHNOLOGIES: TechnologyItem[] = [
     href: "https://nextjs.org/",
   },
   {
-    id: 2,
+    id: "technology-2",
+    public: true,
     featured: true,
     priority: 2,
     icon: "react",
@@ -30,7 +24,8 @@ export const TECHNOLOGIES: TechnologyItem[] = [
     href: "https://react.dev/",
   },
   {
-    id: 3,
+    id: "technology-3",
+    public: true,
     featured: true,
     priority: 3,
     icon: "langgraph",
@@ -40,7 +35,8 @@ export const TECHNOLOGIES: TechnologyItem[] = [
     href: "https://langchain-ai.github.io/langgraph/",
   },
   {
-    id: 4,
+    id: "technology-4",
+    public: true,
     featured: true,
     priority: 4,
     icon: "langchain",
@@ -50,7 +46,8 @@ export const TECHNOLOGIES: TechnologyItem[] = [
     href: "https://www.langchain.com/",
   },
   {
-    id: 5,
+    id: "technology-5",
+    public: true,
     featured: true,
     priority: 5,
     icon: "gcp",
@@ -60,7 +57,8 @@ export const TECHNOLOGIES: TechnologyItem[] = [
     href: "https://cloud.google.com/",
   },
   {
-    id: 6,
+    id: "technology-6",
+    public: true,
     featured: true,
     priority: 6,
     icon: "redis",
@@ -70,7 +68,8 @@ export const TECHNOLOGIES: TechnologyItem[] = [
     href: "https://redis.io/",
   },
   {
-    id: 7,
+    id: "technology-7",
+    public: true,
     featured: true,
     priority: 7,
     icon: "nodejs",
@@ -80,7 +79,8 @@ export const TECHNOLOGIES: TechnologyItem[] = [
     href: "https://nodejs.org/",
   },
   {
-    id: 8,
+    id: "technology-8",
+    public: true,
     featured: true,
     priority: 8,
     icon: "python",
@@ -90,7 +90,8 @@ export const TECHNOLOGIES: TechnologyItem[] = [
     href: "https://www.python.org/",
   },
   {
-    id: 9,
+    id: "technology-9",
+    public: true,
     featured: true,
     priority: 9,
     icon: "java",
@@ -100,7 +101,8 @@ export const TECHNOLOGIES: TechnologyItem[] = [
     href: "https://www.java.com/",
   },
   {
-    id: 10,
+    id: "technology-10",
+    public: true,
     featured: true,
     priority: 10,
     icon: "tanstack",
@@ -110,7 +112,8 @@ export const TECHNOLOGIES: TechnologyItem[] = [
     href: "https://tanstack.com/",
   },
   {
-    id: 11,
+    id: "technology-11",
+    public: true,
     featured: true,
     priority: 11,
     icon: "postgresql",
@@ -120,7 +123,8 @@ export const TECHNOLOGIES: TechnologyItem[] = [
     href: "https://www.postgresql.org/",
   },
   {
-    id: 12,
+    id: "technology-12",
+    public: true,
     featured: true,
     priority: 12,
     icon: "javascript",
@@ -130,7 +134,8 @@ export const TECHNOLOGIES: TechnologyItem[] = [
     href: "https://developer.mozilla.org/en-US/docs/Web/JavaScript",
   },
   {
-    id: 13,
+    id: "technology-13",
+    public: true,
     featured: true,
     priority: 13,
     icon: "tailwindcss",
@@ -140,7 +145,8 @@ export const TECHNOLOGIES: TechnologyItem[] = [
     href: "https://tailwindcss.com/",
   },
   {
-    id: 14,
+    id: "technology-14",
+    public: true,
     featured: true,
     priority: 14,
     icon: "typescript",
