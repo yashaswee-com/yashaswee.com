@@ -69,6 +69,9 @@ export type {
   // Most commonly used types
   Person as EducatorProfile,
   SiteConfig as SiteConfiguration,
+} from "./config.types";
+
+export type {
   Achievement as AchievementData,
   Project as ProjectData,
   EducationItem as EducationData,
