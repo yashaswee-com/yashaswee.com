@@ -87,8 +87,7 @@ export function CldImageWrapper({
   if (src.startsWith("http")) {
     const extractedId = extractPublicId(src);
     if (!extractedId) {
-      console.warn("Invalid Cloudinary URL provided to CldImageWrapper:", src);
-      // Fallback to regular img tag for non-Cloudinary URLs
+      // Fallback to regular img tag for non-Cloudinary URLs (no warning for non-Cloudinary URLs)
       return (
         <img
           src={src}

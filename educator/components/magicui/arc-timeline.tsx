@@ -191,10 +191,12 @@ export function ArcTimeline(props: ArcTimelineProps) {
                             isActive ? "opacity-100" : "opacity-0"
                           )}
                         >
-                          {typeof step.content === 'string' 
-                            ? formatText(step.content, config.textLengths.timelineContent)
-                            : step.content
-                          }
+                          {typeof step.content === "string"
+                            ? formatText(
+                                step.content,
+                                config.textLengths.timelineContent
+                              )
+                            : step.content}
                         </p>
                       </div>
                       {stepIndex === 0 && (

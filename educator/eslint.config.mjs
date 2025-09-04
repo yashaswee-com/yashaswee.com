@@ -21,10 +21,12 @@ const eslintConfig = [
       ".next/**",
       "out/**",
       "build/**",
+      "dist/**",
       "next-env.d.ts",
       "components/aceternity/**",
       "components/magicui/**",
       "components/shadcnblocks/**",
+      "*.tsbuildinfo",
     ],
   },
   ...compat.config({

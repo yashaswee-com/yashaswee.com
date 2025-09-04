@@ -135,6 +135,7 @@ export function generateMetadata({
     `/api/og/generate?title=${encodeURIComponent(title)}&description=${encodeURIComponent(description)}`;
 
   return {
+    metadataBase: new URL(baseURL),
     title: fullTitle,
     description,
     keywords: seo.keywords,

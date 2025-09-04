@@ -30,6 +30,14 @@ export function extractPublicId(url: string): string | null {
     // Handle different Cloudinary URL formats
     const urlObj = new URL(url);
 
+    // Check if it's a valid Cloudinary URL
+    if (
+      !urlObj.hostname.includes("cloudinary.com") &&
+      !urlObj.hostname.includes("res.cloudinary.com")
+    ) {
+      return null;
+    }
+
     // Extract path segments
     const pathSegments = urlObj.pathname.split("/");
 
