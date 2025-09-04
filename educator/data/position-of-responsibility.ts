@@ -107,7 +107,7 @@ export const POSITIONS_OF_RESPONSIBILITY: PositionOfResponsibilityItem[] = [
     author: "Yashaswee Kesharwani",
     role: "Leader",
     organization: "Stellar Six",
-    logo: "https://deifkwefumgah.cloudfront.net/shadcnblocks/block/logos/company/fictional-company-logo-2.svg",
+    logo: "https://res.cloudinary.com/dmkku8emk/image/upload/v1757007525/stellar-six-log_p88pby.png",
     metrics: [
       {
         value: 500,
