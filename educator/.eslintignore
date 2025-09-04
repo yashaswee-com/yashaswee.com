@@ -1,0 +1,22 @@
+# Dependencies
+node_modules/
+
+# Build outputs
+.next/
+out/
+build/
+dist/
+
+# Environment files
+.env*
+
+# TypeScript
+next-env.d.ts
+
+# Custom component libraries (external components)
+components/aceternity/
+components/magicui/
+components/shadcnblocks/
+
+# Generated files
+*.tsbuildinfo

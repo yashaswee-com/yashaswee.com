@@ -21,19 +21,19 @@ export const EDUCATOR: Person = {
   zip: "144401",
   country: "INDIA",
   bio: "Yashaswee Kesharwani is a driven and versatile software engineer, entrepreneur, and innovator with a strong foundation in computer science and a proven track record of building impactful solutions. As the founder of Data First Marketing, he helped startups and creators grow revenues through data-driven strategies, while also excelling in competitive hackathons and international research conventions, winning national and global recognition. His projects span AI-powered platforms, interactive education tools, and accessible therapy applications, showcasing both technical depth and social impact. Yashaswee combines problem-solving, leadership, and teamwork to deliver meaningful results.",
-  image: "ruhul-upscale_iujpvx",
+  image: "yashaswee-profile",
   socialLinks: [
     {
       icon: <FaLinkedinIn />,
-      href: "https://www.linkedin.com/in/ruhul-amin-choudhury-a42455140/",
+      href: "https://www.linkedin.com/in/yashaswee-kesharwani/",
       label: "LinkedIn",
       description: "Follow me on LinkedIn",
     },
     {
       icon: <FaGithub />,
       href: "https://github.com/career-yashaswee",
-      label: "Github",
-      description: "Follow me on Github",
+      label: "GitHub",
+      description: "Follow me on GitHub",
     },
     {
       icon: <FaEnvelope />,
@@ -51,7 +51,7 @@ export const EDUCATOR: Person = {
       icon: <FaChrome />,
       label: "Website",
       description: "This is where you are!",
-      href: "yashaswee.in",
+      href: "https://yashaswee.in",
     },
     {
       icon: <FaMedium />,
@@ -64,7 +64,7 @@ export const EDUCATOR: Person = {
   department: "Computer Science and Engineering",
   university: "Lovely Professional University",
   location: "Phagwara, Punjab",
-  featuredImage: "ruhul-wwl_1_jltlfs",
+  featuredImage: "yashaswee-featured",
 };
 export const AUTHOR = {
   firstName: "Yashaswee",

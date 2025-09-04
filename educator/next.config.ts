@@ -39,6 +39,11 @@ const nextConfig: NextConfig = {
     optimizeCss: true,
     optimizePackageImports: ["react-icons", "lucide-react"],
   },
+  eslint: {
+    // Ignore ESLint errors in custom component directories
+    ignoreDuringBuilds: false,
+    dirs: ["app", "components", "lib", "types", "data"],
+  },
   compiler: {
     removeConsole: process.env.NODE_ENV === "production",
   },
