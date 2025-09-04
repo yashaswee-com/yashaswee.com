@@ -12,6 +12,16 @@ export const EDUCATION: EducationItem[] = [
   {
     id: 2,
     featured: true,
+    title: "Bachelors of Sciences in Data Science",
+    description:
+      "Completed undergraduate studies in Data Science with a focus on data analysis, machine learning, and statistical modeling.",
+    organization: "Indian Institute of Technology, Madras",
+    icon: "iitm_w6praa",
+    duration: "Aug 2022 – Jul 2026",
+  },
+  {
+    id: 2,
+    featured: true,
     title: "Intermediate, Non-Medical, Computer Science (I.S.C)",
     description:
       "Completed senior secondary education in the science stream with a focus on Computer Science.",

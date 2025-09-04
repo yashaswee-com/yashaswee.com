@@ -55,6 +55,11 @@ type RowType =
     };
 
 const Achievements = ({ achievements = ACHIEVEMENTS }: AchievementsProps) => {
+  // Don't render if no achievements
+  if (!achievements || achievements.length === 0) {
+    return null;
+  }
+
   const { firstRowAchievements, secondRowAchievements } =
     layoutAchievements(achievements);
 

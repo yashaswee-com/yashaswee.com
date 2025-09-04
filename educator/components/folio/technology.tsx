@@ -35,6 +35,11 @@ const Technology = ({
   title = SITE.section.technology.title,
   description = SITE.section.technology.description,
 }: TechnologyProps) => {
+  // Don't render if no technologies
+  if (!technologies || technologies.length === 0) {
+    return null;
+  }
+
   // Filter featured technologies for display
   const featuredTechnologies = technologies.filter((tech) => tech.featured);
 

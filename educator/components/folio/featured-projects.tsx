@@ -40,6 +40,11 @@ const FeaturedProjects = ({
 }: ProjectsProps) => {
   const featuredProjects = getTopFeaturedProjects();
 
+  // Don't render if no featured projects
+  if (!featuredProjects || featuredProjects.length === 0) {
+    return null;
+  }
+
   return (
     <section className="py-8">
       <div className="container grid grid-cols-1 gap-10 lg:grid-cols-3">

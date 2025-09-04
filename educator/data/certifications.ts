@@ -27,7 +27,7 @@ export const CERTIFICATIONS: CertificationItem[] = [
     dateOfCompletion: "29-08-2025",
   },
   {
-    id: 1,
+    id: 2,
     priority: 1,
     featured: true,
     title: "Building Generative AI Powered Applications with Python",
@@ -38,6 +38,19 @@ export const CERTIFICATIONS: CertificationItem[] = [
     logo: "ibm",
     verificationUrl: "https://coursera.org/verify/TRENWVXSEDKV",
     dateOfCompletion: "29-08-2025",
+  },
+  {
+    id: 3,
+    priority: 1,
+    featured: true,
+    title: "Naukri Campus Young Turks",
+    description:
+      "For Scoring 99.79% percentile in Naukri Campus Young Turks. India's Largest Skill Contest",
+    image: "young-turks_vwx5im",
+    organization: "Naukri Campus",
+    logo: "naukri-campus",
+    verificationUrl: "https://coursera.org/verify/TRENWVXSEDKV",
+    dateOfCompletion: "11-10-2024",
   },
 ];
 

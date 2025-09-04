@@ -16,6 +16,11 @@ const Testimonial = ({
   description = SITE.section.testimonial.description,
   testimonials = TESTIMONIALS,
 }: TestimonialProps) => {
+  // Don't render if no testimonials
+  if (!testimonials || testimonials.length === 0) {
+    return null;
+  }
+
   return (
     <section className="py-8">
       <div className="container">

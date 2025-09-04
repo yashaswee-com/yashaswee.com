@@ -21,6 +21,11 @@ const PositionOfResponsibilities = ({
   description = SITE.section.mentorshipImpact.description,
   positionItems = POSITIONS_OF_RESPONSIBILITY,
 }: PositionOfResponsibilitiesProps) => {
+  // Don't render if no position items
+  if (!positionItems || positionItems.length === 0) {
+    return null;
+  }
+
   // Filter and sort once, so we can use the array and its length for separator logic
   const featuredItems = positionItems
     .filter((a) => a.featured)

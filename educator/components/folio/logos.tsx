@@ -30,6 +30,11 @@ const Logos = ({
   heading = SITE.section.logos.heading,
   logos = LOGOS,
 }: LogosProps) => {
+  // Don't render if no logos
+  if (!logos || logos.length === 0) {
+    return null;
+  }
+
   return (
     <section className="py-8">
       <div className="container flex flex-col items-center text-center">

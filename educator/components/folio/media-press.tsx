@@ -19,6 +19,11 @@ const MediaPress = ({
   description = SITE.section.mediaPress.description,
   posts = MEDIA_PRESS,
 }: MediaPressProps) => {
+  // Don't render if no posts
+  if (!posts || posts.length === 0) {
+    return null;
+  }
+
   return (
     <section className="py-8">
       <div className="container flex flex-col items-center gap-16">

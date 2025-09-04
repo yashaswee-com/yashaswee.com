@@ -47,6 +47,11 @@ const Highlights = ({
     };
   }, [carouselApi]);
 
+  // Don't render if no highlights
+  if (!HIGHLIGHTS || HIGHLIGHTS.length === 0) {
+    return null;
+  }
+
   return (
     <section className="py-8">
       <div className="container">

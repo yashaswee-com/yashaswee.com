@@ -19,7 +19,12 @@ interface ProjectProps {
 
 const Projects = ({ projects = PROJECTS }: ProjectProps) => {
   const [activeTabId, setActiveTabId] = useState<number | null>(1);
-  const [activeImage, setActiveImage] = useState(projects[0].image);
+  const [activeImage, setActiveImage] = useState(projects[0]?.image || "");
+
+  // Don't render if no projects
+  if (!projects || projects.length === 0) {
+    return null;
+  }
 
   return (
     <section className="py-8">

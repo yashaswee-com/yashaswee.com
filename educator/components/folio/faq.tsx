@@ -19,6 +19,11 @@ const Faq = ({
   description = SITE.section.faq.description,
   items = FAQS,
 }: FaqProps) => {
+  // Don't render if no FAQ items
+  if (!items || items.length === 0) {
+    return null;
+  }
+
   return (
     <section className="py-8">
       <div className="container space-y-16">

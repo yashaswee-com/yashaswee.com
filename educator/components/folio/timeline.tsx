@@ -21,6 +21,11 @@ const Timeline = ({
   description = SITE.section.timeline.description,
   entries = TIMELINE_ITEMS,
 }: TimelineProps) => {
+  // Don't render if no entries
+  if (!entries || entries.length === 0) {
+    return null;
+  }
+
   return (
     <section className="py-8">
       <div className="container">

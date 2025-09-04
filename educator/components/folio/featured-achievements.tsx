@@ -30,6 +30,10 @@ const FeaturedAchievements = ({
   buttons = SITE.section.achievement.buttons,
   achievements = ACHIEVEMENTS,
 }: FeaturedAchievementsProps) => {
+  // Don't render if no achievements
+  if (!achievements || achievements.length === 0) {
+    return null;
+  }
   return (
     <section className="py-8">
       <div className="container max-w-6xl">

@@ -15,6 +15,11 @@ const Education = ({
   title = "Education",
   data = EDUCATION,
 }: EducationProps) => {
+  // Don't render if no data
+  if (!data || data.length === 0) {
+    return null;
+  }
+
   return (
     <section className="py-8">
       <div className="container">

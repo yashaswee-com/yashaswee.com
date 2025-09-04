@@ -15,6 +15,11 @@ const Statistics = ({
   description = SITE.section.statistic.description,
   stats = STATISTICS,
 }: Stats8Props) => {
+  // Don't render if no stats
+  if (!stats || stats.length === 0) {
+    return null;
+  }
+
   return (
     <section className="py-8">
       <div className="container">
