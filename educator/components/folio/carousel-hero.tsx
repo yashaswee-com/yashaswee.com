@@ -3,10 +3,6 @@
 import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
 import { useEffect, useState } from "react";
 
-import { BlurFade } from "../magicui/blur-fade";
-import { Lens } from "../magicui/lens";
-import { AuroraText } from "../magicui/aurora-text";
-
 import { CldImageWrapper } from "@/components/ui/cld-image";
 import { Button } from "@/components/ui/button";
 import type { CarouselApi } from "@/components/ui/carousel";
@@ -18,6 +14,10 @@ import {
 import { HERO_ITEMS } from "@/data/hero";
 import { cn } from "@/lib/utils";
 import { EDUCATOR } from "@/data/constants";
+
+import { AuroraText } from "../magicui/aurora-text";
+import { Lens } from "../magicui/lens";
+import { BlurFade } from "../magicui/blur-fade";
 
 export interface GalleryProps {
   tagline?: string;

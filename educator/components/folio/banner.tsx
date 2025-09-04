@@ -3,10 +3,10 @@
 import { X } from "lucide-react";
 import { useState } from "react";
 
-import { TextAnimate } from "../magicui/text-animate";
-
 import { Button } from "@/components/ui/button";
 import { SITE } from "@/data/constants";
+
+import { TextAnimate } from "../magicui/text-animate";
 
 interface BannerProps {
   title?: string;

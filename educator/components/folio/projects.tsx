@@ -2,9 +2,6 @@
 
 import { useState } from "react";
 
-import { Avatar, AvatarFallback, AvatarImage } from "../ui/avatar";
-import { AvatarGroup, AvatarGroupTooltip } from "../ui/shadcn-io/avatar-group";
-
 import {
   Accordion,
   AccordionContent,
@@ -15,6 +12,9 @@ import { PROJECTS } from "@/data/project";
 import { Project } from "@/data/types";
 import { CldImageWrapper } from "@/components/ui/cld-image";
 import { getPublicItems } from "@/lib/filtering";
+
+import { AvatarGroup, AvatarGroupTooltip } from "../ui/shadcn-io/avatar-group";
+import { Avatar, AvatarFallback, AvatarImage } from "../ui/avatar";
 interface ProjectProps {
   projects?: Project[];
 }

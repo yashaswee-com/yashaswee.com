@@ -3,15 +3,16 @@
 // import { Code, Database, Zap } from "lucide-react";
 import { FaDownload } from "react-icons/fa";
 
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import { Card, CardContent } from "@/components/ui/card";
+import { TESTIMONIALS } from "@/data/testimonial";
+
 import { AppleHelloEnglishEffect } from "../ui/shadcn-io/apple-hello-effect";
 import { RainbowButton } from "../magicui/rainbow-button";
 import { AvatarGroup, AvatarGroupTooltip } from "../ui/shadcn-io/avatar-group";
 
 // import { BackgroundBeams } from "@/components/aceternity/background-beams";
 // import { FlickeringGrid } from "@/components/magicui/flickering-grid";
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-import { Card, CardContent } from "@/components/ui/card";
-import { TESTIMONIALS } from "@/data/testimonial";
 // import { CldImageWrapper } from "@/components/ui/cld-image";
 
 const About = () => {

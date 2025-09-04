@@ -3,10 +3,6 @@
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { useEffect, useState } from "react";
 
-import { TextAnimate } from "../magicui/text-animate";
-import { Avatar, AvatarFallback, AvatarImage } from "../ui/avatar";
-import { AvatarGroup, AvatarGroupTooltip } from "../ui/shadcn-io/avatar-group";
-
 import { Button } from "@/components/ui/button";
 import type { CarouselApi } from "@/components/ui/carousel";
 import {
@@ -17,6 +13,10 @@ import {
 import { HIGHLIGHTS } from "@/data/highlights";
 import { CldImageWrapper } from "@/components/ui/cld-image";
 import { getPublicItems } from "@/lib/filtering";
+
+import { AvatarGroup, AvatarGroupTooltip } from "../ui/shadcn-io/avatar-group";
+import { Avatar, AvatarFallback, AvatarImage } from "../ui/avatar";
+import { TextAnimate } from "../magicui/text-animate";
 
 interface HighlightsProps {
   title?: string;

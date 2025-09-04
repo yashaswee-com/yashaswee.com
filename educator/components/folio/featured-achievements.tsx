@@ -1,12 +1,12 @@
-import { RainbowButton } from "../magicui/rainbow-button";
-import { TextAnimate } from "../magicui/text-animate";
-import { Status, StatusIndicator, StatusLabel } from "../ui/shadcn-io/status";
-
 import { Button } from "@/components/ui/button";
 import { SITE } from "@/data/constants";
 import { ACHIEVEMENTS, Achievement } from "@/data/achievements";
 import { formatText } from "@/lib/utils";
 import { CldImageWrapper } from "@/components/ui/cld-image";
+
+import { Status, StatusIndicator, StatusLabel } from "../ui/shadcn-io/status";
+import { TextAnimate } from "../magicui/text-animate";
+import { RainbowButton } from "../magicui/rainbow-button";
 
 interface FeaturedAchievementsProps {
   heading?: string;

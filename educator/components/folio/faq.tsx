@@ -1,5 +1,3 @@
-import { TextAnimate } from "../magicui/text-animate";
-
 import {
   Accordion,
   AccordionContent,
@@ -8,6 +6,8 @@ import {
 } from "@/components/ui/accordion";
 import { SITE } from "@/data/constants";
 import { FAQS, FaqItem } from "@/data/faq";
+
+import { TextAnimate } from "../magicui/text-animate";
 interface FaqProps {
   heading?: string;
   description?: string;

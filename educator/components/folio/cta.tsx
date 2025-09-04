@@ -1,10 +1,11 @@
 import { Check } from "lucide-react";
 import { FaDownload } from "react-icons/fa";
 
+import { CTA } from "@/data/cta";
+
 import { TextAnimate } from "../magicui/text-animate";
 import { RainbowButton } from "../magicui/rainbow-button";
 
-import { CTA } from "@/data/cta";
 interface CtaProps {
   title?: string;
   description?: string;

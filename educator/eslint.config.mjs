@@ -1,5 +1,5 @@
-import { dirname } from "path";
-import { fileURLToPath } from "url";
+import { FlatCompat } from "@eslint/eslintrc";
+import js from "@eslint/js";
 import typescriptEslint from "@typescript-eslint/eslint-plugin";
 import typescriptParser from "@typescript-eslint/parser";
 import reactPlugin from "eslint-plugin-react";
@@ -8,10 +8,11 @@ import importPlugin from "eslint-plugin-import";
 import unicornPlugin from "eslint-plugin-unicorn";
 import promisePlugin from "eslint-plugin-promise";
 import prettierPlugin from "eslint-plugin-prettier";
-import nextPlugin from "@next/eslint-plugin-next";
 
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = dirname(__filename);
+const compat = new FlatCompat({
+  baseDirectory: import.meta.dirname,
+  recommendedConfig: js.configs.recommended,
+});
 
 const eslintConfig = [
   {
@@ -23,6 +24,9 @@ const eslintConfig = [
       "next-env.d.ts",
     ],
   },
+  ...compat.config({
+    extends: ["next/core-web-vitals", "next/typescript", "prettier"],
+  }),
   {
     files: ["**/*.{js,jsx,ts,tsx}"],
     languageOptions: {
@@ -44,7 +48,6 @@ const eslintConfig = [
       unicorn: unicornPlugin,
       promise: promisePlugin,
       prettier: prettierPlugin,
-      "@next/next": nextPlugin,
     },
     rules: {
       // TypeScript rules
@@ -88,14 +91,6 @@ const eslintConfig = [
 
       // Prettier
       "prettier/prettier": "error",
-
-      // Next.js specific rules
-      "@next/next/no-html-link-for-pages": "error",
-      "@next/next/no-img-element": "warn",
-      "@next/next/no-page-custom-font": "error",
-      "@next/next/no-sync-scripts": "error",
-      "@next/next/no-title-in-document-head": "error",
-      "@next/next/no-unwanted-polyfillio": "error",
     },
   },
 ];

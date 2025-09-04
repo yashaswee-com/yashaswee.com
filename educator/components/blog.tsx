@@ -1,7 +1,5 @@
 import { ArrowRight } from "lucide-react";
 
-import { TextAnimate } from "./magicui/text-animate";
-
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import {
@@ -10,6 +8,8 @@ import {
   CardFooter,
   CardHeader,
 } from "@/components/ui/card";
+
+import { TextAnimate } from "./magicui/text-animate";
 
 interface Post {
   id: string;

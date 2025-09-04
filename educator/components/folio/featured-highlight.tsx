@@ -1,11 +1,6 @@
 import { ArrowUpRight, ChevronRight, ChevronUp } from "lucide-react";
 import React from "react";
 
-import { RainbowButton } from "../magicui/rainbow-button";
-import { TextReveal } from "../magicui/text-reveal";
-import { Avatar, AvatarFallback, AvatarImage } from "../ui/avatar";
-import { AvatarGroup, AvatarGroupTooltip } from "../ui/shadcn-io/avatar-group";
-
 import { CldImageWrapper } from "@/components/ui/cld-image";
 import { HIGHLIGHTS } from "@/data/highlights";
 import { Related } from "@/data/types";
@@ -13,6 +8,11 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { getFeaturedItems } from "@/lib/filtering";
+
+import { AvatarGroup, AvatarGroupTooltip } from "../ui/shadcn-io/avatar-group";
+import { Avatar, AvatarFallback, AvatarImage } from "../ui/avatar";
+import { TextReveal } from "../magicui/text-reveal";
+import { RainbowButton } from "../magicui/rainbow-button";
 
 // Get the first featured highlight
 const DATA = getFeaturedItems(HIGHLIGHTS, 1)[0];

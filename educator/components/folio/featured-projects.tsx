@@ -3,13 +3,13 @@
 import { motion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
 
-import { TextAnimate } from "../magicui/text-animate";
-import { RainbowButton } from "../magicui/rainbow-button";
-
 import { Card, CardContent } from "@/components/ui/card";
 import { SITE } from "@/data/constants";
 import { PROJECTS } from "@/data/project";
 import { getFeaturedItems } from "@/lib/filtering";
+
+import { RainbowButton } from "../magicui/rainbow-button";
+import { TextAnimate } from "../magicui/text-animate";
 
 const hasValidImage = (image: string | undefined | null): boolean => {
   return (

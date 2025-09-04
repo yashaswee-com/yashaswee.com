@@ -1,11 +1,11 @@
-import { TextAnimate } from "./magicui/text-animate";
-
 import {
   Accordion,
   AccordionContent,
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
+
+import { TextAnimate } from "./magicui/text-animate";
 
 interface FaqItem {
   id: string;

@@ -1,13 +1,13 @@
 import { ArrowRight } from "lucide-react";
 
-import { TextAnimate } from "../magicui/text-animate";
-import { LinkPreview } from "../aceternity/link-preview";
-import { Avatar, AvatarFallback, AvatarImage } from "../ui/avatar";
-
 import { CldImageWrapper } from "@/components/ui/cld-image";
 import { MEDIA_PRESS, Post } from "@/data/media-press";
 import { SITE } from "@/data/constants";
 import { Card } from "@/components/ui/card";
+
+import { Avatar, AvatarFallback, AvatarImage } from "../ui/avatar";
+import { LinkPreview } from "../aceternity/link-preview";
+import { TextAnimate } from "../magicui/text-animate";
 interface MediaPressProps {
   heading?: string;
   description?: string;

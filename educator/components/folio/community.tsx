@@ -1,9 +1,10 @@
 import { ArrowUpRight } from "lucide-react";
 
+import { EDUCATOR, SITE } from "@/data/constants";
+
 import { TextAnimate } from "../magicui/text-animate";
 import { LinkPreview } from "../aceternity/link-preview";
 
-import { EDUCATOR, SITE } from "@/data/constants";
 interface CommunityProps {
   socialLinks?: Array<{
     icon: React.ReactElement;

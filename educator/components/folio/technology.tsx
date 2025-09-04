@@ -1,11 +1,11 @@
 import { ArrowUpRight } from "lucide-react";
 
-import { TextAnimate } from "../magicui/text-animate";
-import { LinkPreview } from "../aceternity/link-preview";
-
 import { TECHNOLOGIES } from "@/data/technology";
 import { SITE } from "@/data/constants";
 import { getPublicItems } from "@/lib/filtering";
+
+import { LinkPreview } from "../aceternity/link-preview";
+import { TextAnimate } from "../magicui/text-animate";
 
 // Mapping technology names to Devicon class names
 const getDeviconClass = (iconName: string): string => {

@@ -1,10 +1,10 @@
 import React from "react";
 import { FaFacebook, FaInstagram, FaLinkedin, FaTwitter } from "react-icons/fa";
 
-import { AvatarCircles } from "../magicui/avatar-circles";
-
 import { FOOTER_SECTIONS } from "@/data/footer";
 import { AUTHOR, EDUCATOR, SITE } from "@/data/constants";
+
+import { AvatarCircles } from "../magicui/avatar-circles";
 interface FooterProps {
   logo?: {
     url: string;

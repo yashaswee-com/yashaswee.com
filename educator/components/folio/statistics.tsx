@@ -1,8 +1,8 @@
-import { TextAnimate } from "../magicui/text-animate";
-import { CountingNumber } from "../ui/shadcn-io/counting-number";
-
 import { SITE } from "@/data/constants";
 import { Stat, STATISTICS } from "@/data/statistics";
+
+import { TextAnimate } from "../magicui/text-animate";
+import { CountingNumber } from "../ui/shadcn-io/counting-number";
 
 interface Stats8Props {
   heading?: string;

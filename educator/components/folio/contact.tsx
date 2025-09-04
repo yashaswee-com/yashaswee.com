@@ -1,12 +1,12 @@
 import React from "react";
 import { FaPaperPlane } from "react-icons/fa";
 
-import { TextAnimate } from "../magicui/text-animate";
-import { RainbowButton } from "../magicui/rainbow-button";
-
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
+
+import { RainbowButton } from "../magicui/rainbow-button";
+import { TextAnimate } from "../magicui/text-animate";
 interface ContactProps {
   title?: string;
   description?: string;

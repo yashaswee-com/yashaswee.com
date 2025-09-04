@@ -1,13 +1,13 @@
 import { ArrowUpRight } from "lucide-react";
 
-import { TextAnimate } from "../magicui/text-animate";
-import { BlurFade } from "../magicui/blur-fade";
-import { LinkPreview } from "../aceternity/link-preview";
-
 import { Badge } from "@/components/ui/badge";
 import { SITE } from "@/data/constants";
 import { TIMELINE_ITEMS, TimelineEntry } from "@/data/timeline";
 import { CldImageWrapper } from "@/components/ui/cld-image";
+
+import { LinkPreview } from "../aceternity/link-preview";
+import { BlurFade } from "../magicui/blur-fade";
+import { TextAnimate } from "../magicui/text-animate";
 
 export interface TimelineProps {
   title?: string;

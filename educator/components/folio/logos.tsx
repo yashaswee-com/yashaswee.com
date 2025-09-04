@@ -2,8 +2,6 @@
 
 import AutoScroll from "embla-carousel-auto-scroll";
 
-import { TextAnimate } from "../magicui/text-animate";
-
 import {
   Carousel,
   CarouselContent,
@@ -12,6 +10,8 @@ import {
 import { SITE } from "@/data/constants";
 import { LOGOS } from "@/data/logos";
 import { CldLogoImage } from "@/components/ui/cld-image";
+
+import { TextAnimate } from "../magicui/text-animate";
 
 interface Logo {
   id: string;

@@ -1,10 +1,6 @@
 import { Book, Menu } from "lucide-react";
 import { getCldImageUrl } from "next-cloudinary";
 
-import { RainbowButton } from "../magicui/rainbow-button";
-import { AnimatedThemeToggler } from "../magicui/animated-theme-toggler";
-import { AvatarCircles } from "../magicui/avatar-circles";
-
 import {
   Accordion,
   AccordionContent,
@@ -31,6 +27,10 @@ import { EDUCATOR, SITE } from "@/data/constants";
 import { FEATURED_PROJECTS } from "@/data/project";
 import { Highlight, HIGHLIGHTS } from "@/data/highlights";
 import { Achievement, ACHIEVEMENTS } from "@/data/achievements";
+
+import { AvatarCircles } from "../magicui/avatar-circles";
+import { AnimatedThemeToggler } from "../magicui/animated-theme-toggler";
+import { RainbowButton } from "../magicui/rainbow-button";
 
 interface MenuItem {
   title: string;

@@ -1,11 +1,11 @@
 import { MoveRight } from "lucide-react";
 import React from "react";
 
-import { TextAnimate } from "../magicui/text-animate";
-
 import { CldImageWrapper, CldLogoImage } from "@/components/ui/cld-image";
 import { ACHIEVEMENTS } from "@/data/achievements";
 import { SITE } from "@/data/constants";
+
+import { TextAnimate } from "../magicui/text-animate";
 interface AchievementItem {
   logo: string;
   company: string;

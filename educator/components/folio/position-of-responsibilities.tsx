@@ -1,6 +1,3 @@
-import { TextAnimate } from "../magicui/text-animate";
-import { CountingNumber } from "../ui/shadcn-io/counting-number";
-
 import { CldImageWrapper, CldLogoImage } from "@/components/ui/cld-image";
 import { Separator } from "@/components/ui/separator";
 import { SITE } from "@/data/constants";
@@ -9,6 +6,9 @@ import {
   PositionOfResponsibilityItem,
   POSITIONS_OF_RESPONSIBILITY,
 } from "@/data/position-of-responsibility";
+
+import { CountingNumber } from "../ui/shadcn-io/counting-number";
+import { TextAnimate } from "../magicui/text-animate";
 
 interface PositionOfResponsibilitiesProps {
   title?: string;

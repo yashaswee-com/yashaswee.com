@@ -3,8 +3,6 @@
 import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
 import { useEffect, useState } from "react";
 
-import { TextAnimate } from "../magicui/text-animate";
-
 import { Button } from "@/components/ui/button";
 import type { CarouselApi } from "@/components/ui/carousel";
 import {
@@ -14,6 +12,8 @@ import {
 } from "@/components/ui/carousel";
 import { GALLERY_ITEMS } from "@/data/gallery";
 import { CldImageWrapper } from "@/components/ui/cld-image";
+
+import { TextAnimate } from "../magicui/text-animate";
 
 export interface GalleryProps {
   heading?: string;
