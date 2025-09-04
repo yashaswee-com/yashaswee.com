@@ -3,7 +3,7 @@ import React from "react";
 
 import { CldImageWrapper } from "@/components/ui/cld-image";
 import { HIGHLIGHTS } from "@/data/highlights";
-import { Related } from "@/data/types";
+import { Related } from "@/types";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";

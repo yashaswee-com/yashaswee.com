@@ -27,7 +27,7 @@ interface LogosProps {
 }
 
 const Logos = ({
-  heading = SITE.section.logos.heading,
+  heading = SITE.section.logos.title,
   logos = LOGOS,
 }: LogosProps) => {
   // Don't render if no logos

@@ -1,4 +1,4 @@
-import { TimelineEntry } from "./types";
+import { TimelineEntry } from "@/types";
 
 export type { TimelineEntry };
 

@@ -1,0 +1,171 @@
+import { Metadata } from "next";
+
+// Base URL configuration
+export const baseURL =
+  process.env.NEXT_PUBLIC_BASE_URL || "https://yashaswee.in";
+
+// Route configuration
+export const routes = {
+  "/": true,
+  "/about": true,
+  "/contact": true,
+} as const;
+
+// Display configuration
+export const display = {
+  location: true,
+  time: true,
+  themeSwitcher: true,
+  scrollProgress: true,
+  smoothCursor: true,
+} as const;
+
+// Theme configuration
+export const theme = {
+  defaultTheme: "system" as const,
+  enableSystem: true,
+  disableTransitionOnChange: true,
+} as const;
+
+// Performance configuration
+export const performance = {
+  enableTurbopack: true,
+  imageOptimization: {
+    qualities: [25, 50, 75, 85, 90, 95, 100],
+    formats: ["image/webp", "image/avif"],
+  },
+} as const;
+
+// SEO configuration
+export const seo = {
+  defaultTitle: "Yashaswee Kesharwani - Portfolio",
+  defaultDescription:
+    "Yashaswee Kesharwani's Portfolio - Software Engineer, Entrepreneur, and Innovator",
+  keywords: [
+    "Yashaswee Kesharwani",
+    "Software Engineer",
+    "Portfolio",
+    "Computer Science",
+    "LPU",
+    "Data First Marketing",
+    "AI",
+    "Machine Learning",
+    "Web Development",
+  ] as string[],
+  openGraph: {
+    type: "website",
+    locale: "en_US",
+    siteName: "Yashaswee Kesharwani Portfolio",
+  },
+  twitter: {
+    card: "summary_large_image",
+    creator: "@yashaswee",
+  },
+} as const;
+
+// Social sharing configuration
+export const socialSharing = {
+  display: true,
+  platforms: {
+    linkedin: true,
+    twitter: true,
+    facebook: false,
+    whatsapp: true,
+    email: true,
+    copyLink: true,
+  },
+} as const;
+
+// Analytics configuration
+export const analytics = {
+  googleAnalytics: process.env.NEXT_PUBLIC_GA_ID || "",
+  googleTagManager: process.env.NEXT_PUBLIC_GTM_ID || "",
+} as const;
+
+// Content configuration
+export const content = {
+  enableRSS: true,
+  enableSitemap: true,
+  enableRobots: true,
+  enableOGImages: true,
+} as const;
+
+// Utility function to generate metadata
+export function generateMetadata({
+  title,
+  description,
+  image,
+  path = "/",
+}: {
+  title: string;
+  description: string;
+  image?: string;
+  path?: string;
+}): Metadata {
+  const fullTitle =
+    title === seo.defaultTitle ? title : `${title} | ${seo.defaultTitle}`;
+  const ogImage =
+    image ||
+    `/api/og/generate?title=${encodeURIComponent(title)}&description=${encodeURIComponent(description)}`;
+
+  return {
+    title: fullTitle,
+    description,
+    keywords: seo.keywords,
+    authors: [{ name: "Yashaswee Kesharwani" }],
+    creator: "Yashaswee Kesharwani",
+    publisher: "Yashaswee Kesharwani",
+    robots: {
+      index: true,
+      follow: true,
+      googleBot: {
+        index: true,
+        follow: true,
+        "max-video-preview": -1,
+        "max-image-preview": "large",
+        "max-snippet": -1,
+      },
+    },
+    openGraph: {
+      type: seo.openGraph.type,
+      locale: seo.openGraph.locale,
+      url: `${baseURL}${path}`,
+      siteName: seo.openGraph.siteName,
+      title: fullTitle,
+      description,
+      images: [
+        {
+          url: ogImage,
+          width: 1200,
+          height: 630,
+          alt: title,
+        },
+      ],
+    },
+    twitter: {
+      card: seo.twitter.card,
+      creator: seo.twitter.creator,
+      title: fullTitle,
+      description,
+      images: [ogImage],
+    },
+    alternates: {
+      canonical: `${baseURL}${path}`,
+    },
+  };
+}
+
+// Export all configuration
+export const config = {
+  baseURL,
+  routes,
+  display,
+  theme,
+  performance,
+  seo,
+  socialSharing,
+  analytics,
+  content,
+} as const;
+
+export type Config = typeof config;

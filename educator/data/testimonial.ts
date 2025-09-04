@@ -1,4 +1,4 @@
-import { TestimonialItem } from "./types";
+import { TestimonialItem } from "@/types";
 
 export type { TestimonialItem };
 

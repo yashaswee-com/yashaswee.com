@@ -7,7 +7,9 @@ import {
   FaMedium,
 } from "react-icons/fa";
 
-export const EDUCATOR = {
+import type { Person, SiteConfig } from "@/types";
+
+export const EDUCATOR: Person = {
   firstName: "Yashaswee",
   lastName: "Kesharwani",
   fullName: "Yashaswee Kesharwani",
@@ -76,9 +78,10 @@ export const AUTHOR = {
   zip: "144401",
   country: "INDIA",
 };
-export const SITE = {
+export const SITE: SiteConfig = {
   name: "Yashaswee Kesharwani's Portfolio",
-  description: "Yashaswee Kesharwani's Portfolio",
+  description:
+    "Yashaswee Kesharwani's Portfolio - Software Engineer, Entrepreneur, and Innovator",
   url: "https://yashaswee.in",
   image:
     "https://deifkwefumgah.cloudfront.net/shadcnblocks/block/placeholder-1.svg",
@@ -130,11 +133,14 @@ export const SITE = {
         "Yashaswee Kesharwani is granted 100% Study Scholarship for pursuing Under Graduation based on exceptional Performance in A.I.U's Anveshan",
       description:
         "Yashaswee Kesharwani is granted 100% Study Scholarship for pursuing Under Graduation based on exceptional Performance in A.I.U's Anveshan",
-      linkText: "Read Letter",
-      linkUrl: "/contact", //todo: Add the linkedin-post after posting it.
+      link: {
+        text: "Read Letter",
+        url: "/contact",
+      },
     },
     logos: {
-      heading: "Trusted by these institutions",
+      title: "Trusted by these institutions",
+      description: "Trusted by these institutions",
     },
     faq: {
       title: "Frequently Asked Questions",

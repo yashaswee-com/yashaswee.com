@@ -47,14 +47,16 @@ const FeaturedAchievements = ({
             <p className="font-medium text-muted-foreground md:text-xl">
               {description}
             </p>
-            <div className="mt-8 flex flex-col gap-4 lg:flex-row">
-              <RainbowButton className="gap-2" size="lg" asChild>
-                <a href={buttons.primary.url}>{buttons.primary.text}</a>
-              </RainbowButton>
-              <Button variant="outline" size="lg" className="gap-2" asChild>
-                <a href={buttons.secondary.url}>{buttons.secondary.text}</a>
-              </Button>
-            </div>
+            {buttons && (
+              <div className="mt-8 flex flex-col gap-4 lg:flex-row">
+                <RainbowButton className="gap-2" size="lg" asChild>
+                  <a href={buttons.primary.url}>{buttons.primary.text}</a>
+                </RainbowButton>
+                <Button variant="outline" size="lg" className="gap-2" asChild>
+                  <a href={buttons.secondary.url}>{buttons.secondary.text}</a>
+                </Button>
+              </div>
+            )}
           </div>
           <div className="flex flex-col gap-12 md:gap-20">
             {achievements

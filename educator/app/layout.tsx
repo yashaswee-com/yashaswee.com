@@ -4,6 +4,8 @@ import localFont from "next/font/local";
 import "./globals.css";
 import "devicon/devicon.min.css";
 import { ThemeProvider } from "@/components/theme-provider";
+import { generateMetadata as generateSiteMetadata, config } from "@/lib/config";
+import { SITE } from "@/data/constants";
 
 const TestDomaineDisplayNarrow = localFont({
   src: [
@@ -73,20 +75,12 @@ const TestDomaineDisplayNarrow = localFont({
   preload: true,
 });
 
-// const geistSans = Geist({
-//   variable: "--font-geist-sans",
-//   subsets: ["latin"],
-// });
-
-// const geistMono = Geist_Mono({
-//   variable: "--font-geist-mono",
-//   subsets: ["latin"],
-// });
-
-export const metadata: Metadata = {
-  title: "Yashaswee Kesharwani",
-  description: "Yashaswee's Portfolio - made with ❤️ by Yashaswee Kesharwani",
-};
+export const metadata: Metadata = generateSiteMetadata({
+  title: SITE.name,
+  description: SITE.description,
+  image: SITE.image,
+  path: "/",
+});
 
 export default function RootLayout({
   children,
@@ -98,9 +92,9 @@ export default function RootLayout({
       <body className={`${TestDomaineDisplayNarrow.variable} antialiased`}>
         <ThemeProvider
           attribute="class"
-          defaultTheme="system"
-          enableSystem
-          disableTransitionOnChange
+          defaultTheme={config.theme.defaultTheme}
+          enableSystem={config.theme.enableSystem}
+          disableTransitionOnChange={config.theme.disableTransitionOnChange}
         >
           {children}
         </ThemeProvider>

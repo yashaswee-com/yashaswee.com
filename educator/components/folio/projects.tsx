@@ -9,7 +9,7 @@ import {
   AccordionTrigger,
 } from "@/components/ui/accordion";
 import { PROJECTS } from "@/data/project";
-import { Project } from "@/data/types";
+import { Project } from "@/types";
 import { CldImageWrapper } from "@/components/ui/cld-image";
 import { getPublicItems } from "@/lib/filtering";
 

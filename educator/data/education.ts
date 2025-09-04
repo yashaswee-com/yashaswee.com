@@ -1,4 +1,4 @@
-import { EducationItem } from "./types";
+import { EducationItem } from "@/types";
 
 export const EDUCATION: EducationItem[] = [
   {

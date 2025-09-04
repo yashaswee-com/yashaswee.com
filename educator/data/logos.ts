@@ -1,4 +1,4 @@
-import { Logo } from "./types";
+import { Logo } from "@/types";
 
 export const LOGOS: Logo[] = [
   {

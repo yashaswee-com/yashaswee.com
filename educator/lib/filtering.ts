@@ -1,4 +1,4 @@
-import { BaseItem } from "@/data/types";
+import { BaseItem } from "@/types";
 
 /**
  * Three-level filtering utility for folio components

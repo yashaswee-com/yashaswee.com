@@ -1,4 +1,4 @@
-import { CertificationItem } from "./types";
+import { CertificationItem } from "@/types";
 
 export const CERTIFICATIONS: CertificationItem[] = [
   {

@@ -1,16 +1,76 @@
 import type { NextConfig } from "next";
 
+import { config } from "./lib/config";
+
 const nextConfig: NextConfig = {
   env: {
     NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME: "dmkku8emk",
+    NEXT_PUBLIC_BASE_URL: config.baseURL,
   },
   images: {
-    domains: [
-      "api.microlink.io", // Microlink Image Preview
-      "res.cloudinary.com", // Cloudinary images
+    remotePatterns: [
+      {
+        protocol: "https",
+        hostname: "api.microlink.io",
+        pathname: "**",
+      },
+      {
+        protocol: "https",
+        hostname: "res.cloudinary.com",
+        pathname: "**",
+      },
+      {
+        protocol: "https",
+        hostname: "deifkwefumgah.cloudfront.net",
+        pathname: "**",
+      },
     ],
-    qualities: [25, 50, 75, 85, 90, 95, 100], // Add supported qualities
+    formats: config.performance.imageOptimization.formats,
+    deviceSizes: [640, 750, 828, 1080, 1200, 1920, 2048, 3840],
+    imageSizes: [16, 32, 48, 64, 96, 128, 256, 384],
+    minimumCacheTTL: 60,
+    dangerouslyAllowSVG: true,
+    contentSecurityPolicy: "default-src 'self'; script-src 'none'; sandbox;",
   },
+  compress: true,
+  poweredByHeader: false,
+  generateEtags: true,
+  experimental: {
+    optimizeCss: true,
+    optimizePackageImports: ["react-icons", "lucide-react"],
+  },
+  compiler: {
+    removeConsole: process.env.NODE_ENV === "production",
+  },
+  headers: async () => [
+    {
+      source: "/(.*)",
+      headers: [
+        {
+          key: "X-Frame-Options",
+          value: "DENY",
+        },
+        {
+          key: "X-Content-Type-Options",
+          value: "nosniff",
+        },
+        {
+          key: "Referrer-Policy",
+          value: "origin-when-cross-origin",
+        },
+      ],
+    },
+    {
+      source: "/api/(.*)",
+      headers: [
+        {
+          key: "Cache-Control",
+          value:
+            "public, max-age=3600, s-maxage=3600, stale-while-revalidate=86400",
+        },
+      ],
+    },
+  ],
 };
 
 export default nextConfig;

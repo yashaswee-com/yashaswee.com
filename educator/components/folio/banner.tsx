@@ -19,8 +19,8 @@ interface BannerProps {
 const Banner = ({
   title = SITE.section.banner.title,
   description = SITE.section.banner.description,
-  linkText = SITE.section.banner.linkText,
-  linkUrl = SITE.section.banner.linkUrl,
+  linkText = SITE.section.banner.link?.text,
+  linkUrl = SITE.section.banner.link?.url,
   defaultVisible = true,
 }: BannerProps) => {
   const [isVisible, setIsVisible] = useState(defaultVisible);

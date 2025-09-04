@@ -7,10 +7,10 @@ export function BannerSticky() {
       <p className="mx-0 max-w-[90%] text-white drop-shadow-md">
         {SITE.section.banner.title}
         <a
-          href={SITE.section.banner.linkUrl}
+          href={SITE.section.banner.link?.url}
           className="transition duration-200 hover:underline"
         >
-          {SITE.section.banner.linkText}
+          {SITE.section.banner.link?.text}
         </a>
       </p>
     </StickyBanner>

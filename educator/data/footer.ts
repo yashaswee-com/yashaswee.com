@@ -1,4 +1,4 @@
-import { FooterSection } from "./types";
+import { FooterSection } from "@/types";
 
 export const FOOTER_SECTIONS: FooterSection[] = [
   {

@@ -1,4 +1,4 @@
-import { PositionOfResponsibilityItem, Metric } from "./types";
+import { PositionOfResponsibilityItem, Metric } from "@/types";
 
 export type { PositionOfResponsibilityItem, Metric };
 

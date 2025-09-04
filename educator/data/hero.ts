@@ -1,4 +1,4 @@
-import { HeroItem } from "./types";
+import { HeroItem } from "@/types";
 
 export const HERO_ITEMS: HeroItem[] = [
   {

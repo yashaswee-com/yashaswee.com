@@ -1,5 +1,5 @@
 import { ACHIEVEMENTS } from "@/data/achievements";
-import { Achievement } from "@/data/types";
+import { Achievement } from "@/types";
 import { CldImageWrapper } from "@/components/ui/cld-image";
 import { getPublicItems } from "@/lib/filtering";
 

@@ -2,7 +2,7 @@ import React from "react";
 
 import { CldLogoImage } from "@/components/ui/cld-image";
 import { EDUCATION } from "@/data/education";
-import { EducationItem } from "@/data/types";
+import { EducationItem } from "@/types";
 import { getPublicItems } from "@/lib/filtering";
 
 import { TextAnimate } from "../magicui/text-animate";

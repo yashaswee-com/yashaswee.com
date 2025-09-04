@@ -1,4 +1,4 @@
-import { TechnologyItem } from "./types";
+import { TechnologyItem } from "@/types";
 
 export const TECHNOLOGIES: TechnologyItem[] = [
   {

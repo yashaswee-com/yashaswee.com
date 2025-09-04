@@ -1,6 +1,6 @@
 import { FaDownload } from "react-icons/fa";
 
-import { CtaProps } from "./types";
+import { CtaProps } from "@/types";
 
 export const CTA: CtaProps = {
   title: "Download Resume",

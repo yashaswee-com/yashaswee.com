@@ -1,5 +1,8 @@
 import { Suspense } from "react";
 
+import { generateMetadata } from "@/lib/config";
+import { SITE } from "@/data/constants";
+import ErrorBoundary from "@/components/error-boundary";
 import {
   Community,
   Technology,
@@ -32,6 +35,13 @@ import { BannerSticky } from "@/components/folio/banner-2";
 import { EDUCATOR } from "@/data/constants";
 import { ARCTimeline } from "@/components/folio/arc-timeline";
 import { CarouselHero } from "@/components/folio/carousel-hero";
+
+export const metadata = generateMetadata({
+  title: SITE.name,
+  description: SITE.description,
+  image: SITE.image,
+  path: "/",
+});
 
 function HomeContent() {
   return (
@@ -74,8 +84,10 @@ function HomeContent() {
 
 export default function Home() {
   return (
-    <Suspense fallback={<Loading />}>
-      <HomeContent />
-    </Suspense>
+    <ErrorBoundary>
+      <Suspense fallback={<Loading />}>
+        <HomeContent />
+      </Suspense>
+    </ErrorBoundary>
   );
 }

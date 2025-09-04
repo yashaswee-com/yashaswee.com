@@ -1,6 +1,6 @@
 import { SITE } from "@/data/constants";
 import { CERTIFICATIONS } from "@/data/certifications";
-import { CertificationItem } from "@/data/types";
+import { CertificationItem } from "@/types";
 import { CldLogoImage } from "@/components/ui/cld-image";
 import { getPublicItems } from "@/lib/filtering";
 interface StudentOutreachProps {
