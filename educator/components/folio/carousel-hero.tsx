@@ -124,7 +124,7 @@ const CarouselHero = ({
                   href={item.href}
                   className={cn(
                     "group flex flex-col justify-between rounded-xl transition-all duration-500",
-                    index === current ? "opacity-100" : "scale-60 opacity-80"
+                    index === current ? "opacity-100" : "scale-50 opacity-20"
                   )}
                 >
                   <div>

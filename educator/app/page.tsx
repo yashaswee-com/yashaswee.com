@@ -32,7 +32,6 @@ import { ScrollProgress } from "@/components/magicui/scroll-progress";
 import { SmoothCursor } from "@/components/ui/smooth-cursor";
 import FooterText from "@/components/folio/footer-text";
 import { BannerSticky } from "@/components/folio/banner-2";
-import { EDUCATOR } from "@/data/constants";
 import { ARCTimeline } from "@/components/folio/arc-timeline";
 import { CarouselHero } from "@/components/folio/carousel-hero";
 
@@ -77,7 +76,7 @@ function HomeContent() {
       <Contact />
       <Footer />
       <SmoothCursor />
-      <FooterText text={EDUCATOR.firstName} />
+      <FooterText text={"YASH"} />
     </div>
   );
 }
