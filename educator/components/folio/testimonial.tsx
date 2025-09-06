@@ -7,6 +7,7 @@ import { TESTIMONIALS, TestimonialItem } from "@/data/testimonial";
 import { CldImageWrapper } from "@/components/ui/cld-image";
 import { formatText } from "@/lib/utils";
 import { config } from "@/lib/config";
+import { RatingBar } from "@/components/ui/rating-bar";
 
 import { HeadingWithIcon } from "../ui/heading";
 interface TestimonialProps {
@@ -38,12 +39,7 @@ const Testimonial = ({
           <p className="max-w-lg text-muted-foreground">{description}</p>
           <div className="grid grid-cols-1 items-stretch gap-x-0 gap-y-4 lg:grid-cols-3 lg:gap-4">
             <CldImageWrapper
-              src={getCldImageUrl({
-                src: testimonials[0].image,
-                width: 400,
-                height: 288,
-                crop: "fill",
-              })}
+              src={testimonials[0].image}
               alt={testimonials[0].name}
               className="h-72 w-full rounded-md object-cover lg:h-auto"
               preset="medium"
@@ -52,6 +48,11 @@ const Testimonial = ({
             />
             <Card className="col-span-2 flex items-center justify-center p-6">
               <div className="flex flex-col gap-4">
+                <RatingBar
+                  rating={testimonials[0].rating}
+                  size="lg"
+                  className="mb-2"
+                />
                 <q className="text-xl font-medium lg:text-3xl italic">
                   {formatText(
                     testimonials[0].content,
@@ -75,12 +76,19 @@ const Testimonial = ({
             {testimonials.slice(1).map((testimonial) => (
               <Card key={testimonial.id}>
                 <CardContent className="px-6 pt-6 leading-7 text-foreground/70 italic">
-                  <q>
-                    {formatText(
-                      testimonial.content,
-                      config.textLengths.testimonial
-                    )}
-                  </q>
+                  <div className="flex flex-col gap-3">
+                    <RatingBar
+                      rating={testimonial.rating}
+                      size="md"
+                      className="mb-1"
+                    />
+                    <q>
+                      {formatText(
+                        testimonial.content,
+                        config.textLengths.testimonial
+                      )}
+                    </q>
+                  </div>
                 </CardContent>
                 <CardFooter>
                   <div className="flex gap-4 leading-5">

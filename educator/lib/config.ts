@@ -2,13 +2,22 @@ import { Metadata } from "next";
 
 // Base URL configuration
 export const baseURL =
-  process.env.NEXT_PUBLIC_BASE_URL || "https://yashaswee.in";
+  process.env.NEXT_PUBLIC_BASE_URL || "https://yashaswee.classing.in";
 
 // Route configuration
 export const routes = {
   "/": true,
   "/about": true,
   "/contact": true,
+  "/admin": true,
+} as const;
+
+// Protected routes configuration
+// Set password in the .env file as PAGE_ACCESS_PASSWORD
+export const protectedRoutes = {
+  "/admin": true,
+  // Add more protected routes here
+  // Example: "/dashboard": true,
 } as const;
 
 // Display configuration
@@ -103,7 +112,7 @@ export const textLengths = {
   // Card descriptions
   cardDescription: 120,
   // Testimonial content
-  testimonial: 200,
+  testimonial: 500,
   // Project descriptions
   projectDescription: 200,
   // Achievement descriptions
@@ -186,6 +195,7 @@ export function generateMetadata({
 export const config = {
   baseURL,
   routes,
+  protectedRoutes,
   display,
   theme,
   performance,

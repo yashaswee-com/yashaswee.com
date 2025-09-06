@@ -1,9 +1,13 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
+import { Toaster } from "sonner";
 
 import "./globals.css";
 import "devicon/devicon.min.css";
+
 import { ThemeProvider } from "@/components/theme-provider";
+import { RouteGuard } from "@/components/route-guard";
+import { ThemeKeyboardShortcutHandler } from "@/components/theme-keyboard-shortcut-handler";
 // import { AudioProvider } from "@/components/audio-provider";
 import { generateMetadata as generateSiteMetadata, config } from "@/lib/config";
 import { SITE } from "@/data/constants";
@@ -97,9 +101,9 @@ export default function RootLayout({
           enableSystem={config.theme.enableSystem}
           disableTransitionOnChange={config.theme.disableTransitionOnChange}
         >
-          {/* <AudioProvider initialVolume={0.7} initialEnabled={true}> */}
-          {children}
-          {/* </AudioProvider> */}
+          <ThemeKeyboardShortcutHandler />
+          <RouteGuard>{children}</RouteGuard>
+          <Toaster position="top-right" richColors />
         </ThemeProvider>
       </body>
     </html>

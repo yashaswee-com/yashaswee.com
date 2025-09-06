@@ -34,11 +34,11 @@ The portfolio includes comprehensive sections covering:
 ### Core Functionality
 
 - **Responsive Design**: Mobile-first approach with seamless desktop experience
-- **Dark/Light Theme**: System preference detection with manual override
+- **Dark/Light Theme**: System preference detection with manual override and keyboard shortcut (Cmd+K / Ctrl+K)
 - **Interactive Components**: Smooth animations and micro-interactions
 - **Performance Optimized**: Fast loading times and smooth scrolling
 - **Accessibility**: WCAG compliant with keyboard navigation support
-
+   
 ### Content Management
 
 - **Dynamic Content**: Type-safe data structures with TypeScript
@@ -317,10 +317,10 @@ MAILCHIMP_AUDIENCE_ID=your_audience_id_here
 To enable contact form functionality, you need to set up Mailchimp:
 
 1. **Create a Mailchimp Account**: Sign up at [mailchimp.com](https://mailchimp.com)
-2. **Get API Key**: 
+2. **Get API Key**:
    - Go to Profile → Extras → API Keys
    - Create a new API key
-3. **Get Data Center**: 
+3. **Get Data Center**:
    - The data center is the part after the last dash in your API key (e.g., `us21`)
 4. **Get Audience ID**:
    - Go to Audience → Manage Audience → Settings → Audience name and defaults

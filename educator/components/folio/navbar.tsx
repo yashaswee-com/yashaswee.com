@@ -1,5 +1,6 @@
 import { Book, Menu } from "lucide-react";
 import { getCldImageUrl } from "next-cloudinary";
+import { FaDownload } from "react-icons/fa";
 
 import { formatText } from "@/lib/utils";
 import {
@@ -9,6 +10,7 @@ import {
   AccordionTrigger,
 } from "@/components/ui/accordion";
 import { Button } from "@/components/ui/button";
+import { AudioButton } from "@/components/ui/audio-button";
 import {
   NavigationMenu,
   NavigationMenuContent,
@@ -31,7 +33,6 @@ import { Achievement, ACHIEVEMENTS } from "@/data/achievements";
 
 import { AvatarCircles } from "../magicui/avatar-circles";
 import { AnimatedThemeToggler } from "../magicui/animated-theme-toggler";
-import { RainbowButton } from "../magicui/rainbow-button";
 
 interface MenuItem {
   title: string;
@@ -179,11 +180,12 @@ const Navbar = ({
             <Button asChild variant="outline" size="sm">
               <a href={auth.login.url}>{auth.login.title}</a>
             </Button>
-            <RainbowButton asChild size="sm" className="border-sm">
+            <AudioButton asChild size="sm" className="">
               <a href={auth.signup.url} download>
+                <FaDownload />
                 {auth.signup.title}
               </a>
-            </RainbowButton>
+            </AudioButton>
             <AnimatedThemeToggler />
           </div>
         </nav>
@@ -230,11 +232,15 @@ const Navbar = ({
                     <Button asChild variant="outline">
                       <a href={auth.login.url}>{auth.login.title}</a>
                     </Button>
-                    <RainbowButton asChild size="sm" className="border-sm">
+                    <AudioButton
+                      asChild
+                      size="sm"
+                      className="border-sm bg-gradient-to-r from-purple-500 to-pink-500 hover:from-purple-600 hover:to-pink-600 text-white"
+                    >
                       <a href={auth.signup.url} download>
                         {auth.signup.title}
                       </a>
-                    </RainbowButton>
+                    </AudioButton>
                     <AnimatedThemeToggler />
                   </div>
                 </div>

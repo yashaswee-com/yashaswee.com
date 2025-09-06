@@ -1,6 +1,12 @@
 import { ReactNode } from "react";
 
 /**
+ * Protected route configuration.
+ * @description Configuration for password-protected routes.
+ */
+export type ProtectedRoutesConfig = Record<`/${string}`, boolean>;
+
+/**
  * Base interface for all content items.
  * @description Provides common properties that all content items should have.
  */
@@ -305,6 +311,8 @@ export interface TestimonialItem extends BaseItem {
   image: string;
   /** Type of testimonial */
   type: string;
+  /** Profile URL */
+  profile: string;
 }
 
 /**

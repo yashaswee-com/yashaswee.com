@@ -6,6 +6,20 @@ export const CERTIFICATIONS: CertificationItem[] = [
     public: true,
     priority: 1,
     featured: true,
+    title: "Generative AI Language Modeling with Transformers",
+    description:
+      "An online non-credit course authorized by IBM and offered through Coursera. Completed with 100% grade, mastering transformer models, attention mechanisms, positional encoding, and applying transformer-based models for real-world NLP tasks using PyTorch and Hugging Face tools.",
+    image: "ibm-gen-ai-language-modelling-transformer_jxsjpb",
+    organization: "IBM",
+    logo: "ibm",
+    verificationUrl: "https://coursera.org/verify/MZBP969L57A5",
+    dateOfCompletion: "06-09-2025",
+  },
+  {
+    id: "certification-2",
+    public: true,
+    priority: 2,
+    featured: true,
     title: "Generative AI Advanced Fine-Tuning for LLMs",
     description:
       "An online non-credit course authorized by IBM and offered through Coursera. Completed with 90% grade, mastering advanced fine-tuning techniques including instruction tuning, reward modeling, DPO, PPO, and RLHF using Hugging Face.",
@@ -16,9 +30,9 @@ export const CERTIFICATIONS: CertificationItem[] = [
     dateOfCompletion: "06-09-2025",
   },
   {
-    id: "certification-2",
+    id: "certification-3",
     public: true,
-    priority: 2,
+    priority: 3,
     featured: true,
     title: "Generative AI and LLMs: Architecture and Data Preparation",
     description:
@@ -30,9 +44,9 @@ export const CERTIFICATIONS: CertificationItem[] = [
     dateOfCompletion: "29-08-2025",
   },
   {
-    id: "certification-3",
+    id: "certification-4",
     public: true,
-    priority: 3,
+    priority: 4,
     featured: true,
     title: "Gen AI Foundational Models for NLP & Language Understanding",
     description:
@@ -44,9 +58,9 @@ export const CERTIFICATIONS: CertificationItem[] = [
     dateOfCompletion: "29-08-2025",
   },
   {
-    id: "certification-4",
+    id: "certification-5",
     public: true,
-    priority: 4,
+    priority: 5,
     featured: true,
     title: "Building Generative AI Powered Applications with Python",
     description:
@@ -58,9 +72,9 @@ export const CERTIFICATIONS: CertificationItem[] = [
     dateOfCompletion: "29-08-2025",
   },
   {
-    id: "certification-5",
+    id: "certification-6",
     public: true,
-    priority: 5,
+    priority: 6,
     featured: true,
     title: "Fundamentals of AI Agents Using RAG and LangChain",
     description:
@@ -72,9 +86,9 @@ export const CERTIFICATIONS: CertificationItem[] = [
     dateOfCompletion: "06-09-2025",
   },
   {
-    id: "certification-6",
+    id: "certification-7",
     public: true,
-    priority: 6,
+    priority: 7,
     featured: true,
     title: "Naukri Campus Young Turks",
     description:
