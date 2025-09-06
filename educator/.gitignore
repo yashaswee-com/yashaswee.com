@@ -43,3 +43,5 @@ tasks
 templates
 docs
 magic-portfolio
+# Sentry Config File
+.env.sentry-build-plugin
