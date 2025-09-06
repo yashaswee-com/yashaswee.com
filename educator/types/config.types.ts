@@ -90,6 +90,8 @@ export interface SiteConfig {
       title: string;
       /** Section description */
       description: string;
+      /** Section icon component */
+      icon: ReactElement;
       /** Optional link configuration */
       link?: {
         /** Link text */

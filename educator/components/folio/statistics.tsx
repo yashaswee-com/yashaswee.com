@@ -1,8 +1,8 @@
 import { SITE } from "@/data/constants";
 import { Stat, STATISTICS } from "@/data/statistics";
 
-import { TextAnimate } from "../magicui/text-animate";
 import { CountingNumber } from "../ui/shadcn-io/counting-number";
+import { HeadingWithIcon } from "../ui/heading";
 
 interface Stats8Props {
   heading?: string;
@@ -24,11 +24,12 @@ const Statistics = ({
     <section className="py-8">
       <div className="container">
         <div className="flex flex-col gap-4">
-          <h2 className="text-2xl font-bold md:text-4xl">
-            <TextAnimate animation="blurInUp" by="character" once>
-              {heading}
-            </TextAnimate>
-          </h2>
+          <HeadingWithIcon
+            icon={SITE.section.statistic.icon}
+            className="text-2xl font-bold md:text-4xl"
+          >
+            {heading}
+          </HeadingWithIcon>
           <p>{description}</p>
           {/* <a
             href={link.url}

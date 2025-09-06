@@ -16,7 +16,7 @@ import { formatText } from "@/lib/utils";
 import { config } from "@/lib/config";
 import { SITE } from "@/data/constants";
 
-import { TextAnimate } from "../magicui/text-animate";
+import { HeadingWithIcon } from "../ui/heading";
 
 export interface GalleryProps {
   heading?: string;
@@ -58,11 +58,12 @@ const Gallery = ({
       <div className="container">
         <div className="mb-8 flex flex-col justify-between md:mb-14 md:flex-row md:items-end lg:mb-16">
           <div>
-            <h2 className="mb-3 text-3xl font-semibold md:mb-4 md:text-4xl lg:mb-6">
-              <TextAnimate animation="blurInUp" by="character" once>
-                {heading}
-              </TextAnimate>
-            </h2>
+            <HeadingWithIcon
+              icon={SITE.section.gallery.icon}
+              className="mb-3 text-3xl font-semibold md:mb-4 md:text-4xl lg:mb-6"
+            >
+              {heading}
+            </HeadingWithIcon>
             <p className="mb-4 text-muted-foreground italic">
               {SITE.section.gallery.description}
             </p>

@@ -9,7 +9,7 @@ import { FAQS, FaqItem } from "@/data/faq";
 import { formatText } from "@/lib/utils";
 import { config } from "@/lib/config";
 
-import { TextAnimate } from "../magicui/text-animate";
+import { HeadingWithIcon } from "../ui/heading";
 interface FaqProps {
   heading?: string;
   description?: string;
@@ -30,11 +30,12 @@ const Faq = ({
     <section className="py-8">
       <div className="container space-y-16">
         <div className="mx-auto flex max-w-3xl flex-col text-left md:text-center">
-          <h2 className="mb-3 text-3xl font-semibold md:mb-4 lg:mb-6 lg:text-4xl">
-            <TextAnimate animation="blurInUp" by="character" once>
-              {heading}
-            </TextAnimate>
-          </h2>
+          <HeadingWithIcon
+            icon={SITE.section.faq.icon}
+            className="mb-3 text-3xl font-semibold md:mb-4 lg:mb-6 lg:text-4xl"
+          >
+            {heading}
+          </HeadingWithIcon>
           <p className="text-muted-foreground lg:text-lg">{description}</p>
         </div>
         <Accordion

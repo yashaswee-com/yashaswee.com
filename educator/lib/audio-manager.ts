@@ -1,0 +1,353 @@
+/**
+ * Audio Manager
+ *
+ * A comprehensive audio management system with proper error handling,
+ * lifecycle management, and browser compatibility.
+ */
+
+import {
+  AUDIO_SOUNDS,
+  AudioConfig,
+  DEFAULT_AUDIO_SETTINGS,
+} from "@/data/audio";
+
+export interface AudioManagerOptions {
+  masterVolume?: number;
+  enabled?: boolean;
+  respectUserPreferences?: boolean;
+  debug?: boolean;
+}
+
+export interface PlayOptions {
+  volume?: number;
+  loop?: boolean;
+  delay?: number;
+  fadeIn?: number;
+  fadeOut?: number;
+  onStart?: () => void;
+  onEnd?: () => void;
+  onError?: (error: Error) => void;
+}
+
+export class AudioManager {
+  private audioCache = new Map<string, HTMLAudioElement>();
+  private isEnabled: boolean;
+  private masterVolume: number;
+  private respectUserPreferences: boolean;
+  private debug: boolean;
+  private userInteracted: boolean = false;
+  private audioContext: AudioContext | null = null;
+
+  constructor(options: AudioManagerOptions = {}) {
+    this.isEnabled = options.enabled ?? DEFAULT_AUDIO_SETTINGS.enabled;
+    this.masterVolume =
+      options.masterVolume ?? DEFAULT_AUDIO_SETTINGS.masterVolume;
+    this.respectUserPreferences =
+      options.respectUserPreferences ??
+      DEFAULT_AUDIO_SETTINGS.respectUserPreferences;
+    this.debug = options.debug ?? false;
+
+    this.initializeAudioContext();
+    this.setupUserInteractionListener();
+    this.preloadAudio();
+  }
+
+  private initializeAudioContext(): void {
+    // Check if we're in a browser environment
+    if (typeof window === "undefined") {
+      this.log("AudioContext not available in SSR environment");
+      return;
+    }
+
+    try {
+      // Create AudioContext for better audio control
+      this.audioContext = new (window.AudioContext ||
+        (window as unknown as { webkitAudioContext: typeof AudioContext })
+          .webkitAudioContext)();
+    } catch (error) {
+      this.log("Failed to initialize AudioContext:", error);
+    }
+  }
+
+  private setupUserInteractionListener(): void {
+    if (!this.respectUserPreferences) return;
+
+    if (typeof document === "undefined") return;
+
+    const enableAudio = () => {
+      this.userInteracted = true;
+      if (this.audioContext?.state === "suspended") {
+        this.audioContext.resume();
+      }
+      // Remove listeners after first interaction
+      document.removeEventListener("click", enableAudio);
+      document.removeEventListener("keydown", enableAudio);
+      document.removeEventListener("touchstart", enableAudio);
+    };
+
+    document.addEventListener("click", enableAudio, { once: true });
+    document.addEventListener("keydown", enableAudio, { once: true });
+    document.addEventListener("touchstart", enableAudio, { once: true });
+  }
+
+  private preloadAudio(): void {
+    // Only preload in browser environment
+    if (typeof window === "undefined" || typeof Audio === "undefined") {
+      this.log("Skipping audio preload in SSR environment");
+      return;
+    }
+
+    Object.entries(AUDIO_SOUNDS).forEach(([key, config]) => {
+      if (config.preload) {
+        try {
+          this.createAudioElement(key, config);
+        } catch (error) {
+          this.log(`Failed to preload audio '${key}':`, error);
+        }
+      }
+    });
+  }
+
+  private createAudioElement(
+    key: string,
+    config: AudioConfig
+  ): HTMLAudioElement {
+    // Check if we're in a browser environment
+    if (typeof Audio === "undefined") {
+      throw new Error("Audio is not available in SSR environment");
+    }
+
+    const audio = new Audio(config.data);
+    audio.volume = (config.volume ?? 1) * this.masterVolume;
+    audio.loop = config.loop ?? false;
+    audio.preload = "auto";
+
+    // Store in cache
+    this.audioCache.set(key, audio);
+
+    return audio;
+  }
+
+  private log(...args: unknown[]): void {
+    if (this.debug) {
+      console.log("[AudioManager]", ...args);
+    }
+  }
+
+  private canPlayAudio(): boolean {
+    if (!this.isEnabled) {
+      this.log("Audio is disabled");
+      return false;
+    }
+
+    if (this.respectUserPreferences && !this.userInteracted) {
+      this.log("User has not interacted yet, audio blocked");
+      return false;
+    }
+
+    return true;
+  }
+
+  /**
+   * Play a sound by key
+   */
+  async play(
+    soundKey: string,
+    options: PlayOptions = {}
+  ): Promise<HTMLAudioElement | null> {
+    if (!this.canPlayAudio()) {
+      return null;
+    }
+
+    const config = AUDIO_SOUNDS[soundKey];
+    if (!config) {
+      this.log(`Sound '${soundKey}' not found`);
+      return null;
+    }
+
+    try {
+      let audio = this.audioCache.get(soundKey);
+
+      if (!audio) {
+        audio = this.createAudioElement(soundKey, config);
+      }
+
+      // Clone audio element to allow overlapping sounds
+      const audioClone = audio.cloneNode(true) as HTMLAudioElement;
+
+      // Apply options
+      audioClone.volume =
+        (options.volume ?? config.volume ?? 1) * this.masterVolume;
+      audioClone.loop = options.loop ?? config.loop ?? false;
+
+      // Apply fade in
+      if (options.fadeIn && options.fadeIn > 0) {
+        audioClone.volume = 0;
+        const targetVolume = audioClone.volume;
+        const fadeStep = targetVolume / (options.fadeIn / 16); // 60fps
+        const fadeInterval = setInterval(() => {
+          audioClone.volume = Math.min(
+            audioClone.volume + fadeStep,
+            targetVolume
+          );
+          if (audioClone.volume >= targetVolume) {
+            clearInterval(fadeInterval);
+          }
+        }, 16);
+      }
+
+      // Set up event listeners
+      audioClone.addEventListener("ended", () => {
+        options.onEnd?.();
+        this.log(`Sound '${soundKey}' ended`);
+      });
+
+      audioClone.addEventListener("error", (e) => {
+        const error = new Error(`Failed to play sound '${soundKey}': ${e}`);
+        this.log("Audio error:", error);
+        options.onError?.(error);
+      });
+
+      // Apply delay
+      if (options.delay && options.delay > 0) {
+        setTimeout(() => {
+          this.playAudioElement(audioClone, options);
+        }, options.delay);
+      } else {
+        await this.playAudioElement(audioClone, options);
+      }
+
+      return audioClone;
+    } catch (error) {
+      this.log(`Error playing sound '${soundKey}':`, error);
+      options.onError?.(error as Error);
+      return null;
+    }
+  }
+
+  private async playAudioElement(
+    audio: HTMLAudioElement,
+    options: PlayOptions
+  ): Promise<void> {
+    try {
+      options.onStart?.();
+      await audio.play();
+      this.log(`Playing sound with volume: ${audio.volume}`);
+    } catch (error) {
+      // Handle autoplay policy errors
+      if (error instanceof Error && error.name === "NotAllowedError") {
+        this.log("Autoplay blocked, user interaction required");
+        this.userInteracted = false;
+      }
+      throw error;
+    }
+  }
+
+  /**
+   * Stop a specific sound or all sounds
+   */
+  stop(soundKey?: string): void {
+    if (soundKey) {
+      const audio = this.audioCache.get(soundKey);
+      if (audio) {
+        audio.pause();
+        audio.currentTime = 0;
+      }
+    } else {
+      // Stop all sounds
+      this.audioCache.forEach((audio) => {
+        audio.pause();
+        audio.currentTime = 0;
+      });
+    }
+  }
+
+  /**
+   * Set master volume (0.0 to 1.0)
+   */
+  setMasterVolume(volume: number): void {
+    this.masterVolume = Math.max(0, Math.min(1, volume));
+
+    // Update all cached audio elements
+    this.audioCache.forEach((audio) => {
+      const originalVolume = parseFloat(audio.dataset.originalVolume || "1");
+      audio.volume = originalVolume * this.masterVolume;
+    });
+  }
+
+  /**
+   * Enable or disable audio
+   */
+  setEnabled(enabled: boolean): void {
+    this.isEnabled = enabled;
+    if (!enabled) {
+      this.stop(); // Stop all sounds when disabled
+    }
+  }
+
+  /**
+   * Get current master volume
+   */
+  getMasterVolume(): number {
+    return this.masterVolume;
+  }
+
+  /**
+   * Check if audio is enabled
+   */
+  isAudioEnabled(): boolean {
+    return this.isEnabled;
+  }
+
+  /**
+   * Check if user has interacted (for autoplay)
+   */
+  hasUserInteracted(): boolean {
+    return this.userInteracted;
+  }
+
+  /**
+   * Clean up resources
+   */
+  destroy(): void {
+    this.stop();
+    this.audioCache.clear();
+    if (this.audioContext) {
+      this.audioContext.close();
+    }
+  }
+}
+
+// Lazy initialization for SSR compatibility
+let audioManagerInstance: AudioManager | null = null;
+
+export const getAudioManager = (): AudioManager => {
+  if (!audioManagerInstance) {
+    // Only create instance in browser environment
+    if (typeof window !== "undefined" && typeof Audio !== "undefined") {
+      audioManagerInstance = new AudioManager({
+        debug: process.env.NODE_ENV === "development",
+      });
+    } else {
+      // Return a mock instance for SSR
+      audioManagerInstance = new AudioManager({
+        debug: false,
+        enabled: false,
+      });
+    }
+  }
+  return audioManagerInstance;
+};
+
+// For backward compatibility, export a getter
+export const audioManager = new Proxy({} as AudioManager, {
+  get(target, prop) {
+    const manager = getAudioManager();
+    return (manager as unknown as Record<string | symbol, unknown>)[prop];
+  },
+  set(target, prop, value) {
+    const manager = getAudioManager();
+    (manager as unknown as Record<string | symbol, unknown>)[prop] = value;
+    return true;
+  },
+});

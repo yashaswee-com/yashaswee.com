@@ -5,9 +5,9 @@ export type { Stat };
 export const STATISTICS: Stat[] = [
   {
     id: "stat-1",
-    value: 4,
+    value: 10,
     unit: "+",
-    label: "National & International Hackathons Won",
+    label: "International & National Hackathons Won",
   },
   {
     id: "stat-2",

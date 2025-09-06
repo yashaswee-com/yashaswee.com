@@ -4,6 +4,7 @@ import localFont from "next/font/local";
 import "./globals.css";
 import "devicon/devicon.min.css";
 import { ThemeProvider } from "@/components/theme-provider";
+// import { AudioProvider } from "@/components/audio-provider";
 import { generateMetadata as generateSiteMetadata, config } from "@/lib/config";
 import { SITE } from "@/data/constants";
 
@@ -96,7 +97,9 @@ export default function RootLayout({
           enableSystem={config.theme.enableSystem}
           disableTransitionOnChange={config.theme.disableTransitionOnChange}
         >
+          {/* <AudioProvider initialVolume={0.7} initialEnabled={true}> */}
           {children}
+          {/* </AudioProvider> */}
         </ThemeProvider>
       </body>
     </html>

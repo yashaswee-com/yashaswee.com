@@ -7,7 +7,7 @@ import { CldImageWrapper } from "@/components/ui/cld-image";
 
 import { LinkPreview } from "../aceternity/link-preview";
 import { BlurFade } from "../magicui/blur-fade";
-import { TextAnimate } from "../magicui/text-animate";
+import { HeadingWithIcon } from "../ui/heading";
 
 export interface TimelineProps {
   title?: string;
@@ -30,11 +30,12 @@ const Timeline = ({
     <section className="py-8">
       <div className="container">
         <div className="mx-auto max-w-3xl">
-          <h1 className="mb-4 text-3xl font-bold tracking-tight md:text-5xl">
-            <TextAnimate animation="blurInUp" by="character" once>
-              {title}
-            </TextAnimate>
-          </h1>
+          <HeadingWithIcon
+            icon={SITE.section.timeline.icon}
+            className="mb-4 text-3xl font-bold tracking-tight md:text-5xl"
+          >
+            {title}
+          </HeadingWithIcon>
           <p className="mb-6 text-base text-muted-foreground md:text-lg">
             {description}
           </p>

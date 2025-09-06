@@ -6,8 +6,8 @@ import { CldImageWrapper } from "@/components/ui/cld-image";
 import { config } from "@/lib/config";
 
 import { Status, StatusIndicator, StatusLabel } from "../ui/shadcn-io/status";
-import { TextAnimate } from "../magicui/text-animate";
 import { RainbowButton } from "../magicui/rainbow-button";
+import { HeadingWithIcon } from "../ui/heading";
 
 interface FeaturedAchievementsProps {
   heading?: string;
@@ -40,11 +40,12 @@ const FeaturedAchievements = ({
       <div className="container max-w-6xl">
         <div className="relative grid gap-16 md:grid-cols-2">
           <div className="top-40 h-fit md:sticky">
-            <h2 className="mt-4 mb-6 text-4xl font-semibold md:text-5xl">
-              <TextAnimate animation="blurInUp" by="character" once>
-                {heading}
-              </TextAnimate>
-            </h2>
+            <HeadingWithIcon
+              icon={SITE.section.featuredAchievements.icon}
+              className="mt-4 mb-6 text-4xl font-semibold md:text-5xl"
+            >
+              {heading}
+            </HeadingWithIcon>
             <p className="font-medium text-muted-foreground md:text-xl">
               {description}
             </p>

@@ -20,7 +20,7 @@ export const EDUCATION: EducationItem[] = [
     priority: 2,
     title: "Bachelors of Sciences in Data Science",
     description:
-      "Completed undergraduate studies in Data Science with a focus on data analysis, machine learning, and statistical modeling.",
+      "Pursuing undergraduate studies in Data Science with a focus on data analysis, machine learning, and statistical modeling.",
     organization: "Indian Institute of Technology, Madras",
     icon: "iitm_w6praa",
     duration: "Aug 2022 – Jul 2026",

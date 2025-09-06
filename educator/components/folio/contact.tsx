@@ -4,9 +4,10 @@ import { FaPaperPlane } from "react-icons/fa";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
+import { SITE } from "@/data/constants";
 
 import { RainbowButton } from "../magicui/rainbow-button";
-import { TextAnimate } from "../magicui/text-animate";
+import { HeadingWithIcon } from "../ui/heading";
 interface ContactProps {
   title?: string;
   description?: string;
@@ -28,11 +29,12 @@ const Contact = ({
         <div className="mx-auto flex max-w-7xl flex-col justify-between gap-10 lg:flex-row lg:gap-20">
           <div className="mx-auto flex max-w-sm flex-col justify-between gap-10">
             <div className="text-center lg:text-left">
-              <h1 className="mb-2 text-5xl font-semibold lg:mb-1 lg:text-6xl">
-                <TextAnimate animation="blurInUp" by="character" once>
-                  {title}
-                </TextAnimate>
-              </h1>
+              <HeadingWithIcon
+                icon={SITE.section.contact.icon}
+                className="mb-2 text-5xl font-semibold lg:mb-1 lg:text-6xl"
+              >
+                {title}
+              </HeadingWithIcon>
               <p className="text-muted-foreground italic">{description}</p>
             </div>
             {/* <div className="mx-auto w-fit lg:mx-0">

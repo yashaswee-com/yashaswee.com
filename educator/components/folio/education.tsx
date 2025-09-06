@@ -4,8 +4,9 @@ import { CldLogoImage } from "@/components/ui/cld-image";
 import { EDUCATION } from "@/data/education";
 import { EducationItem } from "@/types";
 import { getPublicItems } from "@/lib/filtering";
+import { SITE } from "@/data/constants";
 
-import { TextAnimate } from "../magicui/text-animate";
+import { HeadingWithIcon } from "../ui/heading";
 
 interface EducationProps {
   title?: string;
@@ -28,11 +29,12 @@ const Education = ({
   return (
     <section className="py-8">
       <div className="container">
-        <h1 className="mb-8 text-left text-3xl font-semibold">
-          <TextAnimate animation="blurInUp" by="character" once>
-            {title}
-          </TextAnimate>
-        </h1>
+        <HeadingWithIcon
+          icon={SITE.section.education.icon}
+          className="mb-8 text-left text-3xl font-semibold"
+        >
+          {title}
+        </HeadingWithIcon>
         <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {publicEducation.map(
             ({ id, icon, title, description, organization, duration }) => (

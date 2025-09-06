@@ -3,6 +3,8 @@ import { CERTIFICATIONS } from "@/data/certifications";
 import { CertificationItem } from "@/types";
 import { CldLogoImage } from "@/components/ui/cld-image";
 import { getPublicItems } from "@/lib/filtering";
+
+import { HeadingWithIcon } from "../ui/heading";
 interface StudentOutreachProps {
   heading?: string;
   description?: string;
@@ -26,7 +28,12 @@ const Certifications = ({
   return (
     <section className="py-8">
       <div className="container max-w-7xl">
-        <h2 className="text-3xl font-medium lg:text-4xl">{heading}</h2>
+        <HeadingWithIcon
+          icon={SITE.section.certifications.icon}
+          className="text-3xl font-medium lg:text-4xl"
+        >
+          {heading}
+        </HeadingWithIcon>
         <p className="max-w-lg text-muted-foreground">{description}</p>
         <div className="mt-20 grid gap-9 lg:grid-cols-2">
           {publicCertifications

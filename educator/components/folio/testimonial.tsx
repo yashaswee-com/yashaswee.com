@@ -7,6 +7,8 @@ import { TESTIMONIALS, TestimonialItem } from "@/data/testimonial";
 import { CldImageWrapper } from "@/components/ui/cld-image";
 import { formatText } from "@/lib/utils";
 import { config } from "@/lib/config";
+
+import { HeadingWithIcon } from "../ui/heading";
 interface TestimonialProps {
   heading?: string;
   description?: string;
@@ -27,7 +29,12 @@ const Testimonial = ({
     <section className="py-8">
       <div className="container">
         <div className="flex flex-col gap-6">
-          <h2 className="text-3xl font-medium lg:text-4xl">{heading}</h2>
+          <HeadingWithIcon
+            icon={SITE.section.testimonial.icon}
+            className="text-3xl font-medium lg:text-4xl"
+          >
+            {heading}
+          </HeadingWithIcon>
           <p className="max-w-lg text-muted-foreground">{description}</p>
           <div className="grid grid-cols-1 items-stretch gap-x-0 gap-y-4 lg:grid-cols-3 lg:gap-4">
             <CldImageWrapper

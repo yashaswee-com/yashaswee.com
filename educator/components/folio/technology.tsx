@@ -5,7 +5,7 @@ import { SITE } from "@/data/constants";
 import { getPublicItems } from "@/lib/filtering";
 
 import { LinkPreview } from "../aceternity/link-preview";
-import { TextAnimate } from "../magicui/text-animate";
+import { HeadingWithIcon } from "../ui/heading";
 
 // Mapping technology names to Devicon class names
 const getDeviconClass = (iconName: string): string => {
@@ -62,11 +62,12 @@ const Technology = ({
   return (
     <section className="py-8">
       <div className="container">
-        <h2 className="mb-5 text-2xl font-semibold md:text-3xl">
-          <TextAnimate animation="blurInUp" by="character" once>
-            {title}
-          </TextAnimate>{" "}
-        </h2>
+        <HeadingWithIcon
+          icon={SITE.section.technology.icon}
+          className="mb-5 text-2xl font-semibold md:text-3xl"
+        >
+          {title}
+        </HeadingWithIcon>
         <p className="text-lg italic text-muted-foreground">{description}</p>
 
         <div className="mt-10 grid grid-cols-1 gap-3 md:grid-cols-2 lg:grid-cols-3">

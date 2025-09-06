@@ -20,6 +20,20 @@ export const CERTIFICATIONS: CertificationItem[] = [
     public: true,
     priority: 1,
     featured: true,
+    title: "Gen AI Foundational Models for NLP & Language Understanding",
+    description:
+      "An online non-credit course authorized by IBM and offered through Coursera",
+    image: "ibm-nlp_nyyryp",
+    organization: "IBM",
+    logo: "ibm",
+    verificationUrl: "https://coursera.org/verify/Z8OPHP0GPNZI",
+    dateOfCompletion: "29-08-2025",
+  },
+  {
+    id: "certification-4",
+    public: true,
+    priority: 1,
+    featured: true,
     title: "Building Generative AI Powered Applications with Python",
     description:
       "An online non-credit course authorized by IBM and offered through Coursera",

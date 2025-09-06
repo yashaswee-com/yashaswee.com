@@ -5,6 +5,23 @@ import {
   FaLinkedinIn,
   FaPhone,
   FaMedium,
+  FaChartBar,
+  FaCode,
+  FaGraduationCap,
+  FaProjectDiagram,
+  FaTrophy,
+  FaUsers,
+  FaCamera,
+  FaNewspaper,
+  FaUserTie,
+  FaQuestionCircle,
+  FaClock,
+  FaAward,
+  FaComments,
+  FaCogs,
+  FaCertificate,
+  FaStar,
+  FaHeart,
 } from "react-icons/fa";
 
 import type { Person, SiteConfig } from "@/types";
@@ -79,37 +96,44 @@ export const AUTHOR = {
   zip: "144401",
   country: "INDIA",
 };
+
 export const SITE: SiteConfig = {
   name: "Yashaswee Kesharwani's Portfolio",
   description:
-    "Yashaswee Kesharwani's Portfolio - Software Engineer, Entrepreneur, and Innovator",
-  url: "https://yashaswee.in",
+    "Yashaswee Kesharwani's Portfolio - Aspiring Software Engineer, Innovator, and Entrepreneur",
+  url: "https://yashaswee.classing.in",
   image:
     "https://deifkwefumgah.cloudfront.net/shadcnblocks/block/placeholder-1.svg",
   section: {
     community: {
       title: "Join My Community",
       description: "Connect with me, share experiences, and stay in the loop.",
+      icon: <FaUsers />,
     },
     gallery: {
       title: "Gallery",
-      description: "Gallery Description",
+      description: "All the moments, captured, framed and threaded together",
+      icon: <FaCamera />,
     },
     mediaPress: {
       title: "Media and Press",
       description: "My Footprints in the Media, you should follow",
+      icon: <FaNewspaper />,
     },
     mentorshipImpact: {
       title: "Positions of Responsibility",
       description: "These are the Hats I've juggled in the past",
+      icon: <FaUserTie />,
     },
     featuredProject: {
       title: "Projects",
-      description: "Discover the latest projects that we have worked on.",
+      description: "Live Projects, that I've worked on",
+      icon: <FaProjectDiagram />,
     },
     statistic: {
       title: "Statistics",
       description: "Here I am, Summarised in Numbers",
+      icon: <FaChartBar />,
       link: {
         text: "Read the full impact report",
         url: "https://www.shadcnblocks.com",
@@ -118,6 +142,7 @@ export const SITE: SiteConfig = {
     featuredPatent: {
       title: "Featured Achievements",
       description: "Achievements, that I'm proud of",
+      icon: <FaTrophy />,
       buttons: {
         primary: {
           text: "Learn More",
@@ -134,23 +159,28 @@ export const SITE: SiteConfig = {
         "Yashaswee Kesharwani is granted 100% Study Scholarship for pursuing Under Graduation based on exceptional Performance in A.I.U's Anveshan",
       description:
         "Yashaswee Kesharwani is granted 100% Study Scholarship for pursuing Under Graduation based on exceptional Performance in A.I.U's Anveshan",
+      icon: <FaStar />,
     },
     logos: {
       title: "Trusted by these institutions",
       description: "Trusted by these institutions",
+      icon: <FaHeart />,
     },
     faq: {
       title: "Frequently Asked Questions",
       description:
         "Find answers to most common questions about me. Can't find what you're looking for? Contact me support team.",
+      icon: <FaQuestionCircle />,
     },
     timeline: {
       title: "Timeline",
       description: "Here are the Recent Moments I am engaged in.",
+      icon: <FaClock />,
     },
     achievement: {
       title: "Featured Achievements",
       description: "Achievements, that I'm proud of",
+      icon: <FaAward />,
       buttons: {
         primary: {
           text: "Learn More",
@@ -166,19 +196,63 @@ export const SITE: SiteConfig = {
       title: "Certifications",
       description:
         "Here are my valuable certifications and professional achievements.",
+      icon: <FaCertificate />,
     },
     testimonial: {
       title: "Testimonials",
-      description: "Discover the latest testimonials that we have worked on.",
-    },
-    patents: {
-      title: "Patents",
-      description: "Discover the latest patents that we have worked on.",
+      description: "What people say about me",
+      icon: <FaComments />,
     },
     technology: {
       title: "Technology Stack",
       description:
         "Technologies and tools I use to build innovative solutions.",
+      icon: <FaCogs />,
+    },
+    education: {
+      title: "Education",
+      description: "My educational background and academic achievements.",
+      icon: <FaGraduationCap />,
+    },
+    projects: {
+      title: "Projects",
+      description: "My portfolio of projects and work.",
+      icon: <FaCode />,
+    },
+    highlights: {
+      title: "Highlights",
+      description: "Key highlights and achievements.",
+      icon: <FaStar />,
+    },
+    featuredAchievements: {
+      title: "Featured Achievements",
+      description: "Notable achievements and recognitions.",
+      icon: <FaTrophy />,
+    },
+    positionOfResponsibilities: {
+      title: "Positions of Responsibility",
+      description: "Leadership roles and responsibilities held.",
+      icon: <FaUserTie />,
+    },
+    certifications: {
+      title: "Certifications",
+      description: "Professional certifications and credentials.",
+      icon: <FaCertificate />,
+    },
+    about: {
+      title: "About",
+      description: "Learn more about me and my background.",
+      icon: <FaHeart />,
+    },
+    contact: {
+      title: "Contact",
+      description: "Get in touch with me.",
+      icon: <FaEnvelope />,
+    },
+    cta: {
+      title: "Call to Action",
+      description: "Take action and connect with me.",
+      icon: <FaStar />,
     },
   },
 };
