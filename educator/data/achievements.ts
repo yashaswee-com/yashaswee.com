@@ -174,4 +174,23 @@ export const ACHIEVEMENTS: Achievement[] = [
     currency: "INR",
     icon: "briefcase",
   },
+  {
+    id: "achievement-10",
+    title: "Section of the Year Winner 2023",
+    description:
+      "Achieved first place in Section of the Year competition, competing against 100+ Computer Science sections across the university. Recognized for outstanding academic performance, leadership, and contribution to the computer science community.",
+    image: "section-of-the-year_wjs5xd",
+    url: "https://res.cloudinary.com/dmkku8emk/image/upload/v1756921743/section-of-the-year_wjs5xd.png",
+    public: true,
+    priority: 10,
+    featured: true,
+    number: "100+ Sections",
+    date: "2023",
+    status: "Winner",
+    category: "Academic Excellence",
+    rank: 1,
+    cashPrize: 0,
+    currency: "INR",
+    icon: "award",
+  },
 ];
