@@ -434,6 +434,8 @@ export interface FooterLink {
   name: string;
   /** URL for the link */
   href: string;
+  /** Optional icon for the link */
+  icon?: ReactNode;
 }
 
 /**

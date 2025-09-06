@@ -200,7 +200,7 @@ export const SITE: SiteConfig = {
     },
     testimonial: {
       title: "Testimonials",
-      description: "Don't take a word from me, hear what others say about me",
+      description: "Don't take a word from me, hear what others say",
       icon: <FaComments />,
     },
     technology: {

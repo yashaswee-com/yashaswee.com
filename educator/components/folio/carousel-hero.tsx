@@ -70,11 +70,10 @@ const CarouselHero = ({
         <div className="mb-8 flex flex-col justify-between md:mb-14 md:flex-row md:items-end lg:mb-16">
           <div>
             <h2 className="text-4xl italic font-semibold md:mb-4 md:text-4xl lg:mb-6">
-              <AuroraText>{EDUCATOR.firstName} ‎</AuroraText>{" "}
-              {EDUCATOR.lastName}
-              <span className="wave font-normal">👋</span>
+              Namaste, I am ‎<AuroraText>{EDUCATOR.fullName}</AuroraText>{" "}
+              <span className="wave font-normal">👋</span>‎ ‎ from India
             </h2>
-            <a className="group flex items-center gap-1 text-sm font-medium md:text-base lg:text-lg italic">
+            <a className="group flex items-center gap-1 text-sm font-medium md:text-base lg:text-lg italic mt-2">
               {tagline}
               <ArrowUpRight className="size-4 transition-transform group-hover:translate-x-1" />
             </a>

@@ -1,8 +1,8 @@
 import React from "react";
-import { FaFacebook, FaInstagram, FaLinkedin, FaTwitter } from "react-icons/fa";
 
 import { FOOTER_SECTIONS } from "@/data/footer";
 import { AUTHOR, EDUCATOR, SITE } from "@/data/constants";
+import { FooterSection } from "@/types";
 
 import { AvatarCircles } from "../magicui/avatar-circles";
 interface FooterProps {
@@ -12,10 +12,7 @@ interface FooterProps {
     alt: string;
     title: string;
   };
-  sections?: Array<{
-    title: string;
-    links: Array<{ name: string; href: string }>;
-  }>;
+  sections?: FooterSection[];
   description?: string;
   socialLinks?: Array<{
     icon: React.ReactElement;
@@ -29,7 +26,7 @@ interface FooterProps {
   }>;
 }
 
-const defaultSections = [
+const defaultSections: FooterSection[] = [
   {
     title: "Product",
     links: [
@@ -59,13 +56,6 @@ const defaultSections = [
   },
 ];
 
-const defaultSocialLinks = [
-  { icon: <FaInstagram className="size-5" />, href: "#", label: "Instagram" },
-  { icon: <FaFacebook className="size-5" />, href: "#", label: "Facebook" },
-  { icon: <FaTwitter className="size-5" />, href: "#", label: "Twitter" },
-  { icon: <FaLinkedin className="size-5" />, href: "#", label: "LinkedIn" },
-];
-
 const defaultLegalLinks = [
   { name: "Terms and Conditions", href: "#" },
   { name: "Privacy Policy", href: "#" },
@@ -88,7 +78,6 @@ const Footer = ({
   },
   sections = FOOTER_SECTIONS || defaultSections,
   description = EDUCATOR.bio,
-  socialLinks = EDUCATOR.socialLinks || defaultSocialLinks,
   copyright = `© 2025 ${AUTHOR.fullName}. All rights reserved.`,
   legalLinks = defaultLegalLinks,
 }: FooterProps) => {
@@ -105,15 +94,20 @@ const Footer = ({
             <p className="text-muted-foreground lg:max-w-[70%] text-sm italic">
               {description}
             </p>
-            <ul className="text-muted-foreground flex items-center space-x-6">
+            {/* <ul className="text-muted-foreground flex items-center space-x-6">
               {socialLinks.map((social, idx) => (
                 <li key={idx} className="hover:text-primary font-medium">
-                  <a href={social.href} aria-label={social.label}>
+                  <a
+                    href={social.href}
+                    aria-label={social.label}
+                    className="flex items-center gap-2"
+                  >
                     {social.icon}
+                    <span className="hidden sm:inline">{social.label}</span>
                   </a>
                 </li>
               ))}
-            </ul>
+            </ul> */}
           </div>
           <div className="grid w-full gap-6 md:grid-cols-3 lg:gap-20">
             {sections.map((section, sectionIdx) => (
@@ -125,7 +119,10 @@ const Footer = ({
                       key={linkIdx}
                       className="hover:text-primary font-medium"
                     >
-                      <a href={link.href}>{link.name}</a>
+                      <a href={link.href} className="flex items-center gap-2">
+                        {link.icon && link.icon}
+                        {link.name}
+                      </a>
                     </li>
                   ))}
                 </ul>
