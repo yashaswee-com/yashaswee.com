@@ -124,6 +124,11 @@ cp .env.example .env.local
 NEXT_PUBLIC_BASE_URL=https://yashaswee.in
 NEXT_PUBLIC_GA_ID=your-google-analytics-id
 NEXT_PUBLIC_GTM_ID=your-google-tag-manager-id
+
+# Mailchimp Configuration (for contact form)
+MAILCHIMP_API_KEY=your_mailchimp_api_key_here
+MAILCHIMP_DC=your_data_center_here
+MAILCHIMP_AUDIENCE_ID=your_audience_id_here
 ```
 
 5. Run the development server:
@@ -300,7 +305,29 @@ npm run format       # Format code with Prettier
 NEXT_PUBLIC_BASE_URL=https://yashaswee.in
 NEXT_PUBLIC_GA_ID=your-google-analytics-id
 NEXT_PUBLIC_GTM_ID=your-google-tag-manager-id
+
+# Mailchimp Configuration (for contact form)
+MAILCHIMP_API_KEY=your_mailchimp_api_key_here
+MAILCHIMP_DC=your_data_center_here
+MAILCHIMP_AUDIENCE_ID=your_audience_id_here
 ```
+
+#### Mailchimp Setup
+
+To enable contact form functionality, you need to set up Mailchimp:
+
+1. **Create a Mailchimp Account**: Sign up at [mailchimp.com](https://mailchimp.com)
+2. **Get API Key**: 
+   - Go to Profile → Extras → API Keys
+   - Create a new API key
+3. **Get Data Center**: 
+   - The data center is the part after the last dash in your API key (e.g., `us21`)
+4. **Get Audience ID**:
+   - Go to Audience → Manage Audience → Settings → Audience name and defaults
+   - Copy the Audience ID
+5. **Set up Notifications**:
+   - In Mailchimp, go to Audience → Settings → Audience name and defaults → Notifications
+   - Enable "One-by-one" subscriber notifications to receive email alerts when someone submits the contact form
 
 ## Contributing
 

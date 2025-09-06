@@ -2,18 +2,6 @@ import { HeroItem } from "@/types";
 
 export const HERO_ITEMS: HeroItem[] = [
   {
-    id: "hero-1",
-    public: true,
-    image:
-      "https://res.cloudinary.com/dmkku8emk/image/upload/v1756888342/internnation_kzqoal.png",
-    title: "Internnation National Law Governance Tour",
-    description:
-      "Represented as a delegate in global forums, contributing to innovation-driven discussions and collaborations.",
-    featured: true,
-    priority: 1,
-    category: "Representation",
-  },
-  {
     id: "hero-2",
     public: true,
     image:
@@ -22,7 +10,7 @@ export const HERO_ITEMS: HeroItem[] = [
     description:
       "Granted 100% Study Scholarship for pursuing Under Graduation based on exceptional Performance in A.I.U's Anveshan",
     featured: true,
-    priority: 2,
+    priority: 1,
     category: "Scholarship",
   },
   {
@@ -36,6 +24,18 @@ export const HERO_ITEMS: HeroItem[] = [
     featured: true,
     priority: 3,
     category: "Hackathon",
+  },
+  {
+    id: "hero-1",
+    public: true,
+    image:
+      "https://res.cloudinary.com/dmkku8emk/image/upload/v1756888342/internnation_kzqoal.png",
+    title: "Internnation National Law Governance Tour",
+    description:
+      "Represented as a delegate in global forums, contributing to innovation-driven discussions and collaborations.",
+    featured: true,
+    priority: 2,
+    category: "Representation",
   },
   {
     id: "hero-4",

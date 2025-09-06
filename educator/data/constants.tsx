@@ -178,7 +178,7 @@ export const SITE: SiteConfig = {
       icon: <FaClock />,
     },
     achievement: {
-      title: "Featured Achievements",
+      title: "Achievements",
       description: "Achievements, that I'm proud of",
       icon: <FaAward />,
       buttons: {
