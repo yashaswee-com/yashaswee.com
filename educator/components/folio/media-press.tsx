@@ -7,7 +7,7 @@ import { Card } from "@/components/ui/card";
 
 import { Avatar, AvatarFallback, AvatarImage } from "../ui/avatar";
 import { LinkPreview } from "../aceternity/link-preview";
-import { TextAnimate } from "../magicui/text-animate";
+import { HeadingWithIcon } from "../ui/heading";
 interface MediaPressProps {
   heading?: string;
   description?: string;
@@ -28,11 +28,12 @@ const MediaPress = ({
     <section className="py-8">
       <div className="container flex flex-col items-center gap-16">
         <div className="text-center">
-          <h2 className="mx-auto mb-6 text-3xl font-semibold text-pretty md:text-4xl lg:max-w-3xl">
-            <TextAnimate animation="blurInUp" by="character" once>
-              {heading}
-            </TextAnimate>
-          </h2>
+          <HeadingWithIcon
+            icon={SITE.section.mediaPress.icon}
+            className="mx-auto mb-6 text-3xl font-semibold text-pretty md:text-4xl lg:max-w-3xl"
+          >
+            {heading}
+          </HeadingWithIcon>
           <p className="mx-auto max-w-2xl text-muted-foreground md:text-lg">
             {description}
           </p>

@@ -2,8 +2,8 @@ import { ArrowUpRight } from "lucide-react";
 
 import { EDUCATOR, SITE } from "@/data/constants";
 
-import { TextAnimate } from "../magicui/text-animate";
 import { LinkPreview } from "../aceternity/link-preview";
+import { HeadingWithIcon } from "../ui/heading";
 
 interface CommunityProps {
   socialLinks?: Array<{
@@ -24,11 +24,12 @@ const Community = ({
   return (
     <section className="py-8">
       <div className="container">
-        <h2 className="mb-5 text-2xl font-semibold md:text-3xl">
-          <TextAnimate animation="blurInUp" by="character" once>
-            {title}
-          </TextAnimate>{" "}
-        </h2>
+        <HeadingWithIcon
+          icon={SITE.section.community.icon}
+          className="mb-5 text-2xl font-semibold md:text-3xl"
+        >
+          {title}
+        </HeadingWithIcon>
         <p className="font-medium text-muted-foreground md:text-xl italic">
           {description}
         </p>

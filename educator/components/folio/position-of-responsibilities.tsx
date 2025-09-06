@@ -8,7 +8,7 @@ import {
 } from "@/data/position-of-responsibility";
 
 import { CountingNumber } from "../ui/shadcn-io/counting-number";
-import { TextAnimate } from "../magicui/text-animate";
+import { HeadingWithIcon } from "../ui/heading";
 
 interface PositionOfResponsibilitiesProps {
   title?: string;
@@ -34,13 +34,16 @@ const PositionOfResponsibilities = ({
   return (
     <section className="py-8">
       <div className="container">
-        <div className="flex flex-col gap-6 text-center">
-          <h2 className="text-4xl font-medium md:text-5xl">
-            <TextAnimate animation="blurInUp" by="character" once>
+        <div className="mb-8 flex flex-col justify-between md:mb-14 md:flex-row md:items-end lg:mb-16">
+          <div>
+            <HeadingWithIcon
+              icon={SITE.section.positionOfResponsibilities.icon}
+              className="mb-3 text-3xl font-semibold md:mb-4 md:text-4xl lg:mb-6"
+            >
               {title}
-            </TextAnimate>
-          </h2>
-          <p className="text-muted-foreground">{description}</p>
+            </HeadingWithIcon>
+            <p className="mb-4 text-muted-foreground italic">{description}</p>
+          </div>
         </div>
         <div className="mt-20">
           {featuredItems.map((item, idx) => (

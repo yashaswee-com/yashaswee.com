@@ -11,12 +11,13 @@ import {
   CarouselItem,
 } from "@/components/ui/carousel";
 import { HIGHLIGHTS } from "@/data/highlights";
+import { SITE } from "@/data/constants";
 import { CldImageWrapper } from "@/components/ui/cld-image";
 import { getPublicItems } from "@/lib/filtering";
 
 import { AvatarGroup, AvatarGroupTooltip } from "../ui/shadcn-io/avatar-group";
 import { Avatar, AvatarFallback, AvatarImage } from "../ui/avatar";
-import { TextAnimate } from "../magicui/text-animate";
+import { HeadingWithIcon } from "../ui/heading";
 
 interface HighlightsProps {
   title?: string;
@@ -61,11 +62,12 @@ const Highlights = ({
       <div className="container">
         <div className="mb-8 flex items-end justify-between md:mb-14 lg:mb-16">
           <div className="flex flex-col gap-4">
-            <h2 className="text-3xl font-medium md:text-4xl lg:text-5xl">
-              <TextAnimate animation="blurInUp" by="character" once>
-                {title}
-              </TextAnimate>
-            </h2>
+            <HeadingWithIcon
+              icon={SITE.section.highlights.icon}
+              className="text-3xl font-medium md:text-4xl lg:text-5xl"
+            >
+              {title}
+            </HeadingWithIcon>
             <p className="max-w-lg text-muted-foreground">{description}</p>
           </div>
           <div className="hidden shrink-0 gap-2 md:flex">

@@ -249,6 +249,8 @@ export interface Project extends BaseItem {
   description: string;
   /** Path to project image */
   image: string;
+  /** Icon for the project */
+  icon: string;
   /** Short tagline for the project */
   tagline: string;
   /** Path to project video */

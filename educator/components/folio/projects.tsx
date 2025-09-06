@@ -10,7 +10,7 @@ import {
 } from "@/components/ui/accordion";
 import { PROJECTS } from "@/data/project";
 import { Project } from "@/types";
-import { CldImageWrapper } from "@/components/ui/cld-image";
+import { CldImageWrapper, CldLogoImage } from "@/components/ui/cld-image";
 import { getPublicItems } from "@/lib/filtering";
 import { formatText } from "@/lib/utils";
 import { config } from "@/lib/config";
@@ -56,15 +56,22 @@ const Projects = ({ projects = PROJECTS }: ProjectProps) => {
                       }}
                       className="cursor-pointer py-5 no-underline! transition"
                     >
-                      <h6
-                        className={`text-xl font-semibold ${
-                          tab.id === activeTabId
-                            ? "text-foreground"
-                            : "text-muted-foreground"
-                        }`}
-                      >
-                        {tab.title}
-                      </h6>
+                      <span className="flex items-center gap-2">
+                        <CldLogoImage
+                          src={tab.icon}
+                          alt={tab.title}
+                          className="size-12"
+                        />
+                        <h6
+                          className={`text-xl font-semibold ${
+                            tab.id === activeTabId
+                              ? "text-foreground"
+                              : "text-muted-foreground"
+                          }`}
+                        >
+                          {tab.title}
+                        </h6>
+                      </span>
                     </AccordionTrigger>
                     <AccordionContent>
                       <AvatarGroup variant="motion" className="h-12 -space-x-3">

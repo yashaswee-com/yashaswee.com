@@ -62,6 +62,20 @@ export const CERTIFICATIONS: CertificationItem[] = [
     public: true,
     priority: 5,
     featured: true,
+    title: "Fundamentals of AI Agents Using RAG and LangChain",
+    description:
+      "An online non-credit course authorized by IBM and offered through Coursera. Completed with 100% grade, mastering AI agents using RAG and LangChain technologies including prompt engineering, in-context learning, and building AI applications with PyTorch, Hugging Face, and LLMs.",
+    image: "ibm-fundamentals-rag-langchain_cm6o4v",
+    organization: "IBM",
+    logo: "ibm",
+    verificationUrl: "https://coursera.org/verify/NOY1XSVS60VP",
+    dateOfCompletion: "06-09-2025",
+  },
+  {
+    id: "certification-6",
+    public: true,
+    priority: 6,
+    featured: true,
     title: "Naukri Campus Young Turks",
     description:
       "For Scoring 99.79% percentile in Naukri Campus Young Turks. India's Largest Skill Contest",

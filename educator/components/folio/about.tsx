@@ -100,14 +100,14 @@ const About = () => {
             <CardContent className="flex h-full flex-col items-center justify-center p-6">
               <div className="mb-3">
                 <span className="text-4xl font-semibold md:text-3xl lg:text-4xl">
-                  5
+                  7
                 </span>
                 {/* <span className="align-top text-2xl font-bold md:text-xl lg:text-3xl">
                   +
                 </span> */}
               </div>
               <p className="text-muted-foreground mb-4 text-left text-sm md:text-sm italic">
-                Professional Projects
+                Professional Competition Winning Projects
               </p>
               <div className="flex -space-x-2">
                 <AvatarGroup variant="motion" className="h-12 -space-x-3">
@@ -116,7 +116,7 @@ const About = () => {
                       key={project.id}
                       className="size-12 border-3 border-background"
                     >
-                      <AvatarImage src={project.image} />
+                      <AvatarImage src={project.icon} />
                       <AvatarFallback>{project.title.charAt(0)}</AvatarFallback>
                       <AvatarGroupTooltip className="text-white italic">
                         <p>{project.title}</p>

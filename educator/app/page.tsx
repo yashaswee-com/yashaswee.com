@@ -24,7 +24,6 @@ import {
   PositionOfResponsibilities,
   Certifications,
   Highlights,
-  FeaturedHighlight,
   Timeline,
 } from "@/components/folio";
 import { Loading } from "@/components/ui/loading";
@@ -61,7 +60,7 @@ function HomeContent() {
         <FeaturedProjects />
         <Projects />
         <FeaturedAchievements />
-        <FeaturedHighlight />
+        {/* <FeaturedHighlight /> */}
         <Highlights />
         <Technology />
         <PositionOfResponsibilities />

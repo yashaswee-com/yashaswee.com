@@ -11,7 +11,7 @@ import { SITE } from "@/data/constants";
 import { LOGOS } from "@/data/logos";
 import { CldLogoImage } from "@/components/ui/cld-image";
 
-import { TextAnimate } from "../magicui/text-animate";
+import { HeadingWithIcon } from "../ui/heading";
 
 interface Logo {
   id: string;
@@ -38,11 +38,12 @@ const Logos = ({
   return (
     <section className="py-8">
       <div className="container flex flex-col items-center text-center">
-        <h1 className="text-2xl font-bold italic text-pretty lg:text-4xl">
-          <TextAnimate animation="blurInUp" by="character" once>
-            {heading}
-          </TextAnimate>
-        </h1>
+        <HeadingWithIcon
+          icon={SITE.section.logos.icon}
+          className="text-2xl font-bold italic text-pretty lg:text-4xl"
+        >
+          {heading}
+        </HeadingWithIcon>
       </div>
       <div className="pt-10 md:pt-16 lg:pt-20">
         <div className="relative mx-auto flex items-center justify-center lg:max-w-5xl">
