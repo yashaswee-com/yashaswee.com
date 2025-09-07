@@ -21,7 +21,12 @@ import {
   Target,
   Newspaper,
   Image,
+  Sun,
+  Moon,
+  Monitor,
+  Keyboard,
 } from "lucide-react";
+import { useTheme } from "next-themes";
 
 import {
   CommandDialog,
@@ -215,6 +220,7 @@ const sections: Section[] = [
 
 export function CommandPalette() {
   const [open, setOpen] = React.useState(false);
+  const { theme, setTheme } = useTheme();
 
   React.useEffect(() => {
     const down = (e: KeyboardEvent) => {
@@ -237,6 +243,11 @@ export function CommandPalette() {
       });
       setOpen(false);
     }
+  };
+
+  const handleThemeChange = (newTheme: string) => {
+    setTheme(newTheme);
+    setOpen(false);
   };
 
   return (
@@ -294,6 +305,72 @@ export function CommandPalette() {
               <span className="font-medium">Send Email</span>
               <span className="text-xs text-muted-foreground">
                 Contact me directly
+              </span>
+            </div>
+          </CommandItem>
+        </CommandGroup>
+        <CommandSeparator />
+        <CommandGroup heading="Theme">
+          <CommandItem
+            onSelect={() => handleThemeChange("light")}
+            className="flex items-center gap-3"
+          >
+            <Sun className="h-4 w-4" />
+            <div className="flex flex-col">
+              <span className="font-medium">Light Theme</span>
+              <span className="text-xs text-muted-foreground">
+                Switch to light mode
+              </span>
+            </div>
+          </CommandItem>
+          <CommandItem
+            onSelect={() => handleThemeChange("dark")}
+            className="flex items-center gap-3"
+          >
+            <Moon className="h-4 w-4" />
+            <div className="flex flex-col">
+              <span className="font-medium">Dark Theme</span>
+              <span className="text-xs text-muted-foreground">
+                Switch to dark mode
+              </span>
+            </div>
+          </CommandItem>
+          <CommandItem
+            onSelect={() => handleThemeChange("system")}
+            className="flex items-center gap-3"
+          >
+            <Monitor className="h-4 w-4" />
+            <div className="flex flex-col">
+              <span className="font-medium">System Theme</span>
+              <span className="text-xs text-muted-foreground">
+                Use system preference
+              </span>
+            </div>
+          </CommandItem>
+        </CommandGroup>
+        <CommandSeparator />
+        <CommandGroup heading="Keyboard Shortcuts">
+          <CommandItem
+            onSelect={() => {}}
+            className="flex items-center gap-3 cursor-default"
+          >
+            <Keyboard className="h-4 w-4" />
+            <div className="flex flex-col">
+              <span className="font-medium">Theme Toggle</span>
+              <span className="text-xs text-muted-foreground">
+                Press Cmd+K (Mac) or Ctrl+K (Windows/Linux)
+              </span>
+            </div>
+          </CommandItem>
+          <CommandItem
+            onSelect={() => {}}
+            className="flex items-center gap-3 cursor-default"
+          >
+            <Keyboard className="h-4 w-4" />
+            <div className="flex flex-col">
+              <span className="font-medium">Command Palette</span>
+              <span className="text-xs text-muted-foreground">
+                Press Cmd+J (Mac) or Ctrl+J (Windows/Linux)
               </span>
             </div>
           </CommandItem>
