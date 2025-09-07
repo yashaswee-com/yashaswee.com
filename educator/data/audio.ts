@@ -98,6 +98,16 @@ export const AUDIO_SOUNDS: Record<string, AudioConfig> = {
     loop: false,
     preload: true,
   },
+
+  // Hero voice introduction sound
+  HERO_VOICE: {
+    name: "hero-voice",
+    data: "data:audio/wav;base64,UklGRnoGAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQoGAACBhYqFbF1fdJivrJBhNjVgodDbq2EcBj+a2/LDciUFLIHO8tiJNwgZaLvt559NEAxQp+PwtmMcBjiR1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmwhBz2O0fPTgjMGHm7A7+OZURE=", // Placeholder - replace with actual hero voice introduction sound
+    duration: 3000,
+    volume: 0.8,
+    loop: false,
+    preload: true,
+  },
 };
 
 // Audio categories for easier management
@@ -105,6 +115,7 @@ export const AUDIO_CATEGORIES = {
   UI: ["BUTTON_CLICK", "HOVER", "SCROLL"],
   NOTIFICATIONS: ["SUCCESS", "ERROR", "NOTIFICATION"],
   INTERACTIONS: ["PAGE_TURN", "TYPING"],
+  HERO: ["HERO_VOICE"],
 } as const;
 
 // Default audio settings

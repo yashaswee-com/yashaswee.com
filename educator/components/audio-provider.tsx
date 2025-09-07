@@ -46,6 +46,26 @@ export function AudioProvider({
   useEffect(() => {
     audioManager.setMasterVolume(initialVolume);
     audioManager.setEnabled(initialEnabled);
+
+    // Pre-warm audio system for better first-click performance
+    if (typeof window !== "undefined") {
+      // Preload all audio files for immediate playback
+      const prepareAudio = async () => {
+        try {
+          await audioManager.preloadAllAudio();
+          console.log("[AudioProvider] Audio system preloaded successfully");
+        } catch (error) {
+          console.log("[AudioProvider] Failed to preload audio system:", error);
+        }
+      };
+
+      // Start preloading immediately
+      prepareAudio();
+
+      return () => {
+        // Cleanup if needed
+      };
+    }
   }, [initialVolume, initialEnabled]);
 
   // Listen for user interaction

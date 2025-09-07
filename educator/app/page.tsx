@@ -31,9 +31,9 @@ import { ScrollProgress } from "@/components/magicui/scroll-progress";
 import { SmoothCursor } from "@/components/ui/smooth-cursor";
 import FooterText from "@/components/folio/footer-text";
 import { BannerSticky } from "@/components/folio/banner-2";
-import { ARCTimeline } from "@/components/folio/arc-timeline";
+// import { ARCTimeline } from "@/components/folio/arc-timeline";
 import { CarouselHero } from "@/components/folio/carousel-hero";
-// import { AudioControls } from "@/components/audio-provider";
+import { CommandPalette } from "@/components/command-palette";
 
 export const metadata = generateMetadata({
   title: SITE.name,
@@ -49,36 +49,70 @@ function HomeContent() {
         <ScrollProgress />
         <BannerSticky />
         <Navbar />
-        <CarouselHero />
-        <ARCTimeline />
+        <div id="hero">
+          <CarouselHero />
+        </div>
+        {/* <ARCTimeline /> */}
         <Logos />
-        <About />
-        <div className="py-16 pb-24 my-12 bg-muted">
+        <div id="about">
+          <About />
+        </div>
+        <div id="statistics" className="py-16 pb-24 my-12 bg-muted">
           <Statistics />
         </div>
-        <Timeline />
-        <FeaturedProjects />
-        <Projects />
-        <FeaturedAchievements />
+        <div id="timeline">
+          <Timeline />
+        </div>
+        <div id="featured-projects">
+          <FeaturedProjects />
+        </div>
+        <div id="projects">
+          <Projects />
+        </div>
+        <div id="featured-achievements">
+          <FeaturedAchievements />
+        </div>
         {/* <FeaturedHighlight /> */}
-        <Highlights />
-        <Technology />
-        <PositionOfResponsibilities />
-        <MediaPress />
-        <Gallery />
-        <Education />
-        <Certifications />
-        <Testimonial />
-        <Faq />
-        <div className="py-16 pb-32 bg-muted">
+        <div id="highlights">
+          <Highlights />
+        </div>
+        <div id="technology">
+          <Technology />
+        </div>
+        <div id="position-of-responsibilities">
+          <PositionOfResponsibilities />
+        </div>
+        <div id="media-press">
+          <MediaPress />
+        </div>
+        <div id="gallery">
+          <Gallery />
+        </div>
+        <div id="education">
+          <Education />
+        </div>
+        <div id="certifications">
+          <Certifications />
+        </div>
+        <div id="testimonial">
+          <Testimonial />
+        </div>
+        <div id="faq">
+          <Faq />
+        </div>
+        <div id="cta" className="py-16 pb-32 bg-muted">
           <Cta />
         </div>
-        <Community />
-        <Contact />
+        <div id="community">
+          <Community />
+        </div>
+        <div id="contact">
+          <Contact />
+        </div>
         <Footer />
         <SmoothCursor />
         <FooterText text={"YASH"} />
-        {/* <AudioControls /> */}
+        <CommandPalette />
       </div>
     </>
   );

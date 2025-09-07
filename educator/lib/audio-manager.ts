@@ -50,6 +50,7 @@ export class AudioManager {
     this.initializeAudioContext();
     this.setupUserInteractionListener();
     this.preloadAudio();
+    this.attemptAudioUnlock();
   }
 
   private initializeAudioContext(): void {
@@ -64,6 +65,11 @@ export class AudioManager {
       this.audioContext = new (window.AudioContext ||
         (window as unknown as { webkitAudioContext: typeof AudioContext })
           .webkitAudioContext)();
+
+      // Resume AudioContext if it's suspended (common in modern browsers)
+      if (this.audioContext.state === "suspended") {
+        this.log("AudioContext is suspended, will resume on user interaction");
+      }
     } catch (error) {
       this.log("Failed to initialize AudioContext:", error);
     }
@@ -74,11 +80,25 @@ export class AudioManager {
 
     if (typeof document === "undefined") return;
 
-    const enableAudio = () => {
+    const enableAudio = async () => {
       this.userInteracted = true;
+
+      // Resume AudioContext if suspended
       if (this.audioContext?.state === "suspended") {
-        this.audioContext.resume();
+        try {
+          await this.audioContext.resume();
+          this.log("AudioContext resumed successfully");
+        } catch (error) {
+          this.log("Failed to resume AudioContext:", error);
+        }
       }
+
+      // Force unlock audio system
+      await this.forceUnlockAudio();
+
+      // Ensure all preloaded audio is ready
+      await this.ensureAudioReady();
+
       // Remove listeners after first interaction
       document.removeEventListener("click", enableAudio);
       document.removeEventListener("keydown", enableAudio);
@@ -108,6 +128,63 @@ export class AudioManager {
     });
   }
 
+  private async ensureAudioReady(): Promise<void> {
+    // Ensure all preloaded audio elements are ready to play
+    const promises: Promise<void>[] = [];
+
+    this.audioCache.forEach((audio, key) => {
+      const promise = new Promise<void>((resolve) => {
+        if (audio.readyState >= 2) {
+          // HAVE_CURRENT_DATA
+          resolve();
+        } else {
+          const handleCanPlay = () => {
+            audio.removeEventListener("canplay", handleCanPlay);
+            audio.removeEventListener("error", handleError);
+            resolve();
+          };
+
+          const handleError = () => {
+            audio.removeEventListener("canplay", handleCanPlay);
+            audio.removeEventListener("error", handleError);
+            this.log(`Audio '${key}' failed to load`);
+            resolve(); // Resolve anyway to not block other audio
+          };
+
+          audio.addEventListener("canplay", handleCanPlay);
+          audio.addEventListener("error", handleError);
+
+          // Load the audio if not already loading
+          if (audio.readyState === 0) {
+            audio.load();
+          }
+        }
+      });
+
+      promises.push(promise);
+    });
+
+    await Promise.all(promises);
+    this.log("All audio elements are ready");
+  }
+
+  private attemptAudioUnlock(): void {
+    // Try to unlock audio immediately without user interaction
+    if (typeof window === "undefined") return;
+
+    // Use the consolidated forceUnlockAudio method
+    this.forceUnlockAudio().catch((error) => {
+      this.log("Failed to unlock audio on initialization:", error);
+    });
+
+    // Also try after a short delay for better reliability
+    setTimeout(() => {
+      this.forceUnlockAudio().catch((error) => {
+        this.log("Failed to unlock audio on delayed attempt:", error);
+      });
+    }, 100);
+  }
+
   private createAudioElement(
     key: string,
     config: AudioConfig
@@ -121,6 +198,14 @@ export class AudioManager {
     audio.volume = (config.volume ?? 1) * this.masterVolume;
     audio.loop = config.loop ?? false;
     audio.preload = "auto";
+
+    // Store original volume for master volume adjustments
+    audio.dataset.originalVolume = String(config.volume ?? 1);
+
+    // Add error handling for audio loading
+    audio.addEventListener("error", (e) => {
+      this.log(`Audio '${key}' failed to load:`, e);
+    });
 
     // Store in cache
     this.audioCache.set(key, audio);
@@ -140,9 +225,14 @@ export class AudioManager {
       return false;
     }
 
-    if (this.respectUserPreferences && !this.userInteracted) {
-      this.log("User has not interacted yet, audio blocked");
-      return false;
+    // Allow audio to play even without user interaction - the play method will handle
+    // autoplay policy errors gracefully
+    if (
+      this.respectUserPreferences &&
+      !this.userInteracted &&
+      typeof window !== "undefined"
+    ) {
+      this.log("Attempting to play audio without user interaction");
     }
 
     return true;
@@ -170,6 +260,36 @@ export class AudioManager {
 
       if (!audio) {
         audio = this.createAudioElement(soundKey, config);
+      }
+
+      // Ensure audio is ready before playing
+      if (audio.readyState < 2) {
+        this.log(`Audio '${soundKey}' not ready, waiting...`);
+        await new Promise<void>((resolve) => {
+          if (audio.readyState >= 2) {
+            resolve();
+          } else {
+            const handleCanPlay = () => {
+              audio.removeEventListener("canplay", handleCanPlay);
+              audio.removeEventListener("error", handleError);
+              resolve();
+            };
+
+            const handleError = () => {
+              audio.removeEventListener("canplay", handleCanPlay);
+              audio.removeEventListener("error", handleError);
+              resolve(); // Continue anyway
+            };
+
+            audio.addEventListener("canplay", handleCanPlay);
+            audio.addEventListener("error", handleError);
+
+            // Load the audio if not already loading
+            if (audio.readyState === 0) {
+              audio.load();
+            }
+          }
+        });
       }
 
       // Clone audio element to allow overlapping sounds
@@ -236,6 +356,27 @@ export class AudioManager {
     } catch (error) {
       // Handle autoplay policy errors
       if (error instanceof Error && error.name === "NotAllowedError") {
+        this.log(
+          "Autoplay blocked, attempting to resume AudioContext and retry"
+        );
+
+        // Try to resume AudioContext and retry
+        if (this.audioContext?.state === "suspended") {
+          try {
+            await this.audioContext.resume();
+            this.log("AudioContext resumed, retrying audio playback");
+
+            // Retry playing the audio
+            await audio.play();
+            this.log(
+              `Playing sound with volume: ${audio.volume} (after retry)`
+            );
+            return;
+          } catch (retryError) {
+            this.log("Retry failed:", retryError);
+          }
+        }
+
         this.log("Autoplay blocked, user interaction required");
         this.userInteracted = false;
       }
@@ -304,6 +445,109 @@ export class AudioManager {
    */
   hasUserInteracted(): boolean {
     return this.userInteracted;
+  }
+
+  /**
+   * Force preload all audio files for immediate playback
+   */
+  async preloadAllAudio(): Promise<void> {
+    if (typeof window === "undefined" || typeof Audio === "undefined") {
+      this.log("Skipping audio preload in SSR environment");
+      return;
+    }
+
+    const preloadPromises = Object.entries(AUDIO_SOUNDS).map(
+      async ([key, config]) => {
+        if (config.preload) {
+          try {
+            const audio = this.createAudioElement(key, config);
+            // Wait for the audio to be ready
+            if (audio.readyState < 2) {
+              await new Promise<void>((resolve) => {
+                if (audio.readyState >= 2) {
+                  resolve();
+                } else {
+                  const handleCanPlay = () => {
+                    audio.removeEventListener("canplay", handleCanPlay);
+                    audio.removeEventListener("error", handleError);
+                    resolve();
+                  };
+
+                  const handleError = () => {
+                    audio.removeEventListener("canplay", handleCanPlay);
+                    audio.removeEventListener("error", handleError);
+                    this.log(`Failed to preload '${key}'`);
+                    resolve(); // Continue with other audio
+                  };
+
+                  audio.addEventListener("canplay", handleCanPlay);
+                  audio.addEventListener("error", handleError);
+
+                  if (audio.readyState === 0) {
+                    audio.load();
+                  }
+                }
+              });
+            }
+            this.log(`Preloaded audio '${key}'`);
+          } catch (error) {
+            this.log(`Failed to preload audio '${key}':`, error);
+          }
+        }
+      }
+    );
+
+    await Promise.all(preloadPromises);
+    this.log("All audio preloading completed");
+  }
+
+  /**
+   * Force unlock audio system (bypass user interaction requirement)
+   */
+  async forceUnlockAudio(): Promise<boolean> {
+    if (typeof window === "undefined") return false;
+
+    try {
+      // Resume AudioContext if suspended
+      if (this.audioContext?.state === "suspended") {
+        await this.audioContext.resume();
+        this.log("AudioContext resumed via force unlock");
+      }
+
+      // Create and play a silent audio to unlock the system
+      const buffer = this.audioContext?.createBuffer(1, 1, 22050);
+      if (buffer) {
+        const source = this.audioContext?.createBufferSource();
+        if (source) {
+          source.buffer = buffer;
+          source.connect(this.audioContext!.destination);
+          source.start();
+        }
+      }
+
+      this.userInteracted = true;
+      this.log("Audio system force unlocked successfully");
+      return true;
+    } catch (error) {
+      this.log("Failed to force unlock audio:", error);
+      return false;
+    }
+  }
+
+  /**
+   * Check if audio system is ready for immediate playback
+   */
+  isAudioReady(): boolean {
+    if (!this.isEnabled) return false;
+    if (!this.userInteracted && this.respectUserPreferences) return false;
+    if (this.audioContext?.state === "suspended") return false;
+
+    // Check if at least one audio file is ready
+    for (const audio of this.audioCache.values()) {
+      if (audio.readyState >= 2) return true;
+    }
+
+    return this.audioCache.size === 0; // If no audio cached, consider ready
   }
 
   /**

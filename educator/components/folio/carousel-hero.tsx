@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
+import { ArrowLeft, ArrowRight, ArrowUpRight, Volume2 } from "lucide-react";
 import { useEffect, useState } from "react";
 
 import { CldImageWrapper } from "@/components/ui/cld-image";
@@ -15,10 +15,12 @@ import { HERO_ITEMS } from "@/data/hero";
 import { cn, formatText } from "@/lib/utils";
 import { EDUCATOR } from "@/data/constants";
 import { config } from "@/lib/config";
+import { getAudioManager } from "@/lib/audio-manager";
 
 import { AuroraText } from "../magicui/aurora-text";
 import { Lens } from "../magicui/lens";
 import { BlurFade } from "../magicui/blur-fade";
+import HeroVideoDialog from "../magicui/hero-video-dialog";
 
 export interface GalleryProps {
   tagline?: string;
@@ -34,6 +36,27 @@ const CarouselHero = ({
   const [canScrollPrev, setCanScrollPrev] = useState(false);
   const [canScrollNext, setCanScrollNext] = useState(false);
   const [current, setCurrent] = useState(0);
+
+  // Audio functionality
+  const handlePlayHeroVoice = async () => {
+    try {
+      const audioManager = getAudioManager();
+      await audioManager.play("HERO_VOICE", {
+        volume: 0.8,
+        onStart: () => {
+          console.log("Playing hero voice introduction");
+        },
+        onEnd: () => {
+          console.log("Hero voice introduction completed");
+        },
+        onError: (error) => {
+          console.error("Error playing hero voice:", error);
+        },
+      });
+    } catch (error) {
+      console.error("Failed to play hero voice:", error);
+    }
+  };
 
   // Update prev/next button state & current index
   useEffect(() => {
@@ -72,6 +95,15 @@ const CarouselHero = ({
             <h2 className="text-4xl italic font-semibold md:mb-4 md:text-4xl lg:mb-6">
               Namaste, I am ‎<AuroraText>{EDUCATOR.fullName}</AuroraText>{" "}
               <span className="wave font-normal">👋</span>‎ ‎ from India
+              <Button
+                size="icon"
+                variant="ghost"
+                onClick={handlePlayHeroVoice}
+                className="ml-3 h-8 w-8 rounded-full hover:bg-primary/10 transition-colors"
+                title="Play introduction"
+              >
+                <Volume2 className="h-4 w-4" />
+              </Button>
             </h2>
             <a className="group flex items-center gap-1 text-sm font-medium md:text-base lg:text-lg italic mt-2">
               {tagline}
@@ -119,8 +151,7 @@ const CarouselHero = ({
                 key={item.id}
                 className="ml-8 md:max-w-[452px] transition-all duration-500"
               >
-                <a
-                  href={item.href}
+                <div
                   className={cn(
                     "group flex flex-col justify-between rounded-xl transition-all duration-500",
                     index === current ? "opacity-100" : "scale-50 opacity-20"
@@ -136,21 +167,33 @@ const CarouselHero = ({
                             delay={0.25 + index * 0.05}
                             inView
                           >
-                            <Lens
-                              zoomFactor={2}
-                              lensSize={150}
-                              isStatic={false}
-                              ariaLabel="Zoom Area"
-                            >
-                              <CldImageWrapper
-                                src={item.image}
-                                alt={item.title}
-                                className="h-full w-full object-cover object-center"
-                                preset="medium"
-                                width={452}
-                                height={301}
+                            {item.type === "video" ? (
+                              <HeroVideoDialog
+                                videoSrc={item.assetUrl}
+                                thumbnailSrc={item.thumbnailUrl}
+                                thumbnailAlt={item.title}
+                                animationStyle="from-center"
+                                fullScreen={true}
+                                closeButtonPosition="outside"
+                                className="h-full w-full"
                               />
-                            </Lens>
+                            ) : (
+                              <Lens
+                                zoomFactor={2}
+                                lensSize={150}
+                                isStatic={false}
+                                ariaLabel="Zoom Area"
+                              >
+                                <CldImageWrapper
+                                  src={item.image}
+                                  alt={item.title}
+                                  className="h-full w-full object-cover object-center"
+                                  preset="medium"
+                                  width={452}
+                                  height={301}
+                                />
+                              </Lens>
+                            )}
                           </BlurFade>
                         </div>
                       </div>
@@ -168,10 +211,10 @@ const CarouselHero = ({
                     )}
                   </div>
                   <div className="flex items-center text-sm">
-                    Read more{" "}
+                    {item.type === "video" ? "Watch video" : "Read more"}{" "}
                     <ArrowRight className="ml-2 size-5 transition-transform group-hover:translate-x-1" />
                   </div>
-                </a>
+                </div>
               </CarouselItem>
             ))}
           </CarouselContent>
