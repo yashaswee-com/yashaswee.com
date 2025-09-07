@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
-import { Play, XIcon } from "lucide-react";
+import { Play, X } from "lucide-react";
 
 import { cn } from "@/lib/utils";
 
@@ -174,7 +174,7 @@ export default function HeroVideoDialog({
                       : "-top-16 right-0"
                   )}
                 >
-                  <XIcon className="size-5" />
+                  <X className="size-5" />
                 </motion.button>
               )}
               <div className={cn(
@@ -196,7 +196,7 @@ export default function HeroVideoDialog({
                     onClick={handleVideoClose}
                     className="absolute top-4 right-4 rounded-full bg-black/50 p-2 text-white backdrop-blur-md hover:bg-black/70 transition-colors z-10"
                   >
-                    <XIcon className="size-5" />
+                    <X className="size-5" />
                   </motion.button>
                 )}
               </div>

@@ -40,6 +40,7 @@ const nextConfig: NextConfig = {
   experimental: {
     optimizeCss: true,
     optimizePackageImports: ["react-icons", "lucide-react"],
+    webVitalsAttribution: ["CLS", "LCP"],
   },
   eslint: {
     // Ignore ESLint errors in custom component directories
@@ -48,6 +49,14 @@ const nextConfig: NextConfig = {
   },
   compiler: {
     removeConsole: process.env.NODE_ENV === "production",
+  },
+  modularizeImports: {
+    "lucide-react": {
+      transform: "lucide-react/dist/esm/icons/{{kebabCase member}}",
+    },
+    "react-icons": {
+      transform: "react-icons/{{member}}",
+    },
   },
   headers: async () => [
     {
@@ -74,6 +83,24 @@ const nextConfig: NextConfig = {
           key: "Cache-Control",
           value:
             "public, max-age=3600, s-maxage=3600, stale-while-revalidate=86400",
+        },
+      ],
+    },
+    {
+      source: "/fonts/(.*)",
+      headers: [
+        {
+          key: "Cache-Control",
+          value: "public, max-age=31536000, immutable",
+        },
+      ],
+    },
+    {
+      source: "/_next/static/(.*)",
+      headers: [
+        {
+          key: "Cache-Control",
+          value: "public, max-age=31536000, immutable",
         },
       ],
     },

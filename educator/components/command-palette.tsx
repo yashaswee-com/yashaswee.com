@@ -220,7 +220,7 @@ const sections: Section[] = [
 
 export function CommandPalette() {
   const [open, setOpen] = React.useState(false);
-  const { theme, setTheme } = useTheme();
+  const { setTheme } = useTheme();
 
   React.useEffect(() => {
     const down = (e: KeyboardEvent) => {
