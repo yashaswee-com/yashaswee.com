@@ -9,12 +9,15 @@ export function VideoDialogExamples() {
   return (
     <div className="space-y-8 p-8">
       <h2 className="text-2xl font-bold">Hero Video Dialog Examples</h2>
-      
+
       {/* Full Screen with Outside Close Button */}
       <div className="space-y-4">
-        <h3 className="text-lg font-semibold">Full Screen with Outside Close Button</h3>
+        <h3 className="text-lg font-semibold">
+          Full Screen with Outside Close Button
+        </h3>
         <p className="text-sm text-muted-foreground">
-          Perfect for hero sections and carousels where you want maximum immersion
+          Perfect for hero sections and carousels where you want maximum
+          immersion
         </p>
         <div className="max-w-md">
           <HeroVideoDialog
@@ -30,9 +33,12 @@ export function VideoDialogExamples() {
 
       {/* Regular Modal with Inside Close Button */}
       <div className="space-y-4">
-        <h3 className="text-lg font-semibold">Regular Modal with Inside Close Button</h3>
+        <h3 className="text-lg font-semibold">
+          Regular Modal with Inside Close Button
+        </h3>
         <p className="text-sm text-muted-foreground">
-          Good for content sections where you want the close button within the video area
+          Good for content sections where you want the close button within the
+          video area
         </p>
         <div className="max-w-md">
           <HeroVideoDialog

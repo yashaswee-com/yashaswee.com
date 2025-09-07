@@ -24,6 +24,7 @@ interface HeroVideoProps {
   className?: string;
   fullScreen?: boolean;
   closeButtonPosition?: "inside" | "outside";
+  onVideoStateChange?: (isPlaying: boolean) => void;
 }
 
 const animationVariants = {
@@ -77,9 +78,28 @@ export default function HeroVideoDialog({
   className,
   fullScreen = false,
   closeButtonPosition = "outside",
+  onVideoStateChange,
 }: HeroVideoProps) {
   const [isVideoOpen, setIsVideoOpen] = useState(false);
+  const [isVideoPlaying, setIsVideoPlaying] = useState(false);
   const selectedAnimation = animationVariants[animationStyle];
+
+  // Handle video state changes
+  const handleVideoStateChange = (playing: boolean) => {
+    setIsVideoPlaying(playing);
+    onVideoStateChange?.(playing);
+  };
+
+  // Handle video open/close
+  const handleVideoOpen = () => {
+    setIsVideoOpen(true);
+    handleVideoStateChange(true);
+  };
+
+  const handleVideoClose = () => {
+    setIsVideoOpen(false);
+    handleVideoStateChange(false);
+  };
 
   return (
     <div className={cn("relative", className)}>
@@ -87,7 +107,7 @@ export default function HeroVideoDialog({
         type="button"
         aria-label="Play video"
         className="group relative cursor-pointer border-0 bg-transparent p-0"
-        onClick={() => setIsVideoOpen(true)}
+        onClick={handleVideoOpen}
       >
         <img
           src={thumbnailSrc}
@@ -121,10 +141,10 @@ export default function HeroVideoDialog({
             tabIndex={0}
             onKeyDown={(e) => {
               if (e.key === "Escape" || e.key === "Enter" || e.key === " ") {
-                setIsVideoOpen(false);
+                handleVideoClose();
               }
             }}
-            onClick={() => setIsVideoOpen(false)}
+            onClick={handleVideoClose}
             exit={{ opacity: 0 }}
             className={cn(
               "fixed inset-0 z-50 flex items-center justify-center",
@@ -139,18 +159,18 @@ export default function HeroVideoDialog({
               className={cn(
                 "relative",
                 fullScreen 
-                  ? "mx-2 aspect-video w-full h-full max-w-none max-h-none" 
+                  ? "w-screen h-screen max-w-none max-h-none" 
                   : "mx-4 aspect-video w-full max-w-4xl md:mx-0"
               )}
               onClick={(e) => e.stopPropagation()}
             >
               {closeButtonPosition === "outside" && (
                 <motion.button 
-                  onClick={() => setIsVideoOpen(false)}
+                  onClick={handleVideoClose}
                   className={cn(
                     "absolute rounded-full bg-neutral-900/50 p-2 text-xl text-white ring-1 backdrop-blur-md dark:bg-neutral-100/50 dark:text-black z-10",
                     fullScreen 
-                      ? "-top-16 right-4" 
+                      ? "top-4 right-4" 
                       : "-top-16 right-0"
                   )}
                 >
@@ -173,7 +193,7 @@ export default function HeroVideoDialog({
                 ></iframe>
                 {closeButtonPosition === "inside" && (
                   <motion.button 
-                    onClick={() => setIsVideoOpen(false)}
+                    onClick={handleVideoClose}
                     className="absolute top-4 right-4 rounded-full bg-black/50 p-2 text-white backdrop-blur-md hover:bg-black/70 transition-colors z-10"
                   >
                     <XIcon className="size-5" />

@@ -36,6 +36,7 @@ const CarouselHero = ({
   const [canScrollPrev, setCanScrollPrev] = useState(false);
   const [canScrollNext, setCanScrollNext] = useState(false);
   const [current, setCurrent] = useState(0);
+  const [isVideoPlaying, setIsVideoPlaying] = useState(false);
 
   // Audio functionality
   const handlePlayHeroVoice = async () => {
@@ -58,6 +59,11 @@ const CarouselHero = ({
     }
   };
 
+  // Handle video state changes
+  const handleVideoStateChange = (playing: boolean) => {
+    setIsVideoPlaying(playing);
+  };
+
   // Update prev/next button state & current index
   useEffect(() => {
     if (!carouselApi) return;
@@ -76,16 +82,16 @@ const CarouselHero = ({
     };
   }, [carouselApi]);
 
-  // Auto-scroll every 4 seconds
+  // Auto-scroll every 4 seconds (paused when video is playing)
   useEffect(() => {
-    if (!carouselApi) return;
+    if (!carouselApi || isVideoPlaying) return;
 
     const interval = setInterval(() => {
       carouselApi.scrollNext();
     }, 4000);
 
     return () => clearInterval(interval);
-  }, [carouselApi]);
+  }, [carouselApi, isVideoPlaying]);
 
   return (
     <section className="py-8">
@@ -94,7 +100,8 @@ const CarouselHero = ({
           <div>
             <h2 className="text-4xl italic font-semibold md:mb-4 md:text-4xl lg:mb-6">
               Namaste, I am ‎<AuroraText>{EDUCATOR.fullName}</AuroraText>{" "}
-              <span className="wave font-normal">👋</span>‎ ‎ from India
+              <span className="wave font-normal">👋</span>‎ ‎ from{" "}
+              {EDUCATOR.country}
               <Button
                 size="icon"
                 variant="ghost"
@@ -163,7 +170,7 @@ const CarouselHero = ({
                         <div className="relative h-full w-full origin-bottom transition duration-300 group-hover:scale-105">
                           <BlurFade
                             duration={2}
-                            key={item.image}
+                            key={item.thumbnailUrl}
                             delay={0.25 + index * 0.05}
                             inView
                           >
@@ -175,6 +182,7 @@ const CarouselHero = ({
                                 animationStyle="from-center"
                                 fullScreen={true}
                                 closeButtonPosition="outside"
+                                onVideoStateChange={handleVideoStateChange}
                                 className="h-full w-full"
                               />
                             ) : (
@@ -185,7 +193,7 @@ const CarouselHero = ({
                                 ariaLabel="Zoom Area"
                               >
                                 <CldImageWrapper
-                                  src={item.image}
+                                  src={item.thumbnailUrl}
                                   alt={item.title}
                                   className="h-full w-full object-cover object-center"
                                   preset="medium"

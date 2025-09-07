@@ -82,8 +82,6 @@ export interface HeroItem extends BaseItem {
   href?: string;
   /** Type of media content - either 'image' or 'video' */
   type: "image" | "video";
-  /** Path to the hero item image (used as thumbnail for both image and video) */
-  image: string;
   /** URL to the asset (video URL for video type, same as image for image type) */
   assetUrl: string;
   /** URL to the thumbnail image (mandatory for both types) */
