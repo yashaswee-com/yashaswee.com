@@ -1,6 +1,7 @@
 import { Book, Menu } from "lucide-react";
 import { getCldImageUrl } from "next-cloudinary";
 import { FaDownload } from "react-icons/fa";
+import Image from "next/image";
 
 import { formatText } from "@/lib/utils";
 import {
@@ -30,6 +31,7 @@ import { EDUCATOR, SITE } from "@/data/constants";
 import { FEATURED_PROJECTS } from "@/data/project";
 import { Highlight, HIGHLIGHTS } from "@/data/highlights";
 import { Achievement, ACHIEVEMENTS } from "@/data/achievements";
+import { Project } from "@/types";
 
 import { AvatarCircles } from "../magicui/avatar-circles";
 import { AnimatedThemeToggler } from "../magicui/animated-theme-toggler";
@@ -39,13 +41,8 @@ interface MenuItem {
   url: string;
   description?: string;
   icon?: React.ReactNode;
+  image?: string;
   items?: MenuItem[];
-}
-
-interface Project {
-  title: string;
-  tagline?: string;
-  description?: string;
 }
 
 interface Navbar1Props {
@@ -88,19 +85,32 @@ const projectToMenuItem = (project: Project): MenuItem => ({
   title: project.title,
   url: "#projects", // All go to #projects section
   description: project.tagline || project.description,
-  icon: <Book className="size-5 shrink-0" />,
+  icon: project.icon ? (
+    <Image
+      src={project.icon}
+      alt={project.title}
+      width={20}
+      height={20}
+      className="size-5 shrink-0 rounded-sm"
+    />
+  ) : (
+    <Book className="size-5 shrink-0" />
+  ),
+  image: project.icon,
 });
 
 const highightToMenuItem = (highlight: Highlight): MenuItem => ({
   title: highlight.title,
   url: "#highlights",
   description: highlight.description,
+  image: highlight.image,
 });
 
 const achievementToMenuItem = (achievement: Achievement): MenuItem => ({
   title: achievement.title,
   url: "#achievements",
   description: achievement.description,
+  image: achievement.image,
 });
 
 const Navbar = ({
@@ -314,8 +324,30 @@ const SubMenuLink = ({ item }: { item: MenuItem }) => {
       className="hover:bg-muted hover:text-accent-foreground flex select-none flex-row gap-4 rounded-md p-3 leading-none no-underline outline-none transition-colors"
       href={item.url}
     >
-      <div className="text-foreground">{item.icon}</div>
-      <div>
+      <div className="flex items-center gap-3">
+        {item.image ? (
+          <div className="relative">
+            <Image
+              src={getCldImageUrl({
+                src: item.image,
+                width: 60,
+                height: 60,
+                crop: "fill",
+                gravity: "auto",
+                quality: "auto",
+                format: "auto",
+              })}
+              alt={item.title}
+              width={60}
+              height={60}
+              className="size-12 rounded-lg object-cover"
+            />
+          </div>
+        ) : (
+          <div className="text-foreground">{item.icon}</div>
+        )}
+      </div>
+      <div className="flex-1">
         <div className="text-sm font-semibold">{item.title}</div>
         {item.description && (
           <p className="text-muted-foreground text-sm leading-snug">
