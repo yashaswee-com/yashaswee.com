@@ -59,10 +59,10 @@ const Projects = ({ projects = PROJECTS }: ProjectProps) => {
                       <span className="flex items-center gap-2">
                         <CldLogoImage
                           src={tab.icon}
-                          alt={tab.title}
+                          alt=""
                           className="size-12"
                         />
-                        <h6
+                        <h3
                           className={`text-xl font-semibold ${
                             tab.id === activeTabId
                               ? "text-foreground"
@@ -70,7 +70,7 @@ const Projects = ({ projects = PROJECTS }: ProjectProps) => {
                           }`}
                         >
                           {tab.title}
-                        </h6>
+                        </h3>
                       </span>
                     </AccordionTrigger>
                     <AccordionContent>
@@ -80,7 +80,7 @@ const Projects = ({ projects = PROJECTS }: ProjectProps) => {
                             key={index}
                             className="size-12 border-3 border-background"
                           >
-                            <AvatarImage src={avatar.avatar} />
+                            <AvatarImage src={avatar.avatar} alt="" />
                             <AvatarFallback>
                               {avatar.name.charAt(0)}
                             </AvatarFallback>
@@ -113,7 +113,7 @@ const Projects = ({ projects = PROJECTS }: ProjectProps) => {
                               }}
                               className="cursor-pointer py-5 no-underline! transition"
                             >
-                              <h6
+                              <h4
                                 className={`text-xl font-semibold ${
                                   tab.id === activeTabId
                                     ? "text-foreground"
@@ -124,7 +124,7 @@ const Projects = ({ projects = PROJECTS }: ProjectProps) => {
                                   acc.title,
                                   config.textLengths.medium
                                 )}
-                              </h6>
+                              </h4>
                             </AccordionTrigger>
                             <AccordionContent>
                               <p className="mt-3 text-muted-foreground">

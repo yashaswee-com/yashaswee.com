@@ -74,7 +74,7 @@ const MediaPress = ({
                         key={post.publisher}
                         className="size-12 border-3 border-background"
                       >
-                        <AvatarImage src={post.publisherLogo} />
+                        <AvatarImage src={post.publisherLogo} alt="" />
                         <AvatarFallback>
                           {post.publisher.charAt(0)}
                         </AvatarFallback>
@@ -92,7 +92,7 @@ const MediaPress = ({
                         className="font-semibold italic"
                       >
                         <div className="flex items-center">
-                          Read More
+                          Read full article about {post.title}
                           <ArrowRight className="ml-2 size-4 transition-transform" />
                         </div>
                       </LinkPreview>

@@ -1,5 +1,6 @@
 export * from "./about";
 export * from "./achievements";
+export * from "./badges";
 export * from "./banner";
 export * from "./faq";
 export * from "./featured-achievements";

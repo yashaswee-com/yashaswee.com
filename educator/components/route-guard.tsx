@@ -112,11 +112,11 @@ const RouteGuard: React.FC<RouteGuardProps> = ({ children }) => {
   if (loading) {
     const texts = ["Entrepreneurship", "Innovation", "Engineering"];
     return (
-      <div className="fixed inset-0 bg-black flex items-center justify-center">
-        <div className="text-center">
+      <div className="fixed inset-0 bg-black flex items-center justify-center p-4">
+        <div className="text-center w-full max-w-4xl mx-auto">
           <MorphingText
             texts={texts}
-            className="text-6xl font-bold text-white"
+            className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold text-white h-auto min-h-[4rem] sm:min-h-[5rem] md:min-h-[6rem] lg:min-h-[7rem]"
           />
         </div>
       </div>

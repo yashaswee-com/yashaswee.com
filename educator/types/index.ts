@@ -49,6 +49,7 @@ export type {
   ProjectAccordion,
   Project,
   Logo,
+  Badge,
   TestimonialItem,
   TimelineButton,
   TimelineEntry,
@@ -86,4 +87,5 @@ export type {
   FaqItem as FAQData,
   Stat as StatisticsData,
   Logo as LogoData,
+  Badge as BadgeData,
 } from "./content.types";

@@ -84,6 +84,7 @@ const Gallery = ({
               }}
               disabled={!canScrollPrev}
               className="disabled:pointer-events-auto"
+              aria-label="Previous gallery item"
             >
               <ArrowLeft className="size-5" />
             </Button>
@@ -95,6 +96,7 @@ const Gallery = ({
               }}
               disabled={!canScrollNext}
               className="disabled:pointer-events-auto"
+              aria-label="Next gallery item"
             >
               <ArrowRight className="size-5" />
             </Button>
@@ -146,7 +148,7 @@ const Gallery = ({
                     )}
                   </div>
                   <div className="flex items-center text-sm">
-                    Read more{" "}
+                    View details about {item.title}{" "}
                     <ArrowRight className="ml-2 size-5 transition-transform group-hover:translate-x-1" />
                   </div>
                 </a>

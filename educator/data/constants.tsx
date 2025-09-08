@@ -166,6 +166,11 @@ export const SITE: SiteConfig = {
       description: "Trusted by these institutions",
       icon: <FaHeart />,
     },
+    badges: {
+      title: "Badges",
+      description: "Recognition and achievements from various platforms",
+      icon: <FaAward />,
+    },
     faq: {
       title: "Frequently Asked Questions",
       description:

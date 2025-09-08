@@ -124,6 +124,7 @@ const CarouselHero = ({
               onClick={() => carouselApi?.scrollPrev()}
               disabled={!canScrollPrev}
               className="disabled:pointer-events-auto"
+              aria-label="Previous slide"
             >
               <ArrowLeft className="size-5" />
             </Button>
@@ -133,6 +134,7 @@ const CarouselHero = ({
               onClick={() => carouselApi?.scrollNext()}
               disabled={!canScrollNext}
               className="disabled:pointer-events-auto"
+              aria-label="Next slide"
             >
               <ArrowRight className="size-5" />
             </Button>
@@ -219,7 +221,9 @@ const CarouselHero = ({
                     )}
                   </div>
                   <div className="flex items-center text-sm">
-                    {item.type === "video" ? "Watch video" : "Read more"}{" "}
+                    {item.type === "video"
+                      ? `Watch video about ${item.title}`
+                      : `Read more about ${item.title}`}{" "}
                     <ArrowRight className="ml-2 size-5 transition-transform group-hover:translate-x-1" />
                   </div>
                 </div>

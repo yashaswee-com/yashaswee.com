@@ -15,6 +15,7 @@ import {
   MediaPress,
   Statistics,
   Logos,
+  Badges,
   About,
   Navbar,
   FeaturedProjects,
@@ -81,6 +82,9 @@ function HomeContent() {
         </div>
         <div id="position-of-responsibilities">
           <PositionOfResponsibilities />
+        </div>
+        <div id="badges">
+          <Badges />
         </div>
         <div id="media-press">
           <MediaPress />

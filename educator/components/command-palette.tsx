@@ -130,6 +130,19 @@ const sections: Section[] = [
     ],
   },
   {
+    id: "badges",
+    title: "Badges",
+    description: "Achievement badges and certifications",
+    icon: Award,
+    keywords: [
+      "badges",
+      "achievements",
+      "certifications",
+      "awards",
+      "recognition",
+    ],
+  },
+  {
     id: "media-press",
     title: "Media & Press",
     description: "Media coverage and press mentions",

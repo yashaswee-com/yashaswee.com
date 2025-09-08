@@ -79,6 +79,7 @@ const Highlights = ({
               }}
               disabled={!canScrollPrev}
               className="disabled:pointer-events-auto"
+              aria-label="Previous highlight"
             >
               <ArrowLeft className="size-5" />
             </Button>
@@ -90,6 +91,7 @@ const Highlights = ({
               }}
               disabled={!canScrollNext}
               className="disabled:pointer-events-auto"
+              aria-label="Next highlight"
             >
               <ArrowRight className="size-5" />
             </Button>
@@ -132,7 +134,7 @@ const Highlights = ({
                               key={index}
                               className="size-12 border-3 border-background"
                             >
-                              <AvatarImage src={related.avatar} />
+                              <AvatarImage src={related.avatar} alt="" />
                               <AvatarFallback>
                                 {related.name.charAt(0)}
                               </AvatarFallback>
@@ -148,7 +150,7 @@ const Highlights = ({
                       )}
 
                       <div className="flex items-center text-sm font-semibold">
-                        Read more{" "}
+                        Learn more about {highlight.title}{" "}
                         <ArrowRight className="ml-2 size-5 transition-transform group-hover:translate-x-1" />
                       </div>
                       <div className="mb-2 pt-4 text-xl md:mb-3 md:pt-4 lg:pt-4 italic">
@@ -168,7 +170,7 @@ const Highlights = ({
           {filteredHighlights.map((_, index) => (
             <button
               key={index}
-              className={`h-2 w-2 rounded-full transition-colors ${
+              className={`h-3 w-3 rounded-full transition-colors p-1 ${
                 currentSlide === index ? "bg-primary" : "bg-primary/20"
               }`}
               onClick={() => carouselApi?.scrollTo(index)}

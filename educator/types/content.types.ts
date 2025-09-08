@@ -299,6 +299,27 @@ export interface Logo {
 }
 
 /**
+ * Badge data structure.
+ * @description Represents badges, certifications, and achievements from various platforms.
+ */
+export interface Badge {
+  /** Unique identifier for the badge */
+  id: string;
+  /** Title of the badge */
+  title: string;
+  /** Description of the badge */
+  description: string;
+  /** Path to the badge image */
+  image: string;
+  /** Platform where the badge was earned (e.g., Topmate, CodeChef, LeetCode) */
+  platform: string;
+  /** Date when the badge was issued */
+  issueDate: string;
+  /** Optional CSS classes for styling */
+  className?: string;
+}
+
+/**
  * Testimonial data structure.
  * @description Represents testimonials and recommendations.
  */
@@ -592,6 +613,12 @@ export interface SiteSection {
   /** Logos section configuration */
   logos: {
     heading: string;
+  };
+  /** Badges section configuration */
+  badges: {
+    title: string;
+    description: string;
+    icon: ReactNode;
   };
   /** FAQ section configuration */
   faq: {
