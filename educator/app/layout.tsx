@@ -9,8 +9,6 @@ import "devicon/devicon.min.css";
 import { ThemeProvider } from "@/components/theme-provider";
 import { RouteGuard } from "@/components/route-guard";
 import { ThemeKeyboardShortcutHandler } from "@/components/theme-keyboard-shortcut-handler";
-import { FontLoader } from "@/components/font-loader";
-// import { AudioProvider } from "@/components/audio-provider";
 import { generateMetadata as generateSiteMetadata, config } from "@/lib/config";
 import { SITE } from "@/data/constants";
 
@@ -54,26 +52,6 @@ const TestDomaineDisplayNarrow = localFont({
     {
       path: "../public/fonts/TestDomaineDisplayNarrow-BoldItalic.otf",
       weight: "700",
-      style: "italic",
-    },
-    {
-      path: "../public/fonts/TestDomaineDisplayNarrow-Extrabold.otf",
-      weight: "800",
-      style: "normal",
-    },
-    {
-      path: "../public/fonts/TestDomaineDisplayNarrow-ExtraboldItalic.otf",
-      weight: "800",
-      style: "italic",
-    },
-    {
-      path: "../public/fonts/TestDomaineDisplayNarrow-Black.otf",
-      weight: "900",
-      style: "normal",
-    },
-    {
-      path: "../public/fonts/TestDomaineDisplayNarrow-BlackItalic.otf",
-      weight: "900",
       style: "italic",
     },
   ],
@@ -174,7 +152,6 @@ export default function RootLayout({
       <body
         className={`${TestDomaineDisplayNarrow.variable} ${inter.variable} antialiased`}
       >
-        <FontLoader />
         <ThemeProvider
           attribute="class"
           defaultTheme={config.theme.defaultTheme}
