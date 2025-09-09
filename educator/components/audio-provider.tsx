@@ -158,6 +158,8 @@ export function AudioControls() {
               ? "bg-green-500 text-white hover:bg-green-600"
               : "bg-gray-500 text-white hover:bg-gray-600"
           }`}
+          aria-label={isEnabled ? "Disable audio" : "Enable audio"}
+          title={isEnabled ? "Disable audio" : "Enable audio"}
         >
           {isEnabled ? "🔊" : "🔇"}
         </button>

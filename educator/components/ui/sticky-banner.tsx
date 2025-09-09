@@ -52,8 +52,10 @@ export const StickyBanner = ({
         animate={{
           scale: 1,
         }}
-        className="absolute top-1/2 right-2 -translate-y-1/2 cursor-pointer"
+        className="absolute top-1/2 right-2 -translate-y-1/2 cursor-pointer p-2"
         onClick={() => setOpen(!open)}
+        aria-label="Close banner"
+        title="Close banner"
       >
         <CloseIcon className="h-5 w-5 text-white" />
       </motion.button>

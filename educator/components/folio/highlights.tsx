@@ -170,7 +170,7 @@ const Highlights = ({
           {filteredHighlights.map((_, index) => (
             <button
               key={index}
-              className={`h-3 w-3 rounded-full transition-colors p-1 ${
+              className={`h-8 w-8 rounded-full transition-colors p-2 ${
                 currentSlide === index ? "bg-primary" : "bg-primary/20"
               }`}
               onClick={() => carouselApi?.scrollTo(index)}

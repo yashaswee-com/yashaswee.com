@@ -172,6 +172,7 @@ const Technology = ({
               }}
               disabled={!canScrollPrev}
               className="disabled:pointer-events-auto"
+              aria-label="Previous technology"
             >
               <ArrowLeft className="size-5" />
             </Button>
@@ -183,6 +184,7 @@ const Technology = ({
               }}
               disabled={!canScrollNext}
               className="disabled:pointer-events-auto"
+              aria-label="Next technology"
             >
               <ArrowRight className="size-5" />
             </Button>
