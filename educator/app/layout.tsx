@@ -9,6 +9,7 @@ import "devicon/devicon.min.css";
 import { ThemeProvider } from "@/components/theme-provider";
 import { RouteGuard } from "@/components/route-guard";
 import { ThemeKeyboardShortcutHandler } from "@/components/theme-keyboard-shortcut-handler";
+import { SmoothScrollProvider } from "@/components/smooth-scroll-provider";
 import { generateMetadata as generateSiteMetadata, config } from "@/lib/config";
 import { SITE } from "@/data/constants";
 
@@ -158,9 +159,11 @@ export default function RootLayout({
           enableSystem={config.theme.enableSystem}
           disableTransitionOnChange={config.theme.disableTransitionOnChange}
         >
-          <ThemeKeyboardShortcutHandler />
-          <RouteGuard>{children}</RouteGuard>
-          <Toaster position="top-right" richColors />
+          <SmoothScrollProvider>
+            <ThemeKeyboardShortcutHandler />
+            <RouteGuard>{children}</RouteGuard>
+            <Toaster position="top-right" richColors />
+          </SmoothScrollProvider>
         </ThemeProvider>
       </body>
     </html>

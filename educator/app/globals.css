@@ -4,7 +4,35 @@
 
 @plugin "@tailwindcss/typography";
 @import "tw-animate-css";
+/* Lenis Smooth Scroll Styles */
+html.lenis {
+  height: auto;
+}
 
+.lenis.lenis-smooth {
+  scroll-behavior: auto;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+.lenis.lenis-scrolling iframe {
+  pointer-events: none;
+}
+
+/* Smooth scroll performance optimizations */
+html {
+  scroll-behavior: auto;
+}
+
+* {
+  scroll-behavior: auto;
+}
 
 @custom-variant dark (&:where(.dark, .dark *));
 
@@ -811,4 +839,3 @@
     transform: rotate(0deg);
   }
 }
-
