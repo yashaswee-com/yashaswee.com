@@ -241,7 +241,7 @@ export const PROJECTS: Project[] = [
     description:
       "Canvasly is an open-source alternative to Canva, providing a comprehensive graphic design editor with intuitive templates, advanced text tools, shape manipulation, drawing capabilities, and AI-powered features. Built with modern web technologies, it offers real-time collaboration, seamless export options, and a robust template system for creating professional designs.",
     image:
-      "https://res.cloudinary.com/dmkku8emk/image/upload/v1756927461/clever-fab-proj_kbnckk.png",
+      "https://res.cloudinary.com/dmkku8emk/image/upload/v1757379748/canvasly_vnn5vk.png",
     icon: "https://res.cloudinary.com/dmkku8emk/image/upload/v1757170534/canvasly_vjmlu4.png",
     video: "https://youtu.be/canvasly-demo",
     technologies: [

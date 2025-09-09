@@ -1,13 +1,14 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import type Lenis from "lenis";
 
 interface SmoothScrollProviderProps {
   children: React.ReactNode;
 }
 
 export function SmoothScrollProvider({ children }: SmoothScrollProviderProps) {
-  const lenisRef = useRef<any>(null);
+  const lenisRef = useRef<Lenis | null>(null);
 
   useEffect(() => {
     let mounted = true;
@@ -23,17 +24,14 @@ export function SmoothScrollProvider({ children }: SmoothScrollProviderProps) {
         lenisRef.current = new Lenis({
           duration: 1.8,
           easing: (t: number) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-          direction: "vertical",
-          gestureDirection: "vertical",
-          smooth: true,
-          mouseMultiplier: 1.2,
-          smoothTouch: false,
+          orientation: "vertical",
+          gestureOrientation: "vertical",
+          smoothWheel: true,
+          syncTouch: true,
           touchMultiplier: 2,
           infinite: false,
           lerp: 0.08,
-          syncTouch: true,
           wheelMultiplier: 1.2,
-          normalizeWheel: true,
         });
 
         // Animation frame loop for smooth scrolling

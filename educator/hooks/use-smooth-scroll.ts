@@ -1,9 +1,10 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import type Lenis from "lenis";
 
 export function useSmoothScroll() {
-  const lenisRef = useRef<any>(null);
+  const lenisRef = useRef<Lenis | null>(null);
 
   useEffect(() => {
     let mounted = true;
@@ -16,17 +17,14 @@ export function useSmoothScroll() {
         lenisRef.current = new Lenis({
           duration: 1.8,
           easing: (t: number) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-          direction: "vertical",
-          gestureDirection: "vertical",
-          smooth: true,
-          mouseMultiplier: 1.2,
-          smoothTouch: false,
+          orientation: "vertical",
+          gestureOrientation: "vertical",
+          smoothWheel: true,
+          syncTouch: true,
           touchMultiplier: 2,
           infinite: false,
           lerp: 0.08,
-          syncTouch: true,
           wheelMultiplier: 1.2,
-          normalizeWheel: true,
         });
 
         function raf(time: number) {
@@ -59,7 +57,10 @@ export function useSmoothScroll() {
 
   return {
     lenis: lenisRef.current,
-    scrollTo: (target: string | number | HTMLElement, options?: any) => {
+    scrollTo: (
+      target: string | number | HTMLElement,
+      options?: Parameters<Lenis["scrollTo"]>[1]
+    ) => {
       if (lenisRef.current) {
         lenisRef.current.scrollTo(target, options);
       }
