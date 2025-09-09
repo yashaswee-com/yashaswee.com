@@ -61,6 +61,9 @@ function HomeContent() {
         <div id="statistics" className="py-16 pb-24 my-12 bg-muted">
           <Statistics />
         </div>
+        <div id="testimonial">
+          <Testimonial />
+        </div>
         <div id="timeline">
           <Timeline />
         </div>
@@ -98,9 +101,6 @@ function HomeContent() {
         <div id="certifications">
           <Certifications />
         </div>
-        <div id="testimonial">
-          <Testimonial />
-        </div>
         <div id="faq">
           <Faq />
         </div>
@@ -113,7 +113,6 @@ function HomeContent() {
         <div id="contact">
           <Contact />
         </div>
-
         <Footer />
         <FooterText text={"YASH"} />
         <SmoothCursor />

@@ -4,7 +4,7 @@ export const PROJECTS: Project[] = [
   {
     id: "project-1",
     public: true,
-    priority: 20,
+    priority: 6,
     featured: true,
     title: "Innoseum",
     tagline: "The Museum of Innovation at LPU",
@@ -56,7 +56,7 @@ export const PROJECTS: Project[] = [
   {
     id: "project-2",
     public: true,
-    priority: 15,
+    priority: 5,
     featured: true,
     title: "CleverFAB",
     tagline: "AI Agent for Your Landing Page",
@@ -108,7 +108,7 @@ export const PROJECTS: Project[] = [
   {
     id: "project-3",
     public: true,
-    priority: 10,
+    priority: 4,
     featured: true,
     title: "CareerPlus",
     tagline: "Right Careers in Right Way",
@@ -174,7 +174,7 @@ export const PROJECTS: Project[] = [
   {
     id: "project-4",
     public: true,
-    priority: 10,
+    priority: 3,
     featured: true,
     title: "Classing",
     tagline: "Engagement-First Multi-Sensory Learning Companion",
@@ -234,7 +234,7 @@ export const PROJECTS: Project[] = [
   {
     id: "project-canvasly",
     public: true,
-    priority: 30,
+    priority: 1,
     featured: true,
     title: "Canvasly",
     tagline: "Open-Source Graphic Design Editor",
@@ -288,7 +288,7 @@ export const PROJECTS: Project[] = [
   {
     id: "project-circles",
     public: true,
-    priority: 1,
+    priority: 2,
     featured: true,
     title: "Circles",
     tagline: "Open-Source Team Communication Platform",
@@ -340,7 +340,7 @@ export const PROJECTS: Project[] = [
   {
     id: "project-folio",
     public: true,
-    priority: 20,
+    priority: 7,
     featured: true,
     title: "Folio",
     tagline: "Modern Portfolio Website",
