@@ -32,7 +32,6 @@ import { ScrollProgress } from "@/components/magicui/scroll-progress";
 import { SmoothCursor } from "@/components/ui/smooth-cursor";
 import FooterText from "@/components/folio/footer-text";
 import { BannerSticky } from "@/components/folio/banner-2";
-// import { ARCTimeline } from "@/components/folio/arc-timeline";
 import { CarouselHero } from "@/components/folio/carousel-hero";
 import { CommandPalette } from "@/components/command-palette";
 
@@ -50,6 +49,7 @@ function HomeContent() {
         <ScrollProgress />
         <BannerSticky />
         <Navbar />
+
         <div id="hero">
           <CarouselHero />
         </div>
@@ -113,9 +113,10 @@ function HomeContent() {
         <div id="contact">
           <Contact />
         </div>
+
         <Footer />
-        <SmoothCursor />
         <FooterText text={"YASH"} />
+        <SmoothCursor />
         <CommandPalette />
       </div>
     </>

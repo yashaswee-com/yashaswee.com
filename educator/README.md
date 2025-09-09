@@ -38,7 +38,7 @@ The portfolio includes comprehensive sections covering:
 - **Interactive Components**: Smooth animations and micro-interactions
 - **Performance Optimized**: Fast loading times and smooth scrolling
 - **Accessibility**: WCAG compliant with keyboard navigation support
-   
+
 ### Content Management
 
 - **Dynamic Content**: Type-safe data structures with TypeScript

@@ -148,8 +148,8 @@ export default function HeroVideoDialog({
             exit={{ opacity: 0 }}
             className={cn(
               "fixed inset-0 z-50 flex items-center justify-center",
-              fullScreen 
-                ? "bg-black/80 backdrop-blur-lg" 
+              fullScreen
+                ? "bg-black/80 backdrop-blur-lg"
                 : "bg-black/50 backdrop-blur-md"
             )}
           >
@@ -158,29 +158,29 @@ export default function HeroVideoDialog({
               transition={{ type: "spring", damping: 30, stiffness: 300 }}
               className={cn(
                 "relative",
-                fullScreen 
-                  ? "w-screen h-screen max-w-none max-h-none" 
+                fullScreen
+                  ? "w-screen h-screen max-w-none max-h-none"
                   : "mx-4 aspect-video w-full max-w-4xl md:mx-0"
               )}
               onClick={(e) => e.stopPropagation()}
             >
               {closeButtonPosition === "outside" && (
-                <motion.button 
+                <motion.button
                   onClick={handleVideoClose}
                   className={cn(
                     "absolute rounded-full bg-neutral-900/50 p-2 text-xl text-white ring-1 backdrop-blur-md dark:bg-neutral-100/50 dark:text-black z-10",
-                    fullScreen 
-                      ? "top-4 right-4" 
-                      : "-top-16 right-0"
+                    fullScreen ? "top-4 right-4" : "-top-16 right-0"
                   )}
                 >
                   <X className="size-5" />
                 </motion.button>
               )}
-              <div className={cn(
-                "relative isolate z-[1] size-full overflow-hidden border-2 border-white",
-                fullScreen ? "rounded-none" : "rounded-2xl"
-              )}>
+              <div
+                className={cn(
+                  "relative isolate z-[1] size-full overflow-hidden border-2 border-white",
+                  fullScreen ? "rounded-none" : "rounded-2xl"
+                )}
+              >
                 <iframe
                   src={videoSrc}
                   title="Hero Video player"
@@ -192,7 +192,7 @@ export default function HeroVideoDialog({
                   allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
                 ></iframe>
                 {closeButtonPosition === "inside" && (
-                  <motion.button 
+                  <motion.button
                     onClick={handleVideoClose}
                     className="absolute top-4 right-4 rounded-full bg-black/50 p-2 text-white backdrop-blur-md hover:bg-black/70 transition-colors z-10"
                   >

@@ -127,7 +127,7 @@ export const SITE: SiteConfig = {
     },
     featuredProject: {
       title: "Projects",
-      description: "Live Projects, that I've worked on",
+      description: "Live End-to-End Full Stack Projects, that I've worked on",
       icon: <FaProjectDiagram />,
     },
     statistic: {

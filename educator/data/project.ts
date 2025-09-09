@@ -347,7 +347,7 @@ export const PROJECTS: Project[] = [
     description:
       "A modern, responsive portfolio website built with Next.js, TypeScript, and Tailwind CSS. Features include smooth animations, dark/light mode, responsive design, and optimized performance. Showcases projects, achievements, and professional experience with a clean, modern interface.",
     image:
-      "https://res.cloudinary.com/dmkku8emk/image/upload/v1756927461/clever-fab-proj_kbnckk.png",
+      "https://res.cloudinary.com/dmkku8emk/image/upload/v1757364669/folio_g3mvgn.png",
     icon: "https://res.cloudinary.com/dmkku8emk/image/upload/v1757167310/folio_h92nh5.png",
     video: "https://youtu.be/folio-demo",
     technologies: [

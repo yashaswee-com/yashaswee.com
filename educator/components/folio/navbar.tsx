@@ -152,7 +152,7 @@ const Navbar = ({
     },
     {
       title: "Testimonials",
-      url: "#testimonials",
+      url: "#testimonial",
     },
     {
       title: "FAQ",
@@ -271,7 +271,7 @@ const renderMenuItem = (item: MenuItem) => {
         <NavigationMenuContent>
           <ul className="grid w-[400px] gap-3 p-4 md:w-[500px] md:grid-cols-2 lg:w-[600px]">
             {item.items.map((subItem) => (
-              <li key={subItem.title}>
+              <li key={subItem.title} className="flex-shrink-0">
                 <NavigationMenuLink asChild>
                   <SubMenuLink item={subItem} />
                 </NavigationMenuLink>

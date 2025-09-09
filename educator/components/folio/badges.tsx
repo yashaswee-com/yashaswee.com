@@ -8,7 +8,7 @@ import {
   CarouselItem,
 } from "@/components/ui/carousel";
 import { SITE } from "@/data/constants";
-import { BADGES } from "@/data/bades";
+import { BADGES } from "@/data/badges";
 import { CldLogoImage } from "@/components/ui/cld-image";
 
 import { HeadingWithIcon } from "../ui/heading";
