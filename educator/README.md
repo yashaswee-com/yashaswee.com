@@ -35,23 +35,63 @@ The portfolio includes comprehensive sections covering:
 
 - **Responsive Design**: Mobile-first approach with seamless desktop experience
 - **Dark/Light Theme**: System preference detection with manual override and keyboard shortcut (Cmd+K / Ctrl+K)
-- **Interactive Components**: Smooth animations and micro-interactions
-- **Performance Optimized**: Fast loading times and smooth scrolling
+- **Interactive Components**: Smooth animations and micro-interactions powered by Framer Motion
+- **Performance Optimized**: Fast loading times with Turbopack and optimized smooth scrolling
 - **Accessibility**: WCAG compliant with keyboard navigation support
+- **Smooth Scrolling**: Advanced Lenis-based smooth scrolling with momentum and touch support
+- **Smooth Cursor**: Custom animated cursor with spring physics and hover effects
+- **Command Palette**: Keyboard-driven navigation (Cmd+K / Ctrl+K) with search functionality
+- **Scroll Progress**: Visual scroll progress indicator
+- **Sticky Banner**: Dynamic banner system for announcements
+
+### Audio System
+
+- **Audio Manager**: Comprehensive audio system with sound effects
+- **Button Click Sounds**: Interactive audio feedback for user actions
+- **Scroll Audio**: Audio triggers based on scroll position and visibility
+- **Audio Provider**: Context-based audio management throughout the application
+- **Customizable Audio**: Configurable sound effects and volume controls
 
 ### Content Management
 
 - **Dynamic Content**: Type-safe data structures with TypeScript
-- **Image Optimization**: Cloudinary integration with multiple formats
+- **Image Optimization**: Cloudinary integration with multiple formats (WebP, AVIF)
 - **SEO Ready**: Comprehensive meta tags and structured data
 - **Social Sharing**: Open Graph and Twitter Card support
+- **RSS Feed**: Automatic content syndication
+- **Sitemap Generation**: Dynamic XML sitemap for search engines
+- **Robots.txt**: Search engine directives
+
+### Portfolio Sections
+
+- **Hero Section**: Carousel-based hero with dynamic content
+- **About**: Personal information and background
+- **Statistics**: Key metrics and achievements overview
+- **Timeline**: Career timeline and milestones
+- **Featured Projects**: Highlighted projects with detailed descriptions
+- **All Projects**: Complete project portfolio with filtering
+- **Featured Achievements**: Key accomplishments and awards
+- **Highlights**: Career highlights and notable moments
+- **Technology Stack**: Skills and technologies showcase
+- **Position of Responsibilities**: Leadership and management roles
+- **Badges**: Professional certifications and recognitions
+- **Media & Press**: Press coverage and media mentions
+- **Gallery**: Visual portfolio and project showcases
+- **Education**: Academic background and qualifications
+- **Certifications**: Professional certifications and courses
+- **Testimonials**: Client and colleague recommendations
+- **FAQ**: Frequently asked questions
+- **Community**: Social links and community engagement
+- **Contact**: Contact form with Mailchimp integration
 
 ### Developer Experience
 
 - **TypeScript**: Full type safety throughout the application
 - **ESLint & Prettier**: Consistent code formatting and linting
-- **Component Library**: Reusable UI components with Radix UI
+- **Component Library**: Reusable UI components with Radix UI and shadcn/ui
 - **Configuration System**: Centralized settings and environment management
+- **Error Boundaries**: Comprehensive error handling and recovery
+- **Loading States**: Optimized loading indicators and suspense boundaries
 
 ## Tech Stack
 
@@ -62,27 +102,75 @@ The portfolio includes comprehensive sections covering:
 - **TypeScript 5**: Type-safe development
 - **Tailwind CSS 4.1.12**: Utility-first CSS framework
 - **Framer Motion 12.23.12**: Animation library
+- **Motion 12.23.12**: Additional animation utilities
 
-### UI Components
+### UI Components & Design Systems
 
 - **Radix UI**: Accessible component primitives
-- **Lucide React**: Icon library
-- **React Icons**: Additional icon sets
-- **Class Variance Authority**: Component variant management
+  - Accordion, Avatar, Context Menu, Dialog, Dropdown Menu
+  - Hover Card, Icons, Label, Navigation Menu, Scroll Area
+  - Separator, Slot, Tooltip
+- **shadcn/ui**: Modern component library with New York style
+- **Aceternity UI**: Premium UI components and effects
+- **Magic UI**: Advanced UI components and animations
+- **Lucide React 0.541.0**: Icon library
+- **React Icons 5.5.0**: Additional icon sets
+- **Devicon 2.17.0**: Technology and programming icons
+- **Class Variance Authority 0.7.1**: Component variant management
+
+### Animation & Interactions
+
+- **Lenis 1.3.11**: Smooth scrolling library
+- **Framer Motion 12.23.12**: Animation and gesture library
+- **Embla Carousel 8.6.0**: Carousel and slider components
+- **React Three Fiber 9.0.0**: 3D graphics and animations
+- **Three.js 0.180.0**: 3D graphics library
+
+### Audio System
+
+- **Custom Audio Manager**: Context-based audio management
+- **Audio Hooks**: useAudio, useButtonClickSound, useScrollAudio
+- **Sound Effects**: Interactive audio feedback system
 
 ### Development Tools
 
-- **ESLint**: Code linting with multiple plugins
-- **Prettier**: Code formatting
-- **PostCSS**: CSS processing
+- **ESLint 9**: Code linting with multiple plugins
+  - TypeScript ESLint, React Hooks, Import, Promise, Unicorn
+- **Prettier 3.6.2**: Code formatting
+- **PostCSS 8.5.6**: CSS processing
 - **Turbopack**: Fast bundling (development)
+- **Critters 0.0.23**: CSS inlining for performance
 
 ### Performance & SEO
 
 - **Next.js Image Optimization**: Automatic image optimization
+- **Next Cloudinary 6.16.0**: Cloud-based image management
 - **Dynamic OG Images**: Server-side generated social media images
 - **RSS Feed**: Automatic content syndication
 - **Sitemap Generation**: Search engine optimization
+- **Robots.txt**: Search engine directives
+
+### Utilities & Libraries
+
+- **clsx 2.1.1**: Conditional className utility
+- **tailwind-merge 3.3.1**: Tailwind class merging
+- **cmdk 1.1.1**: Command palette functionality
+- **qss 3.0.0**: Query string serialization
+- **sonner 2.0.7**: Toast notifications
+- **react-use-measure 2.1.7**: Element measurement hooks
+- **ts-key-enum 3.0.13**: TypeScript key enumeration
+
+### Monitoring & Analytics
+
+- **Sentry 10.10.0**: Error tracking and performance monitoring
+- **Google Analytics**: Web analytics (configurable)
+- **Google Tag Manager**: Tag management (configurable)
+
+### Styling & Typography
+
+- **Tailwind CSS Typography 0.5.16**: Typography plugin
+- **tw-animate-css 1.3.7**: Animation utilities
+- **Custom CSS Variables**: Design system tokens
 
 ## Getting Started
 
@@ -151,32 +239,110 @@ bun dev
 educator/
 ├── app/                          # Next.js App Router
 │   ├── api/                      # API routes
+│   │   ├── authenticate/         # Authentication endpoint
+│   │   ├── check-auth/           # Auth verification
+│   │   ├── contact/              # Contact form handler
 │   │   ├── og/                   # Open Graph image generation
-│   │   └── rss/                  # RSS feed endpoint
-│   ├── globals.css               # Global styles
-│   ├── layout.tsx                # Root layout
-│   ├── page.tsx                  # Home page
+│   │   ├── rss/                  # RSS feed endpoint
+│   │   └── sentry-example-api/   # Sentry testing endpoint
+│   ├── globals.css               # Global styles with Lenis integration
+│   ├── layout.tsx                # Root layout with providers
+│   ├── page.tsx                  # Home page with all sections
 │   ├── not-found.tsx             # 404 page
+│   ├── global-error.tsx          # Global error boundary
 │   ├── robots.ts                 # Robots.txt generation
 │   └── sitemap.ts                # Sitemap generation
 ├── components/                    # React components
 │   ├── folio/                    # Portfolio-specific components
-│   ├── ui/                       # Reusable UI components
+│   │   ├── about.tsx             # About section
+│   │   ├── achievements.tsx      # Achievements display
+│   │   ├── arc-timeline.tsx      # ARC timeline component
+│   │   ├── badges.tsx            # Badges and certifications
+│   │   ├── banner.tsx            # Banner components
+│   │   ├── banner-2.tsx          # Sticky banner
+│   │   ├── carousel-hero.tsx     # Hero carousel
+│   │   ├── certifications.tsx   # Certifications section
+│   │   ├── community.tsx         # Community links
+│   │   ├── contact.tsx           # Contact form
+│   │   ├── cta.tsx               # Call-to-action
+│   │   ├── education.tsx         # Education section
+│   │   ├── faq.tsx               # FAQ section
+│   │   ├── featured-achievements.tsx # Featured achievements
+│   │   ├── featured-highlight.tsx    # Featured highlights
+│   │   ├── featured-patents.tsx      # Featured patents
+│   │   ├── featured-projects.tsx     # Featured projects
+│   │   ├── footer.tsx            # Footer component
+│   │   ├── footer-text.tsx       # Footer text animation
+│   │   ├── gallery.tsx           # Gallery component
+│   │   ├── hero.tsx              # Hero section
+│   │   ├── highlights.tsx        # Highlights section
+│   │   ├── logos.tsx             # Company logos
+│   │   ├── media-press.tsx       # Media and press
+│   │   ├── navbar.tsx            # Navigation bar
+│   │   ├── patents.tsx           # Patents section
+│   │   ├── position-of-responsibilities.tsx # Leadership roles
+│   │   ├── projects.tsx          # Projects section
+│   │   ├── statistics.tsx        # Statistics display
+│   │   ├── technology.tsx        # Technology stack
+│   │   ├── testimonial.tsx       # Testimonials
+│   │   └── timeline.tsx          # Timeline component
+│   ├── ui/                       # Reusable UI components (shadcn/ui)
+│   │   ├── button.tsx            # Button component
+│   │   ├── card.tsx              # Card component
+│   │   ├── dialog.tsx            # Dialog component
+│   │   ├── input.tsx             # Input component
+│   │   ├── loading.tsx           # Loading component
+│   │   ├── smooth-cursor.tsx     # Smooth cursor
+│   │   └── ...                   # Other UI components
 │   ├── aceternity/               # Aceternity UI components
+│   │   ├── background-beams.tsx  # Background effects
+│   │   ├── direction-aware-hover.tsx # Hover effects
+│   │   ├── link-preview.tsx      # Link previews
+│   │   └── text-hover-effect.tsx # Text hover effects
 │   ├── magicui/                  # Magic UI components
+│   │   ├── scroll-progress.tsx   # Scroll progress indicator
+│   │   └── ...                   # Other Magic UI components
+│   ├── audio/                    # Audio system components
+│   ├── examples/                 # Component examples
+│   │   ├── fullscreen-video-test.tsx
+│   │   └── video-dialog-examples.tsx
 │   ├── seo.tsx                   # SEO component
-│   └── error-boundary.tsx        # Error boundary
+│   ├── error-boundary.tsx        # Error boundary
+│   ├── command-palette.tsx       # Command palette
+│   ├── smooth-scroll-provider.tsx # Smooth scroll provider
+│   ├── theme-provider.tsx        # Theme provider
+│   └── theme-keyboard-shortcut-handler.tsx # Theme shortcuts
 ├── data/                         # Content and configuration
 │   ├── achievements.ts           # Achievement data
+│   ├── audio.ts                  # Audio configuration
+│   ├── badges.ts                 # Badges data
 │   ├── certifications.ts         # Certification data
 │   ├── constants.tsx             # Site constants
+│   ├── cta.tsx                   # CTA content
 │   ├── education.ts              # Education data
+│   ├── faq.ts                    # FAQ data
+│   ├── footer.tsx                # Footer content
+│   ├── gallery.ts                # Gallery data
+│   ├── hero.ts                   # Hero content
+│   ├── highlights.ts             # Highlights data
+│   ├── logos.ts                  # Company logos
+│   ├── media-press.ts            # Media and press data
+│   ├── position-of-responsibility.ts # Leadership roles
 │   ├── project.ts                # Project data
-│   └── ...                       # Other data files
+│   ├── statistics.ts             # Statistics data
+│   ├── technology.ts             # Technology stack data
+│   ├── testimonial.ts            # Testimonials data
+│   └── timeline.ts               # Timeline data
+├── hooks/                        # Custom React hooks
+│   ├── use-audio.ts              # Audio management hooks
+│   ├── use-button-click-sound.ts # Button sound hooks
+│   ├── use-smooth-scroll.ts      # Smooth scroll hooks
+│   └── use-theme-keyboard-shortcut.ts # Theme shortcut hooks
 ├── lib/                          # Utility functions
 │   ├── config.ts                 # Configuration management
 │   ├── utils.ts                  # Utility functions
 │   ├── cloudinary.ts             # Cloudinary integration
+│   ├── cloudinary-data.ts        # Cloudinary data helpers
 │   └── filtering.ts              # Data filtering utilities
 ├── types/                        # TypeScript type definitions
 │   ├── config.types.ts           # Configuration types
@@ -184,8 +350,25 @@ educator/
 │   └── index.ts                  # Type exports
 ├── public/                       # Static assets
 │   ├── fonts/                    # Custom fonts
+│   ├── Yashaswee_Kesharwani_CV.pdf # Resume
 │   └── ...                       # Other static files
-└── templates/                    # Documentation templates
+├── templates/                    # Documentation templates
+│   ├── build.md                  # Build instructions
+│   ├── fix-error.md              # Error fixing guide
+│   └── lint.md                   # Linting guide
+├── docs/                         # Documentation
+│   ├── audio-system.md           # Audio system documentation
+│   └── password-protection.md    # Password protection guide
+├── instrumentation.ts            # Sentry instrumentation
+├── instrumentation-client.ts     # Client-side instrumentation
+├── sentry.edge.config.ts         # Sentry edge config
+├── sentry.server.config.ts       # Sentry server config
+├── components.json               # shadcn/ui configuration
+├── eslint.config.mjs             # ESLint configuration
+├── next.config.ts                # Next.js configuration
+├── postcss.config.mjs            # PostCSS configuration
+├── tailwind.config.ts            # Tailwind configuration
+└── tsconfig.json                 # TypeScript configuration
 ```
 
 ## Configuration
@@ -196,16 +379,79 @@ The application uses a centralized configuration system in `lib/config.ts`:
 
 ```typescript
 export const config = {
-  baseURL: "https://yashaswee.in",
-  routes: { "/": true, "/about": true, "/contact": true },
-  display: { location: true, time: true, themeSwitcher: true },
-  theme: { defaultTheme: "system", enableSystem: true },
-  performance: { enableTurbopack: true, imageOptimization: {...} },
-  seo: { defaultTitle: "...", keywords: [...], openGraph: {...} },
-  socialSharing: { display: true, platforms: {...} },
-  analytics: { googleAnalytics: "", googleTagManager: "" },
-  content: { enableRSS: true, enableSitemap: true, enableOGImages: true }
+  baseURL: "https://yashaswee.classing.in",
+  routes: { "/": true, "/about": true, "/contact": true, "/admin": true },
+  protectedRoutes: { "/admin": true },
+  display: { 
+    location: true, 
+    time: true, 
+    themeSwitcher: true,
+    scrollProgress: true,
+    smoothCursor: true
+  },
+  theme: { 
+    defaultTheme: "system", 
+    enableSystem: true,
+    disableTransitionOnChange: true
+  },
+  performance: { 
+    enableTurbopack: true, 
+    imageOptimization: {
+      qualities: [25, 50, 75, 85, 90, 95, 100],
+      formats: ["image/webp", "image/avif"]
+    }
+  },
+  seo: { 
+    defaultTitle: "Yashaswee Kesharwani - Portfolio",
+    defaultDescription: "Yashaswee Kesharwani's Portfolio - Software Engineer, Entrepreneur, and Innovator",
+    keywords: ["Yashaswee Kesharwani", "Software Engineer", "Portfolio", ...],
+    openGraph: { type: "website", locale: "en_US", siteName: "..." },
+    twitter: { card: "summary_large_image", creator: "@yashaswee" }
+  },
+  socialSharing: { 
+    display: true, 
+    platforms: { linkedin: true, twitter: true, whatsapp: true, email: true, copyLink: true }
+  },
+  analytics: { 
+    googleAnalytics: process.env.NEXT_PUBLIC_GA_ID || "",
+    googleTagManager: process.env.NEXT_PUBLIC_GTM_ID || ""
+  },
+  content: { 
+    enableRSS: true, 
+    enableSitemap: true, 
+    enableRobots: true,
+    enableOGImages: true
+  },
+  textLengths: {
+    short: 50,
+    medium: 150,
+    long: 300,
+    extraLong: 500,
+    cardDescription: 120,
+    testimonial: 500,
+    projectDescription: 200,
+    achievementDescription: 180,
+    faqAnswer: 500,
+    timelineContent: 100,
+    accordionContent: 400
+  }
 };
+```
+
+### Environment Variables
+
+```env
+NEXT_PUBLIC_BASE_URL=https://yashaswee.classing.in
+NEXT_PUBLIC_GA_ID=your-google-analytics-id
+NEXT_PUBLIC_GTM_ID=your-google-tag-manager-id
+
+# Mailchimp Configuration (for contact form)
+MAILCHIMP_API_KEY=your_mailchimp_api_key_here
+MAILCHIMP_DC=your_data_center_here
+MAILCHIMP_AUDIENCE_ID=your_audience_id_here
+
+# Password Protection (for protected routes)
+PAGE_ACCESS_PASSWORD=your_password_here
 ```
 
 ### Customization
@@ -214,23 +460,34 @@ export const config = {
 2. Modify `data/constants.tsx` for content
 3. Customize components in `components/`
 4. Add new pages in `app/`
+5. Configure audio settings in `data/audio.ts`
+6. Update theme settings in `lib/config.ts`
 
 ## Performance
 
 ### Optimizations
 
-- **Turbopack**: Fast bundling for development
-- **Image Optimization**: Multiple formats (WebP, AVIF) with responsive sizing
+- **Turbopack**: Fast bundling for development and production
+- **Image Optimization**: Multiple formats (WebP, AVIF) with responsive sizing via Cloudinary
 - **Code Splitting**: Automatic route-based code splitting
-- **Bundle Analysis**: Optimized package imports
-- **Caching**: Strategic caching for static assets
+- **Bundle Analysis**: Optimized package imports and tree shaking
+- **Caching**: Strategic caching for static assets and API responses
+- **Smooth Scrolling**: Hardware-accelerated Lenis smooth scrolling
+- **CSS Optimization**: PostCSS processing with Tailwind CSS
+- **Font Optimization**: Next.js font optimization with custom fonts
+- **Critical CSS**: CSS inlining with Critters for above-the-fold content
+- **Lazy Loading**: Component-level lazy loading with Suspense boundaries
+- **Audio Optimization**: Efficient audio loading and caching system
 
 ### Performance Metrics
 
 - **Lighthouse Score**: 95+ across all categories
 - **Core Web Vitals**: Optimized for LCP, FID, and CLS
-- **Bundle Size**: Minimized JavaScript bundle
-- **Image Loading**: Lazy loading with placeholder support
+- **Bundle Size**: Minimized JavaScript bundle with tree shaking
+- **Image Loading**: Lazy loading with placeholder support and multiple formats
+- **Smooth Scrolling**: 60fps smooth scrolling with momentum
+- **Audio Performance**: Non-blocking audio loading and playback
+- **Memory Usage**: Optimized memory footprint with proper cleanup
 
 ## SEO Features
 
@@ -262,28 +519,44 @@ export const config = {
 ```bash
 # Development
 npm run dev          # Start development server with Turbopack
-npm run build        # Build for production
+npm run build        # Build for production with Turbopack
 npm run start        # Start production server
 
 # Code Quality
-npm run lint         # Run ESLint
-npm run lint:fix     # Fix ESLint issues
+npm run lint         # Run ESLint with comprehensive rules
+npm run lint:fix     # Fix ESLint issues automatically
 npm run format       # Format code with Prettier
 ```
 
 ### Code Standards
 
-- **TypeScript**: Strict type checking enabled
-- **ESLint**: Comprehensive linting rules
-- **Prettier**: Consistent code formatting
-- **Import Organization**: Automatic import sorting
+- **TypeScript**: Strict type checking enabled with comprehensive type coverage
+- **ESLint**: Comprehensive linting rules including:
+  - TypeScript ESLint
+  - React Hooks rules
+  - Import organization
+  - Promise handling
+  - Unicorn best practices
+- **Prettier**: Consistent code formatting with custom configuration
+- **Import Organization**: Automatic import sorting and organization
 
-### Testing
+### Development Tools
 
-- **Error Boundaries**: Comprehensive error handling
-- **Type Safety**: Full TypeScript coverage
-- **Performance**: Lighthouse CI integration
-- **Accessibility**: WCAG compliance testing
+- **Turbopack**: Ultra-fast bundling for development and production
+- **Hot Reload**: Instant updates during development
+- **TypeScript**: Full type safety with strict mode
+- **Error Boundaries**: Comprehensive error handling and recovery
+- **Sentry Integration**: Real-time error tracking and performance monitoring
+- **Audio System**: Development-friendly audio management with hooks
+
+### Testing & Quality Assurance
+
+- **Error Boundaries**: Comprehensive error handling with fallback UI
+- **Type Safety**: Full TypeScript coverage with strict type checking
+- **Performance**: Lighthouse CI integration and performance monitoring
+- **Accessibility**: WCAG compliance testing and keyboard navigation
+- **Cross-browser**: Tested across modern browsers
+- **Responsive Design**: Mobile-first approach with comprehensive breakpoints
 
 ## Deployment
 
@@ -302,7 +575,7 @@ npm run format       # Format code with Prettier
 ### Environment Variables
 
 ```env
-NEXT_PUBLIC_BASE_URL=https://yashaswee.in
+NEXT_PUBLIC_BASE_URL=https://yashaswee.classing.in
 NEXT_PUBLIC_GA_ID=your-google-analytics-id
 NEXT_PUBLIC_GTM_ID=your-google-tag-manager-id
 
@@ -310,6 +583,15 @@ NEXT_PUBLIC_GTM_ID=your-google-tag-manager-id
 MAILCHIMP_API_KEY=your_mailchimp_api_key_here
 MAILCHIMP_DC=your_data_center_here
 MAILCHIMP_AUDIENCE_ID=your_audience_id_here
+
+# Password Protection (for protected routes)
+PAGE_ACCESS_PASSWORD=your_password_here
+
+# Sentry Configuration (optional)
+SENTRY_DSN=your_sentry_dsn_here
+SENTRY_ORG=your_sentry_org_here
+SENTRY_PROJECT=your_sentry_project_here
+SENTRY_AUTH_TOKEN=your_sentry_auth_token_here
 ```
 
 #### Mailchimp Setup
