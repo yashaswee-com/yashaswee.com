@@ -71,7 +71,7 @@ function NavigationMenuTrigger({
     <NavigationMenuPrimitive.Trigger
       data-slot="navigation-menu-trigger"
       className={cn(navigationMenuTriggerStyle(), "group", className)}
-      aria-label={typeof children === 'string' ? children : 'Menu'}
+      aria-label={typeof children === "string" ? children : "Menu"}
       {...props}
     >
       {children}{" "}

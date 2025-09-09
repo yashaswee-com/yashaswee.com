@@ -30,6 +30,7 @@ import {
 import { Loading } from "@/components/ui/loading";
 import { ScrollProgress } from "@/components/magicui/scroll-progress";
 import { SmoothCursor } from "@/components/ui/smooth-cursor";
+import { ScrollToTop } from "@/components/ui/scroll-to-top";
 import FooterText from "@/components/folio/footer-text";
 import { BannerSticky } from "@/components/folio/banner-2";
 import { CarouselHero } from "@/components/folio/carousel-hero";
@@ -64,9 +65,7 @@ function HomeContent() {
         <div id="testimonial">
           <Testimonial />
         </div>
-        <div id="timeline">
-          <Timeline />
-        </div>
+
         <div id="featured-projects">
           <FeaturedProjects />
         </div>
@@ -82,6 +81,9 @@ function HomeContent() {
         </div>
         <div id="technology">
           <Technology />
+        </div>
+        <div id="timeline">
+          <Timeline />
         </div>
         <div id="position-of-responsibilities">
           <PositionOfResponsibilities />
@@ -117,6 +119,7 @@ function HomeContent() {
         <FooterText text={"YASH"} />
         <SmoothCursor />
         <CommandPalette />
+        <ScrollToTop />
       </div>
     </>
   );

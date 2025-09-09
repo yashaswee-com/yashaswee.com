@@ -196,7 +196,9 @@ const Navbar = ({
                 {auth.signup.title}
               </a>
             </AudioButton>
-            <AnimatedThemeToggler />
+            <Button>
+              <AnimatedThemeToggler />
+            </Button>
           </div>
         </nav>
 

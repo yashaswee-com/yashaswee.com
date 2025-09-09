@@ -31,7 +31,13 @@ function Tooltip({
 function TooltipTrigger({
   ...props
 }: React.ComponentProps<typeof TooltipPrimitive.Trigger>) {
-  return <TooltipPrimitive.Trigger data-slot="tooltip-trigger" aria-label="Tooltip trigger" {...props} />;
+  return (
+    <TooltipPrimitive.Trigger
+      data-slot="tooltip-trigger"
+      aria-label="Tooltip trigger"
+      {...props}
+    />
+  );
 }
 
 function TooltipContent({
