@@ -119,7 +119,6 @@ function HomeContent() {
         <FooterText text={"YASH"} />
         <SmoothCursor />
         <CommandPalette />
-        <ScrollToTop />
       </div>
     </>
   );
@@ -127,10 +126,13 @@ function HomeContent() {
 
 export default function Home() {
   return (
-    <ErrorBoundary>
-      <Suspense fallback={<Loading />}>
-        <HomeContent />
-      </Suspense>
-    </ErrorBoundary>
+    <>
+      <ErrorBoundary>
+        <Suspense fallback={<Loading />}>
+          <HomeContent />
+        </Suspense>
+      </ErrorBoundary>
+      <ScrollToTop />
+    </>
   );
 }

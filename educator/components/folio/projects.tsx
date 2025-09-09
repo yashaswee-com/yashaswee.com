@@ -47,7 +47,7 @@ const Projects = ({ projects = PROJECTS }: ProjectProps) => {
             <Accordion type="single" className="w-full" defaultValue="item-1">
               {filteredProjects
                 .filter((a) => a.featured)
-                .sort((a, b) => b.priority - a.priority)
+                .sort((a, b) => a.priority - b.priority)
                 .map((tab) => (
                   <AccordionItem key={tab.id} value={`item-${tab.id}`}>
                     <AccordionTrigger

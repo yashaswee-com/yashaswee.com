@@ -196,9 +196,9 @@ const Navbar = ({
                 {auth.signup.title}
               </a>
             </AudioButton>
-            <Button>
+            <div className="w-full flex justify-center">
               <AnimatedThemeToggler />
-            </Button>
+            </div>
           </div>
         </nav>
 
@@ -253,7 +253,9 @@ const Navbar = ({
                         {auth.signup.title}
                       </a>
                     </AudioButton>
-                    <AnimatedThemeToggler />
+                    <div className="w-full flex justify-center">
+                      <AnimatedThemeToggler />
+                    </div>
                   </div>
                 </div>
               </SheetContent>
