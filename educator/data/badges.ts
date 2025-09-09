@@ -50,7 +50,7 @@ export const BADGES: Badge[] = [
     id: "badge-6",
     title: "January 2025",
     description: "January 2025 LeetCode Challenge Completed",
-    image: "1-january-2025_z36gae",
+    image: "1-january-2025_atspit",
     platform: "LeetCode",
     issueDate: "2025-06-22",
     className: "h-24 w-auto",
