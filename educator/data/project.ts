@@ -11,7 +11,7 @@ export const PROJECTS: Project[] = [
     description:
       "Innoseum is the Museum of Innovation in Lovely Professional University, setup by Department of Student Research and Project under the 2025's flagship EDU Revolution initiative. It showcases student-led innovations across various moment classes, highlighting practical solutions and technological advancements while promoting creativity, research, and hands-on learning among students. The platform features achievements, projects, teams, mentors, and moments that demonstrate the university's commitment to fostering innovation and entrepreneurship.",
     image:
-      "https://res.cloudinary.com/dmkku8emk/image/upload/v1756927461/clever-fab-proj_kbnckk.png",
+      "https://res.cloudinary.com/dmkku8emk/image/upload/v1757399503/innoseum2_oc3yoq.png",
     icon: "https://res.cloudinary.com/dmkku8emk/image/upload/v1757170538/innoseum_j6vszb.png",
     video: "https://youtu.be/innoseum-demo",
     technologies: [
@@ -24,7 +24,7 @@ export const PROJECTS: Project[] = [
       { name: "Responsive Design", icon: "responsive" },
       { name: "Modern UI/UX", icon: "design" },
     ],
-    status: "published",
+    status: "Live",
     year: "2025",
     collaborators: [
       {
@@ -76,7 +76,7 @@ export const PROJECTS: Project[] = [
       { name: "File Upload", icon: "upload" },
       { name: "Markdown Rendering", icon: "markdown" },
     ],
-    status: "published",
+    status: "Live",
     year: "2024",
     collaborators: [
       {
@@ -125,7 +125,7 @@ export const PROJECTS: Project[] = [
       { name: "Real-time Analytics", icon: "analytics" },
       { name: "Skill Ontology Mapping", icon: "hub" },
     ],
-    status: "ongoing",
+    status: "Development",
     year: "2025",
     collaborators: [
       {
@@ -191,7 +191,7 @@ export const PROJECTS: Project[] = [
       { name: "Gamified Learning", icon: "sports_esports" },
       { name: "LLM Offline Content Generation", icon: "generating_tokens" },
     ],
-    status: "ongoing",
+    status: "Development",
     year: "2024",
     collaborators: [
       {
@@ -256,7 +256,7 @@ export const PROJECTS: Project[] = [
       { name: "Replicate AI", icon: "psychology" },
       { name: "Next-Auth v5", icon: "security" },
     ],
-    status: "ongoing",
+    status: "Live",
     year: "2025",
     collaborators: [
       {
@@ -288,14 +288,14 @@ export const PROJECTS: Project[] = [
   {
     id: "project-circles",
     public: true,
-    priority: 25,
+    priority: 1,
     featured: true,
     title: "Circles",
     tagline: "Open-Source Team Communication Platform",
     description:
       "Circles is an open-source alternative to Slack, providing real-time team communication with advanced features including message reactions, threading, editing, role-based access control, and seamless workspace management. Built with Next.js 14 and modern web technologies, it offers a complete solution for team collaboration and communication.",
     image:
-      "https://res.cloudinary.com/dmkku8emk/image/upload/v1756927461/clever-fab-proj_kbnckk.png",
+      "https://res.cloudinary.com/dmkku8emk/image/upload/v1757397770/circles_eosilo.png",
     icon: "https://res.cloudinary.com/dmkku8emk/image/upload/v1757170534/circles_lrcbdv.png",
     video: "https://youtu.be/circles-demo",
     technologies: [
@@ -308,7 +308,7 @@ export const PROJECTS: Project[] = [
       { name: "Real-time Communication", icon: "chat" },
       { name: "Vercel", icon: "vercel" },
     ],
-    status: "ongoing",
+    status: "Live",
     year: "2025",
     collaborators: [
       {
@@ -360,7 +360,7 @@ export const PROJECTS: Project[] = [
       { name: "Modern UI/UX", icon: "design" },
       { name: "Performance Optimized", icon: "speed" },
     ],
-    status: "published",
+    status: "Live",
     year: "2025",
     collaborators: [
       {
@@ -393,12 +393,266 @@ export const PROJECTS: Project[] = [
 
 // Featured projects: Canvasly, Circles, CleverFAB, then other featured projects
 export const FEATURED_PROJECTS: Project[] = [
-  PROJECTS.find((p) => p.id === "project-canvasly")!,
-  PROJECTS.find((p) => p.id === "project-circles")!,
-  PROJECTS.find((p) => p.id === "project-2")!, // CleverFAB
-  ...PROJECTS.filter(
-    (p) =>
-      p.featured &&
-      !["project-canvasly", "project-circles", "project-2"].includes(p.id)
-  ),
+  {
+    id: "project-canvasly",
+    public: true,
+    priority: 1,
+    featured: true,
+    title: "Canvasly",
+    tagline: "Open-Source Graphic Design Editor",
+    description:
+      "Canvasly is an open-source alternative to Canva, providing a comprehensive graphic design editor with intuitive templates, advanced text tools, shape manipulation, drawing capabilities, and AI-powered features. Built with modern web technologies, it offers real-time collaboration, seamless export options, and a robust template system for creating professional designs.",
+    image:
+      "https://res.cloudinary.com/dmkku8emk/image/upload/v1757379748/canvasly_vnn5vk.png",
+    icon: "https://res.cloudinary.com/dmkku8emk/image/upload/v1757170534/canvasly_vjmlu4.png",
+    video: "https://youtu.be/canvasly-demo",
+    technologies: [
+      { name: "Next.js", icon: "nextjs" },
+      { name: "React", icon: "react" },
+      { name: "TypeScript", icon: "typescript" },
+      { name: "Tailwind CSS", icon: "tailwindcss" },
+      { name: "Hono.js", icon: "api" },
+      { name: "PostgreSQL", icon: "database" },
+      { name: "DrizzleORM", icon: "database" },
+      { name: "Stripe", icon: "payment" },
+      { name: "Replicate AI", icon: "psychology" },
+      { name: "Next-Auth v5", icon: "security" },
+    ],
+    status: "Live",
+    year: "2025",
+    collaborators: [
+      {
+        name: "Yashaswee Kesharwani",
+        avatar: "yashaswee.jpg",
+        role: "Full Stack Developer & Creator",
+      },
+    ],
+    link: "https://canvasly.app",
+    progress: 80,
+    accordion: [
+      {
+        title: "Technical Details",
+        content:
+          "Canvasly is built with Next.js 14 and features a comprehensive graphic design editor with real-time collaboration capabilities. The backend uses Hono.js for API development, PostgreSQL with NeonDB for data persistence, and DrizzleORM for database management. The platform integrates Replicate AI for image generation and background removal, Stripe for payment processing, and Next-Auth v5 for secure authentication. The frontend uses TailwindCSS and Shadcn UI for a modern, responsive interface.",
+      },
+      {
+        title: "Key Features",
+        content:
+          "Building a graphic design editor with intuitive templates system, text tool enhancements including fonts, styles, and alignment, shape manipulation and customization, drawing with freehand tools, undo and redo history management, real-time autosave, authentication with Next-Auth v5, AI image generation using Replicate, AI background removal using Replicate, payments and subscriptions using Stripe, exporting projects as PNG, SVG, JPG and JSON, framework Next.js, API using Hono.js, Postgres using NeonDB, ORM using DrizzleORM, UI with TailwindCSS and Shadcn UI.",
+      },
+      {
+        title: "Impact & Achievements",
+        content:
+          "Canvasly aims to democratize graphic design by providing a free, open-source alternative to proprietary design tools. The platform focuses on accessibility, performance, and user experience while maintaining the flexibility and power needed for professional design work. By leveraging modern web technologies and AI integration, Canvasly provides a comprehensive solution for designers, marketers, and content creators who need powerful design tools without vendor lock-in.",
+      },
+    ],
+  },
+  {
+    id: "project-circles",
+    public: true,
+    priority: 2,
+    featured: true,
+    title: "Circles",
+    tagline: "Open-Source Team Communication Platform",
+    description:
+      "Circles is an open-source alternative to Slack, providing real-time team communication with advanced features including message reactions, threading, editing, role-based access control, and seamless workspace management. Built with Next.js 14 and modern web technologies, it offers a complete solution for team collaboration and communication.",
+    image:
+      "https://res.cloudinary.com/dmkku8emk/image/upload/v1757397770/circles_eosilo.png",
+    icon: "https://res.cloudinary.com/dmkku8emk/image/upload/v1757170534/circles_lrcbdv.png",
+    video: "https://youtu.be/circles-demo",
+    technologies: [
+      { name: "Next.js 14", icon: "nextjs" },
+      { name: "React", icon: "react" },
+      { name: "TypeScript", icon: "typescript" },
+      { name: "Tailwind CSS", icon: "tailwindcss" },
+      { name: "Shadcn UI", icon: "design" },
+      { name: "Next-Auth v5", icon: "security" },
+      { name: "Real-time Communication", icon: "chat" },
+      { name: "Vercel", icon: "vercel" },
+    ],
+    status: "Live",
+    year: "2025",
+    collaborators: [
+      {
+        name: "Yashaswee Kesharwani",
+        avatar: "yashaswee.jpg",
+        role: "Full Stack Developer & Creator",
+      },
+    ],
+    link: "https://circles.app",
+    progress: 70,
+    accordion: [
+      {
+        title: "Technical Details",
+        content:
+          "Circles is built with Next.js 14 and features real-time communication capabilities using WebSockets. The platform includes comprehensive team management features with role-based access control, workspace creation, channel management, and direct messaging. Authentication is handled through Next-Auth v5, and the UI is built with Shadcn UI and Tailwind CSS for a modern, responsive experience. The application is deployed on Vercel for optimal performance and scalability.",
+      },
+      {
+        title: "Key Features",
+        content:
+          "Real time communication, reactions to messages, threads and replies system, editing messages, deleting messages, role based access control, image attachments, authentication with Next auth v5, channel creation, workspace creation, invite system and invite codes, direct messaging, user profiles, framework Next.js 14, deployment on Vercel, Shadcn UI and Tailwind CSS.",
+      },
+      {
+        title: "Impact & Achievements",
+        content:
+          "Circles aims to provide teams with a powerful, open-source communication platform that offers all the essential features of modern team collaboration tools. By being open-source, it gives organizations full control over their communication infrastructure while maintaining the familiar interface and functionality that teams expect. The platform focuses on performance, security, and user experience to create a seamless communication experience for teams of all sizes.",
+      },
+    ],
+  },
+  {
+    id: "project-2",
+    public: true,
+    priority: 3,
+    featured: true,
+    title: "CleverFAB",
+    tagline: "AI Agent for Your Landing Page",
+    description:
+      "CleverFAB is a modern, feature-rich AI chatbot component for React applications that transforms your landing page into an interactive conversation hub. Built with React 19, TypeScript, and Google's Gemini AI, it provides a complete solution for integrating conversational AI into web applications with voice input, text-to-speech, file upload, and seamless AI interactions.",
+    image:
+      "https://res.cloudinary.com/dmkku8emk/image/upload/v1756927461/clever-fab-proj_kbnckk.png",
+    icon: "https://res.cloudinary.com/dmkku8emk/image/upload/v1757170535/clever-fab_fz4mkw.png",
+    video: "https://youtu.be/clever-fab-demo",
+    technologies: [
+      { name: "React 19", icon: "react" },
+      { name: "TypeScript", icon: "typescript" },
+      { name: "Google Gemini AI", icon: "google" },
+      { name: "Tailwind CSS", icon: "tailwindcss" },
+      { name: "Zustand", icon: "javascript" },
+      { name: "Voice Input/Output", icon: "microphone" },
+      { name: "File Upload", icon: "upload" },
+      { name: "Markdown Rendering", icon: "markdown" },
+    ],
+    status: "Live",
+    year: "2024",
+    collaborators: [
+      {
+        name: "Yashaswee Kesharwani",
+        avatar: "yashaswee.jpg",
+        role: "Full Stack Developer & Creator",
+      },
+    ],
+    link: "https://www.npmjs.com/package/clever-fab",
+    progress: 100,
+    accordion: [
+      {
+        title: "Technical Details",
+        content:
+          "CleverFAB is built with React 19 and TypeScript, featuring Google's Gemini 2.0 Flash model for AI conversations. It includes voice input/output capabilities, file upload support, rich markdown rendering with code highlighting, conversation history with local storage, and real-time analytics. The component is fully responsive with mobile-first design, supports dark/light themes, and includes keyboard shortcuts and accessibility features.",
+      },
+      {
+        title: "Key Features",
+        content:
+          "• AI-Powered Conversations with Google Gemini 2.0 Flash\n• Voice Input & Output (Speech-to-text and text-to-speech)\n• File Upload Support for images, documents, and multimedia\n• Rich Markdown Rendering with code highlighting\n• Conversation History with persistent local storage\n• Real-time Analytics and usage tracking\n• Responsive Design with mobile-first approach\n• Modern UI with Tailwind CSS and theme support\n• Keyboard Shortcuts (Cmd/Ctrl+C to toggle, Escape to close)\n• WCAG compliant accessibility features",
+      },
+      {
+        title: "Impact & Achievements",
+        content:
+          "CleverFAB has been published as an npm package and is designed to help businesses transform their landing pages into interactive conversation hubs. The component reduces the time from impression to product conversation to 30 seconds or less. It's particularly useful for e-commerce landing pages, SaaS product demos, and portfolio websites, providing a complete solution for integrating conversational AI into web applications.",
+      },
+    ],
+  },
+  {
+    id: "project-1",
+    public: true,
+    priority: 4,
+    featured: true,
+    title: "Innoseum",
+    tagline: "The Museum of Innovation at LPU",
+    description:
+      "Innoseum is the Museum of Innovation in Lovely Professional University, setup by Department of Student Research and Project under the 2025's flagship EDU Revolution initiative. It showcases student-led innovations across various moment classes, highlighting practical solutions and technological advancements while promoting creativity, research, and hands-on learning among students. The platform features achievements, projects, teams, mentors, and moments that demonstrate the university's commitment to fostering innovation and entrepreneurship.",
+    image:
+      "https://res.cloudinary.com/dmkku8emk/image/upload/v1757399503/innoseum2_oc3yoq.png",
+    icon: "https://res.cloudinary.com/dmkku8emk/image/upload/v1757170538/innoseum_j6vszb.png",
+    video: "https://youtu.be/innoseum-demo",
+    technologies: [
+      { name: "Next.js", icon: "nextjs" },
+      { name: "React", icon: "react" },
+      { name: "TypeScript", icon: "typescript" },
+      { name: "Tailwind CSS", icon: "tailwindcss" },
+      { name: "Vercel", icon: "vercel" },
+      { name: "Cloudinary", icon: "cloudinary" },
+      { name: "Responsive Design", icon: "responsive" },
+      { name: "Modern UI/UX", icon: "design" },
+    ],
+    status: "Live",
+    year: "2025",
+    collaborators: [
+      {
+        name: "Yashaswee Kesharwani",
+        avatar: "yashaswee.jpg",
+        role: "Full Stack Developer & Creator",
+      },
+    ],
+    link: "https://innoseum.vercel.app/",
+    progress: 100,
+    accordion: [
+      {
+        title: "Project Overview",
+        content:
+          "Innoseum serves as a comprehensive digital museum showcasing the innovative achievements of Lovely Professional University students. The platform features multiple sections including achievements (1.1CR+ package offers, international competitions), featured projects (HexDoc, Lifefly Medical Drone, Classing, Flying Farmer, Pinaka, Robotic Arm), top teams (Risc, Innovertex, Stellar Six, Kaizel Industries), and mentor profiles. It's designed to inspire current and prospective students while highlighting the university's commitment to innovation and research.",
+      },
+      {
+        title: "Key Features & Sections",
+        content:
+          "• Achievement Showcase: 1.1CR+ package offers, ISIE GoKarting Champion, TechnoXian World Robotic Champion, SIH National Winner\n• Featured Projects: HexDoc (Disaster Response), Lifefly Medical Drone (Remote Healthcare), Classing (Science Education), Flying Farmer (Precision Farming), Pinaka (Model Rocketry), Robotic Arm (Industrial Automation)\n• Team Profiles: Risc, Innovertex, Stellar Six, Kaizel Industries, Reddix, Pinaka, Sky Guard, SciDivine\n• Top Hackers: Betireddy Naga Vamsi Reddy, Bhanu Mahesh, Tanishq Upmanu, Yashaswee Kesharwani\n• Mentor Network: Mr. Ruhul Amin Choudhary, Dr. Mandeep Singh Saini\n• Statistics Dashboard: 1.1CR+ Package, 2CR+ Project Funding, 5+ International & National Awards, 10+ Advanced Projects",
+      },
+      {
+        title: "Impact & Achievements",
+        content:
+          "Innoseum has successfully created a centralized platform for showcasing student innovations and achievements at LPU. The platform highlights remarkable accomplishments including 1.1CR+ package offers, international robotic championships, national hackathon victories, and significant project funding. It serves as an inspiration for current students and a recruitment tool for potential employers, demonstrating the university's commitment to fostering innovation, research, and practical learning. The platform is part of the 2025 EDU Revolution initiative and has become a key component of the Department of Student Research and Project's outreach efforts.",
+      },
+    ],
+  },
+  {
+    id: "project-folio",
+    public: true,
+    priority: 5,
+    featured: true,
+    title: "Folio",
+    tagline: "Modern Portfolio Website",
+    description:
+      "A modern, responsive portfolio website built with Next.js, TypeScript, and Tailwind CSS. Features include smooth animations, dark/light mode, responsive design, and optimized performance. Showcases projects, achievements, and professional experience with a clean, modern interface.",
+    image:
+      "https://res.cloudinary.com/dmkku8emk/image/upload/v1757364669/folio_g3mvgn.png",
+    icon: "https://res.cloudinary.com/dmkku8emk/image/upload/v1757167310/folio_h92nh5.png",
+    video: "https://youtu.be/folio-demo",
+    technologies: [
+      { name: "Next.js", icon: "nextjs" },
+      { name: "React", icon: "react" },
+      { name: "TypeScript", icon: "typescript" },
+      { name: "Tailwind CSS", icon: "tailwindcss" },
+      { name: "Framer Motion", icon: "animation" },
+      { name: "Responsive Design", icon: "responsive" },
+      { name: "Modern UI/UX", icon: "design" },
+      { name: "Performance Optimized", icon: "speed" },
+    ],
+    status: "Live",
+    year: "2025",
+    collaborators: [
+      {
+        name: "Yashaswee Kesharwani",
+        avatar: "yashaswee.jpg",
+        role: "Full Stack Developer & Designer",
+      },
+    ],
+    link: "https://yashaswee.in",
+    progress: 100,
+    accordion: [
+      {
+        title: "Project Overview",
+        content:
+          "Folio is a modern, responsive portfolio website designed to showcase professional achievements, projects, and skills. Built with Next.js 14 and TypeScript, it features smooth animations, dark/light mode toggle, responsive design, and optimized performance. The website includes sections for hero, about, projects, achievements, timeline, testimonials, and contact information.",
+      },
+      {
+        title: "Key Features",
+        content:
+          "• Responsive Design with mobile-first approach\n• Dark/Light Mode toggle with smooth transitions\n• Smooth animations using Framer Motion\n• Optimized performance with Next.js 14\n• TypeScript for type safety\n• Tailwind CSS for styling\n• SEO optimized with metadata\n• Contact form with email integration\n• Project showcase with detailed descriptions\n• Achievement timeline and statistics",
+      },
+      {
+        title: "Technical Implementation",
+        content:
+          "The website is built using Next.js 14 with App Router, TypeScript for type safety, and Tailwind CSS for styling. It includes custom components for animations, responsive design, and interactive elements. The site is optimized for performance with image optimization, lazy loading, and efficient rendering. It also includes proper SEO meta tags and structured data for better search engine visibility.",
+      },
+    ],
+  },
 ];

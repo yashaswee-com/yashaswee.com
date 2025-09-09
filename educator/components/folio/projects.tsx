@@ -17,6 +17,7 @@ import { config } from "@/lib/config";
 
 import { AvatarGroup, AvatarGroupTooltip } from "../ui/shadcn-io/avatar-group";
 import { Avatar, AvatarFallback, AvatarImage } from "../ui/avatar";
+import { Status, StatusIndicator, StatusLabel } from "../ui/shadcn-io/status";
 interface ProjectProps {
   projects?: Project[];
 }
@@ -71,6 +72,12 @@ const Projects = ({ projects = PROJECTS }: ProjectProps) => {
                         >
                           {tab.title}
                         </h3>
+                        <Status
+                          status={tab.status === "Live" ? "online" : "ongoing"}
+                        >
+                          <StatusIndicator />
+                          <StatusLabel>{tab.status}</StatusLabel>
+                        </Status>
                       </span>
                     </AccordionTrigger>
                     <AccordionContent>

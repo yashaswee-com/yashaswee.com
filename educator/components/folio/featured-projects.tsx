@@ -5,7 +5,7 @@ import { ArrowUpRight } from "lucide-react";
 
 import { Card, CardContent } from "@/components/ui/card";
 import { SITE } from "@/data/constants";
-import { PROJECTS } from "@/data/project";
+import { FEATURED_PROJECTS } from "@/data/project";
 import { getFeaturedItems } from "@/lib/filtering";
 
 import { RainbowButton } from "../magicui/rainbow-button";
@@ -22,7 +22,7 @@ const hasValidImage = (image: string | undefined | null): boolean => {
 
 // Get top 5 featured projects with images, sorted by priority
 const getTopFeaturedProjects = () => {
-  return getFeaturedItems(PROJECTS, 5).filter((project) => {
+  return getFeaturedItems(FEATURED_PROJECTS, 5).filter((project) => {
     return hasValidImage(project.image);
   });
 };
