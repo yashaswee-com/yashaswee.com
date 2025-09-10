@@ -238,6 +238,21 @@ export interface ProjectTechnology {
 }
 
 /**
+ * Component item for project components.
+ * @description Represents technologies, skills, tools, or other components that a project stands on.
+ */
+export interface ComponentItem {
+  /** Name of the component */
+  name: string;
+  /** Cloudinary URL for the component image */
+  image: string;
+  /** Title of the component */
+  title: string;
+  /** Description of the component */
+  description: string;
+}
+
+/**
  * Accordion content for project details.
  * @description Represents expandable content sections in project descriptions.
  */
@@ -273,6 +288,8 @@ export interface Project extends BaseItem {
   collaborators: ProjectCollaborator[];
   /** Array of technologies used */
   technologies?: ProjectTechnology[];
+  /** Array of components that the project stands on */
+  components?: ComponentItem[];
   /** Current status of the project */
   status?: string;
   /** Link to project details */

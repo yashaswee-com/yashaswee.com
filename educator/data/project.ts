@@ -24,6 +24,40 @@ export const PROJECTS: Project[] = [
       { name: "Responsive Design", icon: "responsive" },
       { name: "Modern UI/UX", icon: "design" },
     ],
+    components: [
+      {
+        name: "Next.js",
+        image:
+          "https://res.cloudinary.com/dmkku8emk/image/upload/v1757170534/nextjs_icon.png",
+        title: "React Framework",
+        description:
+          "Full-stack React framework for building modern web applications with server-side rendering and static site generation.",
+      },
+      {
+        name: "TypeScript",
+        image:
+          "https://res.cloudinary.com/dmkku8emk/image/upload/v1757170534/typescript_icon.png",
+        title: "Type Safety",
+        description:
+          "Strongly typed JavaScript that enhances developer experience and reduces runtime errors.",
+      },
+      {
+        name: "Cloudinary",
+        image:
+          "https://res.cloudinary.com/dmkku8emk/image/upload/v1757170534/cloudinary_icon.png",
+        title: "Media Management",
+        description:
+          "Cloud-based image and video management platform for optimized media delivery.",
+      },
+      {
+        name: "Vercel",
+        image:
+          "https://res.cloudinary.com/dmkku8emk/image/upload/v1757170534/vercel_icon.png",
+        title: "Deployment Platform",
+        description:
+          "Global edge network for deploying and scaling modern web applications.",
+      },
+    ],
     status: "Live",
     year: "2025",
     collaborators: [
@@ -76,6 +110,40 @@ export const PROJECTS: Project[] = [
       { name: "File Upload", icon: "upload" },
       { name: "Markdown Rendering", icon: "markdown" },
     ],
+    components: [
+      {
+        name: "Google Gemini AI",
+        image:
+          "https://res.cloudinary.com/dmkku8emk/image/upload/v1757170534/gemini_ai_icon.png",
+        title: "AI Language Model",
+        description:
+          "Advanced AI model for natural language processing and conversational intelligence.",
+      },
+      {
+        name: "React 19",
+        image:
+          "https://res.cloudinary.com/dmkku8emk/image/upload/v1757170534/react_icon.png",
+        title: "Frontend Framework",
+        description:
+          "Latest React framework with enhanced performance and developer experience.",
+      },
+      {
+        name: "Voice Processing",
+        image:
+          "https://res.cloudinary.com/dmkku8emk/image/upload/v1757170534/voice_icon.png",
+        title: "Speech Technology",
+        description:
+          "Real-time speech-to-text and text-to-speech capabilities for voice interactions.",
+      },
+      {
+        name: "File Upload System",
+        image:
+          "https://res.cloudinary.com/dmkku8emk/image/upload/v1757170534/upload_icon.png",
+        title: "Media Handling",
+        description:
+          "Secure file upload and processing system for images, documents, and multimedia.",
+      },
+    ],
     status: "Live",
     year: "2024",
     collaborators: [
@@ -124,6 +192,40 @@ export const PROJECTS: Project[] = [
       { name: "Web Development", icon: "language" },
       { name: "Real-time Analytics", icon: "analytics" },
       { name: "Skill Ontology Mapping", icon: "hub" },
+    ],
+    components: [
+      {
+        name: "VR Technology",
+        image:
+          "https://res.cloudinary.com/dmkku8emk/image/upload/v1757170534/vr_icon.png",
+        title: "Immersive Simulations",
+        description:
+          "Virtual reality simulations for hands-on career exploration and skill assessment.",
+      },
+      {
+        name: "AI/ML Engine",
+        image:
+          "https://res.cloudinary.com/dmkku8emk/image/upload/v1757170534/ai_ml_icon.png",
+        title: "Intelligent Diagnostics",
+        description:
+          "Machine learning algorithms for personalized career recommendations and skill analysis.",
+      },
+      {
+        name: "Real-time Analytics",
+        image:
+          "https://res.cloudinary.com/dmkku8emk/image/upload/v1757170534/analytics_icon.png",
+        title: "Data Intelligence",
+        description:
+          "Live analytics dashboard for tracking progress and performance metrics.",
+      },
+      {
+        name: "NSQF Mapping",
+        image:
+          "https://res.cloudinary.com/dmkku8emk/image/upload/v1757170534/skill_ontology_icon.png",
+        title: "Skill Framework",
+        description:
+          "National Skills Qualification Framework integration for standardized skill assessment.",
+      },
     ],
     status: "Development",
     year: "2025",
@@ -191,6 +293,40 @@ export const PROJECTS: Project[] = [
       { name: "Gamified Learning", icon: "sports_esports" },
       { name: "LLM Offline Content Generation", icon: "generating_tokens" },
     ],
+    components: [
+      {
+        name: "Classi Device",
+        image:
+          "https://res.cloudinary.com/dmkku8emk/image/upload/v1757170534/embedded_device_icon.png",
+        title: "Edge Computing Device",
+        description:
+          "Proprietary offline-first device for delivering interactive STEM content in low-connectivity areas.",
+      },
+      {
+        name: "Multilingual NLP",
+        image:
+          "https://res.cloudinary.com/dmkku8emk/image/upload/v1757170534/nlp_icon.png",
+        title: "Language Processing",
+        description:
+          "Natural language processing engine supporting multiple Indian languages for localized learning.",
+      },
+      {
+        name: "VAKT Learning",
+        image:
+          "https://res.cloudinary.com/dmkku8emk/image/upload/v1757170534/multisensory_icon.png",
+        title: "Multi-Sensory System",
+        description:
+          "Visual, Auditory, Kinesthetic, and Tactile learning approach for enhanced engagement.",
+      },
+      {
+        name: "Local LLM",
+        image:
+          "https://res.cloudinary.com/dmkku8emk/image/upload/v1757170534/local_llm_icon.png",
+        title: "Offline AI",
+        description:
+          "Local large language model for generating educational content without internet dependency.",
+      },
+    ],
     status: "Development",
     year: "2024",
     collaborators: [
@@ -255,6 +391,40 @@ export const PROJECTS: Project[] = [
       { name: "Stripe", icon: "payment" },
       { name: "Replicate AI", icon: "psychology" },
       { name: "Next-Auth v5", icon: "security" },
+    ],
+    components: [
+      {
+        name: "Design Editor",
+        image:
+          "https://res.cloudinary.com/dmkku8emk/image/upload/v1757170534/design_editor_icon.png",
+        title: "Canvas Engine",
+        description:
+          "Advanced graphic design editor with text tools, shapes, drawing capabilities, and real-time editing.",
+      },
+      {
+        name: "Replicate AI",
+        image:
+          "https://res.cloudinary.com/dmkku8emk/image/upload/v1757170534/replicate_ai_icon.png",
+        title: "AI Integration",
+        description:
+          "AI-powered image generation and background removal using Replicate's machine learning models.",
+      },
+      {
+        name: "Real-time Collaboration",
+        image:
+          "https://res.cloudinary.com/dmkku8emk/image/upload/v1757170534/collaboration_icon.png",
+        title: "Team Features",
+        description:
+          "Live collaboration system allowing multiple users to work on designs simultaneously.",
+      },
+      {
+        name: "Payment System",
+        image:
+          "https://res.cloudinary.com/dmkku8emk/image/upload/v1757170534/stripe_icon.png",
+        title: "Monetization",
+        description:
+          "Stripe-powered subscription and payment system for premium features and templates.",
+      },
     ],
     status: "Live",
     year: "2025",
@@ -360,6 +530,40 @@ export const PROJECTS: Project[] = [
       { name: "Modern UI/UX", icon: "design" },
       { name: "Performance Optimized", icon: "speed" },
     ],
+    components: [
+      {
+        name: "Next.js Framework",
+        image:
+          "https://res.cloudinary.com/dmkku8emk/image/upload/v1757170534/nextjs_icon.png",
+        title: "React Framework",
+        description:
+          "Full-stack React framework with server-side rendering and static site generation for optimal performance.",
+      },
+      {
+        name: "Framer Motion",
+        image:
+          "https://res.cloudinary.com/dmkku8emk/image/upload/v1757170534/framer_motion_icon.png",
+        title: "Animation Library",
+        description:
+          "Advanced animation library for creating smooth, performant animations and transitions.",
+      },
+      {
+        name: "Responsive Design",
+        image:
+          "https://res.cloudinary.com/dmkku8emk/image/upload/v1757170534/responsive_icon.png",
+        title: "Mobile-First Design",
+        description:
+          "Mobile-first responsive design approach ensuring optimal experience across all devices.",
+      },
+      {
+        name: "Performance Optimization",
+        image:
+          "https://res.cloudinary.com/dmkku8emk/image/upload/v1757170534/performance_icon.png",
+        title: "Speed & SEO",
+        description:
+          "Optimized performance with image optimization, lazy loading, and SEO best practices.",
+      },
+    ],
     status: "Live",
     year: "2025",
     collaborators: [
@@ -417,6 +621,40 @@ export const FEATURED_PROJECTS: Project[] = [
       { name: "Stripe", icon: "payment" },
       { name: "Replicate AI", icon: "psychology" },
       { name: "Next-Auth v5", icon: "security" },
+    ],
+    components: [
+      {
+        name: "Design Editor",
+        image:
+          "https://res.cloudinary.com/dmkku8emk/image/upload/v1757170534/design_editor_icon.png",
+        title: "Canvas Engine",
+        description:
+          "Advanced graphic design editor with text tools, shapes, drawing capabilities, and real-time editing.",
+      },
+      {
+        name: "Replicate AI",
+        image:
+          "https://res.cloudinary.com/dmkku8emk/image/upload/v1757170534/replicate_ai_icon.png",
+        title: "AI Integration",
+        description:
+          "AI-powered image generation and background removal using Replicate's machine learning models.",
+      },
+      {
+        name: "Real-time Collaboration",
+        image:
+          "https://res.cloudinary.com/dmkku8emk/image/upload/v1757170534/collaboration_icon.png",
+        title: "Team Features",
+        description:
+          "Live collaboration system allowing multiple users to work on designs simultaneously.",
+      },
+      {
+        name: "Payment System",
+        image:
+          "https://res.cloudinary.com/dmkku8emk/image/upload/v1757170534/stripe_icon.png",
+        title: "Monetization",
+        description:
+          "Stripe-powered subscription and payment system for premium features and templates.",
+      },
     ],
     status: "Live",
     year: "2025",
@@ -522,6 +760,40 @@ export const FEATURED_PROJECTS: Project[] = [
       { name: "File Upload", icon: "upload" },
       { name: "Markdown Rendering", icon: "markdown" },
     ],
+    components: [
+      {
+        name: "Google Gemini AI",
+        image:
+          "https://res.cloudinary.com/dmkku8emk/image/upload/v1757170534/gemini_ai_icon.png",
+        title: "AI Language Model",
+        description:
+          "Advanced AI model for natural language processing and conversational intelligence.",
+      },
+      {
+        name: "React 19",
+        image:
+          "https://res.cloudinary.com/dmkku8emk/image/upload/v1757170534/react_icon.png",
+        title: "Frontend Framework",
+        description:
+          "Latest React framework with enhanced performance and developer experience.",
+      },
+      {
+        name: "Voice Processing",
+        image:
+          "https://res.cloudinary.com/dmkku8emk/image/upload/v1757170534/voice_icon.png",
+        title: "Speech Technology",
+        description:
+          "Real-time speech-to-text and text-to-speech capabilities for voice interactions.",
+      },
+      {
+        name: "File Upload System",
+        image:
+          "https://res.cloudinary.com/dmkku8emk/image/upload/v1757170534/upload_icon.png",
+        title: "Media Handling",
+        description:
+          "Secure file upload and processing system for images, documents, and multimedia.",
+      },
+    ],
     status: "Live",
     year: "2024",
     collaborators: [
@@ -574,6 +846,40 @@ export const FEATURED_PROJECTS: Project[] = [
       { name: "Responsive Design", icon: "responsive" },
       { name: "Modern UI/UX", icon: "design" },
     ],
+    components: [
+      {
+        name: "Next.js",
+        image:
+          "https://res.cloudinary.com/dmkku8emk/image/upload/v1757170534/nextjs_icon.png",
+        title: "React Framework",
+        description:
+          "Full-stack React framework for building modern web applications with server-side rendering and static site generation.",
+      },
+      {
+        name: "TypeScript",
+        image:
+          "https://res.cloudinary.com/dmkku8emk/image/upload/v1757170534/typescript_icon.png",
+        title: "Type Safety",
+        description:
+          "Strongly typed JavaScript that enhances developer experience and reduces runtime errors.",
+      },
+      {
+        name: "Cloudinary",
+        image:
+          "https://res.cloudinary.com/dmkku8emk/image/upload/v1757170534/cloudinary_icon.png",
+        title: "Media Management",
+        description:
+          "Cloud-based image and video management platform for optimized media delivery.",
+      },
+      {
+        name: "Vercel",
+        image:
+          "https://res.cloudinary.com/dmkku8emk/image/upload/v1757170534/vercel_icon.png",
+        title: "Deployment Platform",
+        description:
+          "Global edge network for deploying and scaling modern web applications.",
+      },
+    ],
     status: "Live",
     year: "2025",
     collaborators: [
@@ -625,6 +931,40 @@ export const FEATURED_PROJECTS: Project[] = [
       { name: "Responsive Design", icon: "responsive" },
       { name: "Modern UI/UX", icon: "design" },
       { name: "Performance Optimized", icon: "speed" },
+    ],
+    components: [
+      {
+        name: "Next.js Framework",
+        image:
+          "https://res.cloudinary.com/dmkku8emk/image/upload/v1757170534/nextjs_icon.png",
+        title: "React Framework",
+        description:
+          "Full-stack React framework with server-side rendering and static site generation for optimal performance.",
+      },
+      {
+        name: "Framer Motion",
+        image:
+          "https://res.cloudinary.com/dmkku8emk/image/upload/v1757170534/framer_motion_icon.png",
+        title: "Animation Library",
+        description:
+          "Advanced animation library for creating smooth, performant animations and transitions.",
+      },
+      {
+        name: "Responsive Design",
+        image:
+          "https://res.cloudinary.com/dmkku8emk/image/upload/v1757170534/responsive_icon.png",
+        title: "Mobile-First Design",
+        description:
+          "Mobile-first responsive design approach ensuring optimal experience across all devices.",
+      },
+      {
+        name: "Performance Optimization",
+        image:
+          "https://res.cloudinary.com/dmkku8emk/image/upload/v1757170534/performance_icon.png",
+        title: "Speed & SEO",
+        description:
+          "Optimized performance with image optimization, lazy loading, and SEO best practices.",
+      },
     ],
     status: "Live",
     year: "2025",

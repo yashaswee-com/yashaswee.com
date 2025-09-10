@@ -48,7 +48,7 @@ export const HIGHLIGHTS: Highlight[] = [
       "Published technical articles on Medium, sharing knowledge and insights about software development, AI, and technology trends with the developer community.",
     image: "medium_lvqahe",
     related: [],
-    url: "#",
+    url: "https://medium.com/@yashaswee",
   },
 ];
 
