@@ -1,6 +1,7 @@
 import { ACHIEVEMENTS } from "@/data/achievements";
 import { Achievement } from "@/types";
 import { CldImageWrapper } from "@/components/ui/cld-image";
+import HeroVideoDialog from "../magicui/hero-video-dialog";
 import { getPublicItems } from "@/lib/filtering";
 import { formatText } from "@/lib/utils";
 import { config } from "@/lib/config";
@@ -146,15 +147,39 @@ const Achievements = ({ achievements = ACHIEVEMENTS }: AchievementsProps) => {
                           )}
                         </p>
                       </div>
-                      {hasValidImage(row.achievement.image) && (
-                        <CldImageWrapper
-                          src={row.achievement.image}
-                          alt={row.achievement.title}
-                          className="mt-8 aspect-[1.5] h-full w-full object-cover object-top lg:aspect-[2.4]"
-                          preset="medium"
-                          width={800}
-                          height={400}
-                        />
+                      {row.achievement.type === "video" &&
+                      row.achievement.thumbnailUrl &&
+                      row.achievement.assetUrl ? (
+                        <div className="mt-8">
+                          <HeroVideoDialog
+                            videoSrc={row.achievement.assetUrl}
+                            thumbnailSrc={row.achievement.thumbnailUrl}
+                            thumbnailAlt={row.achievement.title}
+                            animationStyle="from-center"
+                            fullScreen={true}
+                            closeButtonPosition="outside"
+                            className="w-full"
+                          />
+                        </div>
+                      ) : (
+                        hasValidImage(
+                          row.achievement.thumbnailUrl ||
+                            row.achievement.image ||
+                            ""
+                        ) && (
+                          <CldImageWrapper
+                            src={
+                              row.achievement.thumbnailUrl ||
+                              row.achievement.image ||
+                              "https://placehold.co/600x400"
+                            }
+                            alt={row.achievement.title}
+                            className="mt-8 aspect-[1.5] h-full w-full object-cover object-top lg:aspect-[2.4]"
+                            preset="medium"
+                            width={800}
+                            height={400}
+                          />
+                        )
                       )}
                     </div>
                   </div>

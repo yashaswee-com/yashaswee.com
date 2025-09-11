@@ -8,7 +8,10 @@ export const ACHIEVEMENTS: Achievement[] = [
     title: "Smart India Hackathon 2024 Winner",
     description:
       "Led and won the Smart India Hackathon 2024 Senior Software Edition among 500+ teams across the nation. Delivered an innovative, scalable software solution under tight deadlines, showcasing strong leadership and problem-solving abilities.",
-    image: "sih_ufgnbu",
+    type: "video",
+    assetUrl: "https://www.youtube.com/embed/9bZkp7q19f0",
+    thumbnailUrl:
+      "https://res.cloudinary.com/dmkku8emk/image/upload/v1756929830/sih-2_wiwoxz.png",
     url: "https://www.linkedin.com/posts/lovely-professional-university_proudvertos-smartindiahackathon2024-lpuinnovation-ugcPost-7280563249010429953-dveH",
     public: true,
     priority: 1,
@@ -27,7 +30,11 @@ export const ACHIEVEMENTS: Achievement[] = [
     title: "International Winner at A.I.U's Anveshan 2024",
     description:
       "Achieved international recognition by winning at A.I.U's Anveshan 2024 Student Research Convention, competing across 100+ universities. Awarded a 100% study scholarship for exceptional performance and contribution to research-driven innovation.",
-    image: "aiu-anveshan_gdpggr",
+    type: "image",
+    assetUrl:
+      "https://res.cloudinary.com/dmkku8emk/image/upload/v1756929900/aiu-anveshan_f2xdgb.png",
+    thumbnailUrl:
+      "https://res.cloudinary.com/dmkku8emk/image/upload/v1756929900/aiu-anveshan_f2xdgb.png",
     url: "https://devfolio.co/projects/classing-9f7b",
     public: true,
     priority: 2,

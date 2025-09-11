@@ -17,6 +17,7 @@ import { config } from "@/lib/config";
 import { SITE } from "@/data/constants";
 
 import { HeadingWithIcon } from "../ui/heading";
+import HeroVideoDialog from "../magicui/hero-video-dialog";
 
 export interface GalleryProps {
   heading?: string;
@@ -126,14 +127,26 @@ const Gallery = ({
                     <div className="aspect-3/2 flex overflow-clip rounded-xl">
                       <div className="flex-1">
                         <div className="relative h-full w-full origin-bottom transition duration-300 group-hover:scale-105">
-                          <CldImageWrapper
-                            src={item.image}
-                            alt={item.title}
-                            className="h-full w-full object-cover object-top"
-                            width={452}
-                            height={301}
-                            preset="medium"
-                          />
+                          {item.type === "video" && item.thumbnailUrl && item.assetUrl ? (
+                            <HeroVideoDialog
+                              videoSrc={item.assetUrl}
+                              thumbnailSrc={item.thumbnailUrl}
+                              thumbnailAlt={item.title}
+                              animationStyle="from-center"
+                              fullScreen={true}
+                              closeButtonPosition="outside"
+                              className="h-full w-full"
+                            />
+                          ) : (
+                            <CldImageWrapper
+                              src={item.thumbnailUrl || item.image}
+                              alt={item.title}
+                              className="h-full w-full object-cover object-top"
+                              width={452}
+                              height={301}
+                              preset="medium"
+                            />
+                          )}
                         </div>
                       </div>
                     </div>

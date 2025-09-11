@@ -49,10 +49,9 @@ export function CldImageWrapper({
 }: CldImageWrapperProps) {
   const [hasError, setHasError] = useState(false);
 
-  // Check if src is already a public ID or a full Cloudinary URL
   let publicId = src;
-
-  // If it looks like a full URL, extract the public ID
+  console.log(src);
+  // Only try to extract public ID if src starts with http (is a URL)
   if (src.startsWith("http")) {
     const extractedId = extractPublicId(src);
     if (!extractedId) {
@@ -67,8 +66,7 @@ export function CldImageWrapper({
           loading={loading}
           onError={(e) => {
             const target = e.target as HTMLImageElement;
-            target.src =
-              "https://via.placeholder.com/400x300/6366f1/ffffff?text=Image+Not+Available";
+            target.src = `https://placehold.co/${width || 800}x${height || 600}/6366f1/ffffff?text=Image+Not+Available`;
           }}
           {...props}
         />

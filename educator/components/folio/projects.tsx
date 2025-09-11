@@ -15,6 +15,7 @@ import { getPublicItems } from "@/lib/filtering";
 import { formatText } from "@/lib/utils";
 import { config } from "@/lib/config";
 
+import HeroVideoDialog from "../magicui/hero-video-dialog";
 import { AvatarGroup, AvatarGroupTooltip } from "../ui/shadcn-io/avatar-group";
 import { Avatar, AvatarFallback, AvatarImage } from "../ui/avatar";
 import { Status, StatusIndicator, StatusLabel } from "../ui/shadcn-io/status";
@@ -31,7 +32,7 @@ const Projects = ({ projects = PROJECTS }: ProjectProps) => {
     filteredProjects[0]?.id || null
   );
   const [activeImage, setActiveImage] = useState(
-    filteredProjects[0]?.image || ""
+    filteredProjects[0]?.thumbnailUrl || filteredProjects[0]?.image || ""
   );
 
   // Don't render if no projects after filtering
@@ -52,7 +53,7 @@ const Projects = ({ projects = PROJECTS }: ProjectProps) => {
                   <AccordionItem key={tab.id} value={`item-${tab.id}`}>
                     <AccordionTrigger
                       onClick={() => {
-                        setActiveImage(tab.image);
+                        setActiveImage(tab.thumbnailUrl || tab.image);
                         setActiveTabId(tab.id);
                       }}
                       className="cursor-pointer py-5 no-underline! transition"
@@ -161,14 +162,43 @@ const Projects = ({ projects = PROJECTS }: ProjectProps) => {
             </Accordion>
           </div>
           <div className="relative m-auto hidden w-1/2 overflow-hidden rounded-xl bg-muted md:block">
-            <CldImageWrapper
-              src={activeImage}
-              alt="Project preview"
-              className="aspect-4/3 rounded-md object-cover pl-4"
-              preset="medium"
-              width={600}
-              height={450}
-            />
+            {(() => {
+              const activeProject = filteredProjects.find(
+                (p) => p.id === activeTabId
+              );
+              if (
+                activeProject &&
+                activeProject.type === "video" &&
+                activeProject.assetUrl &&
+                (activeProject.thumbnailUrl || activeProject.image)
+              ) {
+                return (
+                  <div className="pl-4 py-4">
+                    <HeroVideoDialog
+                      videoSrc={activeProject.assetUrl}
+                      thumbnailSrc={
+                        activeProject.thumbnailUrl || activeProject.image
+                      }
+                      thumbnailAlt={activeProject.title}
+                      animationStyle="from-center"
+                      fullScreen={true}
+                      closeButtonPosition="outside"
+                      className="w-full"
+                    />
+                  </div>
+                );
+              }
+              return (
+                <CldImageWrapper
+                  src={activeImage}
+                  alt="Project preview"
+                  className="aspect-4/3 rounded-md object-cover pl-4"
+                  preset="medium"
+                  width={600}
+                  height={450}
+                />
+              );
+            })()}
           </div>
         </div>
       </div>

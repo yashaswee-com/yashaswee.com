@@ -68,7 +68,7 @@ const FeaturedAchievements = ({
               .map((achievement, index) => (
                 <div key={index} className="rounded-xl border p-2">
                   <CldImageWrapper
-                    src={achievement.image}
+                    src={achievement.image || "https://placehold.co/600x400"}
                     alt={achievement.title}
                     className="aspect-video w-full rounded-xl border border-dashed object-cover object-top"
                     preset="medium"

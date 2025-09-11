@@ -30,8 +30,14 @@ export interface Achievement extends BaseItem {
   title: string;
   /** Detailed description of the achievement */
   description: string;
-  /** Path to achievement image */
-  image: string;
+  /** Path to achievement image (deprecated in favor of thumbnailUrl) */
+  image?: string;
+  /** Media type for this achievement item */
+  type?: "image" | "video";
+  /** URL to the asset (video URL for video type). Required when type is 'video' */
+  assetUrl?: string;
+  /** URL to the thumbnail image (used for both image and video types) */
+  thumbnailUrl?: string;
   /** URL to more information about the achievement */
   url: string;
   /** Number or count associated with the achievement */
@@ -63,8 +69,14 @@ export interface GalleryItem extends BaseItem {
   description?: string;
   /** Optional link URL for the gallery item */
   href?: string;
-  /** Path to the gallery item image */
-  image: string;
+  /** Path to the gallery item image (deprecated in favor of thumbnailUrl) */
+  image?: string;
+  /** Media type for the gallery item */
+  type?: "image" | "video";
+  /** URL to the asset (video URL for video type). Required when type is 'video' */
+  assetUrl?: string;
+  /** URL to the thumbnail image (used for both image and video types) */
+  thumbnailUrl?: string;
   /** Category for organizing gallery items */
   category: string;
 }
@@ -278,8 +290,14 @@ export interface Project extends BaseItem {
   icon: string;
   /** Short tagline for the project */
   tagline: string;
-  /** Path to project video */
-  video: string;
+  /** Path to project video (deprecated in favor of media fields) */
+  video?: string;
+  /** Media type for the project preview */
+  type?: "image" | "video";
+  /** URL to the asset (video URL for video type). Required when type is 'video' */
+  assetUrl?: string;
+  /** URL to the thumbnail image (used for both image and video types) */
+  thumbnailUrl?: string;
   /** Optional URL to the project */
   url?: string;
   /** Year the project was completed */

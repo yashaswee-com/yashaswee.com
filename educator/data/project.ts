@@ -12,6 +12,10 @@ export const PROJECTS: Project[] = [
       "Innoseum is the Museum of Innovation in Lovely Professional University, setup by Department of Student Research and Project under the 2025's flagship EDU Revolution initiative. It showcases student-led innovations across various moment classes, highlighting practical solutions and technological advancements while promoting creativity, research, and hands-on learning among students. The platform features achievements, projects, teams, mentors, and moments that demonstrate the university's commitment to fostering innovation and entrepreneurship.",
     image:
       "https://res.cloudinary.com/dmkku8emk/image/upload/v1757399503/innoseum2_oc3yoq.png",
+    type: "video",
+    assetUrl: "https://www.youtube.com/embed/9bZkp7q19f0",
+    thumbnailUrl:
+      "https://res.cloudinary.com/dmkku8emk/image/upload/v1757399503/innoseum2_oc3yoq.png",
     icon: "https://res.cloudinary.com/dmkku8emk/image/upload/v1757170538/innoseum_j6vszb.png",
     video: "https://youtu.be/innoseum-demo",
     technologies: [
@@ -98,6 +102,10 @@ export const PROJECTS: Project[] = [
       "CleverFAB is a modern, feature-rich AI chatbot component for React applications that transforms your landing page into an interactive conversation hub. Built with React 19, TypeScript, and Google's Gemini AI, it provides a complete solution for integrating conversational AI into web applications with voice input, text-to-speech, file upload, and seamless AI interactions.",
     image:
       "https://res.cloudinary.com/dmkku8emk/image/upload/v1756927461/clever-fab-proj_kbnckk.png",
+    type: "video",
+    assetUrl: "https://www.youtube.com/embed/9bZkp7q19f0",
+    thumbnailUrl:
+      "https://res.cloudinary.com/dmkku8emk/image/upload/v1756927461/clever-fab-proj_kbnckk.png",
     icon: "https://res.cloudinary.com/dmkku8emk/image/upload/v1757170535/clever-fab_fz4mkw.png",
     video: "https://youtu.be/clever-fab-demo",
     technologies: [
@@ -183,6 +191,10 @@ export const PROJECTS: Project[] = [
     description:
       "CareerPlus is an adaptive career GPS combining real-time analytics, VR simulations, and AI-driven diagnostics to guide India's youth into the right careers in the right ways. It features 360° career assistants, bias-aware evaluations, and NSQF-mapped skill ontologies, reimagining employability through immersive learning and data intelligence.",
     image:
+      "https://res.cloudinary.com/dmkku8emk/image/upload/v1756927461/clever-fab-proj_kbnckk.png",
+    type: "video",
+    assetUrl: "https://www.youtube.com/embed/9bZkp7q19f0",
+    thumbnailUrl:
       "https://res.cloudinary.com/dmkku8emk/image/upload/v1756927461/clever-fab-proj_kbnckk.png",
     icon: "https://res.cloudinary.com/dmkku8emk/image/upload/v1757170535/careerplus_i8bnew.png",
     video: "https://youtu.be/promo_video_link",
@@ -283,6 +295,10 @@ export const PROJECTS: Project[] = [
     description:
       "Classing is a real-time engagement-first multi-sensory assistive learning companion for K-12 students across India's rural and infrastructure-limited schools. It combines spaced repetition, visual simulations, Socratic questioning, and multilingual content generation to enhance STEM learning outcomes—especially for students with disabilities, poor internet access, or learning differences.",
     image:
+      "https://res.cloudinary.com/dmkku8emk/image/upload/v1756927461/clever-fab-proj_kbnckk.png",
+    type: "video",
+    assetUrl: "https://www.youtube.com/embed/9bZkp7q19f0",
+    thumbnailUrl:
       "https://res.cloudinary.com/dmkku8emk/image/upload/v1756927461/clever-fab-proj_kbnckk.png",
     icon: "https://res.cloudinary.com/dmkku8emk/image/upload/v1757170537/classing_qt41n0.png",
     video: "https://youtu.be/classing_demo_video",
