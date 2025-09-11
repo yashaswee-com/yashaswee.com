@@ -54,7 +54,6 @@ function HomeContent() {
         <div id="hero">
           <CarouselHero />
         </div>
-        {/* <ARCTimeline /> */}
         <Logos />
         <div id="about">
           <About />

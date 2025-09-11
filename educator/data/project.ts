@@ -67,7 +67,7 @@ export const PROJECTS: Project[] = [
         role: "Full Stack Developer & Creator",
       },
     ],
-    link: "https://innoseum.vercel.app/",
+    url: "https://innoseum.vercel.app/",
     progress: 100,
     accordion: [
       {
@@ -153,7 +153,7 @@ export const PROJECTS: Project[] = [
         role: "Full Stack Developer & Creator",
       },
     ],
-    link: "https://www.npmjs.com/package/clever-fab",
+    url: "https://www.npmjs.com/package/clever-fab",
     progress: 100,
     accordion: [
       {
@@ -253,7 +253,7 @@ export const PROJECTS: Project[] = [
         role: "3D Printing & Hardware Designer",
       },
     ],
-    link: "https://careerplus.in",
+    url: "https://careerplus.in",
     progress: 85,
     accordion: [
       {
@@ -347,7 +347,7 @@ export const PROJECTS: Project[] = [
       },
       { name: "Badal Gupta", avatar: "aman.jpg", role: "AI/ML Developer" },
     ],
-    link: "https://classing.in",
+    url: "https://classing.in",
     progress: 75,
     accordion: [
       {
@@ -435,7 +435,7 @@ export const PROJECTS: Project[] = [
         role: "Full Stack Developer & Creator",
       },
     ],
-    link: "https://canvasly.app",
+    url: "https://canvasly.app",
     progress: 80,
     accordion: [
       {
@@ -487,7 +487,7 @@ export const PROJECTS: Project[] = [
         role: "Full Stack Developer & Creator",
       },
     ],
-    link: "https://circles.app",
+    url: "https://circles.app",
     progress: 70,
     accordion: [
       {
@@ -573,7 +573,7 @@ export const PROJECTS: Project[] = [
         role: "Full Stack Developer & Designer",
       },
     ],
-    link: "https://yashaswee.in",
+    url: "https://yashaswee.in",
     progress: 100,
     accordion: [
       {
@@ -665,7 +665,7 @@ export const FEATURED_PROJECTS: Project[] = [
         role: "Full Stack Developer & Creator",
       },
     ],
-    link: "https://canvasly.app",
+    url: "https://canvasly.app",
     progress: 80,
     accordion: [
       {
@@ -717,7 +717,7 @@ export const FEATURED_PROJECTS: Project[] = [
         role: "Full Stack Developer & Creator",
       },
     ],
-    link: "https://circles.app",
+    url: "https://circles.app",
     progress: 70,
     accordion: [
       {
@@ -803,7 +803,7 @@ export const FEATURED_PROJECTS: Project[] = [
         role: "Full Stack Developer & Creator",
       },
     ],
-    link: "https://www.npmjs.com/package/clever-fab",
+    url: "https://www.npmjs.com/package/clever-fab",
     progress: 100,
     accordion: [
       {
@@ -889,7 +889,7 @@ export const FEATURED_PROJECTS: Project[] = [
         role: "Full Stack Developer & Creator",
       },
     ],
-    link: "https://innoseum.vercel.app/",
+    url: "https://innoseum.vercel.app/",
     progress: 100,
     accordion: [
       {
@@ -975,7 +975,7 @@ export const FEATURED_PROJECTS: Project[] = [
         role: "Full Stack Developer & Designer",
       },
     ],
-    link: "https://yashaswee.in",
+    url: "https://yashaswee.in",
     progress: 100,
     accordion: [
       {

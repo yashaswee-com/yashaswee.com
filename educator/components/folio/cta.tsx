@@ -4,7 +4,7 @@ import { FaDownload } from "react-icons/fa";
 import { CTA } from "@/data/cta";
 
 import { TextAnimate } from "../magicui/text-animate";
-import { RainbowButton } from "../magicui/rainbow-button";
+import { AudioButton } from "../ui/audio-button";
 
 interface CtaProps {
   title?: string;
@@ -44,11 +44,11 @@ const Cta = ({
                   </TextAnimate>
                 </h4>
                 <p className="text-muted-foreground italic">{description}</p>
-                <RainbowButton className="mt-6" asChild>
+                <AudioButton className="mt-6" asChild>
                   <a href={buttonUrl} target="_blank">
                     {buttonText} {buttonIcon}
                   </a>
-                </RainbowButton>
+                </AudioButton>
               </div>
               <div className="md:w-1/3">
                 <ul className="flex flex-col space-y-2 text-sm font-medium">

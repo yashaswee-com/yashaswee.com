@@ -6,10 +6,11 @@ import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Card, CardContent } from "@/components/ui/card";
 import { FEATURED_PROJECTS } from "@/data/project";
 
-import { AppleHelloEnglishEffect } from "../ui/shadcn-io/apple-hello-effect";
-import { RainbowButton } from "../magicui/rainbow-button";
+import { AudioButton } from "../ui/audio-button";
 import { AvatarGroup, AvatarGroupTooltip } from "../ui/shadcn-io/avatar-group";
 import { CldImageWrapper } from "../ui/cld-image";
+
+// Removed GitHub contributions component
 
 const About = () => {
   return (
@@ -112,39 +113,41 @@ const About = () => {
               <div className="flex -space-x-2">
                 <AvatarGroup variant="motion" className="h-12 -space-x-3">
                   {FEATURED_PROJECTS.map((project) => (
-                    <Avatar
+                    <a
+                      href={project?.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
                       key={project.id}
-                      className="size-12 border-3 border-background"
                     >
-                      <AvatarImage src={project.icon} />
-                      <AvatarFallback>{project.title.charAt(0)}</AvatarFallback>
-                      <AvatarGroupTooltip className="text-white italic">
-                        <p>{project.title}</p>
-                        <p className="text-xs">{project.tagline}</p>
-                      </AvatarGroupTooltip>
-                    </Avatar>
+                      <Avatar className="size-12 border-3 border-background">
+                        <AvatarImage src={project.icon} />
+                        <AvatarFallback>
+                          {project.title.charAt(0)}
+                        </AvatarFallback>
+                        <AvatarGroupTooltip className="text-white italic">
+                          <p>{project.title}</p>
+                          <p className="text-xs">{project.tagline}</p>
+                        </AvatarGroupTooltip>
+                      </Avatar>
+                    </a>
                   ))}
                 </AvatarGroup>
               </div>
             </CardContent>
           </Card>
 
-          <Card className="relative col-span-1 h-60 overflow-hidden rounded-3xl md:col-span-3 md:row-span-1 md:h-[300px] lg:col-span-5">
-            <CardContent className="flex h-full flex-col items-center justify-center p-6">
-              <AppleHelloEnglishEffect speed={1.1} />
-            </CardContent>
-          </Card>
+          {/* Removed GitHub contributions card */}
 
           <Card className="bg-muted relative col-span-1 h-60 rounded-3xl md:col-span-2 md:row-span-1 md:h-[300px] lg:col-span-4">
             <CardContent className="flex h-full flex-col items-center justify-center p-6">
               <p className="text-muted-foreground mb-4 text-left text-sm md:text-sm italic">
                 Check out my CV
               </p>
-              <RainbowButton asChild>
+              <AudioButton asChild>
                 <a href="/Yashaswee_Kesharwani_CV.pdf" download>
                   Download Resume <FaDownload />
                 </a>
-              </RainbowButton>
+              </AudioButton>
             </CardContent>
           </Card>
         </div>
