@@ -21,12 +21,13 @@ const GitHubContributionsCard = () => {
 
   useEffect(() => {
     // Check if the API is working by making a test request
-    fetch('/api/github-contributions?username=career-yashaswee')
+    fetch("/api/github-contributions?username=career-yashaswee")
       .then((res) => res.json())
       .then((json) => {
         if (json && json.years && !json.error) {
           setShouldRender(true);
         }
+        return;
         setIsLoading(false);
       })
       .catch(() => {
@@ -43,10 +44,7 @@ const GitHubContributionsCard = () => {
   return (
     <Card className="relative col-span-1 h-[360px] rounded-3xl md:col-span-4 md:row-span-2 md:h-[400px] lg:col-span-8">
       <CardContent className="flex h-full flex-col justify-between p-6">
-        <ContributionsCanvas
-          username="career-yashaswee"
-          themeName="standard"
-        />
+        <ContributionsCanvas username="career-yashaswee" themeName="standard" />
       </CardContent>
     </Card>
   );

@@ -11,7 +11,8 @@ export const HIGHLIGHTS: Highlight[] = [
     title: "AI Application Pilot Testing - Classing",
     description:
       "Conducted Pilot Testing of our AI application Classing with 200+ students and teachers at Bhartiya Vidya Mandir, demonstrating real-world impact and educational technology innovation.",
-    image: "https://res.cloudinary.com/dmkku8emk/image/upload/v1757703795/ai-pilot-test_as3nad.png",
+    image:
+      "https://res.cloudinary.com/dmkku8emk/image/upload/v1757703795/ai-pilot-test_as3nad.png",
     related: [
       {
         name: "Bhartiya Vidya Mandir",
@@ -34,7 +35,8 @@ export const HIGHLIGHTS: Highlight[] = [
     title: "React Component Library - Clever-FAB",
     description:
       "Published a configurable React Component Library as a npm package Clever-FAB with 50+ Downloads (August 2025), contributing to the developer community with reusable UI components.",
-    image: "https://res.cloudinary.com/dmkku8emk/image/upload/v1757703793/clever-fab_qzzfss.png",
+    image:
+      "https://res.cloudinary.com/dmkku8emk/image/upload/v1757703793/clever-fab_qzzfss.png",
     related: [
       {
         name: "NPM",
