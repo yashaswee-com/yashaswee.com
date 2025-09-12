@@ -217,7 +217,6 @@ const ContributionsCanvas: React.FC<{
 
   return (
     <div className="flex h-full w-full flex-col">
-      <div className="mb-2 text-sm font-medium">GitHub Contributions</div>
       <div className="flex-1 overflow-auto">
         <canvas ref={canvasRef} className="h-full w-full" />
       </div>

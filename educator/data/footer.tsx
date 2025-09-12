@@ -17,7 +17,7 @@ export const FOOTER_SECTIONS: FooterSection[] = [
   {
     title: "Sections",
     links: [
-      { name: "Home", href: "#", icon: <FaHome className="size-4" /> },
+      { name: "Home", href: "#hero", icon: <FaHome className="size-4" /> },
       { name: "About", href: "#about", icon: <FaUser className="size-4" /> },
       {
         name: "Projects",
@@ -26,7 +26,7 @@ export const FOOTER_SECTIONS: FooterSection[] = [
       },
       {
         name: "Achievements",
-        href: "#achievements",
+        href: "#featured-achievements",
         icon: <FaTrophy className="size-4" />,
       },
       {
