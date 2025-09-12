@@ -37,7 +37,6 @@ import {
   CommandList,
   CommandSeparator,
 } from "@/components/ui/command";
-import { useButtonClickSound } from "@/hooks/use-button-click-sound";
 
 interface Section {
   id: string;
@@ -235,7 +234,6 @@ const sections: Section[] = [
 export function CommandPalette() {
   const [open, setOpen] = React.useState(false);
   const { setTheme } = useTheme();
-  const { handleClick } = useButtonClickSound({ soundKey: "BUTTON_CLICK" });
 
   React.useEffect(() => {
     const down = (e: KeyboardEvent) => {
@@ -294,10 +292,10 @@ export function CommandPalette() {
         <CommandSeparator />
         <CommandGroup heading="Quick Actions">
           <CommandItem
-            onSelect={handleClick(() => {
+            onSelect={() => {
               window.open("/Yashaswee_Kesharwani_CV.pdf", "_blank");
               setOpen(false);
-            })}
+            }}
             className="flex items-center gap-3"
           >
             <FileText className="h-4 w-4" />

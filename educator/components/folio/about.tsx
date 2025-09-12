@@ -1,5 +1,7 @@
 "use client";
 
+import React, { useEffect, useRef, useState } from "react";
+import { themes } from "github-contributions-canvas";
 import { FaDownload } from "react-icons/fa";
 
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
@@ -10,7 +12,7 @@ import { AudioButton } from "../ui/audio-button";
 import { AvatarGroup, AvatarGroupTooltip } from "../ui/shadcn-io/avatar-group";
 import { CldImageWrapper } from "../ui/cld-image";
 
-// Removed GitHub contributions component
+// GitHub contributions card (adapted from github-contributions-chart)
 
 const About = () => {
   return (
@@ -136,7 +138,14 @@ const About = () => {
             </CardContent>
           </Card>
 
-          {/* Removed GitHub contributions card */}
+          <Card className="relative col-span-1 h-[360px] rounded-3xl md:col-span-4 md:row-span-2 md:h-[400px] lg:col-span-8">
+            <CardContent className="flex h-full flex-col justify-between p-6">
+              <ContributionsCanvas
+                username="career-yashaswee"
+                themeName="standard"
+              />
+            </CardContent>
+          </Card>
 
           <Card className="bg-muted relative col-span-1 h-60 rounded-3xl md:col-span-2 md:row-span-1 md:h-[300px] lg:col-span-4">
             <CardContent className="flex h-full flex-col items-center justify-center p-6">
@@ -157,3 +166,61 @@ const About = () => {
 };
 
 export { About };
+
+// Internal component for rendering contributions canvas
+type ThemeName = keyof typeof themes;
+
+const ContributionsCanvas: React.FC<{
+  username: string;
+  themeName: ThemeName;
+}> = ({ username, themeName }) => {
+  const canvasRef = useRef<HTMLCanvasElement | null>(null);
+  const [data, setData] = useState<any | null>(null);
+  const [error, setError] = useState<string | null>(null);
+  console.log("contributions");
+  useEffect(() => {
+    const controller = new AbortController();
+    fetch(
+      `/api/github-contributions?username=${encodeURIComponent(username)}`,
+      { signal: controller.signal }
+    )
+      .then((res) => res.json())
+      .then((json) => {
+        // eslint-disable-next-line promise/always-return
+        if (!json || !json.years) {
+          setError("Could not load contributions");
+          return;
+        }
+        setData(json);
+      })
+      .catch(() => setError("Failed to load contributions"));
+    return () => controller.abort();
+  }, [username]);
+
+  useEffect(() => {
+    const draw = async () => {
+      if (!canvasRef.current || !data) return;
+      const { drawContributions } = await import("github-contributions-canvas");
+      drawContributions(canvasRef.current, {
+        data,
+        username,
+        themeName,
+        footerText: "",
+      });
+    };
+    draw();
+  }, [data, themeName, username]);
+
+  if (error) {
+    return <p className="text-muted-foreground text-sm">{error}</p>;
+  }
+
+  return (
+    <div className="flex h-full w-full flex-col">
+      <div className="mb-2 text-sm font-medium">GitHub Contributions</div>
+      <div className="flex-1 overflow-auto">
+        <canvas ref={canvasRef} className="h-full w-full" />
+      </div>
+    </div>
+  );
+};

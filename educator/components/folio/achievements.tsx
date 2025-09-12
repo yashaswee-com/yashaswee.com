@@ -1,17 +1,18 @@
 import { ACHIEVEMENTS } from "@/data/achievements";
 import { Achievement } from "@/types";
 import { CldImageWrapper } from "@/components/ui/cld-image";
-import HeroVideoDialog from "../magicui/hero-video-dialog";
 import { getPublicItems } from "@/lib/filtering";
 import { formatText } from "@/lib/utils";
 import { config } from "@/lib/config";
+
+import HeroVideoDialog from "../magicui/hero-video-dialog";
 
 interface AchievementsProps {
   achievements?: Achievement[];
 }
 
 // Helper function to check if image URL is valid
-const hasValidImage = (image: string): boolean => {
+const hasValidImage = (image?: string): boolean => {
   return (
     typeof image === "string" &&
     image.trim() !== "" &&

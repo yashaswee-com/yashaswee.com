@@ -382,43 +382,43 @@ export const config = {
   baseURL: "https://yashaswee.classing.in",
   routes: { "/": true, "/about": true, "/contact": true, "/admin": true },
   protectedRoutes: { "/admin": true },
-  display: { 
-    location: true, 
-    time: true, 
+  display: {
+    location: true,
+    time: true,
     themeSwitcher: true,
     scrollProgress: true,
     smoothCursor: true
   },
-  theme: { 
-    defaultTheme: "system", 
+  theme: {
+    defaultTheme: "system",
     enableSystem: true,
     disableTransitionOnChange: true
   },
-  performance: { 
-    enableTurbopack: true, 
+  performance: {
+    enableTurbopack: true,
     imageOptimization: {
       qualities: [25, 50, 75, 85, 90, 95, 100],
       formats: ["image/webp", "image/avif"]
     }
   },
-  seo: { 
+  seo: {
     defaultTitle: "Yashaswee Kesharwani - Portfolio",
     defaultDescription: "Yashaswee Kesharwani's Portfolio - Software Engineer, Entrepreneur, and Innovator",
     keywords: ["Yashaswee Kesharwani", "Software Engineer", "Portfolio", ...],
     openGraph: { type: "website", locale: "en_US", siteName: "..." },
     twitter: { card: "summary_large_image", creator: "@yashaswee" }
   },
-  socialSharing: { 
-    display: true, 
+  socialSharing: {
+    display: true,
     platforms: { linkedin: true, twitter: true, whatsapp: true, email: true, copyLink: true }
   },
-  analytics: { 
+  analytics: {
     googleAnalytics: process.env.NEXT_PUBLIC_GA_ID || "",
     googleTagManager: process.env.NEXT_PUBLIC_GTM_ID || ""
   },
-  content: { 
-    enableRSS: true, 
-    enableSitemap: true, 
+  content: {
+    enableRSS: true,
+    enableSitemap: true,
     enableRobots: true,
     enableOGImages: true
   },

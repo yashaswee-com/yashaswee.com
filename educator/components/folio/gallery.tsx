@@ -127,7 +127,9 @@ const Gallery = ({
                     <div className="aspect-3/2 flex overflow-clip rounded-xl">
                       <div className="flex-1">
                         <div className="relative h-full w-full origin-bottom transition duration-300 group-hover:scale-105">
-                          {item.type === "video" && item.thumbnailUrl && item.assetUrl ? (
+                          {item.type === "video" &&
+                          item.thumbnailUrl &&
+                          item.assetUrl ? (
                             <HeroVideoDialog
                               videoSrc={item.assetUrl}
                               thumbnailSrc={item.thumbnailUrl}
@@ -139,7 +141,11 @@ const Gallery = ({
                             />
                           ) : (
                             <CldImageWrapper
-                              src={item.thumbnailUrl || item.image}
+                              src={
+                                item.thumbnailUrl ||
+                                item.image ||
+                                "https://placehold.co/452x301"
+                              }
                               alt={item.title}
                               className="h-full w-full object-cover object-top"
                               width={452}

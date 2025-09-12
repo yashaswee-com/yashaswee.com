@@ -46,3 +46,4 @@ magic-portfolio
 # Sentry Config File
 .env.sentry-build-plugin
 .cursor
+github-contributions-chart-master/
