@@ -29,7 +29,7 @@ import {
 } from "@/components/folio";
 import { Loading } from "@/components/ui/loading";
 import { ScrollProgress } from "@/components/magicui/scroll-progress";
-import { SmoothCursor } from "@/components/ui/smooth-cursor";
+// import { SmoothCursor } from "@/components/ui/smooth-cursor";
 import { ScrollToTop } from "@/components/ui/scroll-to-top";
 import FooterText from "@/components/folio/footer-text";
 import { BannerSticky } from "@/components/folio/banner-2";
@@ -116,7 +116,7 @@ function HomeContent() {
         </div>
         <Footer />
         <FooterText text={"YASH"} />
-        <SmoothCursor />
+        {/* <SmoothCursor /> */}
         <CommandPalette />
       </div>
     </>
