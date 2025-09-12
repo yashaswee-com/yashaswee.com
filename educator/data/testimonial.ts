@@ -38,7 +38,7 @@ export const TESTIMONIALS: TestimonialItem[] = [
     priority: 3,
     featured: true,
     name: "Arya Kesarwani",
-    role: "Collaborator",
+    role: "Upcoming SWE Infosys",
     content:
       "I've had the privilege of collaborating with Yashaswee on multiple hackathons, and I can confidently say he is a highly creative and hardworking individual. He always brings fresh ideas to the table and has a strong analytical mindset that helps in solving complex problems. What truly stands out about Yashaswee is his resilience—he never gets disheartened by setbacks and instead treats every experience as an opportunity to learn and grow. He's an excellent team player, always open to listening, sharing perspectives, and implementing innovative solutions. Working with him has been an inspiring experience, and I believe he has the potential to achieve remarkable success in whatever he pursues.",
     rating: 5,
