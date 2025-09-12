@@ -14,6 +14,44 @@ import { CldImageWrapper } from "../ui/cld-image";
 
 // GitHub contributions card (adapted from github-contributions-chart)
 
+// Wrapper component to conditionally render GitHub contributions card
+const GitHubContributionsCard = () => {
+  const [shouldRender, setShouldRender] = useState(false);
+  const [isLoading, setIsLoading] = useState(true);
+
+  useEffect(() => {
+    // Check if the API is working by making a test request
+    fetch('/api/github-contributions?username=career-yashaswee')
+      .then((res) => res.json())
+      .then((json) => {
+        if (json && json.years && !json.error) {
+          setShouldRender(true);
+        }
+        setIsLoading(false);
+      })
+      .catch(() => {
+        setShouldRender(false);
+        setIsLoading(false);
+      });
+  }, []);
+
+  // Don't render anything while loading or if API fails
+  if (isLoading || !shouldRender) {
+    return null;
+  }
+
+  return (
+    <Card className="relative col-span-1 h-[360px] rounded-3xl md:col-span-4 md:row-span-2 md:h-[400px] lg:col-span-8">
+      <CardContent className="flex h-full flex-col justify-between p-6">
+        <ContributionsCanvas
+          username="career-yashaswee"
+          themeName="standard"
+        />
+      </CardContent>
+    </Card>
+  );
+};
+
 const About = () => {
   return (
     <section className="py-8">
@@ -138,14 +176,7 @@ const About = () => {
             </CardContent>
           </Card>
 
-          <Card className="relative col-span-1 h-[360px] rounded-3xl md:col-span-4 md:row-span-2 md:h-[400px] lg:col-span-8">
-            <CardContent className="flex h-full flex-col justify-between p-6">
-              <ContributionsCanvas
-                username="career-yashaswee"
-                themeName="standard"
-              />
-            </CardContent>
-          </Card>
+          <GitHubContributionsCard />
 
           <Card className="bg-muted relative col-span-1 h-60 rounded-3xl md:col-span-2 md:row-span-1 md:h-[300px] lg:col-span-4">
             <CardContent className="flex h-full flex-col items-center justify-center p-6">
@@ -177,6 +208,7 @@ const ContributionsCanvas: React.FC<{
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const [data, setData] = useState<any | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [isLoading, setIsLoading] = useState(true);
   console.log("contributions");
   useEffect(() => {
     const controller = new AbortController();
@@ -189,11 +221,16 @@ const ContributionsCanvas: React.FC<{
         // eslint-disable-next-line promise/always-return
         if (!json || !json.years) {
           setError("Could not load contributions");
+          setIsLoading(false);
           return;
         }
         setData(json);
+        setIsLoading(false);
       })
-      .catch(() => setError("Failed to load contributions"));
+      .catch(() => {
+        setError("Failed to load contributions");
+        setIsLoading(false);
+      });
     return () => controller.abort();
   }, [username]);
 
@@ -211,8 +248,9 @@ const ContributionsCanvas: React.FC<{
     draw();
   }, [data, themeName, username]);
 
-  if (error) {
-    return <p className="text-muted-foreground text-sm">{error}</p>;
+  // Return null if there's an error or still loading
+  if (error || isLoading) {
+    return null;
   }
   return (
     <div className="flex h-full w-full flex-col">

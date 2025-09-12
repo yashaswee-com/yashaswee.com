@@ -2,7 +2,7 @@ import { NextRequest } from "next/server";
 
 import { fetchDataForAllYears } from "@/lib/github/fetch";
 
-export const revalidate = 3600; // cache for 1 hour on the edge/CDN
+export const revalidate = 3600;
 
 export async function GET(req: NextRequest) {
   const { searchParams } = new URL(req.url);

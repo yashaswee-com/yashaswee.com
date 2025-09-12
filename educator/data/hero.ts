@@ -2,6 +2,20 @@ import { HeroItem } from "@/types";
 
 export const HERO_ITEMS: HeroItem[] = [
   {
+    id: "hero-1",
+    public: true,
+    type: "video",
+    assetUrl: "https://www.youtube.com/embed/9qQ7pHtMMQs",
+    thumbnailUrl:
+      "https://res.cloudinary.com/dmkku8emk/image/upload/v1757703263/2-pilot-test_d5imxe.png",
+    title: "AI Application Pilot Testing - Classing",
+    description:
+      "Conducted Pilot Testing of our AI application Classing with 200+ students and teachers at Bhartiya Vidya Mandir, demonstrating real-world impact and educational technology innovation.",
+    featured: true,
+    priority: 2,
+    category: "AI Application",
+  },
+  {
     id: "hero-2",
     public: true,
     type: "image",
@@ -13,25 +27,26 @@ export const HERO_ITEMS: HeroItem[] = [
     description:
       "Granted 100% Study Scholarship for pursuing Under Graduation based on exceptional Performance in A.I.U's Anveshan",
     featured: true,
-    priority: 1,
+    priority: 2,
     category: "Scholarship",
   },
   {
     id: "hero-3",
     public: true,
     type: "image",
-    assetUrl: "https://www.youtube.com/embed/9bZkp7q19f0", // Example YouTube embed URL
+    assetUrl:
+      "https://res.cloudinary.com/dmkku8emk/image/upload/v1756929830/sih-2_wiwoxz.png",
     thumbnailUrl:
       "https://res.cloudinary.com/dmkku8emk/image/upload/v1756929830/sih-2_wiwoxz.png",
     title: "Smart India Hackathon 2024 Winner",
     description:
       "Won the Smart India Hackathon 2024 Senior Software Edition among 500+ teams across the nation. Delivered an innovative, scalable software solution under tight deadlines, showcasing strong leadership and problem-solving abilities.",
     featured: true,
-    priority: 3,
+    priority: 1,
     category: "Hackathon",
   },
   {
-    id: "hero-1",
+    id: "hero-4",
     public: true,
     type: "image",
 
@@ -43,11 +58,11 @@ export const HERO_ITEMS: HeroItem[] = [
     description:
       "Represented as a delegate in global forums, contributing to innovation-driven discussions and collaborations.",
     featured: true,
-    priority: 2,
+    priority: 4,
     category: "Representation",
   },
   {
-    id: "hero-4",
+    id: "hero-5",
     public: true,
     type: "image",
 
@@ -58,7 +73,7 @@ export const HERO_ITEMS: HeroItem[] = [
     description:
       "International Winner at A.I.U's Anveshan '24 Student Research Convention across 100+ Universities",
     featured: true,
-    priority: 4,
+    priority: 5,
     category: "Hackathon",
   },
 ];
