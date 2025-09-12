@@ -214,7 +214,6 @@ const ContributionsCanvas: React.FC<{
   if (error) {
     return <p className="text-muted-foreground text-sm">{error}</p>;
   }
-
   return (
     <div className="flex h-full w-full flex-col">
       <div className="flex-1 overflow-auto">

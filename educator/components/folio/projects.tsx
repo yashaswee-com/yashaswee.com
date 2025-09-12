@@ -83,20 +83,23 @@ const Projects = ({ projects = PROJECTS }: ProjectProps) => {
                     </AccordionTrigger>
                     <AccordionContent>
                       <AvatarGroup variant="motion" className="h-12 -space-x-3">
-                        {tab.collaborators.map((avatar, index) => (
+                        {tab.technologies?.map((tech, index) => (
                           <Avatar
                             key={index}
                             className="size-12 border-3 border-background"
                           >
-                            <AvatarImage src={avatar.avatar} alt="" />
+                            <AvatarImage
+                              src={`https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/${tech.icon}/${tech.icon}-original.svg`}
+                              alt=""
+                            />
                             <AvatarFallback>
-                              {avatar.name.charAt(0)}
+                              {tech.name.charAt(0)}
                             </AvatarFallback>
                             <AvatarGroupTooltip className="text-white italic">
-                              <p>{avatar.role}</p>
+                              <p>{tech.name}</p>
                             </AvatarGroupTooltip>
                           </Avatar>
-                        ))}
+                        )) || []}
                       </AvatarGroup>
 
                       <p className="mt-3 text-muted-foreground">

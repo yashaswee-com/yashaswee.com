@@ -193,7 +193,7 @@ export const PROJECTS: Project[] = [
     image:
       "https://res.cloudinary.com/dmkku8emk/image/upload/v1756927461/clever-fab-proj_kbnckk.png",
     type: "video",
-    assetUrl: "https://www.youtube.com/embed/9bZkp7q19f0",
+    assetUrl: "https://www.youtube.com/embed/run5Qcp6jAI",
     thumbnailUrl:
       "https://res.cloudinary.com/dmkku8emk/image/upload/v1756927461/clever-fab-proj_kbnckk.png",
     icon: "https://res.cloudinary.com/dmkku8emk/image/upload/v1757170535/careerplus_i8bnew.png",
@@ -295,7 +295,7 @@ export const PROJECTS: Project[] = [
     description:
       "Classing is a real-time engagement-first multi-sensory assistive learning companion for K-12 students across India's rural and infrastructure-limited schools. It combines spaced repetition, visual simulations, Socratic questioning, and multilingual content generation to enhance STEM learning outcomes—especially for students with disabilities, poor internet access, or learning differences.",
     image:
-      "https://res.cloudinary.com/dmkku8emk/image/upload/v1756927461/clever-fab-proj_kbnckk.png",
+      "https://res.cloudinary.com/dmkku8emk/image/upload/v1757700669/classing-project_qr5lrr.png",
     type: "video",
     assetUrl: "https://www.youtube.com/embed/9bZkp7q19f0",
     thumbnailUrl:

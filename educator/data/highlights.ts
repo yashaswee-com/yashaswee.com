@@ -8,6 +8,52 @@ export const HIGHLIGHTS: Highlight[] = [
     public: true,
     priority: 1,
     featured: true,
+    title: "AI Application Pilot Testing - Classing",
+    description:
+      "Conducted Pilot Testing of our AI application Classing with 200+ students and teachers at Bhartiya Vidya Mandir, demonstrating real-world impact and educational technology innovation.",
+    image: "contribution_yn2svf",
+    related: [
+      {
+        name: "Bhartiya Vidya Mandir",
+        avatar: "https://github.com/github.png",
+        affiliation: "Educational Institution",
+      },
+      {
+        name: "AI Application",
+        avatar: "https://github.com/github.png",
+        affiliation: "Classing",
+      },
+    ],
+    url: "#",
+  },
+  {
+    id: "highlight-2",
+    public: true,
+    priority: 2,
+    featured: true,
+    title: "React Component Library - Clever-FAB",
+    description:
+      "Published a configurable React Component Library as a npm package Clever-FAB with 50+ Downloads (August 2025), contributing to the developer community with reusable UI components.",
+    image: "contribution_yn2svf",
+    related: [
+      {
+        name: "NPM",
+        avatar: "https://github.com/github.png",
+        affiliation: "Package Registry",
+      },
+      {
+        name: "React",
+        avatar: "https://github.com/github.png",
+        affiliation: "Component Library",
+      },
+    ],
+    url: "#",
+  },
+  {
+    id: "highlight-3",
+    public: true,
+    priority: 3,
+    featured: true,
     title: "2 Open Source Contribution, Checkmate",
     description:
       "Contributed to Checkmate, an open-source project by Bluewave Labs, making significant improvements to the codebase and enhancing functionality for the developer community.",
@@ -27,9 +73,9 @@ export const HIGHLIGHTS: Highlight[] = [
     url: "https://github.com/bluewave-labs/Checkmate/pull/2617",
   },
   {
-    id: "highlight-2",
+    id: "highlight-4",
     public: true,
-    priority: 2,
+    priority: 4,
     featured: true,
     title: "Internnation",
     description:
@@ -39,9 +85,9 @@ export const HIGHLIGHTS: Highlight[] = [
     url: "#",
   },
   {
-    id: "highlight-3",
+    id: "highlight-5",
     public: true,
-    priority: 3,
+    priority: 5,
     featured: true,
     title: "Medium Article",
     description:
