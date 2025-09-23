@@ -64,4 +64,13 @@ export const BADGES: Badge[] = [
     issueDate: "2025-06-22",
     className: "h-24 w-auto",
   },
+  {
+    id: "badge-8",
+    title: "LeetCode 75",
+    description: "",
+    image: "16-sept-leetcode-75_dccrhb.png",
+    platform: "LeetCode",
+    issueDate: "2025-09-16",
+    className: "h-24 w-auto",
+  },
 ];

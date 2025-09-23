@@ -27,7 +27,7 @@ export const HERO_ITEMS: HeroItem[] = [
     description:
       "Granted 100% Study Scholarship for pursuing Under Graduation based on exceptional Performance in A.I.U's Anveshan",
     featured: true,
-    priority: 2,
+    priority: 1,
     category: "Scholarship",
   },
   {
