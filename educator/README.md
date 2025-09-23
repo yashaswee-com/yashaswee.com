@@ -5,6 +5,7 @@ A modern, high-performance portfolio website built with Next.js, TypeScript, and
 ## Table of Contents
 
 - [About](#about)
+- [Recent Updates](#recent-updates)
 - [Features](#features)
 - [Tech Stack](#tech-stack)
 - [Getting Started](#getting-started)
@@ -24,10 +25,25 @@ This portfolio website represents the professional journey of Yashaswee Kesharwa
 The portfolio includes comprehensive sections covering:
 
 - Professional background and achievements
-- Featured projects and technical work
+- Featured projects and technical work with technology showcases
 - Educational journey and certifications
 - Skills and technology expertise
+- Client testimonials with rating system
+- Interactive features including confetti animations
 - Contact information and social links
+
+## Recent Updates
+
+The portfolio has been continuously updated with new features and improvements:
+
+- **Confetti Animations**: Added canvas-based confetti effects for celebrations
+- **Testimonials System**: Implemented client testimonials with rating bars
+- **GitHub Contributions**: Dynamic GitHub contribution charts in hero section
+- **Scroll Enhancements**: Improved scroll-to-top functionality and smooth scrolling
+- **Technology Showcase**: Enhanced project sections with technology displays
+- **Accessibility Improvements**: Better keyboard navigation and screen reader support
+- **Performance Optimizations**: Enhanced image optimization and bundle size reduction
+- **Sentry Integration**: Comprehensive error tracking and performance monitoring
 
 ## Features
 
@@ -52,6 +68,14 @@ The portfolio includes comprehensive sections covering:
 - **Audio Provider**: Context-based audio management throughout the application
 - **Customizable Audio**: Configurable sound effects and volume controls
 
+### Interactive Features
+
+- **Confetti Effects**: Canvas-based confetti animations for celebrations
+- **Testimonials**: Client and colleague recommendations with rating system
+- **Scroll to Top**: Smooth scroll-to-top functionality
+- **GitHub Contributions**: Dynamic GitHub contribution charts
+- **Video Dialogs**: Interactive video components with fullscreen support
+
 ### Content Management
 
 - **Dynamic Content**: Type-safe data structures with TypeScript
@@ -64,12 +88,12 @@ The portfolio includes comprehensive sections covering:
 
 ### Portfolio Sections
 
-- **Hero Section**: Carousel-based hero with dynamic content
+- **Hero Section**: Carousel-based hero with dynamic content and GitHub contributions
 - **About**: Personal information and background
 - **Statistics**: Key metrics and achievements overview
 - **Timeline**: Career timeline and milestones
-- **Featured Projects**: Highlighted projects with detailed descriptions
-- **All Projects**: Complete project portfolio with filtering
+- **Featured Projects**: Highlighted projects with detailed descriptions and technologies
+- **All Projects**: Complete project portfolio with filtering and technology showcase
 - **Featured Achievements**: Key accomplishments and awards
 - **Highlights**: Career highlights and notable moments
 - **Technology Stack**: Skills and technologies showcase
@@ -79,7 +103,7 @@ The portfolio includes comprehensive sections covering:
 - **Gallery**: Visual portfolio and project showcases
 - **Education**: Academic background and qualifications
 - **Certifications**: Professional certifications and courses
-- **Testimonials**: Client and colleague recommendations
+- **Testimonials**: Client and colleague recommendations with rating system
 - **FAQ**: Frequently asked questions
 - **Community**: Social links and community engagement
 - **Contact**: Contact form with Mailchimp integration
@@ -159,12 +183,17 @@ The portfolio includes comprehensive sections covering:
 - **sonner 2.0.7**: Toast notifications
 - **react-use-measure 2.1.7**: Element measurement hooks
 - **ts-key-enum 3.0.13**: TypeScript key enumeration
+- **canvas-confetti 1.9.3**: Confetti animation effects
+- **github-contributions-canvas 0.8.0**: GitHub contribution charts
+- **cheerio 1.1.2**: Server-side HTML parsing
+- **lodash 4.17.21**: Utility functions
 
 ### Monitoring & Analytics
 
-- **Sentry 10.10.0**: Error tracking and performance monitoring
+- **Sentry 10.10.0**: Error tracking and performance monitoring with automatic instrumentation
 - **Google Analytics**: Web analytics (configurable)
 - **Google Tag Manager**: Tag management (configurable)
+- **Vercel Cron Monitors**: Automatic monitoring integration
 
 ### Styling & Typography
 
@@ -209,7 +238,7 @@ cp .env.example .env.local
 4. Configure your environment variables in `.env.local`:
 
 ```env
-NEXT_PUBLIC_BASE_URL=https://yashaswee.in
+NEXT_PUBLIC_BASE_URL=https://yashaswee.classing.in
 NEXT_PUBLIC_GA_ID=your-google-analytics-id
 NEXT_PUBLIC_GTM_ID=your-google-tag-manager-id
 
@@ -217,6 +246,15 @@ NEXT_PUBLIC_GTM_ID=your-google-tag-manager-id
 MAILCHIMP_API_KEY=your_mailchimp_api_key_here
 MAILCHIMP_DC=your_data_center_here
 MAILCHIMP_AUDIENCE_ID=your_audience_id_here
+
+# Password Protection (for protected routes)
+PAGE_ACCESS_PASSWORD=your_password_here
+
+# Sentry Configuration (optional)
+SENTRY_DSN=your_sentry_dsn_here
+SENTRY_ORG=your_sentry_org_here
+SENTRY_PROJECT=your_sentry_project_here
+SENTRY_AUTH_TOKEN=your_sentry_auth_token_here
 ```
 
 5. Run the development server:
@@ -293,6 +331,9 @@ educator/
 │   │   ├── input.tsx             # Input component
 │   │   ├── loading.tsx           # Loading component
 │   │   ├── smooth-cursor.tsx     # Smooth cursor
+│   │   ├── confetti.tsx          # Confetti animation component
+│   │   ├── rating-bar.tsx        # Rating bar component
+│   │   ├── scroll-to-top.tsx     # Scroll to top component
 │   │   └── ...                   # Other UI components
 │   ├── aceternity/               # Aceternity UI components
 │   │   ├── background-beams.tsx  # Background effects
@@ -404,13 +445,13 @@ export const config = {
   seo: {
     defaultTitle: "Yashaswee Kesharwani - Portfolio",
     defaultDescription: "Yashaswee Kesharwani's Portfolio - Software Engineer, Entrepreneur, and Innovator",
-    keywords: ["Yashaswee Kesharwani", "Software Engineer", "Portfolio", ...],
-    openGraph: { type: "website", locale: "en_US", siteName: "..." },
+    keywords: ["Yashaswee Kesharwani", "Software Engineer", "Portfolio", "Computer Science", "LPU", "Data First Marketing", "AI", "Machine Learning", "Web Development"],
+    openGraph: { type: "website", locale: "en_US", siteName: "Yashaswee Kesharwani Portfolio" },
     twitter: { card: "summary_large_image", creator: "@yashaswee" }
   },
   socialSharing: {
     display: true,
-    platforms: { linkedin: true, twitter: true, whatsapp: true, email: true, copyLink: true }
+    platforms: { linkedin: true, twitter: true, facebook: false, whatsapp: true, email: true, copyLink: true }
   },
   analytics: {
     googleAnalytics: process.env.NEXT_PUBLIC_GA_ID || "",
@@ -651,6 +692,19 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 - **Radix UI**: For accessible component primitives
 - **Framer Motion**: For smooth animations
 - **Community**: For inspiration and feedback
+
+## Repository Status
+
+This repository is actively maintained and regularly updated. Recent commits include:
+
+- **Confetti System**: Added canvas-based confetti animations
+- **Scroll Improvements**: Enhanced scroll-to-top and smooth scrolling functionality
+- **Testimonials**: Implemented client testimonials with rating system
+- **GitHub Integration**: Added dynamic GitHub contribution charts
+- **Technology Showcase**: Enhanced project sections with technology displays
+- **Accessibility**: Improved keyboard navigation and screen reader support
+- **Performance**: Optimized image loading and bundle size
+- **Error Handling**: Enhanced error boundaries and Sentry integration
 
 ## Support
 
