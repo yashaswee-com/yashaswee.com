@@ -135,44 +135,43 @@ const About = () => {
             <BackgroundBeams />
           </Card> */}
 
-          <Card className="relative col-span-1 h-60 rounded-3xl md:col-span-2 md:row-span-1 md:h-[300px] lg:col-span-3">
-            <CardContent className="flex h-full flex-col items-center justify-center p-6">
-              <div className="mb-3">
-                <span className="text-4xl font-semibold md:text-3xl lg:text-4xl">
-                  7
-                </span>
-                {/* <span className="align-top text-2xl font-bold md:text-xl lg:text-3xl">
-                  +
-                </span> */}
-              </div>
-              <p className="text-muted-foreground mb-4 text-left text-sm md:text-sm italic">
-                Professional Competition Winning Projects
-              </p>
-              <div className="flex -space-x-2">
-                <AvatarGroup variant="motion" className="h-12 -space-x-3">
-                  {FEATURED_PROJECTS.map((project) => (
-                    <a
-                      href={project?.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      key={project.id}
-                    >
-                      <Avatar className="size-12 border-3 border-background">
-                        <AvatarImage src={project.icon} />
-                        <AvatarFallback>
-                          {project.title.charAt(0)}
-                        </AvatarFallback>
-                        <AvatarGroupTooltip className="text-white italic">
-                          <p>{project.title}</p>
-                          <p className="text-xs">{project.tagline}</p>
-                        </AvatarGroupTooltip>
-                      </Avatar>
-                    </a>
-                  ))}
-                </AvatarGroup>
-              </div>
-            </CardContent>
-          </Card>
+          {FEATURED_PROJECTS.length > 0 && (
+            <Card className="relative col-span-1 h-60 rounded-3xl md:col-span-2 md:row-span-1 md:h-[300px] lg:col-span-3">
+              <CardContent className="flex h-full flex-col items-center justify-center p-6">
+                <div className="mb-3">
+                  <span className="text-4xl font-semibold md:text-3xl lg:text-4xl">
+                    {FEATURED_PROJECTS.length}
+                  </span>
+                </div>
+                <p className="text-muted-foreground mb-4 text-left text-sm md:text-sm italic">
+                  Professional Competition Winning Projects
+                </p>
+                <div className="flex -space-x-2">
+                  <AvatarGroup variant="motion" className="h-12 -space-x-3">
+                    {FEATURED_PROJECTS.map((project) => (
+                      <a
+                        href={project?.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        key={project.id}
+                      >
+                        <Avatar className="size-12 border-3 border-background">
+                          <AvatarImage src={project.icon} />
+                          <AvatarFallback>
+                            {project.title.charAt(0)}
+                          </AvatarFallback>
+                          <AvatarGroupTooltip className="text-white italic">
+                            <p>{project.title}</p>
+                            <p className="text-xs">{project.tagline}</p>
+                          </AvatarGroupTooltip>
+                        </Avatar>
+                      </a>
+                    ))}
+                  </AvatarGroup>
+                </div>
+              </CardContent>
+            </Card>
+          )}
 
           <GitHubContributionsCard />
 

@@ -30,6 +30,11 @@ const FeaturedPatents = ({
   buttons = SITE.section.featuredPatent.buttons,
   patents = PATENT,
 }: FeaturedPatentsProps) => {
+  // Don't render if no patents
+  if (!patents || patents.length === 0) {
+    return null;
+  }
+
   return (
     <section className="py-8">
       <div className="container max-w-6xl">

@@ -21,6 +21,11 @@ const Community = ({
   title = SITE.section.community.title,
   description = SITE.section.community.description,
 }: CommunityProps) => {
+  // Don't render if no social links
+  if (!socialLinks || socialLinks.length === 0) {
+    return null;
+  }
+
   return (
     <section className="py-8">
       <div className="container">
