@@ -1,4 +1,3 @@
-import { Button } from "@/components/ui/button";
 import { SITE } from "@/data/constants";
 import { PATENT, Patent } from "@/data/archive/patent";
 import { formatText } from "@/lib/utils";
@@ -13,10 +12,6 @@ interface FeaturedPatentsProps {
   description?: string;
   buttons?: {
     primary: {
-      text: string;
-      url: string;
-    };
-    secondary: {
       text: string;
       url: string;
     };
@@ -53,9 +48,6 @@ const FeaturedPatents = ({
                 <RainbowButton className="gap-2" size="lg" asChild>
                   <a href={buttons.primary.url}>{buttons.primary.text}</a>
                 </RainbowButton>
-                <Button variant="outline" size="lg" className="gap-2" asChild>
-                  <a href={buttons.secondary.url}>{buttons.secondary.text}</a>
-                </Button>
               </div>
             )}
           </div>

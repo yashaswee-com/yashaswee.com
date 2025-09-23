@@ -109,7 +109,7 @@ export interface SiteConfig {
           url: string;
         };
         /** Secondary action button */
-        secondary: {
+        secondary?: {
           /** Button text */
           text: string;
           /** Button URL */

@@ -1,3 +1,7 @@
+"use client";
+
+import { useState } from "react";
+
 import { Button } from "@/components/ui/button";
 import { SITE } from "@/data/constants";
 import { ACHIEVEMENTS, Achievement } from "@/data/achievements";
@@ -8,16 +12,13 @@ import { config } from "@/lib/config";
 import { Status, StatusIndicator, StatusLabel } from "../ui/shadcn-io/status";
 import { RainbowButton } from "../magicui/rainbow-button";
 import { HeadingWithIcon } from "../ui/heading";
+import { Confetti } from "../ui/confetti";
 
 interface FeaturedAchievementsProps {
   heading?: string;
   description?: string;
   buttons?: {
     primary: {
-      text: string;
-      url: string;
-    };
-    secondary: {
       text: string;
       url: string;
     };
@@ -31,6 +32,12 @@ const FeaturedAchievements = ({
   buttons = SITE.section.achievement.buttons,
   achievements = ACHIEVEMENTS,
 }: FeaturedAchievementsProps) => {
+  const [showConfetti, setShowConfetti] = useState(false);
+
+  const handleCelebrate = () => {
+    setShowConfetti(true);
+  };
+
   // Don't render if no achievements
   if (!achievements || achievements.length === 0) {
     return null;
@@ -54,8 +61,13 @@ const FeaturedAchievements = ({
                 <RainbowButton className="gap-2" size="lg" asChild>
                   <a href={buttons.primary.url}>{buttons.primary.text}</a>
                 </RainbowButton>
-                <Button variant="outline" size="lg" className="gap-2" asChild>
-                  <a href={buttons.secondary.url}>{buttons.secondary.text}</a>
+                <Button
+                  variant="outline"
+                  size="lg"
+                  className="gap-2"
+                  onClick={handleCelebrate}
+                >
+                  🎉 Celebrate
                 </Button>
               </div>
             )}
@@ -103,6 +115,10 @@ const FeaturedAchievements = ({
           </div>
         </div>
       </div>
+      <Confetti
+        trigger={showConfetti}
+        onComplete={() => setShowConfetti(false)}
+      />
     </section>
   );
 };

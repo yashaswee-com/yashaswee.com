@@ -68,7 +68,7 @@ const FeaturedProjects = ({
           {featuredProjects.slice(0, 2).map((project) => (
             <motion.a
               key={project.id}
-              href={project.link}
+              href={project.url}
               whileHover={{ opacity: 0.8 }}
               className="group block overflow-hidden rounded-xl"
             >
@@ -96,7 +96,7 @@ const FeaturedProjects = ({
             {featuredProjects.slice(2).map((project) => (
               <motion.a
                 key={project.id}
-                href={project.link}
+                href={project.url}
                 whileHover={{ opacity: 0.8 }}
                 className="group block overflow-hidden rounded-xl"
               >

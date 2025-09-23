@@ -191,10 +191,6 @@ export const SITE: SiteConfig = {
           text: "Learn More",
           url: "#",
         },
-        secondary: {
-          text: "View All Achievements",
-          url: "#",
-        },
       },
     },
     studentOutreach: {
