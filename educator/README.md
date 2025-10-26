@@ -428,40 +428,62 @@ export const config = {
     time: true,
     themeSwitcher: true,
     scrollProgress: true,
-    smoothCursor: true
+    smoothCursor: true,
   },
   theme: {
     defaultTheme: "system",
     enableSystem: true,
-    disableTransitionOnChange: true
+    disableTransitionOnChange: true,
   },
   performance: {
     enableTurbopack: true,
     imageOptimization: {
       qualities: [25, 50, 75, 85, 90, 95, 100],
-      formats: ["image/webp", "image/avif"]
-    }
+      formats: ["image/webp", "image/avif"],
+    },
   },
   seo: {
     defaultTitle: "Yashaswee Kesharwani - Portfolio",
-    defaultDescription: "Yashaswee Kesharwani's Portfolio - Software Engineer, Entrepreneur, and Innovator",
-    keywords: ["Yashaswee Kesharwani", "Software Engineer", "Portfolio", "Computer Science", "LPU", "Data First Marketing", "AI", "Machine Learning", "Web Development"],
-    openGraph: { type: "website", locale: "en_US", siteName: "Yashaswee Kesharwani Portfolio" },
-    twitter: { card: "summary_large_image", creator: "@yashaswee" }
+    defaultDescription:
+      "Yashaswee Kesharwani's Portfolio - Software Engineer, Entrepreneur, and Innovator",
+    keywords: [
+      "Yashaswee Kesharwani",
+      "Software Engineer",
+      "Portfolio",
+      "Computer Science",
+      "LPU",
+      "Data First Marketing",
+      "AI",
+      "Machine Learning",
+      "Web Development",
+    ],
+    openGraph: {
+      type: "website",
+      locale: "en_US",
+      siteName: "Yashaswee Kesharwani Portfolio",
+    },
+    twitter: { card: "summary_large_image", creator: "@yashaswee" },
   },
   socialSharing: {
     display: true,
-    platforms: { linkedin: true, twitter: true, facebook: false, whatsapp: true, email: true, copyLink: true }
+    platforms: {
+      linkedin: true,
+      twitter: true,
+      facebook: false,
+      whatsapp: true,
+      email: true,
+      copyLink: true,
+    },
   },
   analytics: {
     googleAnalytics: process.env.NEXT_PUBLIC_GA_ID || "",
-    googleTagManager: process.env.NEXT_PUBLIC_GTM_ID || ""
+    googleTagManager: process.env.NEXT_PUBLIC_GTM_ID || "",
   },
   content: {
     enableRSS: true,
     enableSitemap: true,
     enableRobots: true,
-    enableOGImages: true
+    enableOGImages: true,
   },
   textLengths: {
     short: 50,
@@ -474,8 +496,8 @@ export const config = {
     achievementDescription: 180,
     faqAnswer: 500,
     timelineContent: 100,
-    accordionContent: 400
-  }
+    accordionContent: 400,
+  },
 };
 ```
 

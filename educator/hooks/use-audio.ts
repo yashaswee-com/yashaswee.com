@@ -25,6 +25,12 @@ export function useAudio(
   const [isPlaying, setIsPlaying] = useState(false);
   const [error, setError] = useState<Error | null>(null);
   const audioRef = useRef<HTMLAudioElement | null>(null);
+  const optionsRef = useRef(options);
+
+  // Keep options ref updated
+  useEffect(() => {
+    optionsRef.current = options;
+  }, [options]);
 
   const play = useCallback(
     async (customOptions?: PlayOptions) => {
@@ -33,20 +39,20 @@ export function useAudio(
         setIsPlaying(true);
 
         const audio = await audioManager.play(soundKey, {
-          ...options,
+          ...optionsRef.current,
           ...customOptions,
           onStart: () => {
             setIsPlaying(true);
-            options.onStart?.();
+            optionsRef.current.onStart?.();
           },
           onEnd: () => {
             setIsPlaying(false);
-            options.onEnd?.();
+            optionsRef.current.onEnd?.();
           },
           onError: (err) => {
             setError(err);
             setIsPlaying(false);
-            options.onError?.(err);
+            optionsRef.current.onError?.(err);
           },
         });
 
@@ -56,11 +62,11 @@ export function useAudio(
         const error = err as Error;
         setError(error);
         setIsPlaying(false);
-        options.onError?.(error);
+        optionsRef.current.onError?.(error);
         return null;
       }
     },
-    [soundKey, options]
+    [soundKey]
   );
 
   const stop = useCallback(() => {

@@ -71,7 +71,7 @@ export const POSITIONS_OF_RESPONSIBILITY: PositionOfResponsibilityItem[] = [
     featured: true,
     description:
       "Built and scaled a data-driven marketing venture, generating INR 300K+ revenue within a year.",
-    image: "final-take_cxltbx",
+    image: "final-take_wpow6u",
     content:
       "As Founder of Final Take (Data First Marketing), Yashaswee empowered startups and content creators by leveraging customer segmentation, sentiment analysis, and advertisement optimization strategies. Within a year, the venture generated INR 300K+ in revenue, serving international clients and consistently improving conversion rates and ROAS for partners.",
     author: "Yashaswee Kesharwani",

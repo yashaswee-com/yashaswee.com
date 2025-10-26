@@ -85,6 +85,14 @@ export default function RootLayout({
     <html lang="en" suppressHydrationWarning>
       <head>
         {/* Preload critical resources */}
+        {/* eslint-disable @next/next/no-sync-scripts */}
+        {process.env.NODE_ENV === "development" && (
+          <script
+            crossOrigin="anonymous"
+            src="//unpkg.com/react-scan/dist/auto.global.js"
+          />
+        )}
+        {/* eslint-enable @next/next/no-sync-scripts */}
         <link
           rel="preload"
           href="/fonts/TestDomaineDisplayNarrow-Regular.otf"
@@ -113,12 +121,10 @@ export default function RootLayout({
           type="font/otf"
           crossOrigin="anonymous"
         />
-
         {/* DNS prefetch for external resources */}
         <link rel="dns-prefetch" href="//fonts.googleapis.com" />
         <link rel="dns-prefetch" href="//res.cloudinary.com" />
         <link rel="dns-prefetch" href="//deifkwefumgah.cloudfront.net" />
-
         {/* Critical CSS inline */}
         <style
           dangerouslySetInnerHTML={{

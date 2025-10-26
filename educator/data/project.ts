@@ -609,14 +609,112 @@ export const PROJECTS: Project[] = [
       },
     ],
   },
+  {
+    id: "recompose",
+    public: true,
+    priority: 0,
+    featured: true,
+    title: "Recompose",
+    tagline: "Recompose is a better Leetcode for Web Development",
+    description:
+      "A leetcode style practice platform for web development. Learn, Attempt, Commit and get instant comprehensive feedback.",
+    image:
+      "https://res.cloudinary.com/dmkku8emk/image/upload/v1761475522/re-compose_umrdt2.png",
+    icon: "https://res.cloudinary.com/dmkku8emk/image/upload/v1761480327/re-compose-logo-2_y0o79o.png",
+    video: "https://youtu.be/recompose-demo",
+    technologies: [
+      { name: "Next.js", icon: "nextjs" },
+      { name: "React", icon: "react" },
+      { name: "TypeScript", icon: "typescript" },
+      { name: "Tailwind CSS", icon: "tailwindcss" },
+      { name: "Framer Motion", icon: "animation" },
+    ],
+    status: "Live",
+    year: "2025",
+    collaborators: [
+      {
+        name: "Yashaswee Kesharwani",
+        avatar: "yashaswee.jpg",
+        role: "Full Stack Developer & Designer",
+      },
+    ],
+    url: "https://recompose-oss.vercel.app/",
+  },
 ];
 
-// Featured projects: Canvasly, Circles, CleverFAB, then other featured projects
+// Featured projects: Recompose, Canvasly, Circles, CleverFAB, then other featured projects
 export const FEATURED_PROJECTS: Project[] = [
+  {
+    id: "recompose",
+    public: true,
+    priority: 0,
+    featured: true,
+    title: "Recompose",
+    tagline: "Recompose is a better Leetcode for Web Development",
+    description:
+      "A leetcode style practice platform for web development. Learn, Attempt, Commit and get instant comprehensive feedback.",
+    image:
+      "https://res.cloudinary.com/dmkku8emk/image/upload/v1761475522/re-compose_umrdt2.png",
+    icon: "https://res.cloudinary.com/dmkku8emk/image/upload/v1761480327/re-compose-logo-2_y0o79o.png",
+    video: "https://youtu.be/recompose-demo",
+    technologies: [
+      { name: "Next.js", icon: "nextjs" },
+      { name: "React", icon: "react" },
+      { name: "TypeScript", icon: "typescript" },
+      { name: "Tailwind CSS", icon: "tailwindcss" },
+      { name: "Framer Motion", icon: "animation" },
+    ],
+    components: [
+      {
+        name: "Next.js Framework",
+        image:
+          "https://res.cloudinary.com/dmkku8emk/image/upload/v1757170534/nextjs_icon.png",
+        title: "React Framework",
+        description:
+          "Full-stack React framework with server-side rendering and static site generation for optimal performance.",
+      },
+      {
+        name: "TypeScript",
+        image:
+          "https://res.cloudinary.com/dmkku8emk/image/upload/v1757170534/typescript_icon.png",
+        title: "Type Safety",
+        description:
+          "Strongly typed JavaScript that enhances developer experience and reduces runtime errors.",
+      },
+    ],
+    status: "Live",
+    year: "2025",
+    collaborators: [
+      {
+        name: "Yashaswee Kesharwani",
+        avatar: "yashaswee.jpg",
+        role: "Full Stack Developer & Designer",
+      },
+    ],
+    url: "https://recompose-oss.vercel.app/",
+    progress: 100,
+    accordion: [
+      {
+        title: "Project Overview",
+        content:
+          "Recompose is a LeetCode-style practice platform specifically designed for web development challenges. It provides developers with a comprehensive learning environment where they can practice coding, commit solutions, and receive instant comprehensive feedback on their work. The platform focuses on real-world web development scenarios and modern technologies.",
+      },
+      {
+        title: "Key Features",
+        content:
+          "• LeetCode-style problem structure for web development challenges\n• Interactive coding environment with live feedback\n• Git-based workflow integration (Learn, Attempt, Commit)\n• Comprehensive instant feedback on submissions\n• Modern tech stack: Next.js, React, TypeScript, Tailwind CSS, Framer Motion\n• Practice-focused learning platform\n• Responsive design for all devices\n• Real-time code execution and validation",
+      },
+      {
+        title: "Impact & Achievements",
+        content:
+          "Recompose aims to transform how web developers practice and improve their skills by providing a dedicated platform for web development challenges. Unlike traditional algorithm-focused platforms, Recompose focuses on practical web development skills that developers use daily. The platform helps developers build better coding habits, improve their problem-solving skills, and gain confidence through structured practice and immediate feedback.",
+      },
+    ],
+  },
   {
     id: "project-canvasly",
     public: true,
-    priority: 1,
+    priority: 2,
     featured: true,
     title: "Canvasly",
     tagline: "Open-Source Graphic Design Editor",
@@ -756,7 +854,7 @@ export const FEATURED_PROJECTS: Project[] = [
   {
     id: "project-2",
     public: true,
-    priority: 3,
+    priority: 4,
     featured: true,
     title: "CleverFAB",
     tagline: "AI Agent for Your Landing Page",
@@ -842,7 +940,7 @@ export const FEATURED_PROJECTS: Project[] = [
   {
     id: "project-1",
     public: true,
-    priority: 4,
+    priority: 5,
     featured: true,
     title: "Innoseum",
     tagline: "The Museum of Innovation at LPU",
@@ -928,7 +1026,7 @@ export const FEATURED_PROJECTS: Project[] = [
   {
     id: "project-folio",
     public: true,
-    priority: 5,
+    priority: 6,
     featured: true,
     title: "Folio",
     tagline: "Modern Portfolio Website",

@@ -1,7 +1,7 @@
 "use client";
 import * as HoverCardPrimitive from "@radix-ui/react-hover-card";
 import { encode } from "qss";
-import React from "react";
+import React, { useMemo, useCallback } from "react";
 import {
   AnimatePresence,
   motion,
@@ -24,7 +24,7 @@ type LinkPreviewProps = {
   | { isStatic?: false; imageSrc?: never }
 );
 
-export const LinkPreview = ({
+const LinkPreviewInner = ({
   children,
   url,
   className,
@@ -33,23 +33,23 @@ export const LinkPreview = ({
   isStatic = false,
   imageSrc = "",
 }: LinkPreviewProps) => {
-  let src;
-  if (!isStatic) {
-    const params = encode({
-      url,
-      screenshot: true,
-      meta: false,
-      embed: "screenshot.url",
-      colorScheme: "dark",
-      "viewport.isMobile": true,
-      "viewport.deviceScaleFactor": 1,
-      "viewport.width": width * 3,
-      "viewport.height": height * 3,
-    });
-    src = `https://api.microlink.io/?${params}`;
-  } else {
-    src = imageSrc;
-  }
+  const src = useMemo(() => {
+    if (!isStatic) {
+      const params = encode({
+        url,
+        screenshot: true,
+        meta: false,
+        embed: "screenshot.url",
+        colorScheme: "dark",
+        "viewport.isMobile": true,
+        "viewport.deviceScaleFactor": 1,
+        "viewport.width": width * 3,
+        "viewport.height": height * 3,
+      });
+      return `https://api.microlink.io/?${params}`;
+    }
+    return imageSrc;
+  }, [url, width, height, isStatic, imageSrc]);
 
   const [isOpen, setOpen] = React.useState(false);
 
@@ -59,18 +59,21 @@ export const LinkPreview = ({
     setIsMounted(true);
   }, []);
 
-  const springConfig = { stiffness: 100, damping: 15 };
+  const springConfig = useMemo(() => ({ stiffness: 100, damping: 15 }), []);
   const x = useMotionValue(0);
 
   const translateX = useSpring(x, springConfig);
 
-  const handleMouseMove = (event: React.MouseEvent<HTMLElement>) => {
-    const target = event.target as HTMLElement;
-    const targetRect = target.getBoundingClientRect();
-    const eventOffsetX = event.clientX - targetRect.left;
-    const offsetFromCenter = (eventOffsetX - targetRect.width / 2) / 2; // Reduce the effect to make it subtle
-    x.set(offsetFromCenter);
-  };
+  const handleMouseMove = useCallback(
+    (event: React.MouseEvent<HTMLElement>) => {
+      const target = event.target as HTMLElement;
+      const targetRect = target.getBoundingClientRect();
+      const eventOffsetX = event.clientX - targetRect.left;
+      const offsetFromCenter = (eventOffsetX - targetRect.width / 2) / 2; // Reduce the effect to make it subtle
+      x.set(offsetFromCenter);
+    },
+    [x]
+  );
 
   return (
     <>
@@ -142,3 +145,5 @@ export const LinkPreview = ({
     </>
   );
 };
+
+export const LinkPreview = React.memo(LinkPreviewInner);

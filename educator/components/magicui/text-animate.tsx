@@ -1,7 +1,7 @@
 "use client";
 
 import { AnimatePresence, motion, MotionProps, Variants } from "motion/react";
-import { ElementType, memo } from "react";
+import { ElementType, memo, useMemo } from "react";
 
 import { cn } from "@/lib/utils";
 
@@ -319,25 +319,25 @@ const TextAnimateBase = ({
 }: TextAnimateProps) => {
   const MotionComponent = motion.create(Component);
 
-  let segments: string[] = [];
-  switch (by) {
-    case "word":
-      segments = children.split(/(\s+)/);
-      break;
-    case "character":
-      segments = children.split("");
-      break;
-    case "line":
-      segments = children.split("\n");
-      break;
-    case "text":
-    default:
-      segments = [children];
-      break;
-  }
+  const segments = useMemo(() => {
+    switch (by) {
+      case "word":
+        return children.split(/(\s+)/);
+      case "character":
+        return children.split("");
+      case "line":
+        return children.split("\n");
+      case "text":
+      default:
+        return [children];
+    }
+  }, [children, by]);
 
-  const finalVariants = variants
-    ? {
+  const segmentCount = segments.length;
+
+  const finalVariants = useMemo(() => {
+    if (variants) {
+      return {
         container: {
           hidden: { opacity: 0 },
           show: {
@@ -345,41 +345,46 @@ const TextAnimateBase = ({
             transition: {
               opacity: { duration: 0.01, delay },
               delayChildren: delay,
-              staggerChildren: duration / segments.length,
+              staggerChildren: duration / segmentCount,
             },
           },
           exit: {
             opacity: 0,
             transition: {
-              staggerChildren: duration / segments.length,
+              staggerChildren: duration / segmentCount,
               staggerDirection: -1,
             },
           },
         },
         item: variants,
-      }
-    : animation
-      ? {
-          container: {
-            ...defaultItemAnimationVariants[animation].container,
-            show: {
-              ...defaultItemAnimationVariants[animation].container.show,
-              transition: {
-                delayChildren: delay,
-                staggerChildren: duration / segments.length,
-              },
-            },
-            exit: {
-              ...defaultItemAnimationVariants[animation].container.exit,
-              transition: {
-                staggerChildren: duration / segments.length,
-                staggerDirection: -1,
-              },
+      };
+    }
+
+    if (animation) {
+      return {
+        container: {
+          ...defaultItemAnimationVariants[animation].container,
+          show: {
+            ...defaultItemAnimationVariants[animation].container.show,
+            transition: {
+              delayChildren: delay,
+              staggerChildren: duration / segmentCount,
             },
           },
-          item: defaultItemAnimationVariants[animation].item,
-        }
-      : { container: defaultContainerVariants, item: defaultItemVariants };
+          exit: {
+            ...defaultItemAnimationVariants[animation].container.exit,
+            transition: {
+              staggerChildren: duration / segmentCount,
+              staggerDirection: -1,
+            },
+          },
+        },
+        item: defaultItemAnimationVariants[animation].item,
+      };
+    }
+
+    return { container: defaultContainerVariants, item: defaultItemVariants };
+  }, [variants, animation, delay, duration, segmentCount]);
 
   return (
     <AnimatePresence mode="popLayout">

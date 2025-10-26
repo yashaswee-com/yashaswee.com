@@ -55,7 +55,7 @@ const About = () => {
     <section className="py-8">
       <div className="container">
         <div className="grid grid-cols-1 gap-4 md:grid-cols-6 lg:grid-cols-12">
-          <Card className="bg-primary dark:bg-background relative h-60 overflow-hidden rounded-3xl md:col-span-2 md:row-span-2 md:h-[400px] lg:col-span-4 lg:h-full">
+          <Card className="bg-primary dark:bg-background relative h-60 overflow-hidden rounded-3xl md:col-span-2 md:row-span-2 md:h-[400px] lg:col-span-4 lg:h-full py-0">
             {/* <FlickeringGrid
               className="absolute inset-0 h-full w-full"
               squareSize={4}
@@ -83,7 +83,7 @@ const About = () => {
             </CardContent>
           </Card>
 
-          <Card className="bg-primary dark:bg-background relative h-60 overflow-hidden rounded-3xl md:col-span-2 md:row-span-2 md:h-[400px] lg:col-span-4 lg:h-full">
+          <Card className="bg-primary dark:bg-background relative h-60 overflow-hidden rounded-3xl md:col-span-2 md:row-span-2 md:h-[400px] lg:col-span-4 lg:h-full py-0">
             <CldImageWrapper
               src="https://res.cloudinary.com/dmkku8emk/image/upload/v1756932605/wissen_mmypg6.png"
               alt="I hail from Uttar Pradesh"

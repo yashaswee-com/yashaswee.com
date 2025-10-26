@@ -1,6 +1,14 @@
 import { Book, Menu } from "lucide-react";
 import { getCldImageUrl } from "next-cloudinary";
-import { FaDownload } from "react-icons/fa";
+import {
+  FaDownload,
+  FaHome,
+  FaCode,
+  FaTrophy,
+  FaStar,
+  FaComments,
+  FaQuestionCircle,
+} from "react-icons/fa";
 import Image from "next/image";
 
 import { formatText } from "@/lib/utils";
@@ -43,6 +51,7 @@ interface MenuItem {
   icon?: React.ReactNode;
   image?: string;
   items?: MenuItem[];
+  menuIcon?: React.ReactNode;
 }
 
 interface Navbar1Props {
@@ -128,10 +137,11 @@ const Navbar = ({
 }: Navbar1Props) => {
   // Build menu dynamically
   const menu: MenuItem[] = [
-    { title: "Home", url: "#" },
+    { title: "Home", url: "#", menuIcon: <FaHome /> },
     {
       title: "Projects",
       url: "#projects",
+      menuIcon: <FaCode />,
       items: FEATURED_PROJECTS.filter(
         (project) => project.featured === true
       ).map(projectToMenuItem),
@@ -139,6 +149,7 @@ const Navbar = ({
     {
       title: "Achievements",
       url: "#achievements",
+      menuIcon: <FaTrophy />,
       items: ACHIEVEMENTS.filter(
         (achievement) => achievement.featured === true
       ).map(achievementToMenuItem),
@@ -146,6 +157,7 @@ const Navbar = ({
     {
       title: "Highlights",
       url: "#highlights",
+      menuIcon: <FaStar />,
       items: HIGHLIGHTS.filter((highlight) => highlight.featured === true).map(
         highightToMenuItem
       ),
@@ -153,15 +165,17 @@ const Navbar = ({
     {
       title: "Testimonials",
       url: "#testimonial",
+      menuIcon: <FaComments />,
     },
     {
       title: "FAQ",
       url: "#faq",
+      menuIcon: <FaQuestionCircle />,
     },
   ];
 
   return (
-    <section className="p-4">
+    <section className="sticky top-0 z-50 w-full bg-background p-4">
       <div className="container">
         {/* Desktop Menu */}
         <nav className="hidden justify-between lg:flex">
@@ -174,9 +188,14 @@ const Navbar = ({
                 className="max-h-8"
               />
 
-              <span className="text-lg font-semibold tracking-tighter">
-                {logo.title}
-              </span>
+              <div className="flex flex-col">
+                <span className="text-lg font-semibold tracking-tighter">
+                  {logo.title}
+                </span>
+                <span className="text-xs italic text-muted-foreground">
+                  #stellar
+                </span>
+              </div>
             </div>
             <div className="flex items-center">
               <NavigationMenu>
@@ -186,19 +205,17 @@ const Navbar = ({
               </NavigationMenu>
             </div>
           </div>
-          <div className="flex gap-2">
+          <div className="flex items-center gap-2">
             <Button asChild variant="outline" size="sm">
               <a href={auth.login.url}>{auth.login.title}</a>
             </Button>
-            <AudioButton asChild size="sm" className="">
+            <AudioButton asChild size="sm" className="rounded-sm h-9">
               <a href={auth.signup.url} download>
                 <FaDownload />
                 {auth.signup.title}
               </a>
             </AudioButton>
-            <div className="w-full flex justify-center">
-              <AnimatedThemeToggler />
-            </div>
+            <AnimatedThemeToggler className="h-9 px-3 rounded-md border border-input bg-background hover:bg-accent hover:text-accent-foreground" />
           </div>
         </nav>
 
@@ -222,13 +239,21 @@ const Navbar = ({
               <SheetContent className="overflow-y-auto">
                 <SheetHeader>
                   <SheetTitle>
-                    <span className="flex items-center gap-2">
+                    <div className="flex items-center gap-2">
                       <AvatarCircles
                         numPeople={0}
                         avatarUrls={avatar}
                         className="max-h-8"
                       />
-                    </span>
+                      <div className="flex flex-col">
+                        <span className="text-lg font-semibold tracking-tighter">
+                          {EDUCATOR.fullName}
+                        </span>
+                        <span className="text-xs italic text-muted-foreground">
+                          #stellar
+                        </span>
+                      </div>
+                    </div>
                   </SheetTitle>
                 </SheetHeader>
                 <div className="flex flex-col gap-6 p-4">
@@ -271,7 +296,10 @@ const renderMenuItem = (item: MenuItem) => {
   if (item.items && item.items.length > 0) {
     return (
       <NavigationMenuItem key={item.title}>
-        <NavigationMenuTrigger>{item.title}</NavigationMenuTrigger>
+        <NavigationMenuTrigger className="inline-flex items-center gap-2">
+          {item.menuIcon && item.menuIcon}
+          {item.title}
+        </NavigationMenuTrigger>
         <NavigationMenuContent>
           <ul className="grid w-[400px] gap-3 p-4 md:w-[500px] md:grid-cols-2 lg:w-[600px] max-h-[400px] overflow-y-auto navbar-scrollbar">
             {item.items.map((subItem) => (
@@ -291,8 +319,9 @@ const renderMenuItem = (item: MenuItem) => {
     <NavigationMenuItem key={item.title}>
       <NavigationMenuLink
         href={item.url}
-        className="bg-background hover:bg-muted hover:text-accent-foreground group inline-flex h-10 w-max items-center justify-center rounded-md px-4 py-2 text-sm font-medium transition-colors"
+        className="bg-background hover:bg-muted hover:text-accent-foreground group inline-flex h-10 w-max items-center justify-center gap-2 rounded-md px-4 py-2 text-sm font-medium transition-colors"
       >
+        <span className="flex items-center">{item.menuIcon}</span>
         {item.title}
       </NavigationMenuLink>
     </NavigationMenuItem>
@@ -303,8 +332,11 @@ const renderMobileMenuItem = (item: MenuItem) => {
   if (item.items && item.items.length > 0) {
     return (
       <AccordionItem key={item.title} value={item.title} className="border-b-0">
-        <AccordionTrigger className="text-md py-0 font-semibold hover:no-underline">
-          {item.title}
+        <AccordionTrigger className="text-md py-0 font-semibold hover:no-underline w-full justify-between">
+          <div className="inline-flex items-center gap-2">
+            {item.menuIcon && item.menuIcon}
+            {item.title}
+          </div>
         </AccordionTrigger>
         <AccordionContent className="mt-2">
           {item.items.map((subItem) => (
@@ -316,9 +348,15 @@ const renderMobileMenuItem = (item: MenuItem) => {
   }
 
   return (
-    <a key={item.title} href={item.url} className="text-md font-semibold">
-      {item.title}
-    </a>
+    <div key={item.title} className="w-full">
+      <a
+        href={item.url}
+        className="text-md font-semibold inline-flex items-center gap-2 w-full py-2"
+      >
+        {item.menuIcon && item.menuIcon}
+        {item.title}
+      </a>
+    </div>
   );
 };
 

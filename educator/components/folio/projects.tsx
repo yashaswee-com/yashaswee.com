@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { ExternalLink } from "lucide-react";
 
 import {
   Accordion,
@@ -56,9 +57,9 @@ const Projects = ({ projects = PROJECTS }: ProjectProps) => {
                         setActiveImage(tab.thumbnailUrl || tab.image);
                         setActiveTabId(tab.id);
                       }}
-                      className="cursor-pointer py-5 no-underline! transition"
+                      className="cursor-pointer py-5 no-underline! transition [&>svg]:h-4 [&>svg]:w-4"
                     >
-                      <span className="flex items-center gap-2">
+                      <span className="flex items-center gap-2 flex-1">
                         <CldLogoImage
                           src={tab.icon}
                           alt=""
@@ -80,6 +81,17 @@ const Projects = ({ projects = PROJECTS }: ProjectProps) => {
                           <StatusLabel>{tab.status}</StatusLabel>
                         </Status>
                       </span>
+                      {tab.status === "Live" && tab.url && (
+                        <a
+                          href={tab.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          onClick={(e) => e.stopPropagation()}
+                          className="text-muted-foreground hover:text-foreground transition-colors mr-2"
+                        >
+                          <ExternalLink className="size-5" />
+                        </a>
+                      )}
                     </AccordionTrigger>
                     <AccordionContent>
                       <AvatarGroup variant="motion" className="h-12 -space-x-3">

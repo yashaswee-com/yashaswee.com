@@ -1,7 +1,7 @@
 "use client";
 
 import { CldImage as NextCldImage, CldImageProps } from "next-cloudinary";
-import { useState } from "react";
+import { useState, memo, useMemo } from "react";
 
 import { extractPublicId, getResponsiveSizes } from "@/lib/cloudinary";
 
@@ -32,7 +32,7 @@ export interface CldImageWrapperProps extends Omit<CldImageProps, "src"> {
 /**
  * Wrapper component for next-cloudinary CldImage with consistent props and optimization
  */
-export function CldImageWrapper({
+function CldImageWrapperBase({
   src,
   alt,
   className,
@@ -42,60 +42,63 @@ export function CldImageWrapper({
   format = "auto",
   placeholder = "empty",
   loading = "lazy",
-  preset,
   width,
   height,
   ...props
 }: CldImageWrapperProps) {
   const [hasError, setHasError] = useState(false);
 
-  let publicId = src;
-  console.log(src);
-  // Only try to extract public ID if src starts with http (is a URL)
-  if (src.startsWith("http")) {
-    const extractedId = extractPublicId(src);
-    if (!extractedId) {
-      // Fallback to regular img tag for non-Cloudinary URLs with error handling
-      return (
-        <img
-          src={src}
-          alt={alt}
-          className={className}
-          width={width || 800}
-          height={height || 600}
-          loading={loading}
-          onError={(e) => {
-            const target = e.target as HTMLImageElement;
-            target.src = `https://placehold.co/${width || 800}x${height || 600}/6366f1/ffffff?text=Image+Not+Available`;
-          }}
-          {...props}
-        />
-      );
+  // Memoize expensive computations
+  const { publicId, isNonCloudinaryUrl } = useMemo(() => {
+    // Only try to extract public ID if src starts with http (is a URL)
+    if (src.startsWith("http")) {
+      const extractedId = extractPublicId(src);
+      if (!extractedId) {
+        return { publicId: src, isNonCloudinaryUrl: true };
+      }
+      return { publicId: extractedId, isNonCloudinaryUrl: false };
     }
-    publicId = extractedId;
-  }
+    return { publicId: src, isNonCloudinaryUrl: false };
+  }, [src]);
 
-  // Apply preset transformations if specified
-  if (preset) {
-    // Note: preset is accepted but not currently used in the implementation
-    // This maintains API compatibility while the preset logic is not implemented
-  }
+  const { finalWidth, finalHeight } = useMemo(() => {
+    // Generate responsive sizes if width/height provided
+    let responsiveWidth = width;
+    let responsiveHeight = height;
 
-  // Generate responsive sizes if width/height provided
-  let responsiveWidth = width;
-  let responsiveHeight = height;
+    if (typeof width === "number" && typeof height === "number") {
+      const sizes = getResponsiveSizes(Math.max(width, height));
+      responsiveWidth = sizes.lg;
+      responsiveHeight = sizes.lg;
+    }
 
-  if (typeof width === "number" && typeof height === "number") {
-    const sizes = getResponsiveSizes(Math.max(width, height));
-    responsiveWidth = sizes.lg;
-    responsiveHeight = sizes.lg;
-  }
-
-  // Provide default dimensions if not specified
-  const finalWidth = responsiveWidth || width || 800;
-  const finalHeight = responsiveHeight || height || 600;
+    // Provide default dimensions if not specified
+    return {
+      finalWidth: responsiveWidth || width || 800,
+      finalHeight: responsiveHeight || height || 600,
+    };
+  }, [width, height]);
 
   // Note: Individual props are used instead of merged transformations object
+
+  // If source is non-Cloudinary URL, return regular img
+  if (isNonCloudinaryUrl) {
+    return (
+      <img
+        src={src}
+        alt={alt}
+        className={className}
+        width={finalWidth}
+        height={finalHeight}
+        loading={loading}
+        onError={(e) => {
+          const target = e.target as HTMLImageElement;
+          target.src = `https://placehold.co/${finalWidth}x${finalHeight}/6366f1/ffffff?text=Image+Not+Available`;
+        }}
+        {...props}
+      />
+    );
+  }
 
   // If there was an error, fallback to placeholder image
   if (hasError) {
@@ -131,10 +134,14 @@ export function CldImageWrapper({
   );
 }
 
+const CldImageWrapper = memo(CldImageWrapperBase);
+
+export { CldImageWrapper };
+
 /**
  * Optimized CldImage component for logos and small images
  */
-export function CldLogoImage({
+const CldLogoImage = memo(function CldLogoImageBase({
   src,
   alt,
   className,
@@ -151,7 +158,9 @@ export function CldLogoImage({
       {...props}
     />
   );
-}
+});
+
+export { CldLogoImage };
 
 /**
  * Optimized CldImage component for hero/banner images

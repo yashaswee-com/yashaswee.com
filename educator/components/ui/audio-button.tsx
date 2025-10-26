@@ -24,10 +24,7 @@ export interface AudioButtonProps
 /**
  * Button component with built-in click sound
  */
-export const AudioButton = React.forwardRef<
-  HTMLButtonElement,
-  AudioButtonProps
->(
+const AudioButtonInner = React.forwardRef<HTMLButtonElement, AudioButtonProps>(
   (
     {
       enableClickSound = true,
@@ -54,4 +51,6 @@ export const AudioButton = React.forwardRef<
   }
 );
 
-AudioButton.displayName = "AudioButton";
+AudioButtonInner.displayName = "AudioButton";
+
+export const AudioButton = React.memo(AudioButtonInner);
