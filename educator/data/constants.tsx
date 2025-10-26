@@ -43,7 +43,7 @@ export const EDUCATOR: Person = {
   socialLinks: [
     {
       icon: <FaLinkedinIn />,
-      href: "https://www.linkedin.com/in/yashaswee-kesharwani/",
+      href: "https://www.linkedin.com/in/yashaswee/",
       label: "LinkedIn",
       description: "Follow me on LinkedIn",
     },

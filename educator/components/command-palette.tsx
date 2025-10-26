@@ -302,7 +302,7 @@ export function CommandPalette() {
             <div className="flex flex-col">
               <span className="font-medium">Download Resume</span>
               <span className="text-xs text-muted-foreground">
-                Get my latest CV
+                Get my latest Resume
               </span>
             </div>
           </CommandItem>

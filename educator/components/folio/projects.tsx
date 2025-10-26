@@ -74,24 +74,26 @@ const Projects = ({ projects = PROJECTS }: ProjectProps) => {
                         >
                           {tab.title}
                         </h3>
+                      </span>
+                      <div className="flex items-center gap-2">
                         <Status
                           status={tab.status === "Live" ? "online" : "ongoing"}
                         >
                           <StatusIndicator />
                           <StatusLabel>{tab.status}</StatusLabel>
                         </Status>
-                      </span>
-                      {tab.status === "Live" && tab.url && (
-                        <a
-                          href={tab.url}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          onClick={(e) => e.stopPropagation()}
-                          className="text-muted-foreground hover:text-foreground transition-colors mr-2"
-                        >
-                          <ExternalLink className="size-5" />
-                        </a>
-                      )}
+                        {tab.status === "Live" && tab.url && (
+                          <a
+                            href={tab.url}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            onClick={(e) => e.stopPropagation()}
+                            className="text-muted-foreground hover:text-foreground transition-colors"
+                          >
+                            <ExternalLink className="size-5" />
+                          </a>
+                        )}
+                      </div>
                     </AccordionTrigger>
                     <AccordionContent>
                       <AvatarGroup variant="motion" className="h-12 -space-x-3">

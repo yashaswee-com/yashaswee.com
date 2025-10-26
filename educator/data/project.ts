@@ -451,7 +451,7 @@ export const PROJECTS: Project[] = [
         role: "Full Stack Developer & Creator",
       },
     ],
-    url: "https://canvasly.app",
+    url: "https://canvasly.classing.in/",
     progress: 80,
     accordion: [
       {
@@ -503,7 +503,7 @@ export const PROJECTS: Project[] = [
         role: "Full Stack Developer & Creator",
       },
     ],
-    url: "https://circles.app",
+    url: "https://circles.classing.in/",
     progress: 70,
     accordion: [
       {

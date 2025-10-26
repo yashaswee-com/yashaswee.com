@@ -178,7 +178,7 @@ const About = () => {
           <Card className="bg-muted relative col-span-1 h-60 rounded-3xl md:col-span-2 md:row-span-1 md:h-[300px] lg:col-span-4">
             <CardContent className="flex h-full flex-col items-center justify-center p-6">
               <p className="text-muted-foreground mb-4 text-left text-sm md:text-sm italic">
-                Check out my CV
+                Check out my Resume
               </p>
               <AudioButton asChild>
                 <a href="/Yashaswee_Kesharwani_CV.pdf" download>

@@ -65,9 +65,7 @@ export type {
   Site,
 } from "./content.types";
 
-// Re-export commonly used types for convenience
 export type {
-  // Most commonly used types
   Person as EducatorProfile,
   SiteConfig as SiteConfiguration,
 } from "./config.types";

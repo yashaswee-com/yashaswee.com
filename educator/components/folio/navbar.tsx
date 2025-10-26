@@ -132,7 +132,7 @@ const Navbar = ({
   // menu is now generated below, not passed as prop
   auth = {
     login: { title: "Contact Me", url: "#contact" },
-    signup: { title: "Download CV", url: "/Yashaswee_Kesharwani_CV.pdf" },
+    signup: { title: "Download Resume", url: "/Yashaswee_Kesharwani_CV.pdf" },
   },
 }: Navbar1Props) => {
   // Build menu dynamically
@@ -193,7 +193,7 @@ const Navbar = ({
                   {logo.title}
                 </span>
                 <span className="text-xs italic text-muted-foreground">
-                  #stellar
+                  &lt;Stellar/&gt;
                 </span>
               </div>
             </div>
@@ -250,7 +250,7 @@ const Navbar = ({
                           {EDUCATOR.fullName}
                         </span>
                         <span className="text-xs italic text-muted-foreground">
-                          #stellar
+                          &lt;Stellar/&gt;
                         </span>
                       </div>
                     </div>
@@ -301,7 +301,7 @@ const renderMenuItem = (item: MenuItem) => {
           {item.title}
         </NavigationMenuTrigger>
         <NavigationMenuContent>
-          <ul className="grid w-[400px] gap-3 p-4 md:w-[500px] md:grid-cols-2 lg:w-[600px] max-h-[400px] overflow-y-auto navbar-scrollbar">
+          <ul className="grid w-[400px] gap-3 p-4 md:w-[500px] md:grid-cols-2 lg:w-[600px] navbar-scrollbar">
             {item.items.map((subItem) => (
               <li key={subItem.title} className="flex-shrink-0">
                 <NavigationMenuLink asChild>

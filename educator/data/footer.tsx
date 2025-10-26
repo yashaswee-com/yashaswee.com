@@ -46,7 +46,7 @@ export const FOOTER_SECTIONS: FooterSection[] = [
     links: [
       {
         name: "LinkedIn",
-        href: "https://www.linkedin.com/in/yashaswee-kesharwani/",
+        href: "https://www.linkedin.com/in/yashaswee/",
         icon: <FaLinkedin className="size-4" />,
       },
       {
