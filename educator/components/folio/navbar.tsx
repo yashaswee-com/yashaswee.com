@@ -1,3 +1,5 @@
+"use client";
+
 import { Book, Menu } from "lucide-react";
 import { getCldImageUrl } from "next-cloudinary";
 import {
@@ -10,6 +12,7 @@ import {
   FaQuestionCircle,
 } from "react-icons/fa";
 import Image from "next/image";
+import { useState } from "react";
 
 import { formatText } from "@/lib/utils";
 import {
@@ -43,6 +46,7 @@ import { Project } from "@/types";
 
 import { AvatarCircles } from "../magicui/avatar-circles";
 import { AnimatedThemeToggler } from "../magicui/animated-theme-toggler";
+import { LoadingSkeleton } from "../ui/loading";
 
 interface MenuItem {
   title: string;
@@ -266,21 +270,26 @@ const Navbar = ({
                   </Accordion>
 
                   <div className="flex flex-col gap-3">
-                    <Button asChild variant="outline">
-                      <a href={auth.login.url}>{auth.login.title}</a>
-                    </Button>
+                    <div className="flex items-center gap-2">
+                      <Button asChild variant="outline" className="flex-1">
+                        <a href={auth.login.url}>{auth.login.title}</a>
+                      </Button>
+                      <div className="rounded-sm border border-input bg-background hover:bg-accent hover:text-accent-foreground">
+                        <AnimatedThemeToggler className="h-9 px-3 rounded-sm" />
+                      </div>
+                    </div>
                     <AudioButton
                       asChild
                       size="sm"
-                      className="border-sm bg-gradient-to-r from-purple-500 to-pink-500 hover:from-purple-600 hover:to-pink-600 text-white"
+                      className="rounded-sm border-sm bg-gradient-to-r from-purple-500 to-pink-500 hover:from-purple-600 hover:to-pink-600 !text-white dark:!text-white [&>a]:!text-white [&>a]:dark:!text-white"
                     >
-                      <a href={auth.signup.url} download>
+                      <a 
+                        href={auth.signup.url} 
+                        download className="!text-white dark:!text-white"
+                      >
                         {auth.signup.title}
                       </a>
                     </AudioButton>
-                    <div className="w-full flex justify-center">
-                      <AnimatedThemeToggler />
-                    </div>
                   </div>
                 </div>
               </SheetContent>
@@ -361,6 +370,9 @@ const renderMobileMenuItem = (item: MenuItem) => {
 };
 
 const SubMenuLink = ({ item }: { item: MenuItem }) => {
+  const [imageLoading, setImageLoading] = useState(true);
+  const [imageError, setImageError] = useState(false);
+
   return (
     <a
       className="hover:bg-muted hover:text-accent-foreground flex select-none flex-row gap-4 rounded-md p-3 leading-none no-underline outline-none transition-colors"
@@ -368,7 +380,10 @@ const SubMenuLink = ({ item }: { item: MenuItem }) => {
     >
       <div className="flex items-center gap-3">
         {item.image ? (
-          <div className="relative">
+          <div className="relative size-12 shrink-0">
+            {imageLoading && !imageError && (
+              <LoadingSkeleton className="absolute inset-0 size-12 rounded-lg bg-muted" />
+            )}
             <Image
               src={getCldImageUrl({
                 src: item.image,
@@ -382,11 +397,18 @@ const SubMenuLink = ({ item }: { item: MenuItem }) => {
               alt={item.title}
               width={60}
               height={60}
-              className="size-12 rounded-lg object-cover"
+              className={`size-12 rounded-lg object-cover transition-opacity duration-200 ${
+                imageLoading ? "opacity-0 absolute inset-0" : "opacity-100 relative"
+              }`}
+              onLoad={() => setImageLoading(false)}
+              onError={() => {
+                setImageLoading(false);
+                setImageError(true);
+              }}
             />
           </div>
         ) : (
-          <div className="text-foreground">{item.icon}</div>
+          <div className="text-foreground shrink-0">{item.icon}</div>
         )}
       </div>
       <div className="flex-1">

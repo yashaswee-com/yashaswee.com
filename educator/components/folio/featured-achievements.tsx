@@ -98,9 +98,6 @@ const FeaturedAchievements = ({
 
                     <h3 className="mb-1 text-2xl font-semibold">
                       {achievement.title}
-                      <span className="ml-2 inline-flex select-none items-center gap-1 rounded border bg-muted px-1.5 align-middle font-medium font-mono text-[10px] text-muted-foreground leading-loose">
-                        <kbd>{` #${achievement.number}`}</kbd>
-                      </span>
                     </h3>
 
                     <p className="text-muted-foreground">

@@ -11,6 +11,7 @@ import { FEATURED_PROJECTS } from "@/data/project";
 import { AudioButton } from "../ui/audio-button";
 import { AvatarGroup, AvatarGroupTooltip } from "../ui/shadcn-io/avatar-group";
 import { CldImageWrapper } from "../ui/cld-image";
+import { LoadingSkeleton } from "../ui/loading";
 
 // GitHub contributions card (adapted from github-contributions-chart)
 
@@ -18,6 +19,8 @@ import { CldImageWrapper } from "../ui/cld-image";
 const GitHubContributionsCard = () => {
   const [shouldRender, setShouldRender] = useState(false);
   const [isLoading, setIsLoading] = useState(true);
+  const [hasError, setHasError] = useState(false);
+  const [canvasReady, setCanvasReady] = useState(false);
 
   useEffect(() => {
     // Check if the API is working by making a test request
@@ -26,18 +29,36 @@ const GitHubContributionsCard = () => {
       .then((json) => {
         if (json && json.years && !json.error) {
           setShouldRender(true);
+        } else {
+          setHasError(true);
         }
         setIsLoading(false);
       })
       .catch(() => {
-        setShouldRender(false);
+        setHasError(true);
         setIsLoading(false);
       });
   }, []);
 
-  // Don't render anything while loading or if API fails
-  if (isLoading || !shouldRender) {
+  // Remove card entirely if there's an error
+  if (hasError) {
     return null;
+  }
+
+  // Show skeleton while loading
+  if (isLoading || !shouldRender) {
+    return (
+      <Card className="relative col-span-1 rounded-3xl md:col-span-4 md:row-span-2 lg:col-span-8">
+        <CardContent className="flex flex-col p-6">
+          <div className="mb-2">
+            <LoadingSkeleton className="h-5 w-48" />
+          </div>
+          <div className="w-full" style={{ aspectRatio: "3.06" }}>
+            <LoadingSkeleton className="h-full w-full rounded-lg" />
+          </div>
+        </CardContent>
+      </Card>
+    );
   }
 
   return (
@@ -49,10 +70,19 @@ const GitHubContributionsCard = () => {
           </h3>
         </div>
         <div className="w-full">
-          <ContributionsCanvas
-            username="career-yashaswee"
-            themeName="standard"
-          />
+          {!canvasReady && (
+            <div className="w-full" style={{ aspectRatio: "3.06" }}>
+              <LoadingSkeleton className="h-full w-full rounded-lg" />
+            </div>
+          )}
+          <div className={canvasReady ? "block" : "hidden"}>
+            <ContributionsCanvas
+              username="career-yashaswee"
+              themeName="standard"
+              onReady={() => setCanvasReady(true)}
+              onError={() => setHasError(true)}
+            />
+          </div>
         </div>
       </CardContent>
     </Card>
@@ -210,7 +240,9 @@ type ThemeName = keyof typeof themes;
 const ContributionsCanvas: React.FC<{
   username: string;
   themeName: ThemeName;
-}> = ({ username, themeName }) => {
+  onReady?: () => void;
+  onError?: () => void;
+}> = ({ username, themeName, onReady, onError }) => {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const containerRef = useRef<HTMLDivElement | null>(null);
   const [data, setData] = useState<any | null>(null);
@@ -232,6 +264,7 @@ const ContributionsCanvas: React.FC<{
         if (!json || !json.years) {
           setError("Could not load contributions");
           setIsLoading(false);
+          onError?.();
           return;
         }
         setData(json);
@@ -239,12 +272,17 @@ const ContributionsCanvas: React.FC<{
         setError(null);
       })
       .catch((err) => {
+        // Ignore abort errors (they're expected during cleanup)
+        if (err.name === 'AbortError' || err instanceof DOMException) {
+          return;
+        }
         console.error("Failed to fetch contributions:", err);
         setError("Failed to load contributions");
         setIsLoading(false);
+        onError?.();
       });
     return () => controller.abort();
-  }, [username]);
+  }, [username, onError]);
 
   useEffect(() => {
     const draw = async () => {
@@ -303,6 +341,7 @@ const ContributionsCanvas: React.FC<{
             });
           }
           setError(null);
+          onReady?.();
           return;
         }
 
@@ -321,9 +360,11 @@ const ContributionsCanvas: React.FC<{
           });
         }
         setError(null);
+        onReady?.();
       } catch (err) {
         console.error("Error drawing contributions:", err);
         setError("Failed to render contributions chart");
+        onError?.();
       }
     };
     draw();
