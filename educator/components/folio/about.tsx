@@ -27,7 +27,6 @@ const GitHubContributionsCard = () => {
         if (json && json.years && !json.error) {
           setShouldRender(true);
         }
-        return;
         setIsLoading(false);
       })
       .catch(() => {
@@ -42,9 +41,19 @@ const GitHubContributionsCard = () => {
   }
 
   return (
-    <Card className="relative col-span-1 h-[360px] rounded-3xl md:col-span-4 md:row-span-2 md:h-[400px] lg:col-span-8">
-      <CardContent className="flex h-full flex-col justify-between p-6">
-        <ContributionsCanvas username="career-yashaswee" themeName="standard" />
+    <Card className="relative col-span-1 rounded-3xl md:col-span-4 md:row-span-2 lg:col-span-8">
+      <CardContent className="flex flex-col p-6">
+        <div className="mb-2">
+          <h3 className="text-sm font-semibold text-muted-foreground">
+            GitHub Contributions
+          </h3>
+        </div>
+        <div className="w-full">
+          <ContributionsCanvas
+            username="career-yashaswee"
+            themeName="standard"
+          />
+        </div>
       </CardContent>
     </Card>
   );
@@ -203,10 +212,15 @@ const ContributionsCanvas: React.FC<{
   themeName: ThemeName;
 }> = ({ username, themeName }) => {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
+  const containerRef = useRef<HTMLDivElement | null>(null);
   const [data, setData] = useState<any | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [isLoading, setIsLoading] = useState(true);
-  console.log("contributions");
+  const [canvasDimensions, setCanvasDimensions] = useState<{
+    width: number;
+    height: number;
+  } | null>(null);
+
   useEffect(() => {
     const controller = new AbortController();
     fetch(
@@ -215,7 +229,6 @@ const ContributionsCanvas: React.FC<{
     )
       .then((res) => res.json())
       .then((json) => {
-        // eslint-disable-next-line promise/always-return
         if (!json || !json.years) {
           setError("Could not load contributions");
           setIsLoading(false);
@@ -223,8 +236,10 @@ const ContributionsCanvas: React.FC<{
         }
         setData(json);
         setIsLoading(false);
+        setError(null);
       })
-      .catch(() => {
+      .catch((err) => {
+        console.error("Failed to fetch contributions:", err);
         setError("Failed to load contributions");
         setIsLoading(false);
       });
@@ -234,25 +249,135 @@ const ContributionsCanvas: React.FC<{
   useEffect(() => {
     const draw = async () => {
       if (!canvasRef.current || !data) return;
-      const { drawContributions } = await import("github-contributions-canvas");
-      drawContributions(canvasRef.current, {
-        data,
-        username,
-        themeName,
-        footerText: "",
-      });
+
+      // Wait a bit to ensure canvas is mounted and has dimensions
+      await new Promise((resolve) => setTimeout(resolve, 100));
+
+      if (!canvasRef.current) return;
+
+      try {
+        const { drawContributions } = await import(
+          "github-contributions-canvas"
+        );
+
+        // Filter data for 2025 only - check both string and number formats
+        const filteredData = {
+          years: Array.isArray(data.years)
+            ? data.years.filter(
+                (year: any) =>
+                  String(year.year) === "2025" || year.year === 2025
+              )
+            : [],
+          contributions: Array.isArray(data.contributions)
+            ? data.contributions.filter(
+                (contrib: any) =>
+                  contrib.date && String(contrib.date).startsWith("2025-")
+              )
+            : [],
+        };
+
+        // If no 2025 data, try to show the most recent year instead
+        if (
+          filteredData.years.length === 0 ||
+          filteredData.contributions.length === 0
+        ) {
+          // Fallback: use all data if 2025 doesn't exist
+          const fallbackData = data;
+          console.log("No 2025 data found, using all available data", {
+            availableYears: data.years?.map((y: any) => y.year),
+            totalContributions: data.contributions?.length,
+          });
+
+          drawContributions(canvasRef.current, {
+            data: fallbackData,
+            username,
+            themeName,
+            footerText: "",
+          });
+          
+          // Store canvas dimensions to maintain aspect ratio
+          if (canvasRef.current) {
+            setCanvasDimensions({
+              width: canvasRef.current.width,
+              height: canvasRef.current.height,
+            });
+          }
+          setError(null);
+          return;
+        }
+
+        drawContributions(canvasRef.current, {
+          data: filteredData,
+          username,
+          themeName,
+          footerText: "",
+        });
+        
+        // Store canvas dimensions to maintain aspect ratio
+        if (canvasRef.current) {
+          setCanvasDimensions({
+            width: canvasRef.current.width,
+            height: canvasRef.current.height,
+          });
+        }
+        setError(null);
+      } catch (err) {
+        console.error("Error drawing contributions:", err);
+        setError("Failed to render contributions chart");
+      }
     };
     draw();
   }, [data, themeName, username]);
 
-  // Return null if there's an error or still loading
-  if (error || isLoading) {
-    return null;
+  // Show loading state
+  if (isLoading) {
+    return (
+      <div className="flex h-full w-full items-center justify-center">
+        <p className="text-sm text-muted-foreground">
+          Loading contributions...
+        </p>
+      </div>
+    );
   }
+
+  // Show error state
+  if (error) {
+    return (
+      <div className="flex h-full w-full items-center justify-center">
+        <p className="text-sm text-destructive">{error}</p>
+      </div>
+    );
+  }
+
+  // Calculate aspect ratio if we have canvas dimensions
+  const aspectRatio = canvasDimensions
+    ? canvasDimensions.width / canvasDimensions.height
+    : null;
+
   return (
-    <div className="flex h-full w-full flex-col">
-      <div className="flex-1 overflow-auto">
-        <canvas ref={canvasRef} className="h-full w-full" />
+    <div
+      ref={containerRef}
+      className="w-full"
+      style={
+        aspectRatio
+          ? {
+              aspectRatio: `${aspectRatio}`,
+              maxWidth: "100%",
+            }
+          : { minHeight: "200px" }
+      }
+    >
+      <div className="relative w-full h-full rounded-lg overflow-hidden">
+        <canvas
+          ref={canvasRef}
+          style={{
+            display: "block",
+            width: "100%",
+            height: "100%",
+            maxWidth: "100%",
+            maxHeight: "100%",
+          }}
+        />
       </div>
     </div>
   );

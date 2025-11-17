@@ -1,7 +1,7 @@
 "use client";
 import * as HoverCardPrimitive from "@radix-ui/react-hover-card";
 import { encode } from "qss";
-import React, { useMemo, useCallback } from "react";
+import React, { useMemo, useCallback, useRef } from "react";
 import {
   AnimatePresence,
   motion,
@@ -64,16 +64,49 @@ const LinkPreviewInner = ({
 
   const translateX = useSpring(x, springConfig);
 
+  const triggerRectRef = useRef<{ left: number; width: number } | null>(null);
+  const frameRef = useRef<number>();
+
+  React.useEffect(() => {
+    return () => {
+      if (frameRef.current) {
+        cancelAnimationFrame(frameRef.current);
+      }
+    };
+  }, []);
+
+  const handleMouseEnter = useCallback((event: React.MouseEvent<HTMLElement>) => {
+    const target = event.currentTarget as HTMLElement;
+    triggerRectRef.current = target.getBoundingClientRect();
+  }, []);
+
   const handleMouseMove = useCallback(
     (event: React.MouseEvent<HTMLElement>) => {
-      const target = event.target as HTMLElement;
-      const targetRect = target.getBoundingClientRect();
-      const eventOffsetX = event.clientX - targetRect.left;
-      const offsetFromCenter = (eventOffsetX - targetRect.width / 2) / 2; // Reduce the effect to make it subtle
-      x.set(offsetFromCenter);
+      if (!triggerRectRef.current) {
+        triggerRectRef.current = event.currentTarget.getBoundingClientRect();
+      }
+      const { left, width } = triggerRectRef.current;
+      const eventOffsetX = event.clientX - left;
+      const offsetFromCenter = (eventOffsetX - width / 2) / 2;
+
+      if (frameRef.current) {
+        cancelAnimationFrame(frameRef.current);
+      }
+
+      frameRef.current = requestAnimationFrame(() => {
+        x.set(offsetFromCenter);
+      });
     },
     [x]
   );
+
+  const handleMouseLeave = useCallback(() => {
+    triggerRectRef.current = null;
+    if (frameRef.current) {
+      cancelAnimationFrame(frameRef.current);
+    }
+    x.set(0);
+  }, [x]);
 
   return (
     <>
@@ -91,7 +124,9 @@ const LinkPreviewInner = ({
         }}
       >
         <HoverCardPrimitive.Trigger
+          onMouseEnter={handleMouseEnter}
           onMouseMove={handleMouseMove}
+          onMouseLeave={handleMouseLeave}
           className={cn("text-black dark:text-white", className)}
           href={url}
         >
