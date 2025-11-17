@@ -283,9 +283,10 @@ const Navbar = ({
                       size="sm"
                       className="rounded-sm border-sm bg-gradient-to-r from-purple-500 to-pink-500 hover:from-purple-600 hover:to-pink-600 !text-white dark:!text-white [&>a]:!text-white [&>a]:dark:!text-white"
                     >
-                      <a 
-                        href={auth.signup.url} 
-                        download className="!text-white dark:!text-white"
+                      <a
+                        href={auth.signup.url}
+                        download
+                        className="!text-white dark:!text-white"
                       >
                         {auth.signup.title}
                       </a>
@@ -398,7 +399,9 @@ const SubMenuLink = ({ item }: { item: MenuItem }) => {
               width={60}
               height={60}
               className={`size-12 rounded-lg object-cover transition-opacity duration-200 ${
-                imageLoading ? "opacity-0 absolute inset-0" : "opacity-100 relative"
+                imageLoading
+                  ? "opacity-0 absolute inset-0"
+                  : "opacity-100 relative"
               }`}
               onLoad={() => setImageLoading(false)}
               onError={() => {

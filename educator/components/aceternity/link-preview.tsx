@@ -65,7 +65,7 @@ const LinkPreviewInner = ({
   const translateX = useSpring(x, springConfig);
 
   const triggerRectRef = useRef<{ left: number; width: number } | null>(null);
-  const frameRef = useRef<number>();
+  const frameRef = useRef<number | undefined>(undefined);
 
   React.useEffect(() => {
     return () => {
@@ -75,10 +75,13 @@ const LinkPreviewInner = ({
     };
   }, []);
 
-  const handleMouseEnter = useCallback((event: React.MouseEvent<HTMLElement>) => {
-    const target = event.currentTarget as HTMLElement;
-    triggerRectRef.current = target.getBoundingClientRect();
-  }, []);
+  const handleMouseEnter = useCallback(
+    (event: React.MouseEvent<HTMLElement>) => {
+      const target = event.currentTarget as HTMLElement;
+      triggerRectRef.current = target.getBoundingClientRect();
+    },
+    []
+  );
 
   const handleMouseMove = useCallback(
     (event: React.MouseEvent<HTMLElement>) => {

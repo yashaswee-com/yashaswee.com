@@ -33,6 +33,7 @@ const GitHubContributionsCard = () => {
           setHasError(true);
         }
         setIsLoading(false);
+        return undefined;
       })
       .catch(() => {
         setHasError(true);
@@ -245,7 +246,10 @@ const ContributionsCanvas: React.FC<{
 }> = ({ username, themeName, onReady, onError }) => {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const containerRef = useRef<HTMLDivElement | null>(null);
-  const [data, setData] = useState<any | null>(null);
+  const [data, setData] = useState<{
+    years?: Array<{ year: string | number }>;
+    contributions?: Array<{ date: string }>;
+  } | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [isLoading, setIsLoading] = useState(true);
   const [canvasDimensions, setCanvasDimensions] = useState<{
@@ -265,21 +269,23 @@ const ContributionsCanvas: React.FC<{
           setError("Could not load contributions");
           setIsLoading(false);
           onError?.();
-          return;
+          return undefined;
         }
         setData(json);
         setIsLoading(false);
         setError(null);
+        return undefined;
       })
       .catch((err) => {
         // Ignore abort errors (they're expected during cleanup)
-        if (err.name === 'AbortError' || err instanceof DOMException) {
-          return;
+        if (err.name === "AbortError" || err instanceof DOMException) {
+          return undefined;
         }
         console.error("Failed to fetch contributions:", err);
         setError("Failed to load contributions");
         setIsLoading(false);
         onError?.();
+        return undefined;
       });
     return () => controller.abort();
   }, [username, onError]);
@@ -302,13 +308,13 @@ const ContributionsCanvas: React.FC<{
         const filteredData = {
           years: Array.isArray(data.years)
             ? data.years.filter(
-                (year: any) =>
+                (year: { year: string | number }) =>
                   String(year.year) === "2025" || year.year === 2025
               )
             : [],
           contributions: Array.isArray(data.contributions)
             ? data.contributions.filter(
-                (contrib: any) =>
+                (contrib: { date?: string }) =>
                   contrib.date && String(contrib.date).startsWith("2025-")
               )
             : [],
@@ -320,19 +326,20 @@ const ContributionsCanvas: React.FC<{
           filteredData.contributions.length === 0
         ) {
           // Fallback: use all data if 2025 doesn't exist
-          const fallbackData = data;
           console.log("No 2025 data found, using all available data", {
-            availableYears: data.years?.map((y: any) => y.year),
+            availableYears: data.years?.map(
+              (y: { year: string | number }) => y.year
+            ),
             totalContributions: data.contributions?.length,
           });
 
           drawContributions(canvasRef.current, {
-            data: fallbackData,
+            data: data as Parameters<typeof drawContributions>[1]["data"],
             username,
             themeName,
             footerText: "",
           });
-          
+
           // Store canvas dimensions to maintain aspect ratio
           if (canvasRef.current) {
             setCanvasDimensions({
@@ -346,12 +353,12 @@ const ContributionsCanvas: React.FC<{
         }
 
         drawContributions(canvasRef.current, {
-          data: filteredData,
+          data: filteredData as Parameters<typeof drawContributions>[1]["data"],
           username,
           themeName,
           footerText: "",
         });
-        
+
         // Store canvas dimensions to maintain aspect ratio
         if (canvasRef.current) {
           setCanvasDimensions({
@@ -368,6 +375,7 @@ const ContributionsCanvas: React.FC<{
       }
     };
     draw();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [data, themeName, username]);
 
   // Show loading state
