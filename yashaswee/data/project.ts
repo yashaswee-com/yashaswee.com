@@ -691,7 +691,7 @@ export const FEATURED_PROJECTS: Project[] = [
         role: "Full Stack Developer & Designer",
       },
     ],
-    url: "https://recompose-oss.vercel.app/",
+    url: "https://recompose.sbs/",
     progress: 100,
     accordion: [
       {

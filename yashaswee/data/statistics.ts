@@ -7,7 +7,7 @@ export const STATISTICS: Stat[] = [
     id: "stat-1",
     value: 10,
     unit: "+",
-    label: "International & National Hackathons Won",
+    label: "International & National Competitions Won",
   },
   {
     id: "stat-2",
@@ -27,6 +27,6 @@ export const STATISTICS: Stat[] = [
     value: 300,
     prefix: "INR",
     unit: "K+",
-    label: "Corpus Generated Through Entrepreneurship",
+    label: "Corpus Generated with Entrepreneurship",
   },
 ];

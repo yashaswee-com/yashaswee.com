@@ -100,7 +100,7 @@ export const AUTHOR = {
 export const SITE: SiteConfig = {
   name: "Yashaswee Kesharwani's Portfolio",
   description:
-    "Yashaswee Kesharwani's Portfolio - Aspiring Software Engineer, Innovator, and Entrepreneur",
+    "Yashaswee Kesharwani's Portfolio - Aspiring Full Stack Software Engineer, Innovator, and Entrepreneur",
   url: "https://yashaswee.classing.in",
   image:
     "https://deifkwefumgah.cloudfront.net/shadcnblocks/block/placeholder-1.svg",

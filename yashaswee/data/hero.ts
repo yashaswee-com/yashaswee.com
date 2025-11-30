@@ -2,6 +2,21 @@ import { HeroItem } from "@/types";
 
 export const HERO_ITEMS: HeroItem[] = [
   {
+    id: "hero-0",
+    public: true,
+    type: "image",
+    assetUrl:
+      "https://res.cloudinary.com/dmkku8emk/image/upload/v1764502180/aiu-anveshan-north-25_sic2kq.png",
+    thumbnailUrl:
+      "https://res.cloudinary.com/dmkku8emk/image/upload/v1764502180/aiu-anveshan-north-25_sic2kq.png",
+    title: "First in Basic Sciences - AIU Anveshan 2025 North Zone",
+    description:
+      "Yashaswee Kesharwani from Lovely Professional University has secured FIRST position in the Theme - Basic Sciences at Anveshan 2025 (North Zone) organised by G.B. Pant University of Agriculture and Technology, Pantnagar and Association of Indian Universities, New Delhi, during 25th to 26th Novemeber 2025.",
+    featured: true,
+    priority: 1,
+    category: "Competition",
+  },
+  {
     id: "hero-1",
     public: true,
     type: "video",

@@ -4,6 +4,30 @@ export type { Achievement };
 
 export const ACHIEVEMENTS: Achievement[] = [
   {
+    id: "achievement-0",
+    title: "First in Basic Sciences - AIU Anveshan 2025 North Zone",
+    description:
+      "Yashaswee Kesharwani from Lovely Professional University has secured FIRST position in the Theme - Basic Sciences at Anveshan 2025 (North Zone) organised by G.B. Pant University of Agriculture and Technology, Pantnagar and Association of Indian Universities, New Delhi, during 25th to 26th Novemeber 2025.",
+    type: "image",
+    assetUrl:
+      "https://res.cloudinary.com/dmkku8emk/image/upload/v1764502644/aiu-anveshan-north-2025-winning_kudvnn.png",
+    thumbnailUrl:
+      "https://res.cloudinary.com/dmkku8emk/image/upload/v1764502644/aiu-anveshan-north-2025-winning_kudvnn.png",
+    url: "https://www.linkedin.com/posts/activity-7285332758158090240-eU_5",
+    image: "aiu-anveshan-north-2025-winning_kudvnn",
+    public: true,
+    priority: 0,
+    featured: true,
+    number: "1",
+    date: "26 Nov 2025",
+    status: "Winner",
+    category: "Competition",
+    rank: 1,
+    cashPrize: 0,
+    currency: "INR",
+    icon: "award",
+  },
+  {
     id: "achievement-1",
     title: "Smart India Hackathon 2024 Winner",
     description:
@@ -13,6 +37,7 @@ export const ACHIEVEMENTS: Achievement[] = [
     thumbnailUrl:
       "https://res.cloudinary.com/dmkku8emk/image/upload/v1756929830/sih-2_wiwoxz.png",
     url: "https://www.linkedin.com/posts/lovely-professional-university_proudvertos-smartindiahackathon2024-lpuinnovation-ugcPost-7280563249010429953-dveH",
+    image: "sih-2_wiwoxz",
     public: true,
     priority: 1,
     featured: true,
@@ -36,6 +61,7 @@ export const ACHIEVEMENTS: Achievement[] = [
     thumbnailUrl:
       "https://res.cloudinary.com/dmkku8emk/image/upload/v1756929900/aiu-anveshan_f2xdgb.png",
     url: "https://devfolio.co/projects/classing-9f7b",
+    image: "aiu-anveshan_f2xdgb",
     public: true,
     priority: 2,
     featured: true,
