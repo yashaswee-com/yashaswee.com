@@ -11,6 +11,9 @@ import {
   CarouselItem,
 } from "@/components/ui/carousel";
 import { GALLERY_ITEMS } from "@/data/gallery";
+import { useGalleryQuery } from "@/hooks/use-gallery-query";
+import { useGalleryStore } from "@/store/gallery-store";
+import type { GalleryItem } from "@/types";
 import { CldImageWrapper } from "@/components/ui/cld-image";
 import { formatText } from "@/lib/utils";
 import { config } from "@/lib/config";
@@ -22,17 +25,46 @@ import HeroVideoDialog from "../magicui/hero-video-dialog";
 export interface GalleryProps {
   heading?: string;
   demoUrl?: string;
-  items?: typeof GALLERY_ITEMS;
+  items?: GalleryItem[];
 }
 
 const Gallery = ({
   heading = "Gallery",
   demoUrl = "https://www.shadcnblocks.com",
-  items = GALLERY_ITEMS,
+  items: propItems,
 }: GalleryProps) => {
   const [carouselApi, setCarouselApi] = useState<CarouselApi>();
   const [canScrollPrev, setCanScrollPrev] = useState(false);
   const [canScrollNext, setCanScrollNext] = useState(false);
+
+  // Use TanStack Query to fetch gallery items
+  const {
+    data: queryData,
+    isLoading: queryLoading,
+    error: queryError,
+  } = useGalleryQuery({
+    public: true,
+    featured: true,
+    enabled: !propItems, // Only fetch if items not provided as props
+  });
+
+  // Get items from Zustand store or use props/fallback
+  const storeItems = useGalleryStore((state) => state.items);
+  const items =
+    propItems ||
+    queryData ||
+    (storeItems.length > 0 ? storeItems : GALLERY_ITEMS);
+  const isLoading = queryLoading && !propItems;
+
+  // Log query results for debugging
+  useEffect(() => {
+    if (queryData && queryData.length > 0) {
+      console.log("[OK] Gallery items loaded from Supabase:", queryData.length);
+    }
+    if (queryError) {
+      console.error("[ERROR] Error loading gallery items from database:", queryError);
+    }
+  }, [queryData, queryError]);
 
   useEffect(() => {
     if (!carouselApi) {
@@ -48,6 +80,32 @@ const Gallery = ({
       carouselApi.off("select", updateSelection);
     };
   }, [carouselApi]);
+
+  // Show loading state or don't render if no items
+  if (isLoading) {
+    return (
+      <section className="py-8">
+        <div className="container">
+          <div className="mb-8 flex flex-col justify-between md:mb-14 md:flex-row md:items-end lg:mb-16">
+            <div>
+              <HeadingWithIcon
+                icon={SITE.section.gallery.icon}
+                className="mb-3 text-3xl font-semibold md:mb-4 md:text-4xl lg:mb-6"
+              >
+                {heading}
+              </HeadingWithIcon>
+              <p className="mb-4 text-muted-foreground italic">
+                {SITE.section.gallery.description}
+              </p>
+            </div>
+          </div>
+        </div>
+        <div className="container">
+          <p className="text-muted-foreground">Loading gallery...</p>
+        </div>
+      </section>
+    );
+  }
 
   // Don't render if no items
   if (!items || items.length === 0) {

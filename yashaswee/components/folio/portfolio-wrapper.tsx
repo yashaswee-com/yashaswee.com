@@ -25,13 +25,13 @@ export function PortfolioWrapper({
     delay,
     volume: 0.6,
     onStart: () => {
-      console.log("🎵 Playing page-turn sound for portfolio mount");
+      console.log("[AUDIO] Playing page-turn sound for portfolio mount");
     },
     onEnd: () => {
-      console.log("🎵 Page-turn sound completed");
+      console.log("[AUDIO] Page-turn sound completed");
     },
     onError: (error) => {
-      console.warn("🎵 Failed to play page-turn sound:", error);
+      console.warn("[AUDIO] Failed to play page-turn sound:", error);
     },
   });
 

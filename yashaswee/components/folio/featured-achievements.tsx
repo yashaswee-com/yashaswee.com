@@ -67,7 +67,7 @@ const FeaturedAchievements = ({
                   className="gap-2"
                   onClick={handleCelebrate}
                 >
-                  🎉 Celebrate
+                  Celebrate
                 </Button>
               </div>
             )}

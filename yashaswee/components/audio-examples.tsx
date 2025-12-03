@@ -112,7 +112,7 @@ export function AudioScrollSection({
       {children}
       {isScrolling && (
         <span className="text-blue-500 text-sm">
-          🎵 Scroll sound playing...
+          [AUDIO] Scroll sound playing...
         </span>
       )}
     </div>
