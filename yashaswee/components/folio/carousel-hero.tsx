@@ -11,9 +11,9 @@ import {
   CarouselContent,
   CarouselItem,
 } from "@/components/ui/carousel";
-import { HERO_ITEMS } from "@/data/hero";
+import { HERO_ITEMS } from "@/features/hero";
 import { cn, formatText } from "@/lib/utils";
-import { EDUCATOR } from "@/data/constants";
+import { EDUCATOR } from "@/features/constants";
 import { config } from "@/lib/config";
 import { getAudioManager } from "@/lib/audio-manager";
 

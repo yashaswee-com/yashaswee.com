@@ -3,7 +3,7 @@
 import { useState, useEffect } from "react";
 
 import { Button } from "@/components/ui/button";
-import { SITE } from "@/data/constants";
+import { SITE } from "@/features/constants";
 import {
   ACHIEVEMENTS,
   Achievement,

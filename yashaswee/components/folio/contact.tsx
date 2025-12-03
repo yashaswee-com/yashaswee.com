@@ -6,7 +6,7 @@ import { FaPaperPlane } from "react-icons/fa";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
-import { SITE } from "@/data/constants";
+import { SITE } from "@/features/constants";
 
 import { RainbowButton } from "../magicui/rainbow-button";
 import { HeadingWithIcon } from "../ui/heading";

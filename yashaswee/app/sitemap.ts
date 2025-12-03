@@ -1,4 +1,4 @@
-import { SITE } from "@/data/constants";
+import { SITE } from "@/features/constants";
 
 export default function sitemap() {
   const routes = [

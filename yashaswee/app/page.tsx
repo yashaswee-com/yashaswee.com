@@ -1,7 +1,7 @@
 import { Suspense } from "react";
 
 import { generateMetadata } from "@/lib/config";
-import { SITE } from "@/data/constants";
+import { SITE } from "@/features/constants";
 import ErrorBoundary from "@/components/error-boundary";
 import {
   Community,

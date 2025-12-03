@@ -1,24 +1,14 @@
-import { SITE } from "@/data/constants";
-import { Stat, STATISTICS } from "@/data/statistics";
-
-import { CountingNumber } from "../ui/shadcn-io/counting-number";
-import { HeadingWithIcon } from "../ui/heading";
+import { Statistics as StatisticsFeature } from "@/features/statistics";
 
 interface Stats8Props {
   heading?: string;
   description?: string;
-  stats?: Stat[];
+  stats?: Parameters<typeof StatisticsFeature>[0]["stats"];
 }
 
-const Statistics = ({
-  heading = SITE.section.statistic.title,
-  description = SITE.section.statistic.description,
-  stats = STATISTICS,
-}: Stats8Props) => {
-  // Don't render if no stats
-  if (!stats || stats.length === 0) {
-    return null;
-  }
+const Statistics = (props: Stats8Props) => {
+  return <StatisticsFeature {...props} />;
+};
 
   return (
     <section className="py-8">

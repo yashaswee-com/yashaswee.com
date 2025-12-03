@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 
-import { SITE, EDUCATOR } from "@/data/constants";
+import { SITE, EDUCATOR } from "@/features/constants";
 
 export async function GET() {
   // For now, we'll create a basic RSS feed for the portfolio

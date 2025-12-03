@@ -4,7 +4,7 @@ import { X } from "lucide-react";
 import { useState } from "react";
 
 import { Button } from "@/components/ui/button";
-import { SITE } from "@/data/constants";
+import { SITE } from "@/features/constants";
 
 import { TextAnimate } from "../magicui/text-animate";
 

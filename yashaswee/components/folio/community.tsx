@@ -1,6 +1,6 @@
 import { ArrowUpRight } from "lucide-react";
 
-import { EDUCATOR, SITE } from "@/data/constants";
+import { EDUCATOR, SITE } from "@/features/constants";
 
 import { LinkPreview } from "../aceternity/link-preview";
 import { HeadingWithIcon } from "../ui/heading";

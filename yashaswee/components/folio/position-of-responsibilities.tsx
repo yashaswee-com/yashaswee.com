@@ -1,35 +1,14 @@
-import { CldImageWrapper, CldLogoImage } from "@/components/ui/cld-image";
-import { Separator } from "@/components/ui/separator";
-import { SITE } from "@/data/constants";
-import { Metric } from "@/data/position-of-responsibility";
-import {
-  PositionOfResponsibilityItem,
-  POSITIONS_OF_RESPONSIBILITY,
-} from "@/data/position-of-responsibility";
-
-import { CountingNumber } from "../ui/shadcn-io/counting-number";
-import { HeadingWithIcon } from "../ui/heading";
+import { PositionOfResponsibilities as PositionOfResponsibilitiesFeature } from "@/features/position-of-responsibility";
 
 interface PositionOfResponsibilitiesProps {
   title?: string;
   description?: string;
-  positionItems?: PositionOfResponsibilityItem[];
+  positionItems?: Parameters<typeof PositionOfResponsibilitiesFeature>[0]["positionItems"];
 }
 
-const PositionOfResponsibilities = ({
-  title = SITE.section.mentorshipImpact.title,
-  description = SITE.section.mentorshipImpact.description,
-  positionItems = POSITIONS_OF_RESPONSIBILITY,
-}: PositionOfResponsibilitiesProps) => {
-  // Don't render if no position items
-  if (!positionItems || positionItems.length === 0) {
-    return null;
-  }
-
-  // Filter and sort once, so we can use the array and its length for separator logic
-  const featuredItems = positionItems
-    .filter((a) => a.featured)
-    .sort((a, b) => b.priority - a.priority);
+const PositionOfResponsibilities = (props: PositionOfResponsibilitiesProps) => {
+  return <PositionOfResponsibilitiesFeature {...props} />;
+};
 
   return (
     <section className="py-8">

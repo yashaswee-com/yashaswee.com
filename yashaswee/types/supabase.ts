@@ -178,6 +178,546 @@ export interface Database {
           created_at?: string;
         };
       };
+      certifications: {
+        Row: {
+          id: string;
+          title: string;
+          description: string | null;
+          image: string;
+          organization_id: string | null;
+          organization: string;
+          logo: string | null;
+          verification_url: string;
+          date_of_completion: string;
+          public: boolean;
+          featured: boolean;
+          priority: number;
+          created_at: string;
+          updated_at: string;
+        };
+        Insert: {
+          id?: string;
+          title: string;
+          description?: string | null;
+          image: string;
+          organization_id?: string | null;
+          organization: string;
+          logo?: string | null;
+          verification_url: string;
+          date_of_completion: string;
+          public?: boolean;
+          featured?: boolean;
+          priority?: number;
+          created_at?: string;
+          updated_at?: string;
+        };
+        Update: {
+          id?: string;
+          title?: string;
+          description?: string | null;
+          image?: string;
+          organization_id?: string | null;
+          organization?: string;
+          logo?: string | null;
+          verification_url?: string;
+          date_of_completion?: string;
+          public?: boolean;
+          featured?: boolean;
+          priority?: number;
+          created_at?: string;
+          updated_at?: string;
+        };
+      };
+      education: {
+        Row: {
+          id: string;
+          title: string;
+          description: string | null;
+          organization_id: string | null;
+          organization: string;
+          icon: string | null;
+          duration: string;
+          public: boolean;
+          featured: boolean;
+          priority: number;
+          created_at: string;
+          updated_at: string;
+        };
+        Insert: {
+          id?: string;
+          title: string;
+          description?: string | null;
+          organization_id?: string | null;
+          organization: string;
+          icon?: string | null;
+          duration: string;
+          public?: boolean;
+          featured?: boolean;
+          priority?: number;
+          created_at?: string;
+          updated_at?: string;
+        };
+        Update: {
+          id?: string;
+          title?: string;
+          description?: string | null;
+          organization_id?: string | null;
+          organization?: string;
+          icon?: string | null;
+          duration?: string;
+          public?: boolean;
+          featured?: boolean;
+          priority?: number;
+          created_at?: string;
+          updated_at?: string;
+        };
+      };
+      faqs: {
+        Row: {
+          id: string;
+          question: string;
+          answer: string;
+          created_at: string;
+          updated_at: string;
+        };
+        Insert: {
+          id?: string;
+          question: string;
+          answer: string;
+          created_at?: string;
+          updated_at?: string;
+        };
+        Update: {
+          id?: string;
+          question?: string;
+          answer?: string;
+          created_at?: string;
+          updated_at?: string;
+        };
+      };
+      cta: {
+        Row: {
+          id: string;
+          title: string | null;
+          description: string | null;
+          button_text: string | null;
+          button_url: string | null;
+          items: string[] | null;
+          created_at: string;
+          updated_at: string;
+        };
+        Insert: {
+          id?: string;
+          title?: string | null;
+          description?: string | null;
+          button_text?: string | null;
+          button_url?: string | null;
+          items?: string[] | null;
+          created_at?: string;
+          updated_at?: string;
+        };
+        Update: {
+          id?: string;
+          title?: string | null;
+          description?: string | null;
+          button_text?: string | null;
+          button_url?: string | null;
+          items?: string[] | null;
+          created_at?: string;
+          updated_at?: string;
+        };
+      };
+      highlights: {
+        Row: {
+          id: string;
+          title: string;
+          description: string;
+          image: string;
+          url: string;
+          public: boolean;
+          featured: boolean;
+          priority: number;
+          created_at: string;
+          updated_at: string;
+        };
+        Insert: {
+          id?: string;
+          title: string;
+          description: string;
+          image: string;
+          url: string;
+          public?: boolean;
+          featured?: boolean;
+          priority?: number;
+          created_at?: string;
+          updated_at?: string;
+        };
+        Update: {
+          id?: string;
+          title?: string;
+          description?: string;
+          image?: string;
+          url?: string;
+          public?: boolean;
+          featured?: boolean;
+          priority?: number;
+          created_at?: string;
+          updated_at?: string;
+        };
+      };
+      logos: {
+        Row: {
+          id: string;
+          description: string | null;
+          image: string;
+          class_name: string | null;
+          created_at: string;
+        };
+        Insert: {
+          id?: string;
+          description?: string | null;
+          image: string;
+          class_name?: string | null;
+          created_at?: string;
+        };
+        Update: {
+          id?: string;
+          description?: string | null;
+          image?: string;
+          class_name?: string | null;
+          created_at?: string;
+        };
+      };
+      media_press: {
+        Row: {
+          id: string;
+          title: string;
+          summary: string;
+          publisher: string;
+          publisher_logo: string | null;
+          date: string;
+          author: string;
+          author_avatar: string | null;
+          author_role: string | null;
+          url: string;
+          image: string;
+          tags: string[] | null;
+          public: boolean;
+          featured: boolean;
+          priority: number;
+          created_at: string;
+          updated_at: string;
+        };
+        Insert: {
+          id?: string;
+          title: string;
+          summary: string;
+          publisher: string;
+          publisher_logo?: string | null;
+          date: string;
+          author: string;
+          author_avatar?: string | null;
+          author_role?: string | null;
+          url: string;
+          image: string;
+          tags?: string[] | null;
+          public?: boolean;
+          featured?: boolean;
+          priority?: number;
+          created_at?: string;
+          updated_at?: string;
+        };
+        Update: {
+          id?: string;
+          title?: string;
+          summary?: string;
+          publisher?: string;
+          publisher_logo?: string | null;
+          date?: string;
+          author?: string;
+          author_avatar?: string | null;
+          author_role?: string | null;
+          url?: string;
+          image?: string;
+          tags?: string[] | null;
+          public?: boolean;
+          featured?: boolean;
+          priority?: number;
+          created_at?: string;
+          updated_at?: string;
+        };
+      };
+      positions_of_responsibility: {
+        Row: {
+          id: string;
+          title: string;
+          description: string;
+          content: string;
+          image: string;
+          author: string;
+          role: string;
+          organization_id: string | null;
+          organization: string;
+          logo: string | null;
+          public: boolean;
+          featured: boolean;
+          priority: number;
+          created_at: string;
+          updated_at: string;
+        };
+        Insert: {
+          id?: string;
+          title: string;
+          description: string;
+          content: string;
+          image: string;
+          author: string;
+          role: string;
+          organization_id?: string | null;
+          organization: string;
+          logo?: string | null;
+          public?: boolean;
+          featured?: boolean;
+          priority?: number;
+          created_at?: string;
+          updated_at?: string;
+        };
+        Update: {
+          id?: string;
+          title?: string;
+          description?: string;
+          content?: string;
+          image?: string;
+          author?: string;
+          role?: string;
+          organization_id?: string | null;
+          organization?: string;
+          logo?: string | null;
+          public?: boolean;
+          featured?: boolean;
+          priority?: number;
+          created_at?: string;
+          updated_at?: string;
+        };
+      };
+      statistics: {
+        Row: {
+          id: string;
+          value: number;
+          prefix: string | null;
+          unit: string;
+          label: string;
+          created_at: string;
+        };
+        Insert: {
+          id?: string;
+          value: number;
+          prefix?: string | null;
+          unit: string;
+          label: string;
+          created_at?: string;
+        };
+        Update: {
+          id?: string;
+          value?: number;
+          prefix?: string | null;
+          unit?: string;
+          label?: string;
+          created_at?: string;
+        };
+      };
+      technologies: {
+        Row: {
+          id: string;
+          icon: string;
+          label: string;
+          description: string;
+          href: string;
+          public: boolean;
+          featured: boolean;
+          priority: number;
+          created_at: string;
+          updated_at: string;
+        };
+        Insert: {
+          id?: string;
+          icon: string;
+          label: string;
+          description: string;
+          href: string;
+          public?: boolean;
+          featured?: boolean;
+          priority?: number;
+          created_at?: string;
+          updated_at?: string;
+        };
+        Update: {
+          id?: string;
+          icon?: string;
+          label?: string;
+          description?: string;
+          href?: string;
+          public?: boolean;
+          featured?: boolean;
+          priority?: number;
+          created_at?: string;
+          updated_at?: string;
+        };
+      };
+      testimonials: {
+        Row: {
+          id: string;
+          name: string;
+          role: string;
+          content: string;
+          rating: number | null;
+          image: string;
+          type: string | null;
+          profile: string | null;
+          public: boolean;
+          featured: boolean;
+          priority: number;
+          created_at: string;
+          updated_at: string;
+        };
+        Insert: {
+          id?: string;
+          name: string;
+          role: string;
+          content: string;
+          rating?: number | null;
+          image: string;
+          type?: string | null;
+          profile?: string | null;
+          public?: boolean;
+          featured?: boolean;
+          priority?: number;
+          created_at?: string;
+          updated_at?: string;
+        };
+        Update: {
+          id?: string;
+          name?: string;
+          role?: string;
+          content?: string;
+          rating?: number | null;
+          image?: string;
+          type?: string | null;
+          profile?: string | null;
+          public?: boolean;
+          featured?: boolean;
+          priority?: number;
+          created_at?: string;
+          updated_at?: string;
+        };
+      };
+      timeline: {
+        Row: {
+          id: string;
+          version: string;
+          date: string;
+          title: string;
+          description: string;
+          items: string[] | null;
+          image: string | null;
+          button_id: string | null;
+          created_at: string;
+          updated_at: string;
+        };
+        Insert: {
+          id?: string;
+          version: string;
+          date: string;
+          title: string;
+          description: string;
+          items?: string[] | null;
+          image?: string | null;
+          button_id?: string | null;
+          created_at?: string;
+          updated_at?: string;
+        };
+        Update: {
+          id?: string;
+          version?: string;
+          date?: string;
+          title?: string;
+          description?: string;
+          items?: string[] | null;
+          image?: string | null;
+          button_id?: string | null;
+          created_at?: string;
+          updated_at?: string;
+        };
+      };
+      timeline_buttons: {
+        Row: {
+          id: string;
+          url: string;
+          text: string;
+          created_at: string;
+        };
+        Insert: {
+          id?: string;
+          url: string;
+          text: string;
+          created_at?: string;
+        };
+        Update: {
+          id?: string;
+          url?: string;
+          text?: string;
+          created_at?: string;
+        };
+      };
+      related_people: {
+        Row: {
+          id: string;
+          name: string;
+          avatar: string | null;
+          affiliation: string | null;
+          created_at: string;
+        };
+        Insert: {
+          id?: string;
+          name: string;
+          avatar?: string | null;
+          affiliation?: string | null;
+          created_at?: string;
+        };
+        Update: {
+          id?: string;
+          name?: string;
+          avatar?: string | null;
+          affiliation?: string | null;
+          created_at?: string;
+        };
+      };
+      metrics: {
+        Row: {
+          id: string;
+          value: number;
+          unit: string;
+          label: string;
+          description: string | null;
+          created_at: string;
+        };
+        Insert: {
+          id?: string;
+          value: number;
+          unit: string;
+          label: string;
+          description?: string | null;
+          created_at?: string;
+        };
+        Update: {
+          id?: string;
+          value?: number;
+          unit?: string;
+          label?: string;
+          description?: string | null;
+          created_at?: string;
+        };
+      };
       // Add other tables as needed
       [key: string]: {
         Row: Record<string, unknown>;

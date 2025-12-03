@@ -5,7 +5,7 @@ import { TextAnimate } from "@/components/magicui/text-animate";
 import { cn } from "@/lib/utils";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { EDUCATOR } from "@/data/constants";
+import { EDUCATOR } from "@/features/constants";
 import { CTA } from "@/data/cta";
 
 interface FeatureProps {

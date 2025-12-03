@@ -1,30 +1,15 @@
-import { ArrowUpRight } from "lucide-react";
-
-import { Badge } from "@/components/ui/badge";
-import { SITE } from "@/data/constants";
-import { TIMELINE_ITEMS, TimelineEntry } from "@/data/timeline";
-import { CldImageWrapper } from "@/components/ui/cld-image";
-
-import { LinkPreview } from "../aceternity/link-preview";
-import { BlurFade } from "../magicui/blur-fade";
-import { HeadingWithIcon } from "../ui/heading";
+import { Timeline as TimelineFeature } from "@/features/timeline";
 
 export interface TimelineProps {
   title?: string;
   description?: string;
-  entries?: TimelineEntry[];
+  entries?: Parameters<typeof TimelineFeature>[0]["entries"];
   className?: string;
 }
 
-const Timeline = ({
-  title = SITE.section.timeline.title,
-  description = SITE.section.timeline.description,
-  entries = TIMELINE_ITEMS,
-}: TimelineProps) => {
-  // Don't render if no entries
-  if (!entries || entries.length === 0) {
-    return null;
-  }
+const Timeline = (props: TimelineProps) => {
+  return <TimelineFeature {...props} />;
+};
 
   return (
     <section className="py-8">

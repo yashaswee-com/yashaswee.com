@@ -6,7 +6,7 @@ import { FaDownload } from "react-icons/fa";
 
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Card, CardContent } from "@/components/ui/card";
-import { FEATURED_PROJECTS } from "@/data/project";
+import { FEATURED_PROJECTS } from "@/features/projects";
 
 import { AudioButton } from "../ui/audio-button";
 import { AvatarGroup, AvatarGroupTooltip } from "../ui/shadcn-io/avatar-group";

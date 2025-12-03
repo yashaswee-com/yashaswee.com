@@ -1,30 +1,14 @@
-import { getCldImageUrl } from "next-cloudinary";
+import { Testimonial as TestimonialFeature } from "@/features/testimonial";
 
-import { Avatar, AvatarImage } from "@/components/ui/avatar";
-import { Card, CardContent, CardFooter } from "@/components/ui/card";
-import { SITE } from "@/data/constants";
-import { TESTIMONIALS, TestimonialItem } from "@/data/testimonial";
-import { CldImageWrapper } from "@/components/ui/cld-image";
-import { formatText } from "@/lib/utils";
-import { config } from "@/lib/config";
-import { RatingBar } from "@/components/ui/rating-bar";
-
-import { HeadingWithIcon } from "../ui/heading";
 interface TestimonialProps {
   heading?: string;
   description?: string;
-  testimonials?: TestimonialItem[];
+  testimonials?: Parameters<typeof TestimonialFeature>[0]["testimonials"];
 }
 
-const Testimonial = ({
-  heading = SITE.section.testimonial.title,
-  description = SITE.section.testimonial.description,
-  testimonials = TESTIMONIALS,
-}: TestimonialProps) => {
-  // Don't render if no testimonials
-  if (!testimonials || testimonials.length === 0) {
-    return null;
-  }
+const Testimonial = (props: TestimonialProps) => {
+  return <TestimonialFeature {...props} />;
+};
 
   return (
     <section className="py-8">

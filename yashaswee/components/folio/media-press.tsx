@@ -1,28 +1,14 @@
-import { ArrowRight } from "lucide-react";
+import { MediaPress as MediaPressFeature } from "@/features/media-press";
 
-import { CldImageWrapper } from "@/components/ui/cld-image";
-import { MEDIA_PRESS, Post } from "@/data/media-press";
-import { SITE } from "@/data/constants";
-import { Card } from "@/components/ui/card";
-
-import { Avatar, AvatarFallback, AvatarImage } from "../ui/avatar";
-import { LinkPreview } from "../aceternity/link-preview";
-import { HeadingWithIcon } from "../ui/heading";
 interface MediaPressProps {
   heading?: string;
   description?: string;
-  posts?: Post[];
+  posts?: Parameters<typeof MediaPressFeature>[0]["posts"];
 }
 //TODO: add only paper cut links only of newspaper
-const MediaPress = ({
-  heading = SITE.section.mediaPress.title,
-  description = SITE.section.mediaPress.description,
-  posts = MEDIA_PRESS,
-}: MediaPressProps) => {
-  // Don't render if no posts
-  if (!posts || posts.length === 0) {
-    return null;
-  }
+const MediaPress = (props: MediaPressProps) => {
+  return <MediaPressFeature {...props} />;
+};
 
   return (
     <section className="py-8">

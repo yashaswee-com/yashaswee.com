@@ -1,4 +1,4 @@
-import { SITE } from "@/data/constants";
+import { SITE } from "@/features/constants";
 import { StickyBanner } from "@/components/ui/sticky-banner";
 
 export function BannerSticky() {

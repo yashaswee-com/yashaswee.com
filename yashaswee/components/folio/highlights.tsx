@@ -1,35 +1,12 @@
-"use client";
-
-import { ArrowLeft, ArrowRight } from "lucide-react";
-import { useEffect, useState } from "react";
-
-import { Button } from "@/components/ui/button";
-import type { CarouselApi } from "@/components/ui/carousel";
-import {
-  Carousel,
-  CarouselContent,
-  CarouselItem,
-} from "@/components/ui/carousel";
-import { HIGHLIGHTS } from "@/data/highlights";
-import { SITE } from "@/data/constants";
-import { CldImageWrapper } from "@/components/ui/cld-image";
-import { getPublicItems } from "@/lib/filtering";
-
-import { AvatarGroup, AvatarGroupTooltip } from "../ui/shadcn-io/avatar-group";
-import { Avatar, AvatarFallback, AvatarImage } from "../ui/avatar";
-import { HeadingWithIcon } from "../ui/heading";
+import { Highlights as HighlightsFeature } from "@/features/highlights";
 
 interface HighlightsProps {
   title?: string;
   description?: string;
 }
 
-const Highlights = ({
-  title = "Highlights",
-  description = "Discover the latest achievements and notable contributions.",
-}: HighlightsProps) => {
-  // Filter highlights using the three-level filtering system
-  const filteredHighlights = getPublicItems(HIGHLIGHTS);
+const Highlights = (props: HighlightsProps) => {
+  return <HighlightsFeature {...props} />;
 
   const [carouselApi, setCarouselApi] = useState<CarouselApi>();
   const [canScrollPrev, setCanScrollPrev] = useState(false);

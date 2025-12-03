@@ -38,9 +38,9 @@ import {
   SheetTitle,
   SheetTrigger,
 } from "@/components/ui/sheet";
-import { EDUCATOR, SITE } from "@/data/constants";
-import { FEATURED_PROJECTS } from "@/data/project";
-import { Highlight, HIGHLIGHTS } from "@/data/highlights";
+import { EDUCATOR, SITE } from "@/features/constants";
+import { FEATURED_PROJECTS } from "@/features/projects";
+import { Highlight, HIGHLIGHTS } from "@/features/highlights";
 import {
   Achievement,
   ACHIEVEMENTS,

@@ -2,7 +2,7 @@ import { ArrowUpRight, ChevronRight, ChevronUp } from "lucide-react";
 import React from "react";
 
 // import { CldImageWrapper } from "@/components/ui/cld-image";
-import { HIGHLIGHTS } from "@/data/highlights";
+import { HIGHLIGHTS } from "@/features/highlights";
 import { Related } from "@/types";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";

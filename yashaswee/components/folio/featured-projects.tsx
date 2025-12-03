@@ -4,8 +4,8 @@ import { motion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
 
 import { Card, CardContent } from "@/components/ui/card";
-import { SITE } from "@/data/constants";
-import { FEATURED_PROJECTS } from "@/data/project";
+import { SITE } from "@/features/constants";
+import { FEATURED_PROJECTS } from "@/features/projects";
 import { getFeaturedItems } from "@/lib/filtering";
 
 import { RainbowButton } from "../magicui/rainbow-button";

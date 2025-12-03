@@ -1,6 +1,6 @@
 import { ImageResponse } from "next/og";
 
-import { EDUCATOR, SITE } from "@/data/constants";
+import { EDUCATOR, SITE } from "@/features/constants";
 
 export const runtime = "nodejs";
 

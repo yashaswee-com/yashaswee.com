@@ -1,4 +1,4 @@
-import { SITE } from "@/data/constants";
+import { SITE } from "@/features/constants";
 import { PATENT, Patent } from "@/data/archive/patent";
 import { formatText } from "@/lib/utils";
 import { CldImageWrapper } from "@/components/ui/cld-image";

@@ -16,7 +16,7 @@ import type { GalleryItem } from "@/types";
 import { CldImageWrapper } from "@/components/ui/cld-image";
 import { formatText } from "@/lib/utils";
 import { config } from "@/lib/config";
-import { SITE } from "@/data/constants";
+import { SITE } from "@/features/constants";
 
 import { HeadingWithIcon } from "@/components/ui/heading";
 import HeroVideoDialog from "@/components/magicui/hero-video-dialog";

@@ -9,7 +9,7 @@ import {
   AUDIO_SOUNDS,
   AudioConfig,
   DEFAULT_AUDIO_SETTINGS,
-} from "@/data/audio";
+} from "@/features/audio";
 
 export interface AudioManagerOptions {
   masterVolume?: number;

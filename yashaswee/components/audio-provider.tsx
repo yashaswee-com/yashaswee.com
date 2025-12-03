@@ -9,7 +9,7 @@
 import React, { createContext, useContext, useEffect, useState } from "react";
 
 import { audioManager } from "@/lib/audio-manager";
-import { AUDIO_SOUNDS } from "@/data/audio";
+import { AUDIO_SOUNDS } from "@/features/audio";
 
 interface AudioContextType {
   masterVolume: number;

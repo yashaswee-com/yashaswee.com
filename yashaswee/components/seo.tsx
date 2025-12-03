@@ -4,7 +4,7 @@ import Head from "next/head";
 import { usePathname } from "next/navigation";
 
 import { config } from "@/lib/config";
-import { SITE, EDUCATOR } from "@/data/constants";
+import { SITE, EDUCATOR } from "@/features/constants";
 import type { PageMetadata } from "@/types";
 
 interface SEOProps {

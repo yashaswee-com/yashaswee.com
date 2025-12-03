@@ -12,7 +12,7 @@ import { RouteGuard } from "@/components/route-guard";
 import { ThemeKeyboardShortcutHandler } from "@/components/theme-keyboard-shortcut-handler";
 import { SmoothScrollProvider } from "@/components/smooth-scroll-provider";
 import { generateMetadata as generateSiteMetadata, config } from "@/lib/config";
-import { SITE } from "@/data/constants";
+import { SITE } from "@/features/constants";
 
 const TestDomaineDisplayNarrow = localFont({
   src: [
