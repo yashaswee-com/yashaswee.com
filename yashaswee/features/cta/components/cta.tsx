@@ -67,10 +67,18 @@ const Cta = ({
     propDescription || ctaData?.description || CTA.description;
   const buttonText = propButtonText || ctaData?.buttonText || CTA.buttonText;
   const buttonUrl = propButtonUrl || ctaData?.buttonUrl || CTA.buttonUrl;
-  const buttonIcon = propButtonIcon ||
-    (ctaData && "buttonIcon" in ctaData ? ctaData.buttonIcon : undefined) || (
-      <FaDownload className="size-4" />
-    );
+  // Ensure buttonIcon is a valid ReactNode (not an empty object from DB)
+  const dbButtonIcon =
+    ctaData && "buttonIcon" in ctaData ? ctaData.buttonIcon : undefined;
+  const isValidButtonIcon =
+    dbButtonIcon &&
+    (typeof dbButtonIcon !== "object" ||
+      (typeof dbButtonIcon === "object" &&
+        Object.keys(dbButtonIcon).length > 0));
+  const buttonIcon: React.ReactNode =
+    propButtonIcon ||
+    (isValidButtonIcon ? (dbButtonIcon as React.ReactNode) : undefined) ||
+    <FaDownload className="size-4" />;
   const items = propItems || ctaData?.items || CTA.items || defaultItems;
 
   // Show loading state

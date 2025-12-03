@@ -58,7 +58,7 @@ export async function fetchFooter(): Promise<FooterSection[]> {
 
     if (linksError) {
       console.error("Error fetching footer links:", linksError);
-      return sections.map((section) => ({
+      return (sections || []).map((section: FooterSectionRow) => ({
         title: section.title,
         links: [],
       }));
@@ -66,7 +66,7 @@ export async function fetchFooter(): Promise<FooterSection[]> {
 
     // Group links by section
     const linksBySection = new Map<string, FooterLinkRow[]>();
-    links?.forEach((link) => {
+    (links || []).forEach((link: FooterLinkRow) => {
       const sectionId = link.footer_section_id;
       if (!linksBySection.has(sectionId)) {
         linksBySection.set(sectionId, []);
@@ -75,7 +75,7 @@ export async function fetchFooter(): Promise<FooterSection[]> {
     });
 
     // Transform sections with their links
-    return sections.map((section) =>
+    return (sections || []).map((section: FooterSectionRow) =>
       transformFooterSection(section, linksBySection.get(section.id) ?? [])
     );
   } catch (error) {
@@ -116,7 +116,7 @@ export async function fetchFooterServer(): Promise<FooterSection[]> {
 
     if (linksError) {
       console.error("Error fetching footer links (server):", linksError);
-      return sections.map((section) => ({
+      return (sections || []).map((section: FooterSectionRow) => ({
         title: section.title,
         links: [],
       }));
@@ -124,7 +124,7 @@ export async function fetchFooterServer(): Promise<FooterSection[]> {
 
     // Group links by section
     const linksBySection = new Map<string, FooterLinkRow[]>();
-    links?.forEach((link) => {
+    (links || []).forEach((link: FooterLinkRow) => {
       const sectionId = link.footer_section_id;
       if (!linksBySection.has(sectionId)) {
         linksBySection.set(sectionId, []);
@@ -133,7 +133,7 @@ export async function fetchFooterServer(): Promise<FooterSection[]> {
     });
 
     // Transform sections with their links
-    return sections.map((section) =>
+    return (sections || []).map((section: FooterSectionRow) =>
       transformFooterSection(section, linksBySection.get(section.id) ?? [])
     );
   } catch (error) {

@@ -14,17 +14,17 @@ type HeroRow = Database["public"]["Tables"]["hero"]["Row"];
  */
 function transformHero(row: HeroRow): HeroItem {
   return {
-    id: row.id,
-    title: row.title,
-    description: row.description ?? undefined,
-    type: row.type as "image" | "video",
-    assetUrl: row.asset_url,
-    thumbnailUrl: row.thumbnail_url,
-    href: row.href ?? undefined,
-    category: row.category ?? "",
-    public: row.public ?? true,
-    featured: row.featured ?? false,
-    priority: row.priority ?? 0,
+    id: String(row.id),
+    title: String(row.title ?? ""),
+    description: row.description ? String(row.description) : undefined,
+    type: (row.type as "image" | "video") ?? "image",
+    assetUrl: String(row.asset_url ?? ""),
+    thumbnailUrl: row.thumbnail_url ? String(row.thumbnail_url) : undefined,
+    href: row.href ? String(row.href) : undefined,
+    category: String(row.category ?? ""),
+    public: Boolean(row.public ?? true),
+    featured: Boolean(row.featured ?? false),
+    priority: Number(row.priority ?? 0),
   };
 }
 

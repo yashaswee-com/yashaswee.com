@@ -13,6 +13,8 @@ import {
 
 import { FooterSection } from "@/types";
 
+export type { FooterSection };
+
 export const FOOTER_SECTIONS: FooterSection[] = [
   {
     title: "Sections",

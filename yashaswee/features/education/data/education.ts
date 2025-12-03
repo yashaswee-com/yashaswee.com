@@ -1,5 +1,7 @@
 import { EducationItem } from "@/types";
 
+export type { EducationItem };
+
 export const EDUCATION: EducationItem[] = [
   {
     id: "education-1",

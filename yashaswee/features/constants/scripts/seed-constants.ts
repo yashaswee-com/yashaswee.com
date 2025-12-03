@@ -4,7 +4,11 @@
 
 import { supabase, logResult } from "../../../scripts/utils";
 
-import { EDUCATOR_DATA, SITE_DATA, AUTHOR_DATA } from "../../../scripts/constants-data";
+import {
+  EDUCATOR_DATA,
+  SITE_DATA,
+  AUTHOR_DATA,
+} from "../../../scripts/constants-data";
 
 async function seedConstants() {
   console.log("[SEED] Seeding person and site config...");
