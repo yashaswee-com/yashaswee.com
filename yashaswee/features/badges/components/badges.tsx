@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect } from "react";
 import AutoScroll from "embla-carousel-auto-scroll";
 
 import {
@@ -8,22 +9,15 @@ import {
   CarouselItem,
 } from "@/components/ui/carousel";
 import { SITE } from "@/data/constants";
-import { BADGES } from "@/data/badges";
 import { CldLogoImage } from "@/components/ui/cld-image";
+import { BADGES } from "../data/badges";
+import { useBadgesQuery } from "../hooks/use-badges-query";
+import { useBadgesStore } from "../store/badges-store";
+import type { Badge } from "@/types";
 
-import { HeadingWithIcon } from "../ui/heading";
+import { HeadingWithIcon } from "@/components/ui/heading";
 
-interface Badge {
-  id: string;
-  title: string;
-  description: string;
-  image: string; // Now contains Cloudinary public ID instead of full URL
-  platform: string;
-  issueDate: string;
-  className?: string;
-}
-
-interface BadgesProps {
+export interface BadgesProps {
   heading?: string;
   badges?: Badge[];
   className?: string;
@@ -31,8 +25,46 @@ interface BadgesProps {
 
 const Badges = ({
   heading = SITE.section.badges.title,
-  badges = BADGES,
+  badges: propBadges,
 }: BadgesProps) => {
+  // Use TanStack Query to fetch badges
+  const {
+    data: queryData,
+    isLoading: queryLoading,
+    error: queryError,
+  } = useBadgesQuery({
+    enabled: !propBadges, // Only fetch if badges not provided as props
+  });
+
+  // Get items from Zustand store or use props/fallback
+  const storeItems = useBadgesStore((state) => state.items);
+  const badges =
+    propBadges ||
+    queryData ||
+    (storeItems.length > 0 ? storeItems : BADGES);
+  const isLoading = queryLoading && !propBadges;
+
+  // Log query results for debugging
+  useEffect(() => {
+    if (queryData && queryData.length > 0) {
+      console.log("[OK] Badges loaded from Supabase:", queryData.length);
+    }
+    if (queryError) {
+      console.error("[ERROR] Error loading badges from database:", queryError);
+    }
+  }, [queryData, queryError]);
+
+  // Show loading state
+  if (isLoading) {
+    return (
+      <section className="py-8">
+        <div className="container">
+          <p className="text-muted-foreground">Loading badges...</p>
+        </div>
+      </section>
+    );
+  }
+
   // Don't render if no badges
   if (!badges || badges.length === 0) {
     return null;

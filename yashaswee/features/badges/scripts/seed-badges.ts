@@ -3,7 +3,7 @@
  */
 
 import { BADGES } from "../data/badges";
-import { supabase, logResult } from "./utils";
+import { supabase, logResult } from "@/scripts/utils";
 
 async function seedBadges() {
   console.log("[SEED] Seeding badges...");

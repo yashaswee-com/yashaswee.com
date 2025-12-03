@@ -3,7 +3,7 @@
  * Fetches gallery items from Supabase database
  */
 
-import { supabase, createServerClient } from "./supabase";
+import { supabase, createServerClient } from "@/lib/supabase";
 import type { GalleryItem } from "@/types";
 
 /**

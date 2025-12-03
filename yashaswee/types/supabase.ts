@@ -70,6 +70,112 @@ export interface Database {
           updated_at?: string;
         };
       };
+      achievements: {
+        Row: {
+          id: string;
+          title: string;
+          description: string;
+          type: "image" | "video" | null;
+          asset_url: string | null;
+          thumbnail_url: string | null;
+          url: string;
+          image: string | null;
+          number: string | null;
+          date: string | null;
+          status: string | null;
+          category_id: string | null;
+          category: string | null;
+          rank: number | null;
+          cash_prize: number;
+          currency: string;
+          icon: string | null;
+          public: boolean;
+          featured: boolean;
+          priority: number;
+          created_at: string;
+          updated_at: string;
+        };
+        Insert: {
+          id?: string;
+          title: string;
+          description: string;
+          type?: "image" | "video" | null;
+          asset_url?: string | null;
+          thumbnail_url?: string | null;
+          url: string;
+          image?: string | null;
+          number?: string | null;
+          date?: string | null;
+          status?: string | null;
+          category_id?: string | null;
+          category?: string | null;
+          rank?: number | null;
+          cash_prize?: number;
+          currency?: string;
+          icon?: string | null;
+          public?: boolean;
+          featured?: boolean;
+          priority?: number;
+          created_at?: string;
+          updated_at?: string;
+        };
+        Update: {
+          id?: string;
+          title?: string;
+          description?: string;
+          type?: "image" | "video" | null;
+          asset_url?: string | null;
+          thumbnail_url?: string | null;
+          url?: string;
+          image?: string | null;
+          number?: string | null;
+          date?: string | null;
+          status?: string | null;
+          category_id?: string | null;
+          category?: string | null;
+          rank?: number | null;
+          cash_prize?: number;
+          currency?: string;
+          icon?: string | null;
+          public?: boolean;
+          featured?: boolean;
+          priority?: number;
+          created_at?: string;
+          updated_at?: string;
+        };
+      };
+      badges: {
+        Row: {
+          id: string;
+          title: string;
+          description: string | null;
+          image: string;
+          platform: string;
+          issue_date: string;
+          class_name: string | null;
+          created_at: string;
+        };
+        Insert: {
+          id?: string;
+          title: string;
+          description?: string | null;
+          image: string;
+          platform: string;
+          issue_date: string;
+          class_name?: string | null;
+          created_at?: string;
+        };
+        Update: {
+          id?: string;
+          title?: string;
+          description?: string | null;
+          image?: string;
+          platform?: string;
+          issue_date?: string;
+          class_name?: string | null;
+          created_at?: string;
+        };
+      };
       // Add other tables as needed
       [key: string]: {
         Row: Record<string, unknown>;

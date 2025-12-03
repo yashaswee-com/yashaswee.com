@@ -5,12 +5,12 @@
 
 import { seedConstants } from "./seed-constants";
 import { seedCategories } from "./seed-categories";
-import { seedAchievements } from "./seed-achievements";
-import { seedBadges } from "./seed-badges";
+import { seedAchievements } from "../features/achievements/scripts/seed-achievements";
+import { seedBadges } from "../features/badges/scripts/seed-badges";
 import { seedCertifications } from "./seed-certifications";
 import { seedEducation } from "./seed-education";
 import { seedFaq } from "./seed-faq";
-import { seedGallery } from "./seed-gallery";
+import { seedGallery } from "../features/gallery/scripts/seed-gallery";
 import { seedHero } from "./seed-hero";
 import { seedHighlights } from "./seed-highlights";
 import { seedLogos } from "./seed-logos";

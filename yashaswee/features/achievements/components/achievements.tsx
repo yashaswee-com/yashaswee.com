@@ -1,13 +1,17 @@
-import { ACHIEVEMENTS } from "@/data/achievements";
+"use client";
+
+import { useEffect } from "react";
 import { Achievement } from "@/types";
 import { CldImageWrapper } from "@/components/ui/cld-image";
 import { getPublicItems } from "@/lib/filtering";
 import { formatText } from "@/lib/utils";
 import { config } from "@/lib/config";
+import { ACHIEVEMENTS } from "../data/achievements";
+import { useAchievementsQuery } from "../hooks/use-achievements-query";
+import { useAchievementsStore } from "../store/achievements-store";
+import HeroVideoDialog from "@/components/magicui/hero-video-dialog";
 
-import HeroVideoDialog from "../magicui/hero-video-dialog";
-
-interface AchievementsProps {
+export interface AchievementsProps {
   achievements?: Achievement[];
 }
 
@@ -60,9 +64,48 @@ type RowType =
       achievement2: Achievement | null;
     };
 
-const Achievements = ({ achievements = ACHIEVEMENTS }: AchievementsProps) => {
+const Achievements = ({ achievements: propAchievements }: AchievementsProps) => {
+  // Use TanStack Query to fetch achievements
+  const {
+    data: queryData,
+    isLoading: queryLoading,
+    error: queryError,
+  } = useAchievementsQuery({
+    public: true,
+    enabled: !propAchievements, // Only fetch if achievements not provided as props
+  });
+
+  // Get items from Zustand store or use props/fallback
+  const storeItems = useAchievementsStore((state) => state.items);
+  const achievements =
+    propAchievements ||
+    queryData ||
+    (storeItems.length > 0 ? storeItems : ACHIEVEMENTS);
+  const isLoading = queryLoading && !propAchievements;
+
+  // Log query results for debugging
+  useEffect(() => {
+    if (queryData && queryData.length > 0) {
+      console.log("[OK] Achievements loaded from Supabase:", queryData.length);
+    }
+    if (queryError) {
+      console.error("[ERROR] Error loading achievements from database:", queryError);
+    }
+  }, [queryData, queryError]);
+
   // Filter achievements using the three-level filtering system
   const filteredAchievements = getPublicItems(achievements);
+
+  // Show loading state
+  if (isLoading) {
+    return (
+      <section className="py-8">
+        <div className="container">
+          <p className="text-muted-foreground">Loading achievements...</p>
+        </div>
+      </section>
+    );
+  }
 
   // Don't render if no achievements after filtering
   if (!filteredAchievements || filteredAchievements.length === 0) {

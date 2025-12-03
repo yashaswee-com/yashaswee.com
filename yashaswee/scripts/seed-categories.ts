@@ -3,8 +3,8 @@
  * This extracts unique categories from achievements, gallery, and hero items
  */
 
-import { ACHIEVEMENTS } from "../data/achievements";
-import { GALLERY_ITEMS } from "../data/gallery";
+import { ACHIEVEMENTS } from "../features/achievements/data/achievements";
+import { GALLERY_ITEMS } from "../features/gallery/data/gallery";
 import { HERO_ITEMS } from "../data/hero";
 import { supabase, logResult } from "./utils";
 

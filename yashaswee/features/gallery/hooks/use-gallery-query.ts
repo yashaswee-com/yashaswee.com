@@ -3,8 +3,9 @@
  */
 
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
-import { fetchGalleryItems } from "@/lib/gallery";
-import { useGalleryStore } from "@/store/gallery-store";
+
+import { fetchGalleryItems } from "../lib/gallery";
+import { useGalleryStore } from "../store/gallery-store";
 import type { GalleryItem } from "@/types";
 
 export const galleryQueryKeys = {

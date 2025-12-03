@@ -3,7 +3,7 @@
  */
 
 import { ACHIEVEMENTS } from "../data/achievements";
-import { supabase, getOrCreateCategory, logResult } from "./utils";
+import { supabase, getOrCreateCategory, logResult } from "@/scripts/utils";
 
 async function seedAchievements() {
   console.log("[SEED] Seeding achievements...");

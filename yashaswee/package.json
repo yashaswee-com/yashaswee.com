@@ -16,7 +16,7 @@
     "seed:certifications": "tsx scripts/seed-certifications.ts",
     "seed:education": "tsx scripts/seed-education.ts",
     "seed:faq": "tsx scripts/seed-faq.ts",
-    "seed:gallery": "tsx scripts/seed-gallery.ts",
+    "seed:gallery": "tsx features/gallery/scripts/seed-gallery.ts",
     "seed:hero": "tsx scripts/seed-hero.ts",
     "seed:highlights": "tsx scripts/seed-highlights.ts",
     "seed:logos": "tsx scripts/seed-logos.ts",

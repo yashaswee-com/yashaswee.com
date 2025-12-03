@@ -1,10 +1,10 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 
 import { Button } from "@/components/ui/button";
 import { SITE } from "@/data/constants";
-import { ACHIEVEMENTS, Achievement } from "@/data/achievements";
+import { ACHIEVEMENTS, Achievement, useAchievementsQuery, useAchievementsStore } from "@/features/achievements";
 import { formatText } from "@/lib/utils";
 import { CldImageWrapper } from "@/components/ui/cld-image";
 import { config } from "@/lib/config";
@@ -30,13 +30,53 @@ const FeaturedAchievements = ({
   heading = SITE.section.achievement.title,
   description = SITE.section.achievement.description,
   buttons = SITE.section.achievement.buttons,
-  achievements = ACHIEVEMENTS,
+  achievements: propAchievements,
 }: FeaturedAchievementsProps) => {
   const [showConfetti, setShowConfetti] = useState(false);
+
+  // Use TanStack Query to fetch achievements
+  const {
+    data: queryData,
+    isLoading: queryLoading,
+    error: queryError,
+  } = useAchievementsQuery({
+    public: true,
+    featured: true,
+    enabled: !propAchievements, // Only fetch if achievements not provided as props
+  });
+
+  // Get items from Zustand store or use props/fallback
+  const storeItems = useAchievementsStore((state) => state.items);
+  const achievements =
+    propAchievements ||
+    queryData ||
+    (storeItems.length > 0 ? storeItems : ACHIEVEMENTS);
+  const isLoading = queryLoading && !propAchievements;
+
+  // Log query results for debugging
+  useEffect(() => {
+    if (queryData && queryData.length > 0) {
+      console.log("[OK] Featured achievements loaded from Supabase:", queryData.length);
+    }
+    if (queryError) {
+      console.error("[ERROR] Error loading featured achievements from database:", queryError);
+    }
+  }, [queryData, queryError]);
 
   const handleCelebrate = () => {
     setShowConfetti(true);
   };
+
+  // Show loading state
+  if (isLoading) {
+    return (
+      <section className="py-8">
+        <div className="container">
+          <p className="text-muted-foreground">Loading achievements...</p>
+        </div>
+      </section>
+    );
+  }
 
   // Don't render if no achievements
   if (!achievements || achievements.length === 0) {

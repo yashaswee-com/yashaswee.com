@@ -3,7 +3,7 @@
  */
 
 import { GALLERY_ITEMS } from "../data/gallery";
-import { supabase, getOrCreateCategory, logResult } from "./utils";
+import { supabase, getOrCreateCategory, logResult } from "@/scripts/utils";
 
 async function seedGallery() {
   console.log("[SEED] Seeding gallery...");
