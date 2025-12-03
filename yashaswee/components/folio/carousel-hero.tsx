@@ -13,7 +13,11 @@ import {
 } from "@/components/ui/carousel";
 import { HERO_ITEMS } from "@/features/hero";
 import { cn, formatText } from "@/lib/utils";
-import { EDUCATOR } from "@/features/constants";
+import {
+  useConstantsQuery,
+  EDUCATOR as FALLBACK_EDUCATOR,
+} from "@/features/constants";
+import { useConstantsStore } from "@/features/constants/store/constants-store";
 import { config } from "@/lib/config";
 import { getAudioManager } from "@/lib/audio-manager";
 
@@ -32,6 +36,14 @@ const CarouselHero = ({
   tagline = "Driven software engineer, entrepreneur, and innovator building impactful solutions through technology and data-driven strategies.",
   items = HERO_ITEMS,
 }: GalleryProps) => {
+  // Fetch constants from database
+  const { data: constantsData } = useConstantsQuery();
+  const storePerson = useConstantsStore((state) => state.person);
+
+  // Use query data, store data, or fallback
+  const person = constantsData?.person || storePerson;
+  const educator = person || FALLBACK_EDUCATOR;
+
   const [carouselApi, setCarouselApi] = useState<CarouselApi>();
   const [canScrollPrev, setCanScrollPrev] = useState(false);
   const [canScrollNext, setCanScrollNext] = useState(false);
@@ -99,9 +111,9 @@ const CarouselHero = ({
         <div className="mb-8 flex flex-col justify-between md:mb-14 md:flex-row md:items-end lg:mb-16">
           <div>
             <h2 className="text-4xl italic font-semibold md:mb-4 md:text-4xl lg:mb-6">
-              Namaste, I am ‎<AuroraText>{EDUCATOR.fullName}</AuroraText>{" "}
+              Namaste, I am ‎<AuroraText>{educator.fullName}</AuroraText>{" "}
               <span className="wave font-normal">👋</span>‎ ‎ from{" "}
-              {EDUCATOR.country}
+              {educator.country || FALLBACK_EDUCATOR.country}
               <Button
                 size="icon"
                 variant="ghost"

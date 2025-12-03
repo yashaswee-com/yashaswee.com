@@ -3,7 +3,11 @@
  */
 
 import { POSITIONS_OF_RESPONSIBILITY } from "../data/position-of-responsibility";
-import { supabase, getOrCreateOrganization, logResult } from "../../../scripts/utils";
+import {
+  supabase,
+  getOrCreateOrganization,
+  logResult,
+} from "../../../scripts/utils";
 
 async function seedPositions() {
   console.log("[SEED] Seeding positions of responsibility...");

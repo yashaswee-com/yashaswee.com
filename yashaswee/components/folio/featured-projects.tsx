@@ -4,8 +4,16 @@ import { motion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
 
 import { Card, CardContent } from "@/components/ui/card";
-import { SITE } from "@/features/constants";
-import { FEATURED_PROJECTS } from "@/features/projects";
+import {
+  useConstantsQuery,
+  SITE as FALLBACK_SITE,
+} from "@/features/constants";
+import { useConstantsStore } from "@/features/constants/store/constants-store";
+import {
+  useProjectsQuery,
+  FEATURED_PROJECTS as FALLBACK_FEATURED_PROJECTS,
+} from "@/features/projects";
+import { useProjectsStore } from "@/features/projects/store/projects-store";
 import { getFeaturedItems } from "@/lib/filtering";
 
 import { RainbowButton } from "../magicui/rainbow-button";
@@ -20,23 +28,59 @@ const hasValidImage = (image: string | undefined | null): boolean => {
   );
 };
 
-// Get top 5 featured projects with images, sorted by priority
-const getTopFeaturedProjects = () => {
-  return getFeaturedItems(FEATURED_PROJECTS, 5).filter((project) => {
-    return hasValidImage(project.image);
-  });
-};
-
 interface ProjectsProps {
   title?: string;
   description?: string;
 }
 
-const FeaturedProjects = ({
-  title = SITE.section.featuredProject.title,
-  description = SITE.section.featuredProject.description,
-}: ProjectsProps) => {
-  const featuredProjects = getTopFeaturedProjects();
+const FeaturedProjects = (props: ProjectsProps) => {
+  // Fetch constants from database
+  const { data: constantsData, isLoading: constantsLoading } =
+    useConstantsQuery();
+  const storeSiteConfig = useConstantsStore((state) => state.siteConfig);
+
+  // Fetch projects from database
+  const { data: projectsData, isLoading: projectsLoading } = useProjectsQuery({
+    public: true,
+    featured: true,
+  });
+  const storeProjects = useProjectsStore((state) => state.items);
+
+  // Use query data, store data, or fallback
+  const siteConfig = constantsData?.siteConfig || storeSiteConfig;
+  const projects =
+    projectsData ||
+    (storeProjects.length > 0 ? storeProjects : FALLBACK_FEATURED_PROJECTS);
+
+  // Get top 5 featured projects with images, sorted by priority
+  const featuredProjects = getFeaturedItems(projects, 5).filter((project) => {
+    return hasValidImage(project.image);
+  });
+
+  const title =
+    props.title ||
+    siteConfig?.section?.featuredProject?.title ||
+    FALLBACK_SITE.section.featuredProject.title;
+
+  const description =
+    props.description ||
+    siteConfig?.section?.featuredProject?.description ||
+    FALLBACK_SITE.section.featuredProject.description;
+
+  const icon =
+    siteConfig?.section?.featuredProject?.icon ||
+    FALLBACK_SITE.section.featuredProject.icon;
+
+  // Show loading state
+  if ((constantsLoading || projectsLoading) && !props.title) {
+    return (
+      <section className="py-8">
+        <div className="container">
+          <p className="text-muted-foreground">Loading featured projects...</p>
+        </div>
+      </section>
+    );
+  }
 
   // Don't render if no featured projects
   if (!featuredProjects || featuredProjects.length === 0) {
@@ -49,7 +93,7 @@ const FeaturedProjects = ({
         <div className="flex flex-col justify-between lg:col-span-1">
           <div>
             <HeadingWithIcon
-              icon={SITE.section.featuredProject.icon}
+              icon={icon}
               className="text-foreground mb-4 text-6xl font-semibold md:text-6xl"
             >
               {title}

@@ -1,6 +1,16 @@
-import { ArrowUpRight } from "lucide-react";
+"use client";
 
-import { EDUCATOR, SITE } from "@/features/constants";
+import { ArrowUpRight } from "lucide-react";
+import { useEffect } from "react";
+
+import {
+  useConstantsQuery,
+  PersonFromDB,
+  SITE as FALLBACK_SITE,
+  EDUCATOR as FALLBACK_EDUCATOR,
+} from "@/features/constants";
+import { convertSocialLinksToIcons } from "@/lib/platform-icons";
+import { useConstantsStore } from "@/features/constants/store/constants-store";
 
 import { LinkPreview } from "../aceternity/link-preview";
 import { HeadingWithIcon } from "../ui/heading";
@@ -16,21 +26,61 @@ interface CommunityProps {
   description?: string;
 }
 
-const Community = ({
-  socialLinks = EDUCATOR.socialLinks,
-  title = SITE.section.community.title,
-  description = SITE.section.community.description,
-}: CommunityProps) => {
+const Community = (props: CommunityProps) => {
+  // Fetch constants from database
+  const { data: constantsData, isLoading } = useConstantsQuery();
+  const storePerson = useConstantsStore((state) => state.person);
+  const storeSiteConfig = useConstantsStore((state) => state.siteConfig);
+
+  // Use query data, store data, or fallback
+  const person = constantsData?.person || storePerson;
+  const siteConfig = constantsData?.siteConfig || storeSiteConfig;
+
+  // Convert PersonFromDB socialLinks to Person socialLinks with icons
+  const dbSocialLinks = person
+    ? convertSocialLinksToIcons(person.socialLinks)
+    : [];
+
+  // Use props, database data, or fallback
+  const socialLinks =
+    props.socialLinks ||
+    (dbSocialLinks.length > 0 ? dbSocialLinks : FALLBACK_EDUCATOR.socialLinks);
+
+  const title =
+    props.title ||
+    siteConfig?.section?.community?.title ||
+    FALLBACK_SITE.section.community.title;
+
+  const description =
+    props.description ||
+    siteConfig?.section?.community?.description ||
+    FALLBACK_SITE.section.community.description;
+
+  const icon =
+    siteConfig?.section?.community?.icon ||
+    FALLBACK_SITE.section.community.icon;
+
   // Don't render if no social links
   if (!socialLinks || socialLinks.length === 0) {
     return null;
+  }
+
+  // Show loading state
+  if (isLoading && !props.socialLinks) {
+    return (
+      <section className="py-8">
+        <div className="container">
+          <p className="text-muted-foreground">Loading community links...</p>
+        </div>
+      </section>
+    );
   }
 
   return (
     <section className="py-8">
       <div className="container">
         <HeadingWithIcon
-          icon={SITE.section.community.icon}
+          icon={icon}
           className="mb-5 text-2xl font-semibold md:text-3xl"
         >
           {title}

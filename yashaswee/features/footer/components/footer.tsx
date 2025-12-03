@@ -1,9 +1,14 @@
-import React from "react";
+"use client";
+
+import React, { useEffect } from "react";
 
 import { FOOTER_SECTIONS } from "@/features/footer";
 import { AUTHOR, EDUCATOR, SITE } from "@/features/constants";
 import { FooterSection } from "@/types";
 import { AvatarCircles } from "@/components/magicui/avatar-circles";
+import { useFooterQuery } from "../hooks/use-footer-query";
+import { useFooterStore } from "../store/footer-store";
+
 interface FooterProps {
   logo?: {
     url: string;
@@ -75,11 +80,44 @@ const Footer = ({
     alt: "logo",
     title: EDUCATOR.fullName,
   },
-  sections = FOOTER_SECTIONS || defaultSections,
+  sections: propSections,
   description = EDUCATOR.bio,
   copyright = `© 2025 ${AUTHOR.fullName}. All rights reserved.`,
   legalLinks = defaultLegalLinks,
 }: FooterProps) => {
+  // Use TanStack Query to fetch footer sections
+  const {
+    data: querySections,
+    isLoading: queryLoading,
+    error: queryError,
+  } = useFooterQuery({
+    enabled: !propSections, // Only fetch if sections not provided as props
+  });
+
+  // Get sections from Zustand store or use props/query/fallback
+  const storeSections = useFooterStore((state) => state.sections);
+  const sections =
+    propSections || querySections || storeSections || FOOTER_SECTIONS || defaultSections;
+
+  // Log query results for debugging
+  useEffect(() => {
+    if (querySections && querySections.length > 0) {
+      console.log("[OK] Footer sections loaded from Supabase:", querySections.length);
+    }
+    if (queryError) {
+      console.error(
+        "[ERROR] Error loading footer sections from database:",
+        queryError
+      );
+    }
+  }, [querySections, queryError]);
+
+  // Update store when query data is available
+  useEffect(() => {
+    if (querySections && querySections.length > 0) {
+      useFooterStore.getState().setSections(querySections);
+    }
+  }, [querySections]);
   return (
     <section className="py-8">
       <div className="container">

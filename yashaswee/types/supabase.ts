@@ -718,6 +718,245 @@ export interface Database {
           created_at?: string;
         };
       };
+      footer_sections: {
+        Row: {
+          id: string;
+          title: string;
+          display_order: number;
+          created_at: string;
+        };
+        Insert: {
+          id?: string;
+          title: string;
+          display_order?: number;
+          created_at?: string;
+        };
+        Update: {
+          id?: string;
+          title?: string;
+          display_order?: number;
+          created_at?: string;
+        };
+      };
+      footer_links: {
+        Row: {
+          id: string;
+          footer_section_id: string;
+          name: string;
+          href: string;
+          display_order: number;
+          created_at: string;
+        };
+        Insert: {
+          id?: string;
+          footer_section_id: string;
+          name: string;
+          href: string;
+          display_order?: number;
+          created_at?: string;
+        };
+        Update: {
+          id?: string;
+          footer_section_id?: string;
+          name?: string;
+          href?: string;
+          display_order?: number;
+          created_at?: string;
+        };
+      };
+      person: {
+        Row: {
+          id: string;
+          first_name: string;
+          last_name: string;
+          full_name: string;
+          email: string;
+          phone: string | null;
+          address: string | null;
+          city: string | null;
+          state: string | null;
+          zip: string | null;
+          country: string | null;
+          bio: string | null;
+          image: string | null;
+          designation: string | null;
+          department: string | null;
+          university: string | null;
+          location: string | null;
+          featured_image: string | null;
+          created_at: string;
+          updated_at: string;
+        };
+        Insert: {
+          id?: string;
+          first_name: string;
+          last_name: string;
+          full_name: string;
+          email: string;
+          phone?: string | null;
+          address?: string | null;
+          city?: string | null;
+          state?: string | null;
+          zip?: string | null;
+          country?: string | null;
+          bio?: string | null;
+          image?: string | null;
+          designation?: string | null;
+          department?: string | null;
+          university?: string | null;
+          location?: string | null;
+          featured_image?: string | null;
+          created_at?: string;
+          updated_at?: string;
+        };
+        Update: {
+          id?: string;
+          first_name?: string;
+          last_name?: string;
+          full_name?: string;
+          email?: string;
+          phone?: string | null;
+          address?: string | null;
+          city?: string | null;
+          state?: string | null;
+          zip?: string | null;
+          country?: string | null;
+          bio?: string | null;
+          image?: string | null;
+          designation?: string | null;
+          department?: string | null;
+          university?: string | null;
+          location?: string | null;
+          featured_image?: string | null;
+          created_at?: string;
+          updated_at?: string;
+        };
+      };
+      social_links: {
+        Row: {
+          id: string;
+          person_id: string;
+          platform: "linkedin" | "github" | "email" | "phone" | "website" | "medium";
+          href: string;
+          label: string;
+          description: string | null;
+          display_order: number;
+          created_at: string;
+        };
+        Insert: {
+          id?: string;
+          person_id: string;
+          platform: "linkedin" | "github" | "email" | "phone" | "website" | "medium";
+          href: string;
+          label: string;
+          description?: string | null;
+          display_order?: number;
+          created_at?: string;
+        };
+        Update: {
+          id?: string;
+          person_id?: string;
+          platform?: "linkedin" | "github" | "email" | "phone" | "website" | "medium";
+          href?: string;
+          label?: string;
+          description?: string | null;
+          display_order?: number;
+          created_at?: string;
+        };
+      };
+      site_config: {
+        Row: {
+          id: string;
+          name: string;
+          description: string | null;
+          url: string | null;
+          image: string | null;
+          created_at: string;
+          updated_at: string;
+        };
+        Insert: {
+          id?: string;
+          name: string;
+          description?: string | null;
+          url?: string | null;
+          image?: string | null;
+          created_at?: string;
+          updated_at?: string;
+        };
+        Update: {
+          id?: string;
+          name?: string;
+          description?: string | null;
+          url?: string | null;
+          image?: string | null;
+          created_at?: string;
+          updated_at?: string;
+        };
+      };
+      site_sections: {
+        Row: {
+          id: string;
+          site_config_id: string;
+          section_key: string;
+          title: string | null;
+          description: string | null;
+          config: Json | null;
+          created_at: string;
+          updated_at: string;
+        };
+        Insert: {
+          id?: string;
+          site_config_id: string;
+          section_key: string;
+          title?: string | null;
+          description?: string | null;
+          config?: Json | null;
+          created_at?: string;
+          updated_at?: string;
+        };
+        Update: {
+          id?: string;
+          site_config_id?: string;
+          section_key?: string;
+          title?: string | null;
+          description?: string | null;
+          config?: Json | null;
+          created_at?: string;
+          updated_at?: string;
+        };
+      };
+      audio_config: {
+        Row: {
+          id: string;
+          name: string;
+          data: string;
+          duration: number | null;
+          volume: number | null;
+          loop: boolean;
+          preload: boolean;
+          created_at: string;
+        };
+        Insert: {
+          id?: string;
+          name: string;
+          data: string;
+          duration?: number | null;
+          volume?: number | null;
+          loop?: boolean;
+          preload?: boolean;
+          created_at?: string;
+        };
+        Update: {
+          id?: string;
+          name?: string;
+          data?: string;
+          duration?: number | null;
+          volume?: number | null;
+          loop?: boolean;
+          preload?: boolean;
+          created_at?: string;
+        };
+      };
       // Add other tables as needed
       [key: string]: {
         Row: Record<string, unknown>;

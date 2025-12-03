@@ -6,7 +6,8 @@ import { FaPaperPlane } from "react-icons/fa";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
-import { SITE } from "@/features/constants";
+import { useConstantsQuery, SITE as FALLBACK_SITE } from "@/features/constants";
+import { useConstantsStore } from "@/features/constants/store/constants-store";
 
 import { RainbowButton } from "../magicui/rainbow-button";
 import { HeadingWithIcon } from "../ui/heading";
@@ -21,10 +22,24 @@ const CONTACT = {
     "I am available for questions, feedback, or collaboration opportunities. Let me know how can I help!",
 };
 
-const Contact = ({
-  title = CONTACT.title,
-  description = CONTACT.description,
-}: ContactProps) => {
+const Contact = (props: ContactProps) => {
+  // Fetch constants from database
+  const { data: constantsData } = useConstantsQuery();
+  const storeSiteConfig = useConstantsStore((state) => state.siteConfig);
+
+  // Use query data, store data, or fallback
+  const siteConfig = constantsData?.siteConfig || storeSiteConfig;
+
+  const title =
+    props.title || siteConfig?.section?.contact?.title || CONTACT.title;
+
+  const description =
+    props.description ||
+    siteConfig?.section?.contact?.description ||
+    CONTACT.description;
+
+  const icon =
+    siteConfig?.section?.contact?.icon || FALLBACK_SITE.section.contact.icon;
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitStatus, setSubmitStatus] = useState<
     "idle" | "success" | "error"
@@ -90,7 +105,7 @@ const Contact = ({
           <div className="mx-auto flex max-w-sm flex-col justify-between gap-10">
             <div className="text-center lg:text-left">
               <HeadingWithIcon
-                icon={SITE.section.contact.icon}
+                icon={icon}
                 className="mb-2 text-5xl font-semibold lg:mb-1 lg:text-6xl"
               >
                 {title}

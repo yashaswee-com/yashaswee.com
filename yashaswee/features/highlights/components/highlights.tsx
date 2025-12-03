@@ -10,20 +10,21 @@ import {
   CarouselContent,
   CarouselItem,
 } from "@/components/ui/carousel";
-import { SITE } from "@/features/constants";
+import { useConstantsQuery, SITE as FALLBACK_SITE } from "@/features/constants";
+import { useConstantsStore as useConstantsStoreForSite } from "@/features/constants/store/constants-store";
 import { CldImageWrapper } from "@/components/ui/cld-image";
-import { getPublicItems } from "@/lib/filtering";
-import { Highlight } from "@/types";
-import { HIGHLIGHTS } from "../data/highlights";
-import { useHighlightsQuery } from "../hooks/use-highlights-query";
-import { useHighlightsStore } from "../store/highlights-store";
-
 import {
   AvatarGroup,
   AvatarGroupTooltip,
 } from "@/components/ui/shadcn-io/avatar-group";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { HeadingWithIcon } from "@/components/ui/heading";
+import { getPublicItems } from "@/lib/filtering";
+import { Highlight } from "@/types";
+
+import { HIGHLIGHTS } from "../data/highlights";
+import { useHighlightsQuery } from "../hooks/use-highlights-query";
+import { useHighlightsStore } from "../store/highlights-store";
 
 export interface HighlightsProps {
   title?: string;
@@ -31,11 +32,22 @@ export interface HighlightsProps {
   highlights?: Highlight[];
 }
 
-const Highlights = ({
-  title = "Highlights",
-  description = "Discover the latest achievements and notable contributions.",
-  highlights: propHighlights,
-}: HighlightsProps) => {
+const Highlights = (props: HighlightsProps) => {
+  // Fetch constants from database for section config
+  const { data: constantsData } = useConstantsQuery();
+  const storeSiteConfig = useConstantsStoreForSite((state) => state.siteConfig);
+
+  // Use query data, store data, or fallback
+  const siteConfig = constantsData?.siteConfig || storeSiteConfig;
+  const highlightsSection =
+    siteConfig?.section?.highlights || FALLBACK_SITE.section.highlights;
+
+  const title = props.title || highlightsSection?.title || "Highlights";
+  const description =
+    props.description ||
+    highlightsSection?.description ||
+    "Discover the latest achievements and notable contributions.";
+
   // Use TanStack Query to fetch highlights
   const {
     data: queryData,
@@ -43,16 +55,16 @@ const Highlights = ({
     error: queryError,
   } = useHighlightsQuery({
     public: true,
-    enabled: !propHighlights, // Only fetch if highlights not provided as props
+    enabled: !props.highlights, // Only fetch if highlights not provided as props
   });
 
   // Get items from Zustand store or use props/fallback
   const storeItems = useHighlightsStore((state) => state.items);
   const highlights =
-    propHighlights ||
+    props.highlights ||
     queryData ||
     (storeItems.length > 0 ? storeItems : HIGHLIGHTS);
-  const isLoading = queryLoading && !propHighlights;
+  const isLoading = queryLoading && !props.highlights;
 
   // Log query results for debugging
   useEffect(() => {
@@ -113,7 +125,9 @@ const Highlights = ({
         <div className="mb-8 flex items-end justify-between md:mb-14 lg:mb-16">
           <div className="flex flex-col gap-4">
             <HeadingWithIcon
-              icon={SITE.section.highlights.icon}
+              icon={
+                highlightsSection?.icon || FALLBACK_SITE.section.highlights.icon
+              }
               className="text-3xl font-medium md:text-4xl lg:text-5xl"
             >
               {title}

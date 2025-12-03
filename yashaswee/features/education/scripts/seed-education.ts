@@ -3,7 +3,11 @@
  */
 
 import { EDUCATION } from "../data/education";
-import { supabase, getOrCreateOrganization, logResult } from "../../../scripts/utils";
+import {
+  supabase,
+  getOrCreateOrganization,
+  logResult,
+} from "../../../scripts/utils";
 
 async function seedEducation() {
   console.log("[SEED] Seeding education...");

@@ -38,16 +38,31 @@ import {
   SheetTitle,
   SheetTrigger,
 } from "@/components/ui/sheet";
-import { EDUCATOR, SITE } from "@/features/constants";
-import { FEATURED_PROJECTS } from "@/features/projects";
-import { Highlight, HIGHLIGHTS } from "@/features/highlights";
+import {
+  useConstantsQuery,
+  PersonFromDB,
+  EDUCATOR as FALLBACK_EDUCATOR,
+  SITE as FALLBACK_SITE,
+} from "@/features/constants";
+import { useConstantsStore } from "@/features/constants/store/constants-store";
+import { convertSocialLinksToIcons } from "@/lib/platform-icons";
+import {
+  useProjectsQuery,
+  FEATURED_PROJECTS as FALLBACK_FEATURED_PROJECTS,
+} from "@/features/projects";
+import { useProjectsStore } from "@/features/projects/store/projects-store";
+import {
+  useHighlightsQuery,
+  HIGHLIGHTS as FALLBACK_HIGHLIGHTS,
+} from "@/features/highlights";
+import { useHighlightsStore } from "@/features/highlights/store/highlights-store";
 import {
   Achievement,
   ACHIEVEMENTS,
   useAchievementsQuery,
   useAchievementsStore,
 } from "@/features/achievements";
-import { Project } from "@/types";
+import { Project, Highlight } from "@/types";
 
 import { AvatarCircles } from "../magicui/avatar-circles";
 import { AnimatedThemeToggler } from "../magicui/animated-theme-toggler";
@@ -83,10 +98,27 @@ interface Navbar1Props {
   };
 }
 
-const avatar = [
-  {
+// Helper to get avatar from person data
+const getAvatarFromPerson = (person: PersonFromDB | null) => {
+  if (!person || !person.image) {
+    return {
+      imageUrl: getCldImageUrl({
+        src: FALLBACK_EDUCATOR.image,
+        width: 40,
+        height: 40,
+        crop: "fill",
+        gravity: "face",
+        quality: "auto",
+        format: "auto",
+      }),
+      profileUrl: FALLBACK_EDUCATOR.socialLinks[0]?.href || "#",
+    };
+  }
+
+  const socialLinks = convertSocialLinksToIcons(person.socialLinks);
+  return {
     imageUrl: getCldImageUrl({
-      src: EDUCATOR.image,
+      src: person.image,
       width: 40,
       height: 40,
       crop: "fill",
@@ -94,9 +126,9 @@ const avatar = [
       quality: "auto",
       format: "auto",
     }),
-    profileUrl: EDUCATOR.socialLinks[0].href,
-  },
-];
+    profileUrl: socialLinks[0]?.href || "#",
+  };
+};
 
 // Helper: map project to menu item
 const projectToMenuItem = (project: Project): MenuItem => ({
@@ -131,30 +163,65 @@ const achievementToMenuItem = (achievement: Achievement): MenuItem => ({
   image: achievement.image,
 });
 
-const Navbar = ({
-  logo = {
-    url: SITE.url,
-    src: EDUCATOR.image,
-    alt: "logo",
-    title: EDUCATOR.fullName,
-  },
-  // menu is now generated below, not passed as prop
-  auth = {
-    login: { title: "Contact Me", url: "#contact" },
-    signup: { title: "Download Resume", url: "/Yashaswee_Kesharwani_CV.pdf" },
-  },
-}: Navbar1Props) => {
-  // Fetch achievements from database
-  const { data: queryData, isLoading: achievementsLoading } =
-    useAchievementsQuery({
-      public: true,
-      featured: true,
-    });
+const Navbar = (props: Navbar1Props) => {
+  // Fetch constants from database
+  const { data: constantsData } = useConstantsQuery();
+  const storePerson = useConstantsStore((state) => state.person);
+  const storeSiteConfig = useConstantsStore((state) => state.siteConfig);
 
-  // Get items from Zustand store or use query data/fallback
-  const storeItems = useAchievementsStore((state) => state.items);
+  // Fetch projects from database
+  const { data: projectsData } = useProjectsQuery({
+    public: true,
+    featured: true,
+  });
+  const storeProjects = useProjectsStore((state) => state.items);
+
+  // Fetch highlights from database
+  const { data: highlightsData } = useHighlightsQuery({
+    public: true,
+    featured: true,
+  });
+  const storeHighlights = useHighlightsStore((state) => state.items);
+
+  // Fetch achievements from database
+  const { data: achievementsData } = useAchievementsQuery({
+    public: true,
+    featured: true,
+  });
+  const storeAchievements = useAchievementsStore((state) => state.items);
+
+  // Use query data, store data, or fallback
+  const person = constantsData?.person || storePerson;
+  const siteConfig = constantsData?.siteConfig || storeSiteConfig;
+  const projects =
+    projectsData ||
+    (storeProjects.length > 0 ? storeProjects : FALLBACK_FEATURED_PROJECTS);
+  const highlights =
+    highlightsData ||
+    (storeHighlights.length > 0 ? storeHighlights : FALLBACK_HIGHLIGHTS);
   const achievements =
-    queryData || (storeItems.length > 0 ? storeItems : ACHIEVEMENTS);
+    achievementsData ||
+    (storeAchievements.length > 0 ? storeAchievements : ACHIEVEMENTS);
+
+  // Get avatar from person data
+  const avatar = [getAvatarFromPerson(person)];
+
+  // Get logo props
+  const logo = props.logo || {
+    url: siteConfig?.url || FALLBACK_SITE.url,
+    src: person?.image || FALLBACK_EDUCATOR.image,
+    alt: "logo",
+    title: person?.fullName || FALLBACK_EDUCATOR.fullName,
+  };
+
+  // Get auth props
+  const auth = props.auth || {
+    login: { title: "Contact Me", url: "#contact" },
+    signup: {
+      title: "Download Resume",
+      url: "/Yashaswee_Kesharwani_CV.pdf",
+    },
+  };
 
   // Build menu dynamically
   const menu: MenuItem[] = [
@@ -163,9 +230,9 @@ const Navbar = ({
       title: "Projects",
       url: "#projects",
       menuIcon: <FaCode />,
-      items: FEATURED_PROJECTS.filter(
-        (project) => project.featured === true
-      ).map(projectToMenuItem),
+      items: projects
+        .filter((project) => project.featured === true)
+        .map(projectToMenuItem),
     },
     {
       title: "Achievements",
@@ -179,9 +246,9 @@ const Navbar = ({
       title: "Highlights",
       url: "#highlights",
       menuIcon: <FaStar />,
-      items: HIGHLIGHTS.filter((highlight) => highlight.featured === true).map(
-        highightToMenuItem
-      ),
+      items: highlights
+        .filter((highlight) => highlight.featured === true)
+        .map(highightToMenuItem),
     },
     {
       title: "Testimonials",
@@ -268,7 +335,7 @@ const Navbar = ({
                       />
                       <div className="flex flex-col">
                         <span className="text-lg font-semibold tracking-tighter">
-                          {EDUCATOR.fullName}
+                          {person?.fullName || FALLBACK_EDUCATOR.fullName}
                         </span>
                         <span className="text-xs italic text-muted-foreground">
                           &lt;Stellar/&gt;

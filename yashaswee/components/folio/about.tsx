@@ -6,7 +6,11 @@ import { FaDownload } from "react-icons/fa";
 
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Card, CardContent } from "@/components/ui/card";
-import { FEATURED_PROJECTS } from "@/features/projects";
+import {
+  useProjectsQuery,
+  FEATURED_PROJECTS as FALLBACK_FEATURED_PROJECTS,
+} from "@/features/projects";
+import { useProjectsStore } from "@/features/projects/store/projects-store";
 
 import { AudioButton } from "../ui/audio-button";
 import { AvatarGroup, AvatarGroupTooltip } from "../ui/shadcn-io/avatar-group";
@@ -91,6 +95,20 @@ const GitHubContributionsCard = () => {
 };
 
 const About = () => {
+  // Fetch projects from database
+  const { data: projectsData } = useProjectsQuery({
+    public: true,
+    featured: true,
+  });
+  const storeProjects = useProjectsStore((state) => state.items);
+
+  // Use query data, store data, or fallback
+  const featuredProjects =
+    projectsData ||
+    (storeProjects.length > 0
+      ? storeProjects.filter((p) => p.featured)
+      : FALLBACK_FEATURED_PROJECTS);
+
   return (
     <section className="py-8">
       <div className="container">

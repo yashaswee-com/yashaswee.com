@@ -1,7 +1,10 @@
 import { Suspense } from "react";
 
-import { generateMetadata } from "@/lib/config";
-import { SITE } from "@/features/constants";
+import { generateMetadata as generateMetadataConfig } from "@/lib/config";
+import {
+  fetchConstantsServer,
+  SITE as FALLBACK_SITE,
+} from "@/features/constants";
 import ErrorBoundary from "@/components/error-boundary";
 import {
   Community,
@@ -36,12 +39,19 @@ import { BannerSticky } from "@/components/folio/banner-2";
 import { CarouselHero } from "@/components/folio/carousel-hero";
 import { CommandPalette } from "@/components/command-palette";
 
-export const metadata = generateMetadata({
-  title: SITE.name,
-  description: SITE.description,
-  image: SITE.image,
-  path: "/",
-});
+export async function generateMetadata() {
+  // Fetch constants from database (server-side)
+  const { siteConfig } = await fetchConstantsServer();
+
+  const site = siteConfig || FALLBACK_SITE;
+
+  return generateMetadataConfig({
+    title: site.name,
+    description: site.description,
+    image: site.image,
+    path: "/",
+  });
+}
 
 function HomeContent() {
   return (

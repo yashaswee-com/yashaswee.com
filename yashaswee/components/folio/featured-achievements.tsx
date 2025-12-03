@@ -3,7 +3,11 @@
 import { useState, useEffect } from "react";
 
 import { Button } from "@/components/ui/button";
-import { SITE } from "@/features/constants";
+import {
+  useConstantsQuery,
+  SITE as FALLBACK_SITE,
+} from "@/features/constants";
+import { useConstantsStore } from "@/features/constants/store/constants-store";
 import {
   ACHIEVEMENTS,
   Achievement,
@@ -31,12 +35,32 @@ interface FeaturedAchievementsProps {
   achievements?: Achievement[];
 }
 // TODO: Add Achievement Number and Year to this Component
-const FeaturedAchievements = ({
-  heading = SITE.section.achievement.title,
-  description = SITE.section.achievement.description,
-  buttons = SITE.section.achievement.buttons,
-  achievements: propAchievements,
-}: FeaturedAchievementsProps) => {
+const FeaturedAchievements = (props: FeaturedAchievementsProps) => {
+  // Fetch constants from database
+  const { data: constantsData } = useConstantsQuery();
+  const storeSiteConfig = useConstantsStore((state) => state.siteConfig);
+
+  // Use query data, store data, or fallback
+  const siteConfig = constantsData?.siteConfig || storeSiteConfig;
+
+  const heading =
+    props.heading ||
+    siteConfig?.section?.featuredPatent?.title ||
+    FALLBACK_SITE.section.featuredPatent.title;
+
+  const description =
+    props.description ||
+    siteConfig?.section?.featuredPatent?.description ||
+    FALLBACK_SITE.section.featuredPatent.description;
+
+  const buttons =
+    props.buttons ||
+    siteConfig?.section?.featuredPatent?.buttons ||
+    FALLBACK_SITE.section.featuredPatent.buttons;
+
+  const icon =
+    siteConfig?.section?.featuredPatent?.icon ||
+    FALLBACK_SITE.section.featuredPatent.icon;
   const [showConfetti, setShowConfetti] = useState(false);
 
   // Use TanStack Query to fetch achievements
@@ -47,16 +71,16 @@ const FeaturedAchievements = ({
   } = useAchievementsQuery({
     public: true,
     featured: true,
-    enabled: !propAchievements, // Only fetch if achievements not provided as props
+    enabled: !props.achievements, // Only fetch if achievements not provided as props
   });
 
   // Get items from Zustand store or use props/fallback
   const storeItems = useAchievementsStore((state) => state.items);
   const achievements =
-    propAchievements ||
+    props.achievements ||
     queryData ||
     (storeItems.length > 0 ? storeItems : ACHIEVEMENTS);
-  const isLoading = queryLoading && !propAchievements;
+  const isLoading = queryLoading && !props.achievements;
 
   // Log query results for debugging
   useEffect(() => {
@@ -99,7 +123,7 @@ const FeaturedAchievements = ({
         <div className="relative grid gap-16 md:grid-cols-2">
           <div className="top-40 h-fit md:sticky">
             <HeadingWithIcon
-              icon={SITE.section.featuredAchievements.icon}
+              icon={icon}
               className="mt-4 mb-6 text-4xl font-semibold md:text-5xl"
             >
               {heading}

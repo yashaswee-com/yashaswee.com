@@ -3,7 +3,11 @@
  */
 
 import { CERTIFICATIONS } from "../data/certifications";
-import { supabase, getOrCreateOrganization, logResult } from "../../../scripts/utils";
+import {
+  supabase,
+  getOrCreateOrganization,
+  logResult,
+} from "../../../scripts/utils";
 
 async function seedCertifications() {
   console.log("[SEED] Seeding certifications...");

@@ -4,7 +4,11 @@ import { X } from "lucide-react";
 import { useState } from "react";
 
 import { Button } from "@/components/ui/button";
-import { SITE } from "@/features/constants";
+import {
+  useConstantsQuery,
+  SITE as FALLBACK_SITE,
+} from "@/features/constants";
+import { useConstantsStore } from "@/features/constants/store/constants-store";
 
 import { TextAnimate } from "../magicui/text-animate";
 
@@ -16,13 +20,31 @@ interface BannerProps {
   defaultVisible?: boolean;
 }
 
-const Banner = ({
-  title = SITE.section.banner.title,
-  description = SITE.section.banner.description,
-  linkText = SITE.section.banner.link?.text,
-  linkUrl = SITE.section.banner.link?.url,
-  defaultVisible = true,
-}: BannerProps) => {
+const Banner = (props: BannerProps) => {
+  // Fetch constants from database
+  const { data: constantsData } = useConstantsQuery();
+  const storeSiteConfig = useConstantsStore((state) => state.siteConfig);
+
+  // Use query data, store data, or fallback
+  const siteConfig = constantsData?.siteConfig || storeSiteConfig;
+  const bannerSection =
+    siteConfig?.section?.banner || FALLBACK_SITE.section.banner;
+
+  const title =
+    props.title || bannerSection.title || FALLBACK_SITE.section.banner.title;
+  const description =
+    props.description ||
+    bannerSection.description ||
+    FALLBACK_SITE.section.banner.description;
+  const linkText =
+    props.linkText ||
+    bannerSection.link?.text ||
+    FALLBACK_SITE.section.banner.link?.text;
+  const linkUrl =
+    props.linkUrl ||
+    bannerSection.link?.url ||
+    FALLBACK_SITE.section.banner.link?.url;
+  const defaultVisible = props.defaultVisible ?? true;
   const [isVisible, setIsVisible] = useState(defaultVisible);
 
   const handleClose = () => {
