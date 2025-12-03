@@ -11,11 +11,8 @@ import type { Achievement } from "@/types";
 export const achievementsQueryKeys = {
   all: ["achievements"] as const,
   lists: () => [...achievementsQueryKeys.all, "list"] as const,
-  list: (filters?: {
-    public?: boolean;
-    featured?: boolean;
-    limit?: number;
-  }) => [...achievementsQueryKeys.lists(), filters] as const,
+  list: (filters?: { public?: boolean; featured?: boolean; limit?: number }) =>
+    [...achievementsQueryKeys.lists(), filters] as const,
 };
 
 interface UseAchievementsQueryOptions {
@@ -28,7 +25,9 @@ interface UseAchievementsQueryOptions {
 /**
  * Hook to fetch achievements using TanStack Query
  */
-export function useAchievementsQuery(options: UseAchievementsQueryOptions = {}) {
+export function useAchievementsQuery(
+  options: UseAchievementsQueryOptions = {}
+) {
   const { setItems, setIsLoading, setError, setLastFetched, clearError } =
     useAchievementsStore();
 
@@ -90,4 +89,3 @@ export function useRefetchAchievements() {
     },
   });
 }
-

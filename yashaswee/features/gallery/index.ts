@@ -14,9 +14,6 @@ export {
   galleryQueryKeys,
 } from "./hooks/use-gallery-query";
 
-// Store
-export { useGalleryStore } from "./store/gallery-store";
-
 // Data fetching
 export { fetchGalleryItems, fetchGalleryItemsServer } from "./lib/gallery";
 

@@ -41,7 +41,12 @@ import {
 import { EDUCATOR, SITE } from "@/data/constants";
 import { FEATURED_PROJECTS } from "@/data/project";
 import { Highlight, HIGHLIGHTS } from "@/data/highlights";
-import { Achievement, ACHIEVEMENTS, useAchievementsQuery, useAchievementsStore } from "@/features/achievements";
+import {
+  Achievement,
+  ACHIEVEMENTS,
+  useAchievementsQuery,
+  useAchievementsStore,
+} from "@/features/achievements";
 import { Project } from "@/types";
 
 import { AvatarCircles } from "../magicui/avatar-circles";
@@ -140,19 +145,16 @@ const Navbar = ({
   },
 }: Navbar1Props) => {
   // Fetch achievements from database
-  const {
-    data: queryData,
-    isLoading: achievementsLoading,
-  } = useAchievementsQuery({
-    public: true,
-    featured: true,
-  });
+  const { data: queryData, isLoading: achievementsLoading } =
+    useAchievementsQuery({
+      public: true,
+      featured: true,
+    });
 
   // Get items from Zustand store or use query data/fallback
   const storeItems = useAchievementsStore((state) => state.items);
   const achievements =
-    queryData ||
-    (storeItems.length > 0 ? storeItems : ACHIEVEMENTS);
+    queryData || (storeItems.length > 0 ? storeItems : ACHIEVEMENTS);
 
   // Build menu dynamically
   const menu: MenuItem[] = [

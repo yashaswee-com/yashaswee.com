@@ -9,17 +9,32 @@ import type { GalleryItem } from "@/types";
 /**
  * Transform database row to GalleryItem type
  */
-function transformGalleryItem(row: any): GalleryItem {
+interface GalleryRow {
+  id: string;
+  title: string;
+  description?: string | null;
+  type?: string | null;
+  asset_url?: string | null;
+  thumbnail_url?: string | null;
+  image?: string | null;
+  href?: string | null;
+  category?: string | null;
+  public?: boolean | null;
+  featured?: boolean | null;
+  priority?: number | null;
+}
+
+function transformGalleryItem(row: GalleryRow): GalleryItem {
   return {
     id: row.id,
     title: row.title,
-    description: row.description || undefined,
-    type: row.type || undefined,
-    assetUrl: row.asset_url || undefined,
-    thumbnailUrl: row.thumbnail_url || undefined,
-    image: row.image || undefined,
-    href: row.href || undefined,
-    category: row.category || "",
+    description: row.description ?? undefined,
+    type: row.type as "image" | "video" | undefined,
+    assetUrl: row.asset_url ?? undefined,
+    thumbnailUrl: row.thumbnail_url ?? undefined,
+    image: row.image ?? undefined,
+    href: row.href ?? undefined,
+    category: row.category ?? "",
     public: row.public ?? true,
     featured: row.featured ?? false,
     priority: row.priority ?? 0,
@@ -122,4 +137,3 @@ export async function fetchGalleryItemsServer(options?: {
     return [];
   }
 }
-

@@ -29,10 +29,7 @@ async function seedCta() {
     items: CTA_DATA.items || null,
   };
 
-  const { data, error } = await supabase
-    .from("cta")
-    .insert(ctaData)
-    .select();
+  const { data, error } = await supabase.from("cta").insert(ctaData).select();
 
   logResult("cta", !error, 1, error);
 
@@ -58,4 +55,3 @@ if (require.main === module) {
 }
 
 export { seedCta };
-

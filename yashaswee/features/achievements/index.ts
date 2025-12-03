@@ -23,4 +23,3 @@ export { fetchAchievements, fetchAchievementsServer } from "./lib/achievements";
 // Data
 export { ACHIEVEMENTS } from "./data/achievements";
 export type { Achievement } from "./data/achievements";
-

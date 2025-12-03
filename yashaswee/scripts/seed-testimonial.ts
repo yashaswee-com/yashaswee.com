@@ -54,4 +54,3 @@ if (require.main === module) {
 }
 
 export { seedTestimonial };
-

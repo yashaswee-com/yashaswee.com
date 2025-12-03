@@ -1,21 +1,19 @@
 /**
  * TanStack Query hooks for Gallery data fetching
+ *
+ * This module provides React Query hooks for fetching and managing gallery data.
+ * All state is managed by React Query - no external store is used.
  */
 
-import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
 
 import { fetchGalleryItems } from "../lib/gallery";
-import { useGalleryStore } from "../store/gallery-store";
-import type { GalleryItem } from "@/types";
 
 export const galleryQueryKeys = {
   all: ["gallery"] as const,
   lists: () => [...galleryQueryKeys.all, "list"] as const,
-  list: (filters?: {
-    public?: boolean;
-    featured?: boolean;
-    limit?: number;
-  }) => [...galleryQueryKeys.lists(), filters] as const,
+  list: (filters?: { public?: boolean; featured?: boolean; limit?: number }) =>
+    [...galleryQueryKeys.lists(), filters] as const,
 };
 
 interface UseGalleryQueryOptions {
@@ -27,35 +25,19 @@ interface UseGalleryQueryOptions {
 
 /**
  * Hook to fetch gallery items using TanStack Query
+ *
+ * Returns React Query's standard query result with data, isLoading, error, etc.
+ * All state is managed by React Query - components should read directly from the query result.
  */
 export function useGalleryQuery(options: UseGalleryQueryOptions = {}) {
-  const { setItems, setIsLoading, setError, setLastFetched, clearError } =
-    useGalleryStore();
-
   return useQuery({
     queryKey: galleryQueryKeys.list(options),
     queryFn: async () => {
-      setIsLoading(true);
-      clearError();
-
-      try {
-        const items = await fetchGalleryItems({
-          public: options.public,
-          featured: options.featured,
-          limit: options.limit,
-        });
-
-        setItems(items);
-        setLastFetched(Date.now());
-        setIsLoading(false);
-
-        return items;
-      } catch (error) {
-        const err = error instanceof Error ? error : new Error(String(error));
-        setError(err);
-        setIsLoading(false);
-        throw err;
-      }
+      return fetchGalleryItems({
+        public: options.public,
+        featured: options.featured,
+        limit: options.limit,
+      });
     },
     enabled: options.enabled !== false,
     staleTime: 5 * 60 * 1000, // 5 minutes
@@ -65,29 +47,16 @@ export function useGalleryQuery(options: UseGalleryQueryOptions = {}) {
 
 /**
  * Hook to refetch gallery items
+ *
+ * Returns a function that refetches all gallery queries using React Query's QueryClient.
+ * This ensures all components using gallery queries will receive updated data.
  */
 export function useRefetchGallery() {
   const queryClient = useQueryClient();
-  const { setIsLoading, clearError } = useGalleryStore();
 
-  return useMutation({
-    mutationFn: async (options?: UseGalleryQueryOptions) => {
-      setIsLoading(true);
-      clearError();
-
-      try {
-        const items = await fetchGalleryItems(options);
-        await queryClient.invalidateQueries({
-          queryKey: galleryQueryKeys.all,
-        });
-        return items;
-      } catch (error) {
-        const err = error instanceof Error ? error : new Error(String(error));
-        throw err;
-      } finally {
-        setIsLoading(false);
-      }
-    },
-  });
+  return () => {
+    return queryClient.refetchQueries({
+      queryKey: galleryQueryKeys.all,
+    });
+  };
 }
-

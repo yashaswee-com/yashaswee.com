@@ -51,4 +51,3 @@ if (require.main === module) {
 }
 
 export { seedTechnology };
-

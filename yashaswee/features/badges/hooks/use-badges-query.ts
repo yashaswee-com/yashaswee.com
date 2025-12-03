@@ -11,9 +11,8 @@ import type { Badge } from "@/types";
 export const badgesQueryKeys = {
   all: ["badges"] as const,
   lists: () => [...badgesQueryKeys.all, "list"] as const,
-  list: (filters?: {
-    limit?: number;
-  }) => [...badgesQueryKeys.lists(), filters] as const,
+  list: (filters?: { limit?: number }) =>
+    [...badgesQueryKeys.lists(), filters] as const,
 };
 
 interface UseBadgesQueryOptions {
@@ -84,4 +83,3 @@ export function useRefetchBadges() {
     },
   });
 }
-

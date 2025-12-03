@@ -51,4 +51,3 @@ export const useAchievementsStore = create<AchievementsState>()(
     { name: "AchievementsStore" }
   )
 );
-

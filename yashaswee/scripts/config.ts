@@ -10,14 +10,10 @@ import { resolve } from "path";
 import dotenv from "dotenv";
 
 // Load .env.local first (highest priority), then .env
-dotenv.config({ path: resolve(process.cwd(), ".env.local") });
 dotenv.config({ path: resolve(process.cwd(), ".env") });
 
 export const supabaseConfig = {
-  url:
-    process.env.NEXT_PUBLIC_SUPABASE_URL ||
-    process.env.SUPABASE_URL ||
-    "https://ypslfdobiserjhaszwyd.supabase.co",
+  url: process.env.NEXT_PUBLIC_SUPABASE_URL || process.env.SUPABASE_URL,
   serviceRoleKey: process.env.SUPABASE_SERVICE_ROLE_KEY || "",
   anonKey:
     process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY ||

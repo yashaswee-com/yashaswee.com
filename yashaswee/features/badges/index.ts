@@ -22,4 +22,3 @@ export { fetchBadges, fetchBadgesServer } from "./lib/badges";
 
 // Data
 export { BADGES } from "./data/badges";
-

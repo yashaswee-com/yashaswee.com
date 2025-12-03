@@ -36,10 +36,12 @@ async function seedFooter() {
   await supabase.from("footer_links").delete().neq("id", "");
   await supabase.from("footer_sections").delete().neq("id", "");
 
-  const sectionsToInsert = FOOTER_SECTIONS_DATA.map((section, sectionIndex) => ({
-    title: section.title,
-    display_order: sectionIndex,
-  }));
+  const sectionsToInsert = FOOTER_SECTIONS_DATA.map(
+    (section, sectionIndex) => ({
+      title: section.title,
+      display_order: sectionIndex,
+    })
+  );
 
   const { data: sectionsData, error: sectionsError } = await supabase
     .from("footer_sections")
@@ -78,9 +80,14 @@ async function seedFooter() {
       .insert(linksToInsert);
 
     if (linksError) {
-      console.error(`Error seeding links for section ${section.title}:`, linksError);
+      console.error(
+        `Error seeding links for section ${section.title}:`,
+        linksError
+      );
     } else {
-      console.log(`[OK] Seeded ${linksToInsert.length} links for ${section.title}`);
+      console.log(
+        `[OK] Seeded ${linksToInsert.length} links for ${section.title}`
+      );
     }
   }
 
@@ -101,4 +108,3 @@ if (require.main === module) {
 }
 
 export { seedFooter };
-

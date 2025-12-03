@@ -8,7 +8,7 @@ export const GALLERY_ITEMS: GalleryItem[] = [
     priority: 0,
     title: "First in Basic Sciences - AIU Anveshan 2025 North Zone",
     description:
-      "Yashaswee Kesharwani from Lovely Professional University has secured FIRST position in the Theme - Basic Sciences at Anveshan 2025 (North Zone) organised by G.B. Pant University of Agriculture and Technology, Pantnagar and Association of Indian Universities, New Delhi, during 25th to 26th Novemeber 2025.",
+      "Yashaswee Kesharwani from Lovely Professional University has secured FIRST position in the Theme - Basic Sciences at Anveshan 2025 (North Zone) organised by G.B. Pant University of Agriculture and Technology, Pantnagar and Association of Indian Universities, New Delhi, during 25th to 26th November 2025.",
     type: "image",
     assetUrl:
       "https://res.cloudinary.com/dmkku8emk/image/upload/v1764505326/aiu-anveshan-north-2025-venue-winning_d5nkyg.png",

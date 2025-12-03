@@ -136,7 +136,7 @@ export const SITE_DATA = {
     faq: {
       title: "Frequently Asked Questions",
       description:
-        "Find answers to most common questions about me. Can't find what you're looking for? Contact me support team.",
+        "Find answers to most common questions about me. Can't find what you're looking for? Contact my support team.",
     },
     timeline: {
       title: "Timeline",
@@ -204,4 +204,3 @@ export const SITE_DATA = {
     },
   },
 };
-

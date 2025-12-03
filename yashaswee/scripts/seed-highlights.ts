@@ -73,7 +73,10 @@ async function seedHighlights() {
             .single();
 
           if (error) {
-            console.error(`Error creating related person ${related.name}:`, error);
+            console.error(
+              `Error creating related person ${related.name}:`,
+              error
+            );
             continue;
           }
 
@@ -94,12 +97,10 @@ async function seedHighlights() {
     for (const related of highlight.related || []) {
       const relatedPersonId = relatedPeopleMap.get(related.name);
       if (relatedPersonId) {
-        await supabase
-          .from("highlight_related")
-          .insert({
-            highlight_id: highlightUuid,
-            related_person_id: relatedPersonId,
-          });
+        await supabase.from("highlight_related").insert({
+          highlight_id: highlightUuid,
+          related_person_id: relatedPersonId,
+        });
       }
     }
   }
@@ -124,4 +125,3 @@ if (require.main === module) {
 }
 
 export { seedHighlights };
-

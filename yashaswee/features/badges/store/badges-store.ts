@@ -51,4 +51,3 @@ export const useBadgesStore = create<BadgesState>()(
     { name: "BadgesStore" }
   )
 );
-

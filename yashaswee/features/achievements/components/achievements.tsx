@@ -64,7 +64,9 @@ type RowType =
       achievement2: Achievement | null;
     };
 
-const Achievements = ({ achievements: propAchievements }: AchievementsProps) => {
+const Achievements = ({
+  achievements: propAchievements,
+}: AchievementsProps) => {
   // Use TanStack Query to fetch achievements
   const {
     data: queryData,
@@ -89,7 +91,10 @@ const Achievements = ({ achievements: propAchievements }: AchievementsProps) => 
       console.log("[OK] Achievements loaded from Supabase:", queryData.length);
     }
     if (queryError) {
-      console.error("[ERROR] Error loading achievements from database:", queryError);
+      console.error(
+        "[ERROR] Error loading achievements from database:",
+        queryError
+      );
     }
   }, [queryData, queryError]);
 

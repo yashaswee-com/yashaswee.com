@@ -157,4 +157,3 @@ if (require.main === module) {
 }
 
 export { seedConstants };
-

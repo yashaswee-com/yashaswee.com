@@ -65,4 +65,3 @@ if (require.main === module) {
 }
 
 export { seedGallery };
-

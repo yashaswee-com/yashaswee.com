@@ -95,4 +95,3 @@ export async function fetchBadgesServer(options?: {
     return [];
   }
 }
-

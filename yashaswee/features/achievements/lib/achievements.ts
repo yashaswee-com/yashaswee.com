@@ -5,28 +5,31 @@
 
 import { supabase, createServerClient } from "@/lib/supabase";
 import type { Achievement } from "@/types";
+import type { Database } from "@/types/supabase";
+
+type AchievementRow = Database["public"]["Tables"]["achievements"]["Row"];
 
 /**
  * Transform database row to Achievement type
  */
-function transformAchievement(row: any): Achievement {
+function transformAchievement(row: AchievementRow): Achievement {
   return {
     id: row.id,
     title: row.title,
-    description: row.description || "",
-    type: row.type || undefined,
-    assetUrl: row.asset_url || undefined,
-    thumbnailUrl: row.thumbnail_url || undefined,
-    image: row.image || undefined,
-    url: row.url || "",
-    number: row.number || "",
-    date: row.date || "",
-    status: row.status || "",
-    category: row.category || "",
-    rank: row.rank || 0,
-    cashPrize: row.cash_prize || 0,
-    currency: row.currency || "INR",
-    icon: row.icon || "",
+    description: row.description ?? "",
+    type: row.type ?? undefined,
+    assetUrl: row.asset_url ?? undefined,
+    thumbnailUrl: row.thumbnail_url ?? undefined,
+    image: row.image ?? undefined,
+    url: row.url ?? "",
+    number: row.number ?? "",
+    date: row.date ?? "",
+    status: row.status ?? "",
+    category: row.category ?? "",
+    rank: row.rank ?? 0,
+    cashPrize: row.cash_prize ?? 0,
+    currency: row.currency ?? "INR",
+    icon: row.icon ?? "",
     public: row.public ?? true,
     featured: row.featured ?? false,
     priority: row.priority ?? 0,

@@ -5,11 +5,13 @@ This directory contains scripts to seed your Supabase database with data from th
 ## Setup
 
 1. Install dependencies:
+
 ```bash
 npm install @supabase/supabase-js tsx
 ```
 
 2. Set environment variables:
+
 ```bash
 export SUPABASE_URL="your-supabase-url"
 export SUPABASE_SERVICE_ROLE_KEY="your-service-role-key"
@@ -17,6 +19,7 @@ export SUPABASE_ANON_KEY="your-anon-key" # Optional
 ```
 
 Or create a `.env` file:
+
 ```
 SUPABASE_URL=your-supabase-url
 SUPABASE_SERVICE_ROLE_KEY=your-service-role-key
@@ -26,11 +29,13 @@ SUPABASE_ANON_KEY=your-anon-key
 ## Usage
 
 ### Seed All Data (Recommended)
+
 ```bash
 npx tsx scripts/seed-all.ts
 ```
 
 ### Seed Individual Tables
+
 ```bash
 # Seed achievements
 npx tsx scripts/seed-achievements.ts
@@ -124,4 +129,3 @@ npx tsx scripts/seed-audio.ts
 - Relationships are handled automatically (categories, organizations, etc.)
 - Scripts can be run multiple times safely (idempotent)
 - Use service role key for full database access
-

@@ -48,4 +48,3 @@ if (require.main === module) {
 }
 
 export { seedStatistics };
-

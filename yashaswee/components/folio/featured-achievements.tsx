@@ -4,7 +4,12 @@ import { useState, useEffect } from "react";
 
 import { Button } from "@/components/ui/button";
 import { SITE } from "@/data/constants";
-import { ACHIEVEMENTS, Achievement, useAchievementsQuery, useAchievementsStore } from "@/features/achievements";
+import {
+  ACHIEVEMENTS,
+  Achievement,
+  useAchievementsQuery,
+  useAchievementsStore,
+} from "@/features/achievements";
 import { formatText } from "@/lib/utils";
 import { CldImageWrapper } from "@/components/ui/cld-image";
 import { config } from "@/lib/config";
@@ -56,10 +61,16 @@ const FeaturedAchievements = ({
   // Log query results for debugging
   useEffect(() => {
     if (queryData && queryData.length > 0) {
-      console.log("[OK] Featured achievements loaded from Supabase:", queryData.length);
+      console.log(
+        "[OK] Featured achievements loaded from Supabase:",
+        queryData.length
+      );
     }
     if (queryError) {
-      console.error("[ERROR] Error loading featured achievements from database:", queryError);
+      console.error(
+        "[ERROR] Error loading featured achievements from database:",
+        queryError
+      );
     }
   }, [queryData, queryError]);
 

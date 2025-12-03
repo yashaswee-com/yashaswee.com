@@ -110,7 +110,9 @@ export interface Database {
           category_id?: string | null;
           category?: string | null;
           rank?: number | null;
+          /** @default 0 - Database default: DEFAULT 0 */
           cash_prize?: number;
+          /** @default 'INR' - Database default: DEFAULT 'INR' */
           currency?: string;
           icon?: string | null;
           public?: boolean;

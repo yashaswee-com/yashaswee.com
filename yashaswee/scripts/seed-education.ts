@@ -60,4 +60,3 @@ if (require.main === module) {
 }
 
 export { seedEducation };
-

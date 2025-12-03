@@ -88,7 +88,10 @@ async function seedProjects() {
             .single();
 
           if (error) {
-            console.error(`Error creating collaborator ${collaborator.name}:`, error);
+            console.error(
+              `Error creating collaborator ${collaborator.name}:`,
+              error
+            );
             continue;
           }
 
@@ -290,4 +293,3 @@ if (require.main === module) {
 }
 
 export { seedProjects };
-

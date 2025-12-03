@@ -12,7 +12,6 @@ import {
 } from "@/components/ui/carousel";
 import { GALLERY_ITEMS } from "../data/gallery";
 import { useGalleryQuery } from "../hooks/use-gallery-query";
-import { useGalleryStore } from "../store/gallery-store";
 import type { GalleryItem } from "@/types";
 import { CldImageWrapper } from "@/components/ui/cld-image";
 import { formatText } from "@/lib/utils";
@@ -30,7 +29,7 @@ export interface GalleryProps {
 
 const Gallery = ({
   heading = "Gallery",
-  demoUrl = "https://www.shadcnblocks.com",
+  demoUrl = "/gallery", // or use a config value
   items: propItems,
 }: GalleryProps) => {
   const [carouselApi, setCarouselApi] = useState<CarouselApi>();
@@ -38,6 +37,7 @@ const Gallery = ({
   const [canScrollNext, setCanScrollNext] = useState(false);
 
   // Use TanStack Query to fetch gallery items
+  // React Query is the single source of truth for gallery data
   const {
     data: queryData,
     isLoading: queryLoading,
@@ -48,12 +48,8 @@ const Gallery = ({
     enabled: !propItems, // Only fetch if items not provided as props
   });
 
-  // Get items from Zustand store or use props/fallback
-  const storeItems = useGalleryStore((state) => state.items);
-  const items =
-    propItems ||
-    queryData ||
-    (storeItems.length > 0 ? storeItems : GALLERY_ITEMS);
+  // Use props if provided, otherwise use React Query data, fallback to static data
+  const items = propItems || queryData || GALLERY_ITEMS;
   const isLoading = queryLoading && !propItems;
 
   // Log query results for debugging
@@ -62,7 +58,10 @@ const Gallery = ({
       console.log("[OK] Gallery items loaded from Supabase:", queryData.length);
     }
     if (queryError) {
-      console.error("[ERROR] Error loading gallery items from database:", queryError);
+      console.error(
+        "[ERROR] Error loading gallery items from database:",
+        queryError
+      );
     }
   }, [queryData, queryError]);
 

@@ -39,9 +39,7 @@ const Badges = ({
   // Get items from Zustand store or use props/fallback
   const storeItems = useBadgesStore((state) => state.items);
   const badges =
-    propBadges ||
-    queryData ||
-    (storeItems.length > 0 ? storeItems : BADGES);
+    propBadges || queryData || (storeItems.length > 0 ? storeItems : BADGES);
   const isLoading = queryLoading && !propBadges;
 
   // Log query results for debugging

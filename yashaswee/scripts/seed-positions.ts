@@ -61,7 +61,11 @@ async function seedPositions() {
   logResult("positions_of_responsibility", true, positionsToInsert.length);
 
   // Now handle metrics
-  for (let positionIndex = 0; positionIndex < POSITIONS_OF_RESPONSIBILITY.length; positionIndex++) {
+  for (
+    let positionIndex = 0;
+    positionIndex < POSITIONS_OF_RESPONSIBILITY.length;
+    positionIndex++
+  ) {
     const position = POSITIONS_OF_RESPONSIBILITY[positionIndex];
     const positionUuid = positionIdMap.get(positionIndex);
     if (!positionUuid) continue;
@@ -80,7 +84,10 @@ async function seedPositions() {
         .single();
 
       if (metricError) {
-        console.error(`Error creating metric for position ${position.title}:`, metricError);
+        console.error(
+          `Error creating metric for position ${position.title}:`,
+          metricError
+        );
         continue;
       }
 
@@ -113,4 +120,3 @@ if (require.main === module) {
 }
 
 export { seedPositions };
-

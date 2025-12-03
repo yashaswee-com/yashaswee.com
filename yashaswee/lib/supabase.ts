@@ -8,19 +8,15 @@ import { createClient } from "@supabase/supabase-js";
 import type { Database } from "@/types/supabase";
 
 // Get Supabase configuration from environment variables
-const supabaseUrl =
-  process.env.NEXT_PUBLIC_SUPABASE_URL ||
-  "https://ypslfdobiserjhaszwyd.supabase.co";
-const supabaseAnonKey =
-  process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY ||
-  "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inlwc2xmZG9iaXNlcmpoYXN6d3lkIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjQ3Nzg1MzYsImV4cCI6MjA4MDM1NDUzNn0.NzfyibZA1t8_C0BSMvsJicGkTj4FsSv4C4RvRua5oSg";
+const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
+const supabaseAnonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
 
 // Validate configuration
 if (!supabaseUrl || !supabaseAnonKey) {
-  console.warn(
-    "[WARN] Supabase configuration missing! Please set the following environment variables:",
-    "\n  - NEXT_PUBLIC_SUPABASE_URL",
-    "\n  - NEXT_PUBLIC_SUPABASE_ANON_KEY"
+  throw new Error(
+    "Missing required Supabase configuration. Please set the following environment variables:\n" +
+      "  - NEXT_PUBLIC_SUPABASE_URL\n" +
+      "  - NEXT_PUBLIC_SUPABASE_ANON_KEY"
   );
 }
 

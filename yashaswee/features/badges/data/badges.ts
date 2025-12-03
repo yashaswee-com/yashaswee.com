@@ -67,8 +67,8 @@ export const BADGES: Badge[] = [
   {
     id: "badge-8",
     title: "LeetCode 75",
-    description: "",
-    image: "16-sept-leetcode-75_dccrhb.png",
+    description: "Completed the LeetCode 75 study plan",
+    image: "16-sept-leetcode-75_dccrhb",
     platform: "LeetCode",
     issueDate: "2025-09-16",
     className: "h-24 w-auto",
