@@ -33,6 +33,7 @@ const nextConfig: NextConfig = {
     qualities: [...config.performance.imageOptimization.qualities],
     deviceSizes: [640, 750, 828, 1080, 1200, 1920, 2048, 3840],
     imageSizes: [16, 32, 48, 64, 96, 128, 256, 384],
+    // Next.js 16 default is 14400 (4 hours), but keeping 60 for faster updates
     minimumCacheTTL: 60,
     dangerouslyAllowSVG: true,
     contentSecurityPolicy: "default-src 'self'; script-src 'none'; sandbox;",
@@ -41,14 +42,8 @@ const nextConfig: NextConfig = {
   poweredByHeader: false,
   generateEtags: true,
   experimental: {
-    optimizeCss: true,
     optimizePackageImports: ["react-icons", "lucide-react"],
     webVitalsAttribution: ["CLS", "LCP"],
-  },
-  eslint: {
-    // Ignore ESLint errors in custom component directories
-    ignoreDuringBuilds: false,
-    dirs: ["app", "components", "lib", "types", "data"],
   },
   compiler: {
     removeConsole: process.env.NODE_ENV === "production",
