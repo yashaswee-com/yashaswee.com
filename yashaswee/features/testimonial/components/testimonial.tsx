@@ -11,11 +11,11 @@ import { formatText } from "@/lib/utils";
 import { config } from "@/lib/config";
 import { RatingBar } from "@/components/ui/rating-bar";
 import { TestimonialItem } from "@/types";
+import { HeadingWithIcon } from "@/components/ui/heading";
+
 import { TESTIMONIALS } from "../data/testimonial";
 import { useTestimonialQuery } from "../hooks/use-testimonial-query";
 import { useTestimonialStore } from "../store/testimonial-store";
-
-import { HeadingWithIcon } from "@/components/ui/heading";
 
 export interface TestimonialProps {
   heading?: string;

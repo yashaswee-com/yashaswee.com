@@ -4,9 +4,10 @@
 
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 
+import type { PositionOfResponsibilityItem } from "@/types";
+
 import { fetchPositionsOfResponsibility } from "../lib/position-of-responsibility";
 import { usePositionOfResponsibilityStore } from "../store/position-of-responsibility-store";
-import type { PositionOfResponsibilityItem } from "@/types";
 
 export const positionsOfResponsibilityQueryKeys = {
   all: ["positions-of-responsibility"] as const,

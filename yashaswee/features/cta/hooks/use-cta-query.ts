@@ -4,9 +4,10 @@
 
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 
+import type { CtaProps } from "@/types";
+
 import { fetchCta } from "../lib/cta";
 import { useCtaStore } from "../store/cta-store";
-import type { CtaProps } from "@/types";
 
 export const ctaQueryKeys = {
   all: ["cta"] as const,

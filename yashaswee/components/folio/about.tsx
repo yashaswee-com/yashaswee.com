@@ -193,12 +193,12 @@ const About = () => {
             <BackgroundBeams />
           </Card> */}
 
-          {FEATURED_PROJECTS.length > 0 && (
+          {featuredProjects.length > 0 && (
             <Card className="relative col-span-1 h-60 rounded-3xl md:col-span-2 md:row-span-1 md:h-[300px] lg:col-span-3">
               <CardContent className="flex h-full flex-col items-center justify-center p-6">
                 <div className="mb-3">
                   <span className="text-4xl font-semibold md:text-3xl lg:text-4xl">
-                    {FEATURED_PROJECTS.length}
+                    {featuredProjects.length}
                   </span>
                 </div>
                 <p className="text-muted-foreground mb-4 text-left text-sm md:text-sm italic">
@@ -206,7 +206,7 @@ const About = () => {
                 </p>
                 <div className="flex -space-x-2">
                   <AvatarGroup variant="motion" className="h-12 -space-x-3">
-                    {FEATURED_PROJECTS.map((project) => (
+                    {featuredProjects.map((project) => (
                       <a
                         href={project?.url}
                         target="_blank"

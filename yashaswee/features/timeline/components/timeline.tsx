@@ -7,13 +7,13 @@ import { Badge } from "@/components/ui/badge";
 import { SITE } from "@/features/constants";
 import { CldImageWrapper } from "@/components/ui/cld-image";
 import { TimelineEntry } from "@/types";
-import { TIMELINE_ITEMS } from "../data/timeline";
-import { useTimelineQuery } from "../hooks/use-timeline-query";
-import { useTimelineStore } from "../store/timeline-store";
-
 import { LinkPreview } from "@/components/aceternity/link-preview";
 import { BlurFade } from "@/components/magicui/blur-fade";
 import { HeadingWithIcon } from "@/components/ui/heading";
+
+import { TIMELINE_ITEMS } from "../data/timeline";
+import { useTimelineQuery } from "../hooks/use-timeline-query";
+import { useTimelineStore } from "../store/timeline-store";
 
 export interface TimelineProps {
   title?: string;

@@ -4,9 +4,10 @@
 
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 
+import type { Stat } from "@/types";
+
 import { fetchStatistics } from "../lib/statistics";
 import { useStatisticsStore } from "../store/statistics-store";
-import type { Stat } from "@/types";
 
 export const statisticsQueryKeys = {
   all: ["statistics"] as const,

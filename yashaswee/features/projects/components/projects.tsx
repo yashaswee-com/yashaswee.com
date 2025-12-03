@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { ExternalLink } from "lucide-react";
+import { useEffect } from "react";
 
 import {
   Accordion,
@@ -9,17 +10,11 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
-import { useEffect } from "react";
-
 import { Project } from "@/types";
-import { PROJECTS } from "../data/project";
-import { useProjectsQuery } from "../hooks/use-projects-query";
-import { useProjectsStore } from "../store/projects-store";
 import { CldImageWrapper, CldLogoImage } from "@/components/ui/cld-image";
 import { getPublicItems } from "@/lib/filtering";
 import { formatText } from "@/lib/utils";
 import { config } from "@/lib/config";
-
 import HeroVideoDialog from "@/components/magicui/hero-video-dialog";
 import {
   AvatarGroup,
@@ -31,6 +26,10 @@ import {
   StatusIndicator,
   StatusLabel,
 } from "@/components/ui/shadcn-io/status";
+
+import { useProjectsStore } from "../store/projects-store";
+import { useProjectsQuery } from "../hooks/use-projects-query";
+import { PROJECTS } from "../data/project";
 
 export interface ProjectProps {
   projects?: Project[];

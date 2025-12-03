@@ -7,6 +7,7 @@ import { Check } from "lucide-react";
 import { CtaProps } from "@/types";
 import { AudioButton } from "@/components/ui/audio-button";
 import { TextAnimate } from "@/components/magicui/text-animate";
+
 import { CTA } from "../data/cta";
 import { useCtaQuery } from "../hooks/use-cta-query";
 import { useCtaStore } from "../store/cta-store";
@@ -67,8 +68,9 @@ const Cta = ({
   const buttonText = propButtonText || ctaData?.buttonText || CTA.buttonText;
   const buttonUrl = propButtonUrl || ctaData?.buttonUrl || CTA.buttonUrl;
   const buttonIcon = propButtonIcon ||
-    ctaData?.buttonIcon ||
-    CTA.buttonIcon || <FaDownload className="size-4" />;
+    (ctaData && "buttonIcon" in ctaData ? ctaData.buttonIcon : undefined) || (
+      <FaDownload className="size-4" />
+    );
   const items = propItems || ctaData?.items || CTA.items || defaultItems;
 
   // Show loading state

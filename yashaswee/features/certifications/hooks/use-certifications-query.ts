@@ -4,9 +4,10 @@
 
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 
+import type { CertificationItem } from "@/types";
+
 import { fetchCertifications } from "../lib/certifications";
 import { useCertificationsStore } from "../store/certifications-store";
-import type { CertificationItem } from "@/types";
 
 export const certificationsQueryKeys = {
   all: ["certifications"] as const,

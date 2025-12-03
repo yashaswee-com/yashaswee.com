@@ -5,7 +5,7 @@
 import { create } from "zustand";
 import { devtools, persist } from "zustand/middleware";
 
-import type { AudioConfig } from "@/types";
+import type { AudioConfig } from "@/features/audio";
 
 interface AudioState {
   sounds: Record<string, AudioConfig>;
@@ -33,8 +33,7 @@ export const useAudioStore = create<AudioState>()(
       (set) => ({
         ...initialState,
         setSounds: (sounds) => set({ sounds }, false, "setSounds"),
-        setIsLoading: (isLoading) =>
-          set({ isLoading }, false, "setIsLoading"),
+        setIsLoading: (isLoading) => set({ isLoading }, false, "setIsLoading"),
         setError: (error) => set({ error }, false, "setError"),
         setLastFetched: (timestamp) =>
           set({ lastFetched: timestamp }, false, "setLastFetched"),
@@ -52,4 +51,3 @@ export const useAudioStore = create<AudioState>()(
     { name: "AudioStore" }
   )
 );
-

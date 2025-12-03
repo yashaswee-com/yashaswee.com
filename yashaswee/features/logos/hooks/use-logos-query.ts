@@ -4,9 +4,10 @@
 
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 
+import type { Logo } from "@/types";
+
 import { fetchLogos } from "../lib/logos";
 import { useLogosStore } from "../store/logos-store";
-import type { Logo } from "@/types";
 
 export const logosQueryKeys = {
   all: ["logos"] as const,

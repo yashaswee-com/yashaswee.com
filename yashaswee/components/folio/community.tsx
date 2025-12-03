@@ -1,11 +1,9 @@
 "use client";
 
 import { ArrowUpRight } from "lucide-react";
-import { useEffect } from "react";
 
 import {
   useConstantsQuery,
-  PersonFromDB,
   SITE as FALLBACK_SITE,
   EDUCATOR as FALLBACK_EDUCATOR,
 } from "@/features/constants";

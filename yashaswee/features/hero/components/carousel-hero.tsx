@@ -11,19 +11,18 @@ import {
   CarouselContent,
   CarouselItem,
 } from "@/components/ui/carousel";
-
 import { cn, formatText } from "@/lib/utils";
 import { EDUCATOR } from "@/features/constants";
-import { HERO_ITEMS } from "../data/hero";
-import { useHeroQuery } from "../hooks/use-hero-query";
-import { useHeroStore } from "../store/hero-store";
 import { config } from "@/lib/config";
 import { getAudioManager } from "@/lib/audio-manager";
-
 import { AuroraText } from "@/components/magicui/aurora-text";
 import { Lens } from "@/components/magicui/lens";
 import { BlurFade } from "@/components/magicui/blur-fade";
 import HeroVideoDialog from "@/components/magicui/hero-video-dialog";
+
+import { useHeroStore } from "../store/hero-store";
+import { useHeroQuery } from "../hooks/use-hero-query";
+import { HERO_ITEMS } from "../data/hero";
 
 export interface GalleryProps {
   tagline?: string;

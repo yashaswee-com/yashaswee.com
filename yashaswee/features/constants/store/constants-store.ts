@@ -6,6 +6,7 @@ import { create } from "zustand";
 import { devtools, persist } from "zustand/middleware";
 
 import type { SiteConfig } from "@/types";
+
 import type { PersonFromDB } from "../lib/constants";
 
 interface ConstantsState {
@@ -39,8 +40,7 @@ export const useConstantsStore = create<ConstantsState>()(
         setPerson: (person) => set({ person }, false, "setPerson"),
         setSiteConfig: (siteConfig) =>
           set({ siteConfig }, false, "setSiteConfig"),
-        setIsLoading: (isLoading) =>
-          set({ isLoading }, false, "setIsLoading"),
+        setIsLoading: (isLoading) => set({ isLoading }, false, "setIsLoading"),
         setError: (error) => set({ error }, false, "setError"),
         setLastFetched: (timestamp) =>
           set({ lastFetched: timestamp }, false, "setLastFetched"),
@@ -59,4 +59,3 @@ export const useConstantsStore = create<ConstantsState>()(
     { name: "ConstantsStore" }
   )
 );
-

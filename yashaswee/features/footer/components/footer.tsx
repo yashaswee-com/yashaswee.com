@@ -6,6 +6,7 @@ import { FOOTER_SECTIONS } from "@/features/footer";
 import { AUTHOR, EDUCATOR, SITE } from "@/features/constants";
 import { FooterSection } from "@/types";
 import { AvatarCircles } from "@/components/magicui/avatar-circles";
+
 import { useFooterQuery } from "../hooks/use-footer-query";
 import { useFooterStore } from "../store/footer-store";
 
@@ -97,12 +98,19 @@ const Footer = ({
   // Get sections from Zustand store or use props/query/fallback
   const storeSections = useFooterStore((state) => state.sections);
   const sections =
-    propSections || querySections || storeSections || FOOTER_SECTIONS || defaultSections;
+    propSections ||
+    querySections ||
+    storeSections ||
+    FOOTER_SECTIONS ||
+    defaultSections;
 
   // Log query results for debugging
   useEffect(() => {
     if (querySections && querySections.length > 0) {
-      console.log("[OK] Footer sections loaded from Supabase:", querySections.length);
+      console.log(
+        "[OK] Footer sections loaded from Supabase:",
+        querySections.length
+      );
     }
     if (queryError) {
       console.error(

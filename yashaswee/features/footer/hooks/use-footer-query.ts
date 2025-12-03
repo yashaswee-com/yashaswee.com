@@ -4,9 +4,10 @@
 
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 
+import type { FooterSection } from "@/types";
+
 import { fetchFooter } from "../lib/footer";
 import { useFooterStore } from "../store/footer-store";
-import type { FooterSection } from "@/types";
 
 export const footerQueryKeys = {
   all: ["footer"] as const,
@@ -21,13 +22,8 @@ interface UseFooterQueryOptions {
  * Hook to fetch footer sections using TanStack Query
  */
 export function useFooterQuery(options: UseFooterQueryOptions = {}) {
-  const {
-    setSections,
-    setIsLoading,
-    setError,
-    setLastFetched,
-    clearError,
-  } = useFooterStore();
+  const { setSections, setIsLoading, setError, setLastFetched, clearError } =
+    useFooterStore();
 
   return useQuery({
     queryKey: footerQueryKeys.list(),
@@ -83,4 +79,3 @@ export function useRefetchFooter() {
     },
   });
 }
-

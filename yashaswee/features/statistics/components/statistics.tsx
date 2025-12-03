@@ -1,14 +1,15 @@
 "use client";
 
 import { useEffect } from "react";
+
 import { SITE } from "@/features/constants";
 import { Stat } from "@/types";
+import { CountingNumber } from "@/components/ui/shadcn-io/counting-number";
+import { HeadingWithIcon } from "@/components/ui/heading";
+
 import { STATISTICS } from "../data/statistics";
 import { useStatisticsQuery } from "../hooks/use-statistics-query";
 import { useStatisticsStore } from "../store/statistics-store";
-
-import { CountingNumber } from "@/components/ui/shadcn-io/counting-number";
-import { HeadingWithIcon } from "@/components/ui/heading";
 
 export interface StatisticsProps {
   heading?: string;

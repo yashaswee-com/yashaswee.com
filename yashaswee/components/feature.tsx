@@ -6,7 +6,7 @@ import { cn } from "@/lib/utils";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { EDUCATOR } from "@/features/constants";
-import { CTA } from "@/data/cta";
+import { CTA } from "@/features/cta";
 
 interface FeatureProps {
   heading?: string;

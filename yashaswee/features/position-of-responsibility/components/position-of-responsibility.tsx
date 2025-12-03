@@ -1,16 +1,17 @@
 "use client";
 
 import { useEffect } from "react";
+
 import { CldImageWrapper, CldLogoImage } from "@/components/ui/cld-image";
 import { Separator } from "@/components/ui/separator";
 import { SITE } from "@/features/constants";
 import { PositionOfResponsibilityItem, Metric } from "@/types";
+import { CountingNumber } from "@/components/ui/shadcn-io/counting-number";
+import { HeadingWithIcon } from "@/components/ui/heading";
+
 import { POSITIONS_OF_RESPONSIBILITY } from "../data/position-of-responsibility";
 import { usePositionsOfResponsibilityQuery } from "../hooks/use-position-of-responsibility-query";
 import { usePositionOfResponsibilityStore } from "../store/position-of-responsibility-store";
-
-import { CountingNumber } from "@/components/ui/shadcn-io/counting-number";
-import { HeadingWithIcon } from "@/components/ui/heading";
 
 export interface PositionOfResponsibilityProps {
   title?: string;

@@ -1,15 +1,17 @@
 "use client";
 
 import { useEffect } from "react";
+
 import { Achievement } from "@/types";
 import { CldImageWrapper } from "@/components/ui/cld-image";
 import { getPublicItems } from "@/lib/filtering";
 import { formatText } from "@/lib/utils";
 import { config } from "@/lib/config";
+import HeroVideoDialog from "@/components/magicui/hero-video-dialog";
+
 import { ACHIEVEMENTS } from "../data/achievements";
 import { useAchievementsQuery } from "../hooks/use-achievements-query";
 import { useAchievementsStore } from "../store/achievements-store";
-import HeroVideoDialog from "@/components/magicui/hero-video-dialog";
 
 export interface AchievementsProps {
   achievements?: Achievement[];

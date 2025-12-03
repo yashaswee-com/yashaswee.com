@@ -4,9 +4,10 @@
 
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 
+import type { Post } from "@/types";
+
 import { fetchMediaPress } from "../lib/media-press";
 import { useMediaPressStore } from "../store/media-press-store";
-import type { Post } from "@/types";
 
 export const mediaPressQueryKeys = {
   all: ["media-press"] as const,

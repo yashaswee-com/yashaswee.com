@@ -4,9 +4,10 @@
 
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 
+import type { TechnologyItem } from "@/types";
+
 import { fetchTechnologies } from "../lib/technology";
 import { useTechnologyStore } from "../store/technology-store";
-import type { TechnologyItem } from "@/types";
 
 export const technologyQueryKeys = {
   all: ["technologies"] as const,

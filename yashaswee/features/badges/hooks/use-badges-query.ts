@@ -4,9 +4,10 @@
 
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 
+import type { Badge } from "@/types";
+
 import { fetchBadges } from "../lib/badges";
 import { useBadgesStore } from "../store/badges-store";
-import type { Badge } from "@/types";
 
 export const badgesQueryKeys = {
   all: ["badges"] as const,

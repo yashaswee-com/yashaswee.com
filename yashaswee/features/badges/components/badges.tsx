@@ -10,12 +10,12 @@ import {
 } from "@/components/ui/carousel";
 import { SITE } from "@/features/constants";
 import { CldLogoImage } from "@/components/ui/cld-image";
+import type { Badge } from "@/types";
+import { HeadingWithIcon } from "@/components/ui/heading";
+
 import { BADGES } from "../data/badges";
 import { useBadgesQuery } from "../hooks/use-badges-query";
 import { useBadgesStore } from "../store/badges-store";
-import type { Badge } from "@/types";
-
-import { HeadingWithIcon } from "@/components/ui/heading";
 
 export interface BadgesProps {
   heading?: string;

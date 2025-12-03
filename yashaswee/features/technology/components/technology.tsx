@@ -13,12 +13,12 @@ import {
   CarouselItem,
 } from "@/components/ui/carousel";
 import { TechnologyItem } from "@/types";
+import { LinkPreview } from "@/components/aceternity/link-preview";
+import { HeadingWithIcon } from "@/components/ui/heading";
+
 import { TECHNOLOGIES } from "../data/technology";
 import { useTechnologyQuery } from "../hooks/use-technology-query";
 import { useTechnologyStore } from "../store/technology-store";
-
-import { LinkPreview } from "@/components/aceternity/link-preview";
-import { HeadingWithIcon } from "@/components/ui/heading";
 
 // Mapping technology names to Devicon class names
 const getDeviconClass = (iconName: string): string | null => {

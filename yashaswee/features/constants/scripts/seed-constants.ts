@@ -2,8 +2,9 @@
  * Seed Person and Site Config
  */
 
-import { EDUCATOR_DATA, SITE_DATA, AUTHOR_DATA } from "./constants-data";
 import { supabase, logResult } from "../../../scripts/utils";
+
+import { EDUCATOR_DATA, SITE_DATA, AUTHOR_DATA } from "../../../scripts/constants-data";
 
 async function seedConstants() {
   console.log("[SEED] Seeding person and site config...");
@@ -117,8 +118,8 @@ async function seedConstants() {
         description: section.description || null,
         config: {
           icon: null, // React components can't be stored, would need serialization
-          link: section.link || null,
-          buttons: section.buttons || null,
+          link: (section as any).link || null,
+          buttons: (section as any).buttons || null,
         },
       })
     );

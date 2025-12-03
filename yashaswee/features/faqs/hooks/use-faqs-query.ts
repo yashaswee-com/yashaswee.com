@@ -4,9 +4,10 @@
 
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 
+import type { FaqItem } from "@/types";
+
 import { fetchFaqs } from "../lib/faqs";
 import { useFaqsStore } from "../store/faqs-store";
-import type { FaqItem } from "@/types";
 
 export const faqsQueryKeys = {
   all: ["faqs"] as const,

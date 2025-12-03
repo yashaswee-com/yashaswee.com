@@ -10,16 +10,16 @@ import {
   CarouselContent,
   CarouselItem,
 } from "@/components/ui/carousel";
-import { GALLERY_ITEMS } from "../data/gallery";
-import { useGalleryQuery } from "../hooks/use-gallery-query";
 import type { GalleryItem } from "@/types";
 import { CldImageWrapper } from "@/components/ui/cld-image";
 import { formatText } from "@/lib/utils";
 import { config } from "@/lib/config";
 import { SITE } from "@/features/constants";
-
 import { HeadingWithIcon } from "@/components/ui/heading";
 import HeroVideoDialog from "@/components/magicui/hero-video-dialog";
+
+import { useGalleryQuery } from "../hooks/use-gallery-query";
+import { GALLERY_ITEMS } from "../data/gallery";
 
 export interface GalleryProps {
   heading?: string;

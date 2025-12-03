@@ -4,9 +4,10 @@
 
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 
+import type { Project } from "@/types";
+
 import { fetchProjects } from "../lib/projects";
 import { useProjectsStore } from "../store/projects-store";
-import type { Project } from "@/types";
 
 export const projectsQueryKeys = {
   all: ["projects"] as const,

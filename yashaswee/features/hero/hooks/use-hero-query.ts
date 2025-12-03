@@ -4,9 +4,10 @@
 
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 
+import type { HeroItem } from "@/types";
+
 import { fetchHero } from "../lib/hero";
 import { useHeroStore } from "../store/hero-store";
-import type { HeroItem } from "@/types";
 
 export const heroQueryKeys = {
   all: ["hero"] as const,

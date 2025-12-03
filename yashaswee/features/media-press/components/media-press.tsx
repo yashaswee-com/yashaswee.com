@@ -7,13 +7,13 @@ import { CldImageWrapper } from "@/components/ui/cld-image";
 import { SITE } from "@/features/constants";
 import { Card } from "@/components/ui/card";
 import { Post } from "@/types";
-import { MEDIA_PRESS } from "../data/media-press";
-import { useMediaPressQuery } from "../hooks/use-media-press-query";
-import { useMediaPressStore } from "../store/media-press-store";
-
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { LinkPreview } from "@/components/aceternity/link-preview";
 import { HeadingWithIcon } from "@/components/ui/heading";
+
+import { MEDIA_PRESS } from "../data/media-press";
+import { useMediaPressQuery } from "../hooks/use-media-press-query";
+import { useMediaPressStore } from "../store/media-press-store";
 
 export interface MediaPressProps {
   heading?: string;

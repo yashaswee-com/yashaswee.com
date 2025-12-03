@@ -7,11 +7,11 @@ import { CldLogoImage } from "@/components/ui/cld-image";
 import { EducationItem } from "@/types";
 import { getPublicItems } from "@/lib/filtering";
 import { SITE } from "@/features/constants";
+import { HeadingWithIcon } from "@/components/ui/heading";
+
 import { EDUCATION } from "../data/education";
 import { useEducationQuery } from "../hooks/use-education-query";
 import { useEducationStore } from "../store/education-store";
-
-import { HeadingWithIcon } from "@/components/ui/heading";
 
 export interface EducationProps {
   title?: string;

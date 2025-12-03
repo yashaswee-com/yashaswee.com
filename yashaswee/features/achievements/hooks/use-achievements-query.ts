@@ -4,9 +4,10 @@
 
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 
+// import type { Achievement } from "@/types";
+
 import { fetchAchievements } from "../lib/achievements";
 import { useAchievementsStore } from "../store/achievements-store";
-import type { Achievement } from "@/types";
 
 export const achievementsQueryKeys = {
   all: ["achievements"] as const,

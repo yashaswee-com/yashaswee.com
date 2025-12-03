@@ -4,7 +4,7 @@
  */
 
 import { supabase, createServerClient } from "@/lib/supabase";
-import type { AudioConfig } from "@/types";
+import type { AudioConfig } from "@/features/audio";
 import type { Database } from "@/types/supabase";
 
 type AudioConfigRow = Database["public"]["Tables"]["audio_config"]["Row"];
@@ -31,7 +31,8 @@ export async function fetchAudio(): Promise<Record<string, AudioConfig>> {
   try {
     const { data, error } = await supabase
       .from("audio_config")
-      .select("*");
+      .select("*")
+      .returns<AudioConfigRow[]>();
 
     if (error) {
       console.error("Error fetching audio config:", error);
@@ -60,15 +61,14 @@ export async function fetchAudio(): Promise<Record<string, AudioConfig>> {
  * Uses service role key for admin access
  * @returns Record of audio configs keyed by name
  */
-export async function fetchAudioServer(): Promise<
-  Record<string, AudioConfig>
-> {
+export async function fetchAudioServer(): Promise<Record<string, AudioConfig>> {
   try {
     const serverClient = createServerClient();
 
     const { data, error } = await serverClient
       .from("audio_config")
-      .select("*");
+      .select("*")
+      .returns<AudioConfigRow[]>();
 
     if (error) {
       console.error("Error fetching audio config (server):", error);
@@ -91,4 +91,3 @@ export async function fetchAudioServer(): Promise<
     return {};
   }
 }
-

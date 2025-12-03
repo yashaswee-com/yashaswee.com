@@ -4,9 +4,10 @@
 
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 
+import type { Highlight } from "@/types";
+
 import { fetchHighlights } from "../lib/highlights";
 import { useHighlightsStore } from "../store/highlights-store";
-import type { Highlight } from "@/types";
 
 export const highlightsQueryKeys = {
   all: ["highlights"] as const,

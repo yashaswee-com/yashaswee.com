@@ -4,9 +4,10 @@
 
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 
+import type { TestimonialItem } from "@/types";
+
 import { fetchTestimonials } from "../lib/testimonial";
 import { useTestimonialStore } from "../store/testimonial-store";
-import type { TestimonialItem } from "@/types";
 
 export const testimonialQueryKeys = {
   all: ["testimonials"] as const,

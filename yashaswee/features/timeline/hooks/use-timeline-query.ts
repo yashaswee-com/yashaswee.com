@@ -4,9 +4,10 @@
 
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 
+import type { TimelineEntry } from "@/types";
+
 import { fetchTimelineEntries } from "../lib/timeline";
 import { useTimelineStore } from "../store/timeline-store";
-import type { TimelineEntry } from "@/types";
 
 export const timelineQueryKeys = {
   all: ["timeline"] as const,

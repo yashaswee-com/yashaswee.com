@@ -4,9 +4,10 @@
 
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 
+import type { EducationItem } from "@/types";
+
 import { fetchEducation } from "../lib/education";
 import { useEducationStore } from "../store/education-store";
-import type { EducationItem } from "@/types";
 
 export const educationQueryKeys = {
   all: ["education"] as const,

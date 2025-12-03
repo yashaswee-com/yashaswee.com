@@ -4,7 +4,11 @@
  */
 
 // Hooks
-export { useConstantsQuery, useRefetchConstants } from "./hooks/use-constants-query";
+export {
+  useConstantsQuery,
+  useRefetchConstants,
+} from "./hooks/use-constants-query";
+export type { PersonFromDB } from "./hooks/use-constants-query";
 
 // Store
 export { useConstantsStore } from "./store/constants-store";

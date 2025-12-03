@@ -25,4 +25,4 @@ export {
 
 // Data
 export { CERTIFICATIONS } from "./data/certifications";
-export type { CertificationItem } from "./data/certifications";
+export type { CertificationItem } from "@/types";

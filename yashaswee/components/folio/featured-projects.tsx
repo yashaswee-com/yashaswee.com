@@ -4,10 +4,7 @@ import { motion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
 
 import { Card, CardContent } from "@/components/ui/card";
-import {
-  useConstantsQuery,
-  SITE as FALLBACK_SITE,
-} from "@/features/constants";
+import { useConstantsQuery, SITE as FALLBACK_SITE } from "@/features/constants";
 import { useConstantsStore } from "@/features/constants/store/constants-store";
 import {
   useProjectsQuery,

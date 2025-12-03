@@ -2,8 +2,9 @@
  * Seed Gallery
  */
 
-import { GALLERY_ITEMS } from "../data/gallery";
 import { supabase, getOrCreateCategory, logResult } from "@/scripts/utils";
+
+import { GALLERY_ITEMS } from "../data/gallery";
 
 async function seedGallery() {
   console.log("[SEED] Seeding gallery...");

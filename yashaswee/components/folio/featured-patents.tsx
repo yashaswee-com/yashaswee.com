@@ -1,11 +1,21 @@
 import { SITE } from "@/features/constants";
-import { PATENT, Patent } from "@/data/archive/patent";
 import { formatText } from "@/lib/utils";
 import { CldImageWrapper } from "@/components/ui/cld-image";
 
 import { Status, StatusIndicator, StatusLabel } from "../ui/shadcn-io/status";
 import { TextAnimate } from "../magicui/text-animate";
 import { RainbowButton } from "../magicui/rainbow-button";
+
+interface Patent {
+  priority: number;
+  featured: boolean;
+  image: string;
+  title: string;
+  status?: string;
+  year?: string | number;
+  number?: string | number;
+  description: string;
+}
 
 interface FeaturedPatentsProps {
   heading?: string;
@@ -23,7 +33,7 @@ const FeaturedPatents = ({
   heading = SITE.section.featuredPatent.title,
   description = SITE.section.featuredPatent.description,
   buttons = SITE.section.featuredPatent.buttons,
-  patents = PATENT,
+  patents = [],
 }: FeaturedPatentsProps) => {
   // Don't render if no patents
   if (!patents || patents.length === 0) {

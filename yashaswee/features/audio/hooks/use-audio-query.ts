@@ -4,9 +4,10 @@
 
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 
+import type { AudioConfig } from "@/features/audio";
+
 import { fetchAudio } from "../lib/audio";
 import { useAudioStore } from "../store/audio-store";
-import type { AudioConfig } from "@/types";
 
 export const audioQueryKeys = {
   all: ["audio"] as const,
@@ -21,13 +22,8 @@ interface UseAudioQueryOptions {
  * Hook to fetch audio configurations using TanStack Query
  */
 export function useAudioQuery(options: UseAudioQueryOptions = {}) {
-  const {
-    setSounds,
-    setIsLoading,
-    setError,
-    setLastFetched,
-    clearError,
-  } = useAudioStore();
+  const { setSounds, setIsLoading, setError, setLastFetched, clearError } =
+    useAudioStore();
 
   return useQuery({
     queryKey: audioQueryKeys.list(),
@@ -83,4 +79,3 @@ export function useRefetchAudio() {
     },
   });
 }
-

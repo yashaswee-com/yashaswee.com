@@ -3,14 +3,15 @@
  * This script seeds all data files in the correct order
  */
 
-import { seedConstants } from "./seed-constants";
-import { seedCategories } from "./seed-categories";
 import { seedAchievements } from "../features/achievements/scripts/seed-achievements";
 import { seedBadges } from "../features/badges/scripts/seed-badges";
+import { seedGallery } from "../features/gallery/scripts/seed-gallery";
+
+import { seedConstants } from "./seed-constants";
+import { seedCategories } from "./seed-categories";
 import { seedCertifications } from "./seed-certifications";
 import { seedEducation } from "./seed-education";
 import { seedFaq } from "./seed-faq";
-import { seedGallery } from "../features/gallery/scripts/seed-gallery";
 import { seedHero } from "./seed-hero";
 import { seedHighlights } from "./seed-highlights";
 import { seedLogos } from "./seed-logos";

@@ -3,10 +3,7 @@
 import { useState, useEffect } from "react";
 
 import { Button } from "@/components/ui/button";
-import {
-  useConstantsQuery,
-  SITE as FALLBACK_SITE,
-} from "@/features/constants";
+import { useConstantsQuery, SITE as FALLBACK_SITE } from "@/features/constants";
 import { useConstantsStore } from "@/features/constants/store/constants-store";
 import {
   ACHIEVEMENTS,

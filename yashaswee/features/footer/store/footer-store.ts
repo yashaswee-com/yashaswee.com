@@ -33,8 +33,7 @@ export const useFooterStore = create<FooterState>()(
       (set) => ({
         ...initialState,
         setSections: (sections) => set({ sections }, false, "setSections"),
-        setIsLoading: (isLoading) =>
-          set({ isLoading }, false, "setIsLoading"),
+        setIsLoading: (isLoading) => set({ isLoading }, false, "setIsLoading"),
         setError: (error) => set({ error }, false, "setError"),
         setLastFetched: (timestamp) =>
           set({ lastFetched: timestamp }, false, "setLastFetched"),
@@ -52,4 +51,3 @@ export const useFooterStore = create<FooterState>()(
     { name: "FooterStore" }
   )
 );
-

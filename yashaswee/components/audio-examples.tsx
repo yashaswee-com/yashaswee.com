@@ -32,7 +32,7 @@ export function AudioButton({
   soundKey = "BUTTON_CLICK",
   ...props
 }: React.ComponentProps<typeof Button> & {
-  soundKey?: keyof typeof import("@/data/audio").AUDIO_SOUNDS;
+  soundKey?: keyof typeof import("@/features/audio").AUDIO_SOUNDS;
 }) {
   const { playOnClick } = useAudioInteraction(soundKey, {
     volume: 0.5,
@@ -53,7 +53,7 @@ export function AudioHoverCard({
   soundKey = "HOVER",
   ...props
 }: React.ComponentProps<typeof Card> & {
-  soundKey?: keyof typeof import("@/data/audio").AUDIO_SOUNDS;
+  soundKey?: keyof typeof import("@/features/audio").AUDIO_SOUNDS;
 }) {
   const { playOnHover } = useAudioInteraction(soundKey, {
     volume: 0.3,
@@ -74,7 +74,7 @@ export function AudioVisibleSection({
   soundKey = "SUCCESS",
   ...props
 }: React.HTMLAttributes<HTMLDivElement> & {
-  soundKey?: keyof typeof import("@/data/audio").AUDIO_SOUNDS;
+  soundKey?: keyof typeof import("@/features/audio").AUDIO_SOUNDS;
 }) {
   const { elementRef, isVisible } = useVisibilityAudio(soundKey, {
     trigger: "mount",
@@ -192,7 +192,7 @@ export function AudioTestPanel() {
                 size="sm"
                 onClick={() =>
                   playSound(
-                    key as keyof typeof import("@/data/audio").AUDIO_SOUNDS,
+                    key as keyof typeof import("@/features/audio").AUDIO_SOUNDS,
                     { volume: 0.6 }
                   )
                 }
@@ -229,7 +229,7 @@ export function AudioTypingText({
 }: {
   text: string;
   speed?: number;
-  soundKey?: keyof typeof import("@/data/audio").AUDIO_SOUNDS;
+  soundKey?: keyof typeof import("@/features/audio").AUDIO_SOUNDS;
   [key: string]: unknown;
 }) {
   const [displayText, setDisplayText] = useState("");

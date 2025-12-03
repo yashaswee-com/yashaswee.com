@@ -1,15 +1,16 @@
 "use client";
 
 import { useEffect } from "react";
+
 import { SITE } from "@/features/constants";
 import { CertificationItem } from "@/types";
 import { CldLogoImage } from "@/components/ui/cld-image";
 import { getPublicItems } from "@/lib/filtering";
+import { HeadingWithIcon } from "@/components/ui/heading";
+
 import { CERTIFICATIONS } from "../data/certifications";
 import { useCertificationsQuery } from "../hooks/use-certifications-query";
 import { useCertificationsStore } from "../store/certifications-store";
-
-import { HeadingWithIcon } from "@/components/ui/heading";
 
 export interface CertificationsProps {
   heading?: string;

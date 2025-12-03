@@ -836,7 +836,13 @@ export interface Database {
         Row: {
           id: string;
           person_id: string;
-          platform: "linkedin" | "github" | "email" | "phone" | "website" | "medium";
+          platform:
+            | "linkedin"
+            | "github"
+            | "email"
+            | "phone"
+            | "website"
+            | "medium";
           href: string;
           label: string;
           description: string | null;
@@ -846,7 +852,13 @@ export interface Database {
         Insert: {
           id?: string;
           person_id: string;
-          platform: "linkedin" | "github" | "email" | "phone" | "website" | "medium";
+          platform:
+            | "linkedin"
+            | "github"
+            | "email"
+            | "phone"
+            | "website"
+            | "medium";
           href: string;
           label: string;
           description?: string | null;
@@ -856,7 +868,13 @@ export interface Database {
         Update: {
           id?: string;
           person_id?: string;
-          platform?: "linkedin" | "github" | "email" | "phone" | "website" | "medium";
+          platform?:
+            | "linkedin"
+            | "github"
+            | "email"
+            | "phone"
+            | "website"
+            | "medium";
           href?: string;
           label?: string;
           description?: string | null;

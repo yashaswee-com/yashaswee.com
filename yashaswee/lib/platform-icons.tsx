@@ -57,4 +57,3 @@ export function convertSocialLinksToIcons(
     description: link.description || "",
   }));
 }
-

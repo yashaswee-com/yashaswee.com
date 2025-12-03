@@ -1,9 +1,6 @@
 "use client";
 
-import {
-  useConstantsQuery,
-  SITE as FALLBACK_SITE,
-} from "@/features/constants";
+import { useConstantsQuery, SITE as FALLBACK_SITE } from "@/features/constants";
 import { useConstantsStore } from "@/features/constants/store/constants-store";
 import { StickyBanner } from "@/components/ui/sticky-banner";
 
