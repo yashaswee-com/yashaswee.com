@@ -133,7 +133,7 @@ const getAvatarFromPerson = (person: PersonFromDB | null) => {
 // Helper: map project to menu item
 const projectToMenuItem = (project: Project): MenuItem => ({
   title: project.title,
-  url: "#projects", // All go to #projects section
+  url: project.url || "#projects",
   description: project.tagline || project.description,
   icon: project.icon ? (
     <Image
@@ -151,14 +151,14 @@ const projectToMenuItem = (project: Project): MenuItem => ({
 
 const highightToMenuItem = (highlight: Highlight): MenuItem => ({
   title: highlight.title,
-  url: "#highlights",
+  url: highlight.url,
   description: highlight.description,
   image: highlight.image,
 });
 
 const achievementToMenuItem = (achievement: Achievement): MenuItem => ({
   title: achievement.title,
-  url: "#achievements",
+  url: achievement.url || "#achievements",
   description: achievement.description,
   image: achievement.image,
 });
