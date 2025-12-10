@@ -12,8 +12,12 @@ import { useProjectsStore } from "../store/projects-store";
 export const projectsQueryKeys = {
   all: ["projects"] as const,
   lists: () => [...projectsQueryKeys.all, "list"] as const,
-  list: (filters?: { public?: boolean; featured?: boolean; limit?: number }) =>
-    [...projectsQueryKeys.lists(), filters] as const,
+  list: (filters?: {
+    public?: boolean;
+    featured?: boolean;
+    limit?: number;
+    status?: "Live" | "Development";
+  }) => [...projectsQueryKeys.lists(), filters] as const,
 };
 
 interface UseProjectsQueryOptions {
@@ -21,6 +25,7 @@ interface UseProjectsQueryOptions {
   featured?: boolean;
   limit?: number;
   enabled?: boolean;
+  status?: "Live" | "Development";
 }
 
 /**
@@ -41,6 +46,7 @@ export function useProjectsQuery(options: UseProjectsQueryOptions = {}) {
           public: options.public,
           featured: options.featured,
           limit: options.limit,
+          status: options.status,
         });
 
         setItems(items);

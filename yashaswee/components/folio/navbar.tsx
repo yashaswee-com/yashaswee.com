@@ -173,6 +173,7 @@ const Navbar = (props: Navbar1Props) => {
   const { data: projectsData } = useProjectsQuery({
     public: true,
     featured: true,
+    status: "Live",
   });
   const storeProjects = useProjectsStore((state) => state.items);
 

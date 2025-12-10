@@ -134,6 +134,7 @@ export async function fetchProjects(options?: {
   public?: boolean;
   featured?: boolean;
   limit?: number;
+  status?: "Live" | "Development";
 }): Promise<Project[]> {
   try {
     let query = supabase
@@ -152,6 +153,10 @@ export async function fetchProjects(options?: {
 
     if (options?.limit) {
       query = query.limit(options.limit);
+    }
+
+    if (options?.status !== undefined) {
+      query = query.eq("status", options.status);
     }
 
     const { data, error } = await query;
