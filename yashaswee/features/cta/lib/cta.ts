@@ -3,7 +3,7 @@
  * Fetches CTA from Supabase database
  */
 
-import { supabase, createServerClient } from "@/lib/supabase";
+import { createBrowserClient, createServerClient } from "@/lib/supabase";
 import type { CtaProps } from "@/types";
 import type { Database } from "@/types/supabase";
 
@@ -29,7 +29,7 @@ function transformCta(row: CtaRow): CtaProps {
  */
 export async function fetchCta(): Promise<CtaProps | null> {
   try {
-    const { data, error } = await supabase
+    const { data, error } = await createBrowserClient()
       .from("cta")
       .select("*")
       .limit(1)

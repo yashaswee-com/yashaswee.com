@@ -1,65 +1,45 @@
 import { NextRequest, NextResponse } from "next/server";
 
+import {
+  ContactConfigurationError,
+  ContactProviderError,
+  createContactService,
+  parseContactMessage,
+} from "@/lib/contact/contact-service";
+
 export async function POST(request: NextRequest) {
+  let message;
+
   try {
-    const { firstname, lastname, email, subject, message } =
-      await request.json();
+    message = parseContactMessage(await request.json());
+  } catch (error) {
+    const detail = error instanceof Error ? error.message : "Invalid request";
+    return NextResponse.json({ error: detail }, { status: 400 });
+  }
 
-    // Validate required fields
-    if (!email) {
-      return NextResponse.json({ error: "Email is required" }, { status: 400 });
-    }
-
-    // Get environment variables
-    const mailchimpApiKey = process.env.MAILCHIMP_API_KEY;
-    const mailchimpDc = process.env.MAILCHIMP_DC;
-    const mailchimpAudienceId = process.env.MAILCHIMP_AUDIENCE_ID;
-
-    if (!mailchimpApiKey || !mailchimpDc || !mailchimpAudienceId) {
-      console.error("Missing Mailchimp environment variables");
+  try {
+    const submission = await createContactService().submit(message);
+    return NextResponse.json(
+      { message: "Contact form submitted successfully", data: submission },
+      { status: 201 }
+    );
+  } catch (error) {
+    if (error instanceof ContactConfigurationError) {
+      console.error(error.message);
       return NextResponse.json(
         { error: "Server configuration error" },
         { status: 500 }
       );
     }
 
-    // Add subscriber to Mailchimp
-    const response = await fetch(
-      `https://${mailchimpDc}.api.mailchimp.com/3.0/lists/${mailchimpAudienceId}/members`,
-      {
-        method: "POST",
-        headers: {
-          Authorization: `apikey ${mailchimpApiKey}`,
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({
-          email_address: email,
-          status: "subscribed",
-          merge_fields: {
-            FNAME: firstname || "",
-            LNAME: lastname || "",
-            SUBJECT: subject || "",
-            MESSAGE: message || "",
-          },
-        }),
-      }
-    );
-
-    const data = await response.json();
-
-    if (response.status >= 400) {
-      console.error("Mailchimp API error:", data);
+    if (error instanceof ContactProviderError) {
+      console.error("Contact provider error:", error.message);
       return NextResponse.json(
-        { error: data.detail || "Failed to subscribe to mailing list" },
-        { status: 400 }
+        { error: error.message },
+        { status: error.status >= 500 ? 502 : 400 }
       );
     }
 
-    return NextResponse.json(
-      { message: "Contact form submitted successfully", data },
-      { status: 201 }
-    );
-  } catch (error) {
     console.error("Contact form error:", error);
     return NextResponse.json(
       { error: "Internal server error" },

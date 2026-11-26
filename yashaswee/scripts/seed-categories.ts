@@ -5,7 +5,7 @@
 
 import { ACHIEVEMENTS } from "../features/achievements/data/achievements";
 import { GALLERY_ITEMS } from "../features/gallery/data/gallery";
-import { HERO_ITEMS } from "../data/hero";
+import { HERO_ITEMS } from "../features/hero/data/hero";
 
 import { supabase, logResult } from "./utils";
 

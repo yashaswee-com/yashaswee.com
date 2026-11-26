@@ -22,4 +22,4 @@ export { fetchProjects, fetchProjectsServer } from "./lib/projects";
 
 // Data
 export { PROJECTS, FEATURED_PROJECTS } from "./data/project";
-export type { Project } from "./data/project";
+export type { Project } from "@/types";

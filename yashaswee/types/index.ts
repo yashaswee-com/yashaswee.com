@@ -46,6 +46,7 @@ export type {
   TechnologyItem,
   ProjectCollaborator,
   ProjectTechnology,
+  ComponentItem,
   ProjectAccordion,
   Project,
   Logo,

@@ -8,6 +8,7 @@
 import {
   AUDIO_SOUNDS,
   AudioConfig,
+  type AudioSoundKey,
   DEFAULT_AUDIO_SETTINGS,
 } from "@/features/audio";
 
@@ -242,7 +243,7 @@ export class AudioManager {
    * Play a sound by key
    */
   async play(
-    soundKey: string,
+    soundKey: AudioSoundKey,
     options: PlayOptions = {}
   ): Promise<HTMLAudioElement | null> {
     if (!this.canPlayAudio()) {

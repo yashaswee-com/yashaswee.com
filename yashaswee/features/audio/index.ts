@@ -14,4 +14,4 @@ export { fetchAudio, fetchAudioServer } from "./lib/audio";
 
 // Data
 export { AUDIO_SOUNDS, DEFAULT_AUDIO_SETTINGS } from "./data/audio";
-export type { AudioConfig } from "./data/audio";
+export type { AudioConfig, AudioSoundKey } from "./data/audio";

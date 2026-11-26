@@ -975,6 +975,182 @@ export interface Database {
           created_at?: string;
         };
       };
+      hero: {
+        Row: {
+          id: string;
+          title: string;
+          description: string | null;
+          type: "image" | "video";
+          asset_url: string;
+          thumbnail_url: string;
+          href: string | null;
+          category_id: string | null;
+          category: string;
+          public: boolean;
+          featured: boolean;
+          priority: number;
+          created_at: string;
+          updated_at: string;
+        };
+        Insert: Omit<
+          Database["public"]["Tables"]["hero"]["Row"],
+          "id" | "created_at" | "updated_at"
+        > & {
+          id?: string;
+          created_at?: string;
+          updated_at?: string;
+        };
+        Update: Partial<Database["public"]["Tables"]["hero"]["Row"]>;
+      };
+      project_collaborators: {
+        Row: {
+          id: string;
+          name: string;
+          avatar: string | null;
+          role: string;
+          created_at: string;
+        };
+        Insert: Omit<
+          Database["public"]["Tables"]["project_collaborators"]["Row"],
+          "id" | "created_at"
+        > & {
+          id?: string;
+          created_at?: string;
+        };
+        Update: Partial<
+          Database["public"]["Tables"]["project_collaborators"]["Row"]
+        >;
+      };
+      project_technologies: {
+        Row: {
+          id: string;
+          name: string;
+          icon: string;
+          created_at: string;
+        };
+        Insert: Omit<
+          Database["public"]["Tables"]["project_technologies"]["Row"],
+          "id" | "created_at"
+        > & {
+          id?: string;
+          created_at?: string;
+        };
+        Update: Partial<
+          Database["public"]["Tables"]["project_technologies"]["Row"]
+        >;
+      };
+      project_components: {
+        Row: {
+          id: string;
+          name: string;
+          image: string;
+          title: string;
+          description: string;
+          created_at: string;
+        };
+        Insert: Omit<
+          Database["public"]["Tables"]["project_components"]["Row"],
+          "id" | "created_at"
+        > & {
+          id?: string;
+          created_at?: string;
+        };
+        Update: Partial<
+          Database["public"]["Tables"]["project_components"]["Row"]
+        >;
+      };
+      project_accordions: {
+        Row: {
+          id: string;
+          title: string;
+          content: string;
+          created_at: string;
+        };
+        Insert: Omit<
+          Database["public"]["Tables"]["project_accordions"]["Row"],
+          "id" | "created_at"
+        > & {
+          id?: string;
+          created_at?: string;
+        };
+        Update: Partial<
+          Database["public"]["Tables"]["project_accordions"]["Row"]
+        >;
+      };
+      projects: {
+        Row: {
+          id: string;
+          title: string;
+          description: string;
+          tagline: string | null;
+          image: string;
+          icon: string | null;
+          type: "image" | "video" | null;
+          asset_url: string | null;
+          thumbnail_url: string | null;
+          video: string | null;
+          url: string | null;
+          link: string | null;
+          year: string;
+          status: string | null;
+          progress: number | null;
+          public: boolean;
+          featured: boolean;
+          priority: number;
+          created_at: string;
+          updated_at: string;
+        };
+        Insert: Omit<
+          Database["public"]["Tables"]["projects"]["Row"],
+          "id" | "created_at" | "updated_at"
+        > & {
+          id?: string;
+          created_at?: string;
+          updated_at?: string;
+        };
+        Update: Partial<Database["public"]["Tables"]["projects"]["Row"]>;
+      };
+      project_project_collaborators: {
+        Row: {
+          project_id: string;
+          collaborator_id: string;
+        };
+        Insert: Database["public"]["Tables"]["project_project_collaborators"]["Row"];
+        Update: Partial<
+          Database["public"]["Tables"]["project_project_collaborators"]["Row"]
+        >;
+      };
+      project_project_technologies: {
+        Row: {
+          project_id: string;
+          technology_id: string;
+        };
+        Insert: Database["public"]["Tables"]["project_project_technologies"]["Row"];
+        Update: Partial<
+          Database["public"]["Tables"]["project_project_technologies"]["Row"]
+        >;
+      };
+      project_project_components: {
+        Row: {
+          project_id: string;
+          component_id: string;
+        };
+        Insert: Database["public"]["Tables"]["project_project_components"]["Row"];
+        Update: Partial<
+          Database["public"]["Tables"]["project_project_components"]["Row"]
+        >;
+      };
+      project_project_accordions: {
+        Row: {
+          project_id: string;
+          accordion_id: string;
+          display_order: number;
+        };
+        Insert: Database["public"]["Tables"]["project_project_accordions"]["Row"];
+        Update: Partial<
+          Database["public"]["Tables"]["project_project_accordions"]["Row"]
+        >;
+      };
       // Add other tables as needed
       [key: string]: {
         Row: Record<string, unknown>;

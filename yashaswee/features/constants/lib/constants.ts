@@ -3,7 +3,7 @@
  * Fetches person, site config, and site sections from Supabase database
  */
 
-import { supabase, createServerClient } from "@/lib/supabase";
+import { createBrowserClient, createServerClient } from "@/lib/supabase";
 import type { SiteConfig } from "@/types";
 import type { Database } from "@/types/supabase";
 
@@ -131,8 +131,9 @@ export async function fetchConstants(): Promise<{
   siteConfig: SiteConfig | null;
 }> {
   try {
+    const client = createBrowserClient();
     // Fetch person (assuming single person record)
-    const { data: personData, error: personError } = await supabase
+    const { data: personData, error: personError } = await client
       .from("person")
       .select("*")
       .limit(1)
@@ -154,7 +155,7 @@ export async function fetchConstants(): Promise<{
     }
 
     // Fetch social links for the person
-    const { data: socialLinks, error: socialError } = await supabase
+    const { data: socialLinks, error: socialError } = await client
       .from("social_links")
       .select("*")
       .eq("person_id", personId)
@@ -165,7 +166,7 @@ export async function fetchConstants(): Promise<{
     }
 
     // Fetch site config (assuming single site config record)
-    const { data: siteConfigData, error: siteError } = await supabase
+    const { data: siteConfigData, error: siteError } = await client
       .from("site_config")
       .select("*")
       .limit(1)
@@ -195,7 +196,7 @@ export async function fetchConstants(): Promise<{
     }
 
     // Fetch site sections
-    const { data: sections, error: sectionsError } = await supabase
+    const { data: sections, error: sectionsError } = await client
       .from("site_sections")
       .select("*")
       .eq("site_config_id", siteConfigId);

@@ -180,7 +180,7 @@ export function logResult(
   table: string,
   success: boolean,
   count: number,
-  error?: any
+  error?: unknown
 ) {
   if (success) {
     console.log(`[OK] Seeded ${count} ${table}`);

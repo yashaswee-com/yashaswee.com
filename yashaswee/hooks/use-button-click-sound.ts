@@ -7,10 +7,12 @@
 
 import { useCallback } from "react";
 
+import type { AUDIO_SOUNDS } from "@/features/audio";
+
 import { useAudioInteraction } from "./use-audio";
 
 export interface UseButtonClickSoundOptions {
-  soundKey?: keyof typeof import("@/data/audio").AUDIO_SOUNDS;
+  soundKey?: keyof typeof AUDIO_SOUNDS;
   volume?: number;
   enabled?: boolean;
 }

@@ -1,344 +1,152 @@
-/**
- * Projects Data Fetching
- * Fetches projects from Supabase database
- */
-
-import { supabase, createServerClient } from "@/lib/supabase";
-import type {
-  Project,
-  ProjectCollaborator,
-  ProjectTechnology,
-  ComponentItem,
-  ProjectAccordion,
-} from "@/types";
+import { createSupabaseCollectionRepository } from "@/lib/data-access/supabase-repository";
+import type { Project } from "@/types";
 import type { Database } from "@/types/supabase";
 
 type ProjectRow = Database["public"]["Tables"]["projects"]["Row"];
+type CollaboratorRow =
+  Database["public"]["Tables"]["project_collaborators"]["Row"];
+type TechnologyRow =
+  Database["public"]["Tables"]["project_technologies"]["Row"];
+type ComponentRow = Database["public"]["Tables"]["project_components"]["Row"];
+type AccordionRow = Database["public"]["Tables"]["project_accordions"]["Row"];
 
-/**
- * Transform database row to Project type
- */
-async function transformProject(row: ProjectRow): Promise<Project> {
-  // Fetch collaborators
-  const { data: collaboratorsData } = await supabase
-    .from("project_project_collaborators")
-    .select("collaborator_id, project_collaborators(*)")
-    .eq("project_id", row.id);
+type ProjectWithRelations = ProjectRow & {
+  project_project_collaborators: Array<{
+    collaborator_id: string;
+    project_collaborators: CollaboratorRow | null;
+  }>;
+  project_project_technologies: Array<{
+    technology_id: string;
+    project_technologies: TechnologyRow | null;
+  }>;
+  project_project_components: Array<{
+    component_id: string;
+    project_components: ComponentRow | null;
+  }>;
+  project_project_accordions: Array<{
+    accordion_id: string;
+    display_order: number;
+    project_accordions: AccordionRow | null;
+  }>;
+};
 
-  const collaborators: ProjectCollaborator[] = [];
-  if (collaboratorsData) {
-    for (const item of collaboratorsData) {
-      const collab = item.project_collaborators as any;
-      if (collab) {
-        collaborators.push({
-          name: collab.name ?? "",
-          avatar: collab.avatar ?? "",
-          role: collab.role ?? "",
-        });
-      }
-    }
-  }
-
-  // Fetch technologies
-  const { data: technologiesData } = await supabase
-    .from("project_project_technologies")
-    .select("technology_id, project_technologies(*)")
-    .eq("project_id", row.id);
-
-  const technologies: ProjectTechnology[] = [];
-  if (technologiesData) {
-    for (const item of technologiesData) {
-      const tech = item.project_technologies as any;
-      if (tech) {
-        technologies.push({
-          name: tech.name ?? "",
-          icon: tech.icon ?? "",
-        });
-      }
-    }
-  }
-
-  // Fetch components
-  const { data: componentsData } = await supabase
-    .from("project_project_components")
-    .select("component_id, project_components(*)")
-    .eq("project_id", row.id);
-
-  const components: ComponentItem[] = [];
-  if (componentsData) {
-    for (const item of componentsData) {
-      const comp = item.project_components as any;
-      if (comp) {
-        components.push({
-          name: comp.name ?? "",
-          image: comp.image ?? "",
-          title: comp.title ?? "",
-          description: comp.description ?? "",
-        });
-      }
-    }
-  }
-
-  // Fetch accordions
-  const { data: accordionsData } = await supabase
-    .from("project_project_accordions")
-    .select("accordion_id, display_order, project_accordions(*)")
-    .eq("project_id", row.id)
-    .order("display_order", { ascending: true });
-
-  const accordion: ProjectAccordion[] = [];
-  if (accordionsData) {
-    for (const item of accordionsData) {
-      const acc = item.project_accordions as any;
-      if (acc) {
-        accordion.push({
-          title: acc.title ?? "",
-          content: acc.content ?? "",
-        });
-      }
-    }
-  }
-
-  return {
-    id: row.id,
-    title: row.title,
-    description: row.description ?? "",
-    tagline: row.tagline ?? "",
-    image: row.image ?? "",
-    icon: row.icon ?? "",
-    type: row.type as "image" | "video" | undefined,
-    assetUrl: row.asset_url ?? undefined,
-    thumbnailUrl: row.thumbnail_url ?? undefined,
-    video: row.video ?? undefined,
-    url: row.url ?? undefined,
-    link: row.link ?? undefined,
-    year: row.year ?? "",
-    status: row.status ?? undefined,
-    progress: row.progress ?? undefined,
-    collaborators,
-    technologies: technologies.length > 0 ? technologies : undefined,
-    components: components.length > 0 ? components : undefined,
-    accordion: accordion.length > 0 ? accordion : undefined,
-    public: row.public ?? true,
-    featured: row.featured ?? false,
-    priority: row.priority ?? 0,
-  };
-}
-
-/**
- * Fetch all projects from Supabase (client-side)
- * @param options - Optional filters
- * @returns Array of projects
- */
-export async function fetchProjects(options?: {
+interface ProjectFilters {
   public?: boolean;
   featured?: boolean;
   limit?: number;
   status?: "Live" | "Development";
-}): Promise<Project[]> {
-  try {
-    let query = supabase
+}
+
+const projectSelect = `
+  *,
+  project_project_collaborators (
+    collaborator_id,
+    project_collaborators (*)
+  ),
+  project_project_technologies (
+    technology_id,
+    project_technologies (*)
+  ),
+  project_project_components (
+    component_id,
+    project_components (*)
+  ),
+  project_project_accordions (
+    accordion_id,
+    display_order,
+    project_accordions (*)
+  )
+`;
+
+const repository = createSupabaseCollectionRepository<
+  ProjectWithRelations,
+  Project,
+  ProjectFilters
+>({
+  resource: "projects",
+  query: (client, options) => {
+    let query = client
       .from("projects")
-      .select("*")
+      .select(projectSelect)
       .order("priority", { ascending: false });
 
-    // Apply filters
     if (options?.public !== undefined) {
       query = query.eq("public", options.public);
     }
-
     if (options?.featured !== undefined) {
       query = query.eq("featured", options.featured);
     }
-
     if (options?.limit) {
       query = query.limit(options.limit);
     }
-
     if (options?.status !== undefined) {
       query = query.eq("status", options.status);
     }
 
-    const { data, error } = await query;
-
-    if (error) {
-      console.error("Error fetching projects:", error);
-      return [];
-    }
-
-    if (!data) {
-      return [];
-    }
-
-    // Transform each project (including fetching related data)
-    const projects = await Promise.all(
-      data.map((row) => transformProject(row))
+    return query.returns<ProjectWithRelations[]>();
+  },
+  map: (row) => {
+    const collaborators = row.project_project_collaborators.flatMap(
+      ({ project_collaborators: collaborator }) =>
+        collaborator
+          ? [
+              {
+                name: collaborator.name,
+                avatar: collaborator.avatar ?? "",
+                role: collaborator.role,
+              },
+            ]
+          : []
     );
-
-    return projects;
-  } catch (error) {
-    console.error("Error fetching projects:", error);
-    return [];
-  }
-}
-
-/**
- * Fetch all projects from Supabase (server-side)
- * Uses service role key for admin access
- * @param options - Optional filters
- * @returns Array of projects
- */
-export async function fetchProjectsServer(options?: {
-  public?: boolean;
-  featured?: boolean;
-  limit?: number;
-}): Promise<Project[]> {
-  try {
-    const serverClient = createServerClient();
-
-    let query = serverClient
-      .from("projects")
-      .select("*")
-      .order("priority", { ascending: false });
-
-    // Apply filters
-    if (options?.public !== undefined) {
-      query = query.eq("public", options.public);
-    }
-
-    if (options?.featured !== undefined) {
-      query = query.eq("featured", options.featured);
-    }
-
-    if (options?.limit) {
-      query = query.limit(options.limit);
-    }
-
-    const { data, error } = await query;
-
-    if (error) {
-      console.error("Error fetching projects (server):", error);
-      return [];
-    }
-
-    if (!data) {
-      return [];
-    }
-
-    // Transform each project (including fetching related data)
-    const projects = await Promise.all(
-      data.map(async (row) => {
-        // Fetch all related data using server client
-        const [
-          collaboratorsData,
-          technologiesData,
-          componentsData,
-          accordionsData,
-        ] = await Promise.all([
-          serverClient
-            .from("project_project_collaborators")
-            .select("collaborator_id, project_collaborators(*)")
-            .eq("project_id", row.id),
-          serverClient
-            .from("project_project_technologies")
-            .select("technology_id, project_technologies(*)")
-            .eq("project_id", row.id),
-          serverClient
-            .from("project_project_components")
-            .select("component_id, project_components(*)")
-            .eq("project_id", row.id),
-          serverClient
-            .from("project_project_accordions")
-            .select("accordion_id, display_order, project_accordions(*)")
-            .eq("project_id", row.id)
-            .order("display_order", { ascending: true }),
-        ]);
-
-        const collaborators: ProjectCollaborator[] = [];
-        if (collaboratorsData.data) {
-          for (const item of collaboratorsData.data) {
-            const collab = item.project_collaborators as any;
-            if (collab) {
-              collaborators.push({
-                name: collab.name ?? "",
-                avatar: collab.avatar ?? "",
-                role: collab.role ?? "",
-              });
-            }
-          }
-        }
-
-        const technologies: ProjectTechnology[] = [];
-        if (technologiesData.data) {
-          for (const item of technologiesData.data) {
-            const tech = item.project_technologies as any;
-            if (tech) {
-              technologies.push({
-                name: tech.name ?? "",
-                icon: tech.icon ?? "",
-              });
-            }
-          }
-        }
-
-        const components: ComponentItem[] = [];
-        if (componentsData.data) {
-          for (const item of componentsData.data) {
-            const comp = item.project_components as any;
-            if (comp) {
-              components.push({
-                name: comp.name ?? "",
-                image: comp.image ?? "",
-                title: comp.title ?? "",
-                description: comp.description ?? "",
-              });
-            }
-          }
-        }
-
-        const accordion: ProjectAccordion[] = [];
-        if (accordionsData.data) {
-          for (const item of accordionsData.data) {
-            const acc = item.project_accordions as any;
-            if (acc) {
-              accordion.push({
-                title: acc.title ?? "",
-                content: acc.content ?? "",
-              });
-            }
-          }
-        }
-
-        return {
-          id: row.id,
-          title: row.title,
-          description: row.description ?? "",
-          tagline: row.tagline ?? "",
-          image: row.image ?? "",
-          icon: row.icon ?? "",
-          type: row.type as "image" | "video" | undefined,
-          assetUrl: row.asset_url ?? undefined,
-          thumbnailUrl: row.thumbnail_url ?? undefined,
-          video: row.video ?? undefined,
-          url: row.url ?? undefined,
-          link: row.link ?? undefined,
-          year: row.year ?? "",
-          status: row.status ?? undefined,
-          progress: row.progress ?? undefined,
-          collaborators,
-          technologies: technologies.length > 0 ? technologies : undefined,
-          components: components.length > 0 ? components : undefined,
-          accordion: accordion.length > 0 ? accordion : undefined,
-          public: row.public ?? true,
-          featured: row.featured ?? false,
-          priority: row.priority ?? 0,
-        };
-      })
+    const technologies = row.project_project_technologies.flatMap(
+      ({ project_technologies: technology }) =>
+        technology ? [{ name: technology.name, icon: technology.icon }] : []
     );
+    const components = row.project_project_components.flatMap(
+      ({ project_components: component }) =>
+        component
+          ? [
+              {
+                name: component.name,
+                image: component.image,
+                title: component.title,
+                description: component.description,
+              },
+            ]
+          : []
+    );
+    const accordion = row.project_project_accordions
+      .toSorted((a, b) => a.display_order - b.display_order)
+      .flatMap(({ project_accordions: section }) =>
+        section ? [{ title: section.title, content: section.content }] : []
+      );
 
-    return projects;
-  } catch (error) {
-    console.error("Error fetching projects (server):", error);
-    return [];
-  }
-}
+    return {
+      id: row.id,
+      title: row.title,
+      description: row.description,
+      tagline: row.tagline ?? "",
+      image: row.image,
+      icon: row.icon ?? "",
+      type: row.type ?? undefined,
+      assetUrl: row.asset_url ?? undefined,
+      thumbnailUrl: row.thumbnail_url ?? undefined,
+      video: row.video ?? undefined,
+      url: row.url ?? undefined,
+      link: row.link ?? undefined,
+      year: row.year,
+      status: row.status ?? undefined,
+      progress: row.progress ?? undefined,
+      collaborators,
+      technologies: technologies.length ? technologies : undefined,
+      components: components.length ? components : undefined,
+      accordion: accordion.length ? accordion : undefined,
+      public: row.public ?? true,
+      featured: row.featured ?? false,
+      priority: row.priority ?? 0,
+    };
+  },
+});
+
+export const fetchProjects = repository.browser;
+export const fetchProjectsServer = repository.server;

@@ -4,7 +4,6 @@ import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 import { Lock } from "lucide-react";
 
-import { routes, protectedRoutes } from "@/lib/config";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -15,6 +14,10 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
+import {
+  isRouteEnabled as routeIsEnabled,
+  isRouteProtected,
+} from "@/lib/routes/access-policy";
 
 import { MorphingText } from "./magicui/morphing-text";
 
@@ -38,31 +41,10 @@ const RouteGuard: React.FC<RouteGuardProps> = ({ children }) => {
       setIsPasswordRequired(false);
       setIsAuthenticated(false);
 
-      const checkRouteEnabled = () => {
-        if (!pathname) return false;
-
-        if (pathname in routes) {
-          return routes[pathname as keyof typeof routes];
-        }
-
-        // Check for dynamic routes (you can add more patterns here)
-        const dynamicRoutes = ["/blog", "/work", "/projects"] as const;
-        for (const route of dynamicRoutes) {
-          if (
-            pathname?.startsWith(route) &&
-            routes[route as keyof typeof routes]
-          ) {
-            return true;
-          }
-        }
-
-        return false;
-      };
-
-      const routeEnabled = checkRouteEnabled();
+      const routeEnabled = routeIsEnabled(pathname);
       setIsRouteEnabled(routeEnabled);
 
-      if (protectedRoutes[pathname as keyof typeof protectedRoutes]) {
+      if (isRouteProtected(pathname)) {
         setIsPasswordRequired(true);
 
         try {

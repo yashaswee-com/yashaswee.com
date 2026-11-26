@@ -18,7 +18,7 @@ export interface AudioConfig {
   preload?: boolean;
 }
 
-export const AUDIO_SOUNDS: Record<string, AudioConfig> = {
+const AUDIO_SOUND_DEFINITIONS = {
   // Page turn sound - played when portfolio components mount
   PAGE_TURN: {
     name: "page-turn",
@@ -108,7 +108,12 @@ export const AUDIO_SOUNDS: Record<string, AudioConfig> = {
     loop: false,
     preload: true,
   },
-};
+} satisfies Record<string, AudioConfig>;
+
+export type AudioSoundKey = keyof typeof AUDIO_SOUND_DEFINITIONS;
+
+export const AUDIO_SOUNDS: Record<AudioSoundKey, AudioConfig> =
+  AUDIO_SOUND_DEFINITIONS;
 
 // Audio categories for easier management
 export const AUDIO_CATEGORIES = {

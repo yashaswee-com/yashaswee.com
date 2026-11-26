@@ -1,20 +1,14 @@
-import { FlatCompat } from "@eslint/eslintrc";
 import js from "@eslint/js";
-import typescriptEslint from "@typescript-eslint/eslint-plugin";
 import typescriptParser from "@typescript-eslint/parser";
-import reactPlugin from "eslint-plugin-react";
-import reactHooksPlugin from "eslint-plugin-react-hooks";
-import importPlugin from "eslint-plugin-import";
+import nextVitals from "eslint-config-next/core-web-vitals";
+import nextTypeScript from "eslint-config-next/typescript";
+import prettierConfig from "eslint-config-prettier/flat";
 import unicornPlugin from "eslint-plugin-unicorn";
 import promisePlugin from "eslint-plugin-promise";
 import prettierPlugin from "eslint-plugin-prettier";
 
-const compat = new FlatCompat({
-  baseDirectory: import.meta.dirname,
-  recommendedConfig: js.configs.recommended,
-});
-
 const eslintConfig = [
+  js.configs.recommended,
   {
     ignores: [
       "node_modules/**",
@@ -29,9 +23,9 @@ const eslintConfig = [
       "*.tsbuildinfo",
     ],
   },
-  ...compat.config({
-    extends: ["next/core-web-vitals", "next/typescript", "prettier"],
-  }),
+  ...nextVitals,
+  ...nextTypeScript,
+  prettierConfig,
   {
     files: ["**/*.{js,jsx,ts,tsx}"],
     languageOptions: {
@@ -46,10 +40,6 @@ const eslintConfig = [
       },
     },
     plugins: {
-      "@typescript-eslint": typescriptEslint,
-      react: reactPlugin,
-      "react-hooks": reactHooksPlugin,
-      import: importPlugin,
       unicorn: unicornPlugin,
       promise: promisePlugin,
       prettier: prettierPlugin,

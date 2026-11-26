@@ -20,14 +20,11 @@ export function convertToPublicId(url: string): string {
  * @param imageKey - Key containing the image URL (default: 'image')
  * @returns Array with converted image URLs
  */
-export function convertDataToPublicIds<T extends Record<string, unknown>>(
-  data: T[],
-  imageKey: string = "image"
-): T[] {
-  return data.map((item) => ({
-    ...item,
-    [imageKey]: convertToPublicId(item[imageKey] as string),
-  }));
+export function convertDataToPublicIds<
+  T extends Record<string, unknown>,
+  Key extends keyof T & string,
+>(data: T[], imageKey: Key = "image" as Key): T[] {
+  return data.map((item) => convertItemToPublicIds(item, [imageKey]));
 }
 
 /**
@@ -36,17 +33,16 @@ export function convertDataToPublicIds<T extends Record<string, unknown>>(
  * @param imageKeys - Array of keys containing image URLs
  * @returns Object with converted image URLs
  */
-export function convertItemToPublicIds<T extends Record<string, unknown>>(
-  item: T,
-  imageKeys: string[] = ["image"]
-): T {
+export function convertItemToPublicIds<
+  T extends Record<string, unknown>,
+  Key extends keyof T & string,
+>(item: T, imageKeys: readonly Key[] = ["image" as Key]): T {
   const converted = { ...item };
 
   imageKeys.forEach((key) => {
-    if (converted[key] && typeof converted[key] === "string") {
-      (converted as Record<string, unknown>)[key] = convertToPublicId(
-        converted[key] as string
-      );
+    const value = converted[key];
+    if (typeof value === "string") {
+      converted[key] = convertToPublicId(value) as T[Key];
     }
   });
 
@@ -59,7 +55,7 @@ export function convertItemToPublicIds<T extends Record<string, unknown>>(
 export const CLOUDINARY_CONFIG = {
   cloudName: "dmkku8emk",
   version: "v1756073368", // Most common version found in the data
-};
+} as const;
 
 /**
  * Common image transformations for different use cases
@@ -71,4 +67,4 @@ export const IMAGE_TRANSFORMATIONS = {
   gallery: "f_auto,q_auto,w_800,h_600,c_fill",
   hero: "f_auto,q_auto,w_1200,h_600,c_fill",
   thumbnail: "f_auto,q_auto,w_150,h_150,c_thumb,g_face",
-};
+} as const;

@@ -46,23 +46,16 @@ const Contact = (props: ContactProps) => {
   >("idle");
   const [errorMessage, setErrorMessage] = useState("");
 
-  const handleSubmit = async (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    const form = e.currentTarget;
     setIsSubmitting(true);
     setSubmitStatus("idle");
     setErrorMessage("");
 
     try {
-      const formData = {
-        firstname: (document.getElementById("firstname") as HTMLInputElement)
-          .value,
-        lastname: (document.getElementById("lastname") as HTMLInputElement)
-          .value,
-        email: (document.getElementById("email") as HTMLInputElement).value,
-        subject: (document.getElementById("subject") as HTMLInputElement).value,
-        message: (document.getElementById("message") as HTMLTextAreaElement)
-          .value,
-      };
+      const values = new FormData(form);
+      const formData = Object.fromEntries(values);
 
       const response = await fetch("/api/contact", {
         method: "POST",
@@ -76,12 +69,7 @@ const Contact = (props: ContactProps) => {
 
       if (response.ok) {
         setSubmitStatus("success");
-        // Reset form
-        (document.getElementById("firstname") as HTMLInputElement).value = "";
-        (document.getElementById("lastname") as HTMLInputElement).value = "";
-        (document.getElementById("email") as HTMLInputElement).value = "";
-        (document.getElementById("subject") as HTMLInputElement).value = "";
-        (document.getElementById("message") as HTMLTextAreaElement).value = "";
+        form.reset();
       } else {
         setSubmitStatus("error");
         setErrorMessage(
@@ -120,24 +108,49 @@ const Contact = (props: ContactProps) => {
             <div className="flex gap-4">
               <div className="grid w-full items-center gap-1.5">
                 <Label htmlFor="firstname">First Name</Label>
-                <Input type="text" id="firstname" placeholder="First Name" />
+                <Input
+                  type="text"
+                  id="firstname"
+                  name="firstname"
+                  placeholder="First Name"
+                />
               </div>
               <div className="grid w-full items-center gap-1.5">
                 <Label htmlFor="lastname">Last Name</Label>
-                <Input type="text" id="lastname" placeholder="Last Name" />
+                <Input
+                  type="text"
+                  id="lastname"
+                  name="lastname"
+                  placeholder="Last Name"
+                />
               </div>
             </div>
             <div className="grid w-full items-center gap-1.5">
               <Label htmlFor="email">Email</Label>
-              <Input type="email" id="email" placeholder="Email" required />
+              <Input
+                type="email"
+                id="email"
+                name="email"
+                placeholder="Email"
+                required
+              />
             </div>
             <div className="grid w-full items-center gap-1.5">
               <Label htmlFor="subject">Subject</Label>
-              <Input type="text" id="subject" placeholder="Subject" />
+              <Input
+                type="text"
+                id="subject"
+                name="subject"
+                placeholder="Subject"
+              />
             </div>
             <div className="grid w-full gap-1.5">
               <Label htmlFor="message">Message</Label>
-              <Textarea placeholder="Type your message here." id="message" />
+              <Textarea
+                placeholder="Type your message here."
+                id="message"
+                name="message"
+              />
             </div>
 
             {/* Status Messages */}

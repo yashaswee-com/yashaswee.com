@@ -3,7 +3,7 @@
  * Fetches audio configurations from Supabase database
  */
 
-import { supabase, createServerClient } from "@/lib/supabase";
+import { createBrowserClient, createServerClient } from "@/lib/supabase";
 import type { AudioConfig } from "@/features/audio";
 import type { Database } from "@/types/supabase";
 
@@ -29,7 +29,7 @@ function transformAudioConfig(row: AudioConfigRow): AudioConfig {
  */
 export async function fetchAudio(): Promise<Record<string, AudioConfig>> {
   try {
-    const { data, error } = await supabase
+    const { data, error } = await createBrowserClient()
       .from("audio_config")
       .select("*")
       .returns<AudioConfigRow[]>();

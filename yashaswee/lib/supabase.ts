@@ -8,43 +8,54 @@ import { createClient } from "@supabase/supabase-js";
 import type { Database } from "@/types/supabase";
 
 // Get Supabase configuration from environment variables
-const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
-const supabaseAnonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+type DatabaseClient = ReturnType<typeof createClient<Database>>;
 
-// Validate configuration
-if (!supabaseUrl || !supabaseAnonKey) {
-  throw new Error(
-    "Missing required Supabase configuration. Please set the following environment variables:\n" +
-      "  - NEXT_PUBLIC_SUPABASE_URL\n" +
-      "  - NEXT_PUBLIC_SUPABASE_ANON_KEY"
-  );
+let browserClient: DatabaseClient | undefined;
+
+function getPublicConfiguration() {
+  const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
+  const anonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+
+  if (!url || !anonKey) {
+    throw new Error(
+      "Missing required Supabase configuration. Please set the following environment variables:\n" +
+        "  - NEXT_PUBLIC_SUPABASE_URL\n" +
+        "  - NEXT_PUBLIC_SUPABASE_ANON_KEY"
+    );
+  }
+
+  return { url, anonKey };
 }
 
-/**
- * Create and export Supabase client
- * Uses the anon key for client-side access (read-only, respects RLS policies)
- */
-export const supabase = createClient<Database>(supabaseUrl, supabaseAnonKey, {
-  auth: {
-    persistSession: false,
-    autoRefreshToken: false,
-  },
-});
+export function createBrowserClient(): DatabaseClient {
+  if (!browserClient) {
+    const { url, anonKey } = getPublicConfiguration();
+    browserClient = createClient<Database>(url, anonKey, {
+      auth: {
+        persistSession: false,
+        autoRefreshToken: false,
+      },
+    });
+  }
+
+  return browserClient;
+}
 
 /**
  * Server-side Supabase client (for API routes and server components)
  * Uses service role key for admin access (bypasses RLS)
  */
 export function createServerClient() {
+  const { url } = getPublicConfiguration();
   const serviceRoleKey = process.env.SUPABASE_SERVICE_ROLE_KEY || "";
 
-  if (!supabaseUrl || !serviceRoleKey) {
+  if (!serviceRoleKey) {
     throw new Error(
       "Missing Supabase configuration for server client. Please set SUPABASE_SERVICE_ROLE_KEY"
     );
   }
 
-  return createClient<Database>(supabaseUrl, serviceRoleKey, {
+  return createClient<Database>(url, serviceRoleKey, {
     auth: {
       persistSession: false,
       autoRefreshToken: false,
