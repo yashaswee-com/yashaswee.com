@@ -1,6 +1,6 @@
-import { ArrowUpRight, ChevronRight, ChevronUp } from "lucide-react";
 import React from "react";
 
+import { ArrowUpRight, ChevronRight, ChevronUp } from "@/components/icons";
 // import { CldImageWrapper } from "@/components/ui/cld-image";
 import { HIGHLIGHTS } from "@/features/highlights";
 import { Related } from "@/types";

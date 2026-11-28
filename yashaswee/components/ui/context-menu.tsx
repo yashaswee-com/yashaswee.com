@@ -2,8 +2,8 @@
 
 import * as React from "react";
 import * as ContextMenuPrimitive from "@radix-ui/react-context-menu";
-import { Check, ChevronRight, Circle } from "lucide-react";
 
+import { Check, ChevronRight, Circle } from "@/components/icons";
 import { cn } from "@/lib/utils";
 
 function ContextMenu({

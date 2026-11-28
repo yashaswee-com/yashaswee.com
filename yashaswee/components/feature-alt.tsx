@@ -1,5 +1,4 @@
-import { ArrowRight } from "lucide-react";
-
+import { ArrowRight } from "@/components/icons";
 import { TextAnimate } from "@/components/magicui/text-animate";
 interface Feature {
   id: string;

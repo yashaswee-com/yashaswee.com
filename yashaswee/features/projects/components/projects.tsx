@@ -1,8 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import { ExternalLink, Users } from "lucide-react";
 
+import { ExternalLink, Users } from "@/components/icons";
 import {
   Accordion,
   AccordionContent,

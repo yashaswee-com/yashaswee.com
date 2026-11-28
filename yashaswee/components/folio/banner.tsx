@@ -1,8 +1,8 @@
 "use client";
 
-import { X } from "lucide-react";
 import { useState } from "react";
 
+import { X } from "@/components/icons";
 import { Button } from "@/components/ui/button";
 import { useConstantsQuery, SITE as FALLBACK_SITE } from "@/features/constants";
 

@@ -1,4 +1,5 @@
 import type { ComponentType } from "react";
+
 import {
   Award,
   BarChart3,
@@ -18,7 +19,7 @@ import {
   Trophy,
   User,
   Users,
-} from "lucide-react";
+} from "@/components/icons";
 
 export interface PortfolioSection {
   id: string;

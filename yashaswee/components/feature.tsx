@@ -1,6 +1,6 @@
-import { ArrowUpRight, ChevronRight, ChevronUp } from "lucide-react";
 import React from "react";
 
+import { ArrowUpRight, ChevronRight, ChevronUp } from "@/components/icons";
 import { TextAnimate } from "@/components/magicui/text-animate";
 import { cn } from "@/lib/utils";
 import { Badge } from "@/components/ui/badge";

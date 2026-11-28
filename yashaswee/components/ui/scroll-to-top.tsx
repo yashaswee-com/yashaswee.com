@@ -2,8 +2,8 @@
 
 import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { ChevronUp } from "lucide-react";
 
+import { ChevronUp } from "@/components/icons";
 import { cn } from "@/lib/utils";
 
 import { Button } from "./button";

@@ -1,5 +1,4 @@
-import { RocketIcon, StarIcon } from "@radix-ui/react-icons";
-
+import { RocketIcon, StarIcon } from "@/components/icons";
 import {
   ArcTimeline,
   ArcTimelineItem,

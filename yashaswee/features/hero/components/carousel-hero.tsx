@@ -1,8 +1,13 @@
 "use client";
 
-import { ArrowLeft, ArrowRight, ArrowUpRight, Volume2 } from "lucide-react";
 import { useEffect, useState } from "react";
 
+import {
+  ArrowLeft,
+  ArrowRight,
+  ArrowUpRight,
+  Volume2,
+} from "@/components/icons";
 import { CldImageWrapper } from "@/components/ui/cld-image";
 import { Button } from "@/components/ui/button";
 import type { CarouselApi } from "@/components/ui/carousel";

@@ -1,7 +1,6 @@
 "use client";
 
-import { ArrowRight } from "lucide-react";
-
+import { ArrowRight } from "@/components/icons";
 import { CldImageWrapper } from "@/components/ui/cld-image";
 import { SITE } from "@/features/constants";
 import { Card } from "@/components/ui/card";

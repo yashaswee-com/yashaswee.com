@@ -1,8 +1,6 @@
 "use client";
 
-import { FaDownload } from "react-icons/fa";
-import { Check } from "lucide-react";
-
+import { FaDownload, Check } from "@/components/icons";
 import { AudioButton } from "@/components/ui/audio-button";
 import { TextAnimate } from "@/components/magicui/text-animate";
 import { useLocale } from "@/components/providers/locale-provider";

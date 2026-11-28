@@ -1,11 +1,11 @@
 "use client";
 
-import { Book, Menu } from "lucide-react";
 import { getCldImageUrl } from "next-cloudinary";
-import { FaDownload } from "react-icons/fa";
 import Image from "next/image";
 import { useState } from "react";
 
+import { FaDownload } from "@/components/icons";
+import { Book, Menu } from "@/components/icons";
 import { formatText } from "@/lib/utils";
 import {
   Accordion,
@@ -306,7 +306,7 @@ const Navbar = (props: Navbar1Props) => {
                 </SheetTrigger>
                 <SheetContent
                   side="right"
-                  className="w-[min(88vw,24rem)] overflow-y-auto px-0 sm:max-w-sm"
+                  className="w-[min(88vw,24rem)] px-0 sm:max-w-sm"
                 >
                   <SheetHeader>
                     <SheetTitle>
@@ -392,8 +392,8 @@ const renderMenuItem = (item: MenuItem) => {
             <span>{item.title}</span>
           </span>
         </NavigationMenuTrigger>
-        <NavigationMenuContent>
-          <ul className="grid w-[400px] gap-3 p-4 md:w-[500px] md:grid-cols-2 lg:w-[600px] navbar-scrollbar">
+        <NavigationMenuContent className="navbar-scrollbar">
+          <ul className="grid w-[400px] gap-3 p-4 md:w-[500px] md:grid-cols-2 lg:w-[600px]">
             {item.items.map((subItem) => (
               <li key={subItem.title} className="flex-shrink-0">
                 <NavigationMenuLink asChild>

@@ -1,7 +1,6 @@
 "use client";
 
-import { Download } from "lucide-react";
-
+import { Download } from "@/components/icons";
 import { cn } from "@/lib/utils";
 import {
   ContextMenu,

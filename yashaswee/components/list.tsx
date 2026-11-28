@@ -1,3 +1,5 @@
+import React from "react";
+
 import {
   ArrowRight,
   Award,
@@ -6,9 +8,7 @@ import {
   Leaf,
   Lightbulb,
   Trophy,
-} from "lucide-react";
-import React from "react";
-
+} from "@/components/icons";
 import { Button } from "@/components/ui/button";
 import { Separator } from "@/components/ui/separator";
 import { TextAnimate } from "@/components/magicui/text-animate";

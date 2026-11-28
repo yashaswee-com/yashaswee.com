@@ -1,3 +1,5 @@
+import React from "react";
+
 import {
   Accessibility,
   BadgeCheck,
@@ -8,9 +10,8 @@ import {
   Moon,
   Settings2,
   Type,
-} from "lucide-react";
-import { Check, X } from "lucide-react";
-import React from "react";
+} from "@/components/icons";
+import { Check, X } from "@/components/icons";
 
 type Feature = {
   icon: React.ReactNode;

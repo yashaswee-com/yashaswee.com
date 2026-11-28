@@ -1,9 +1,9 @@
 "use client";
 
 import * as React from "react";
-import { FileText, Mail, Sun, Moon, Monitor, Keyboard } from "lucide-react";
 import { useTheme } from "next-themes";
 
+import { FileText, Mail, Sun, Moon, Monitor, Keyboard } from "@/components/icons";
 import { config } from "@/lib/config";
 import { portfolioSections } from "@/lib/portfolio/sections";
 import {

@@ -1,8 +1,8 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { ArrowUpRight } from "lucide-react";
 
+import { ArrowUpRight } from "@/components/icons";
 import { Card, CardContent } from "@/components/ui/card";
 import { useConstantsQuery, SITE as FALLBACK_SITE } from "@/features/constants";
 import {

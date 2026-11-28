@@ -1,6 +1,6 @@
 "use client";
 
-import { Moon, SunDim } from "lucide-react";
+import { Moon, SunDim } from "@/components/icons";
 import { useState, useRef } from "react";
 import { flushSync } from "react-dom";
 

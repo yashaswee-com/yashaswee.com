@@ -10,7 +10,7 @@ import {
   FaPhone,
   FaChrome,
   FaMedium,
-} from "react-icons/fa";
+} from "@/components/icons";
 
 /**
  * Map platform string to React icon component

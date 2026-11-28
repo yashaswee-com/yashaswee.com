@@ -1,7 +1,6 @@
 "use client";
 
-import { ArrowUpRight } from "lucide-react";
-
+import { ArrowUpRight } from "@/components/icons";
 import { Badge } from "@/components/ui/badge";
 import { SITE } from "@/features/constants";
 import { CldImageWrapper } from "@/components/ui/cld-image";

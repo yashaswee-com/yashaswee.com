@@ -1,5 +1,4 @@
-import { Wifi, Zap } from "lucide-react";
-
+import { Wifi, Zap } from "@/components/icons";
 import { TextAnimate } from "@/components/magicui/text-animate";
 import { Button } from "@/components/ui/button";
 

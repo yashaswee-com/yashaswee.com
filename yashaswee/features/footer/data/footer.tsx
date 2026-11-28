@@ -9,8 +9,7 @@ import {
   FaGithub,
   FaMedium,
   FaPhone,
-} from "react-icons/fa";
-
+} from "@/components/icons";
 import { FooterSection } from "@/types";
 import { brand } from "@/lib/config";
 

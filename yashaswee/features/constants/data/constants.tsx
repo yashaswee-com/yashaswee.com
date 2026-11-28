@@ -22,8 +22,7 @@ import {
   FaCertificate,
   FaStar,
   FaHeart,
-} from "react-icons/fa";
-
+} from "@/components/icons";
 import type { Person, SiteConfig } from "@/types";
 import { baseURL, brand } from "@/lib/config";
 

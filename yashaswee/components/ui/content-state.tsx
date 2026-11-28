@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
-import { AlertCircle, Inbox } from "lucide-react";
 
+import { AlertCircle, Inbox } from "@/components/icons";
 import { DataState } from "@/lib/enums";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";

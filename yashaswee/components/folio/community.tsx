@@ -1,7 +1,6 @@
 "use client";
 
-import { ArrowUpRight } from "lucide-react";
-
+import { ArrowUpRight } from "@/components/icons";
 import {
   useConstantsQuery,
   SITE as FALLBACK_SITE,

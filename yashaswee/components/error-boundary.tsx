@@ -1,9 +1,9 @@
 "use client";
 
 import React from "react";
-import { AlertTriangle, RefreshCw, Home } from "lucide-react";
 import Link from "next/link";
 
+import { AlertTriangle, RefreshCw, Home } from "@/components/icons";
 import { Button } from "@/components/ui/button";
 import {
   Card,

@@ -2,8 +2,8 @@
 
 import React, { useEffect, useRef, useState } from "react";
 import { themes } from "github-contributions-canvas";
-import { FaDownload } from "react-icons/fa";
 
+import { FaDownload } from "@/components/icons";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Card, CardContent } from "@/components/ui/card";
 import {

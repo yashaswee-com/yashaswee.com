@@ -1,8 +1,8 @@
 "use client";
 
-import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
 import { useEffect, useState } from "react";
 
+import { ArrowLeft, ArrowRight, ArrowUpRight } from "@/components/icons";
 import { SITE } from "@/features/constants";
 import { getPublicItems } from "@/lib/filtering";
 import { Button } from "@/components/ui/button";

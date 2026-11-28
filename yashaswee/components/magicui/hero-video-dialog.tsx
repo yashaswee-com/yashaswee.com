@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
-import { Play, X } from "lucide-react";
+import { Play, X } from "@/components/icons";
 
 import { cn } from "@/lib/utils";
 import { CldImageWrapper } from "@/components/ui/cld-image";
