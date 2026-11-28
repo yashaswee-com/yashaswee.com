@@ -129,7 +129,11 @@ const MediaPress = ({
                         key={post.publisher}
                         className="size-12 border-3 border-background"
                       >
-                        <AvatarImage src={post.publisherLogo} alt="" />
+                        <AvatarImage
+                          src={post.publisherLogo}
+                          alt={`${post.publisher} logo`}
+                          className="object-contain"
+                        />
                         <AvatarFallback>
                           {post.publisher.charAt(0)}
                         </AvatarFallback>

@@ -14,6 +14,7 @@ import { ContentState } from "@/components/ui/content-state";
 import { resolveCollectionData } from "@/lib/state/resolve-data-state";
 import { useLocale } from "@/components/providers/locale-provider";
 import { DataState } from "@/lib/enums";
+import { CldImageWrapper } from "@/components/ui/cld-image";
 
 import { RainbowButton } from "../magicui/rainbow-button";
 import { HeadingWithIcon } from "../ui/heading";
@@ -124,10 +125,13 @@ const FeaturedProjects = (props: ProjectsProps) => {
               className="group block overflow-hidden rounded-xl"
             >
               <Card className="relative aspect-[3/4] overflow-hidden p-0">
-                <img
+                <CldImageWrapper
                   src={project.image}
                   alt={project.title}
                   className="absolute inset-0 h-full w-full object-cover object-top-left"
+                  width={600}
+                  height={800}
+                  sizes="(min-width: 1024px) 22vw, (min-width: 640px) 45vw, 100vw"
                 />
                 <CardContent className="absolute inset-0 flex flex-col justify-start p-6">
                   <div className="pr-4 font-semibold text-white">
@@ -152,10 +156,13 @@ const FeaturedProjects = (props: ProjectsProps) => {
                 className="group block overflow-hidden rounded-xl"
               >
                 <Card className="relative aspect-[4/3] overflow-hidden p-0">
-                  <img
+                  <CldImageWrapper
                     src={project.image}
                     alt={project.title}
                     className="absolute inset-0 h-full w-full object-cover"
+                    width={400}
+                    height={300}
+                    sizes="(min-width: 1024px) 14vw, (min-width: 640px) 30vw, 100vw"
                   />
                   <CardContent className="absolute inset-0 flex flex-col justify-start p-4">
                     <div className="pr-4 text-sm font-semibold text-white">

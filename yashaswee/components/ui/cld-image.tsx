@@ -3,7 +3,7 @@
 import { CldImage as NextCldImage, CldImageProps } from "next-cloudinary";
 import { useState, memo, useMemo } from "react";
 
-import { extractPublicId, getResponsiveSizes } from "@/lib/cloudinary";
+import { extractPublicId } from "@/lib/cloudinary";
 
 export interface CldImageWrapperProps extends Omit<CldImageProps, "src"> {
   src: string;
@@ -75,14 +75,8 @@ function CldImageWrapperBase({
 
   const { finalWidth, finalHeight } = useMemo(() => {
     // Generate responsive sizes if width/height provided
-    let responsiveWidth = width ?? presetValues?.width;
-    let responsiveHeight = height ?? presetValues?.height;
-
-    if (typeof width === "number" && typeof height === "number") {
-      const sizes = getResponsiveSizes(Math.max(width, height));
-      responsiveWidth = sizes.lg;
-      responsiveHeight = sizes.lg;
-    }
+    const responsiveWidth = width ?? presetValues?.width;
+    const responsiveHeight = height ?? presetValues?.height;
 
     // Provide default dimensions if not specified
     return {
@@ -135,7 +129,7 @@ function CldImageWrapperBase({
       height={finalHeight}
       className={className}
       priority={priority}
-      sizes={sizes}
+      sizes={sizes ?? `(max-width: 767px) 100vw, ${finalWidth}px`}
       quality={presetValues?.quality ?? quality}
       format={format}
       placeholder={placeholder}

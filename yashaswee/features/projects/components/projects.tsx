@@ -111,55 +111,57 @@ const Projects = ({ projects: projectsProp }: ProjectProps) => {
                 .sort((a, b) => a.priority - b.priority)
                 .map((tab) => (
                   <AccordionItem key={tab.id} value={`item-${tab.id}`}>
-                    <AccordionTrigger
-                      onClick={() => {
-                        setActiveImage(tab.thumbnailUrl || tab.image);
-                        setActiveTabId(tab.id);
-                      }}
-                      className="cursor-pointer py-5 no-underline! transition [&>svg]:h-4 [&>svg]:w-4"
-                    >
-                      <span className="flex items-center gap-2 flex-1">
-                        {tab.icon && (
-                          <CldLogoImage
-                            src={tab.icon}
-                            alt=""
-                            className="size-12"
-                          />
-                        )}
-                        <h3
-                          className={`text-xl font-semibold ${
-                            tab.id === activeTabId
-                              ? "text-foreground"
-                              : "text-muted-foreground"
-                          }`}
-                        >
-                          {tab.title}
-                        </h3>
-                      </span>
-                      <div className="flex items-center gap-2">
-                        <Status
-                          status={
-                            tab.status === ProjectStatus.Live
-                              ? "online"
-                              : "ongoing"
-                          }
-                        >
-                          <StatusIndicator />
-                          <StatusLabel>{tab.status}</StatusLabel>
-                        </Status>
-                        {tab.status === ProjectStatus.Live && tab.url && (
-                          <a
-                            href={tab.url}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            onClick={(e) => e.stopPropagation()}
-                            className="text-muted-foreground hover:text-foreground transition-colors"
+                    <div className="relative">
+                      <AccordionTrigger
+                        onClick={() => {
+                          setActiveImage(tab.thumbnailUrl || tab.image);
+                          setActiveTabId(tab.id);
+                        }}
+                        className="cursor-pointer py-5 pr-20 no-underline! transition [&>svg]:h-4 [&>svg]:w-4"
+                      >
+                        <span className="flex items-center gap-2 flex-1">
+                          {tab.icon && (
+                            <CldLogoImage
+                              src={tab.icon}
+                              alt=""
+                              className="size-12"
+                            />
+                          )}
+                          <h3
+                            className={`text-xl font-semibold ${
+                              tab.id === activeTabId
+                                ? "text-foreground"
+                                : "text-muted-foreground"
+                            }`}
                           >
-                            <ExternalLink className="size-5" />
-                          </a>
-                        )}
-                      </div>
-                    </AccordionTrigger>
+                            {tab.title}
+                          </h3>
+                        </span>
+                        <div className="flex items-center gap-2">
+                          <Status
+                            status={
+                              tab.status === ProjectStatus.Live
+                                ? "online"
+                                : "ongoing"
+                            }
+                          >
+                            <StatusIndicator />
+                            <StatusLabel>{tab.status}</StatusLabel>
+                          </Status>
+                        </div>
+                      </AccordionTrigger>
+                      {tab.status === ProjectStatus.Live && tab.url && (
+                        <a
+                          href={tab.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          aria-label={`Open ${tab.title} in a new tab`}
+                          className="text-muted-foreground hover:text-foreground absolute right-8 top-4 flex size-8 items-center justify-center rounded-md transition-colors"
+                        >
+                          <ExternalLink className="size-5" />
+                        </a>
+                      )}
+                    </div>
                     <AccordionContent>
                       <AvatarGroup variant="motion" className="h-12 -space-x-3">
                         {tab.technologies?.map((tech, index) => (

@@ -18,8 +18,8 @@ export const brand = {
   email: process.env.NEXT_PUBLIC_CONTACT_EMAIL || "career.yashaswee@gmail.com",
   phone: process.env.NEXT_PUBLIC_CONTACT_PHONE || "+916387408210",
   github:
-    process.env.NEXT_PUBLIC_GITHUB_URL || "https://github.com/career-yashaswee",
-  githubUsername: process.env.NEXT_PUBLIC_GITHUB_USERNAME || "career-yashaswee",
+    process.env.NEXT_PUBLIC_GITHUB_URL || "https://github.com/sde-yashaswee",
+  githubUsername: process.env.NEXT_PUBLIC_GITHUB_USERNAME || "sde-yashaswee",
   linkedin:
     process.env.NEXT_PUBLIC_LINKEDIN_URL ||
     "https://www.linkedin.com/in/yashaswee/",

@@ -4,9 +4,16 @@ import { fetchDataForAllYears } from "@/lib/github/fetch";
 
 export const revalidate = 3600;
 
+const LEGACY_USERNAME = "career-yashaswee";
+const CURRENT_USERNAME = "sde-yashaswee";
+
 export async function GET(req: NextRequest) {
   const { searchParams } = new URL(req.url);
-  const username = searchParams.get("username");
+  const requestedUsername = searchParams.get("username");
+  const username =
+    requestedUsername?.toLowerCase() === LEGACY_USERNAME
+      ? CURRENT_USERNAME
+      : requestedUsername;
   const requestedFormat = searchParams.get("format");
   const format = requestedFormat === "nested" ? "nested" : "flat";
 

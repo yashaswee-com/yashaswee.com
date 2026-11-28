@@ -5,6 +5,7 @@ import { AnimatePresence, motion } from "motion/react";
 import { Play, X } from "lucide-react";
 
 import { cn } from "@/lib/utils";
+import { CldImageWrapper } from "@/components/ui/cld-image";
 
 type AnimationStyle =
   | "from-bottom"
@@ -109,12 +110,13 @@ export default function HeroVideoDialog({
         className="group relative cursor-pointer border-0 bg-transparent p-0"
         onClick={handleVideoOpen}
       >
-        <img
+        <CldImageWrapper
           src={thumbnailSrc}
           alt={thumbnailAlt}
           width={1920}
           height={1080}
           className="w-full rounded-md border shadow-lg transition-all duration-200 ease-out group-hover:brightness-[0.8]"
+          sizes="(min-width: 768px) 452px, calc(100vw - 48px)"
         />
         <div className="absolute inset-0 flex scale-[0.9] items-center justify-center rounded-2xl transition-all duration-200 ease-out group-hover:scale-100">
           <div className="flex size-28 items-center justify-center rounded-full bg-primary/10 backdrop-blur-md">

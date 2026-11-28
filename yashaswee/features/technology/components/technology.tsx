@@ -99,10 +99,14 @@ const TechnologyIcon = ({
   return (
     <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-primary">
       {iconClass ? (
-        <i
-          className={`${iconClass} text-2xl text-white dark:text-white`}
-          style={{ fontSize: "24px" }}
-        ></i>
+        <img
+          src={`https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/${iconClass.replace(/^devicon-(.+)-(original|plain)(-wordmark)?$/, "$1")}/${iconClass.replace(/^devicon-/, "")}.svg`}
+          alt=""
+          width={24}
+          height={24}
+          loading="lazy"
+          className="size-6"
+        />
       ) : (
         <span className="text-white font-semibold text-lg">
           {label.charAt(0).toUpperCase()}

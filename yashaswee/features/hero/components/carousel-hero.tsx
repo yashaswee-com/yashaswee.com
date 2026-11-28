@@ -239,6 +239,9 @@ const CarouselHero = ({ tagline, items: itemsProp }: GalleryProps) => {
                                   preset="medium"
                                   width={452}
                                   height={301}
+                                  sizes="(min-width: 768px) 452px, calc(100vw - 64px)"
+                                  priority={index === 0}
+                                  loading={index === 0 ? "eager" : "lazy"}
                                 />
                               </Lens>
                             )}

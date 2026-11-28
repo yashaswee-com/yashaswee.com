@@ -5,7 +5,6 @@ import { Toaster } from "sonner";
 import { headers } from "next/headers";
 
 import "./globals.css";
-import "devicon/devicon.min.css";
 
 import { ThemeProvider } from "@/components/theme-provider";
 import { QueryProvider } from "@/components/providers/query-provider";
@@ -144,8 +143,8 @@ export default async function RootLayout({
               .dark {
                 --background: oklch(0.141 0.005 285.823);
                 --foreground: oklch(0.985 0 0);
-                --primary: oklch(0.546 0.245 262.881);
-                --primary-foreground: oklch(0.379 0.146 265.522);
+                --primary: oklch(0.75 0.15 260);
+                --primary-foreground: oklch(0.2 0.03 260);
               }
               * { border-color: var(--border); outline-color: var(--ring); }
               body { 

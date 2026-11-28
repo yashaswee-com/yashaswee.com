@@ -24,13 +24,23 @@ function Avatar({
 function AvatarImage({
   className,
   alt,
+  src,
   ...props
 }: React.ComponentProps<typeof AvatarPrimitive.Image>) {
+  const optimizedSrc =
+    typeof src === "string" && src.includes("res.cloudinary.com")
+      ? src.replace(
+          /\/image\/upload\/(?:[^/]+\/)?(?=v\d+\/)/,
+          "/image/upload/c_fill,w_96,h_96,g_auto/f_auto/q_auto/"
+        )
+      : src;
+
   return (
     <AvatarPrimitive.Image
       data-slot="avatar-image"
-      className={cn("aspect-square size-full", className)}
+      className={cn("aspect-square size-full object-contain", className)}
       alt={alt || ""}
+      src={optimizedSrc}
       {...props}
     />
   );
