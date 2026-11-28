@@ -61,7 +61,6 @@ const CarouselHero = ({ tagline, items: itemsProp }: GalleryProps) => {
   const [canScrollPrev, setCanScrollPrev] = useState(false);
   const [canScrollNext, setCanScrollNext] = useState(false);
   const [current, setCurrent] = useState(0);
-  const [isVideoPlaying, setIsVideoPlaying] = useState(false);
   const displayTagline = tagline ?? content.hero.tagline;
 
   // Audio functionality
@@ -85,11 +84,6 @@ const CarouselHero = ({ tagline, items: itemsProp }: GalleryProps) => {
     }
   };
 
-  // Handle video state changes
-  const handleVideoStateChange = (playing: boolean) => {
-    setIsVideoPlaying(playing);
-  };
-
   // Update prev/next button state & current index
   useEffect(() => {
     if (!carouselApi) return;
@@ -107,17 +101,6 @@ const CarouselHero = ({ tagline, items: itemsProp }: GalleryProps) => {
       carouselApi.off("select", updateSelection);
     };
   }, [carouselApi]);
-
-  // Auto-scroll every 4 seconds (paused when video is playing)
-  useEffect(() => {
-    if (!carouselApi || isVideoPlaying) return;
-
-    const interval = setInterval(() => {
-      carouselApi.scrollNext();
-    }, 4000);
-
-    return () => clearInterval(interval);
-  }, [carouselApi, isVideoPlaying]);
 
   if (dataState !== DataState.Available && dataState !== DataState.Stale) {
     return (
@@ -214,9 +197,10 @@ const CarouselHero = ({ tagline, items: itemsProp }: GalleryProps) => {
                       <div className="flex-1">
                         <div className="relative h-full w-full origin-bottom transition duration-300 group-hover:scale-105">
                           <BlurFade
-                            duration={2}
                             key={item.thumbnailUrl}
-                            delay={0.25 + index * 0.05}
+                            delay={index === 0 ? 0 : 0.25 + index * 0.05}
+                            duration={index === 0 ? 0.25 : 2}
+                            initial={index === 0 ? false : "hidden"}
                             inView
                           >
                             {item.type === "video" ? (
@@ -227,7 +211,6 @@ const CarouselHero = ({ tagline, items: itemsProp }: GalleryProps) => {
                                 animationStyle="from-center"
                                 fullScreen={true}
                                 closeButtonPosition="outside"
-                                onVideoStateChange={handleVideoStateChange}
                                 className="h-full w-full"
                               />
                             ) : (

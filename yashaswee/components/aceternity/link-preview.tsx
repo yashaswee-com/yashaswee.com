@@ -53,12 +53,6 @@ const LinkPreviewInner = ({
 
   const [isOpen, setOpen] = React.useState(false);
 
-  const [isMounted, setIsMounted] = React.useState(false);
-
-  React.useEffect(() => {
-    setIsMounted(true);
-  }, []);
-
   const springConfig = useMemo(() => ({ stiffness: 100, damping: 15 }), []);
   const x = useMotionValue(0);
 
@@ -113,12 +107,6 @@ const LinkPreviewInner = ({
 
   return (
     <>
-      {isMounted ? (
-        <div className="hidden">
-          <img src={src} width={width} height={height} alt="hidden image" />
-        </div>
-      ) : null}
-
       <HoverCardPrimitive.Root
         openDelay={50}
         closeDelay={100}

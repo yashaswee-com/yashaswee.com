@@ -67,7 +67,8 @@ const Cta = ({
     localizedCta?.buttonText ||
     ctaData?.buttonText ||
     CTA.buttonText;
-  const buttonUrl = propButtonUrl || ctaData?.buttonUrl || CTA.buttonUrl;
+  const buttonUrl =
+    propButtonUrl || ctaData?.buttonUrl || CTA.buttonUrl || "/#contact";
   // Ensure buttonIcon is a valid ReactNode (not an empty object from DB)
   const dbButtonIcon =
     ctaData && "buttonIcon" in ctaData ? ctaData.buttonIcon : undefined;
@@ -114,7 +115,14 @@ const Cta = ({
                 </h4>
                 <p className="text-muted-foreground italic">{description}</p>
                 <AudioButton className="mt-6" asChild>
-                  <a href={buttonUrl} target="_blank" rel="noopener noreferrer">
+                  <a
+                    href={buttonUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`${buttonText} from ${
+                      new URL(buttonUrl, "https://yashaswee.com").hostname
+                    }`}
+                  >
                     {buttonText} {buttonIcon}
                   </a>
                 </AudioButton>

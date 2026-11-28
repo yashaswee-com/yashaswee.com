@@ -116,6 +116,45 @@ function CldImageWrapperBase({
     src,
   ]);
 
+  const imageSrcSet = useMemo(() => {
+    if (isNonCloudinaryUrl) return undefined;
+
+    const cloudName =
+      process.env.NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME ?? "dmkku8emk";
+    const widths = [320, 480, 768, 1024, 1280, 1920].filter(
+      (candidate) => candidate <= finalWidth
+    );
+    if (widths.length === 0 || widths[widths.length - 1] !== finalWidth) {
+      widths.push(finalWidth);
+    }
+
+    return widths
+      .map((imageWidth) => {
+        const imageHeight = Math.max(
+          1,
+          Math.round((finalHeight / finalWidth) * imageWidth)
+        );
+        const transformations = [
+          "c_limit",
+          `w_${imageWidth}`,
+          `h_${imageHeight}`,
+          `f_${format}`,
+          `q_${presetValues?.quality ?? quality}`,
+        ].join(",");
+
+        return `https://res.cloudinary.com/${cloudName}/image/upload/${transformations}/${publicId} ${imageWidth}w`;
+      })
+      .join(", ");
+  }, [
+    finalHeight,
+    finalWidth,
+    format,
+    isNonCloudinaryUrl,
+    presetValues?.quality,
+    publicId,
+    quality,
+  ]);
+
   const hasError = failedSource === imageUrl;
   const isLoading = loadedSource !== imageUrl && !hasError;
   const placeholderUrl = `data:image/svg+xml,${encodeURIComponent(
@@ -125,6 +164,7 @@ function CldImageWrapperBase({
   return (
     <img
       src={hasError ? placeholderUrl : imageUrl}
+      srcSet={hasError ? undefined : imageSrcSet}
       alt={alt}
       width={finalWidth}
       height={finalHeight}
@@ -133,7 +173,6 @@ function CldImageWrapperBase({
         "transition-opacity duration-300",
         isLoading && "animate-pulse bg-muted text-transparent"
       )}
-      aria-busy={isLoading}
       loading={priority ? undefined : loading}
       fetchPriority={priority ? "high" : "auto"}
       decoding="async"

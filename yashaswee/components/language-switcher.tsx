@@ -33,7 +33,7 @@ export function LanguageSwitcher() {
         <Button
           variant="outline"
           size="sm"
-          aria-label={`${content.language}: ${LOCALE_LABELS[locale]}`}
+          aria-label={`${locale.toUpperCase()} — ${content.language}: ${LOCALE_LABELS[locale]}`}
           className="min-w-16"
         >
           {locale.toUpperCase()}

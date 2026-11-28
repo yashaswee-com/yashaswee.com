@@ -169,6 +169,9 @@ const Projects = ({ projects: projectsProp }: ProjectProps) => {
                           className="text-muted-foreground hover:text-foreground absolute right-8 top-4 flex size-8 items-center justify-center rounded-md transition-colors"
                         >
                           <ExternalLink className="size-5" />
+                          <span className="sr-only">
+                            Open {tab.title} in a new tab
+                          </span>
                         </a>
                       )}
                     </div>

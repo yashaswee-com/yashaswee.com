@@ -113,8 +113,8 @@ export default function HeroVideoDialog({
         <CldImageWrapper
           src={thumbnailSrc}
           alt={thumbnailAlt}
-          width={1920}
-          height={1080}
+          width={800}
+          height={450}
           className="w-full rounded-md border shadow-lg transition-all duration-200 ease-out group-hover:brightness-[0.8]"
           sizes="(min-width: 768px) 452px, calc(100vw - 48px)"
         />

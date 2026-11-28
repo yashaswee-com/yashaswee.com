@@ -207,10 +207,14 @@ const About = () => {
                         href={project?.url}
                         target="_blank"
                         rel="noopener noreferrer"
+                        aria-label={`Open ${project.title}`}
                         key={project.id}
                       >
                         <Avatar className="size-12 border-3 border-background">
-                          <AvatarImage src={project.icon} />
+                          <AvatarImage
+                            src={project.icon}
+                            alt={`${project.title} logo`}
+                          />
                           <AvatarFallback>
                             {project.title.charAt(0)}
                           </AvatarFallback>

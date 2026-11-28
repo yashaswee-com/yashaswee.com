@@ -126,7 +126,9 @@ export default function RootLayout({
       <head>
         <link rel="icon" href="/app-icon.svg" type="image/svg+xml" />
         {/* DNS prefetch for externally hosted media. */}
-        <link rel="dns-prefetch" href="//res.cloudinary.com" />
+        <link rel="preconnect" href="https://res.cloudinary.com" />
+        <link rel="preconnect" href="https://avatars.githubusercontent.com" />
+        <link rel="preconnect" href="https://lh3.googleusercontent.com" />
         <link rel="dns-prefetch" href="//deifkwefumgah.cloudfront.net" />
         {/* Critical CSS inline */}
         <style

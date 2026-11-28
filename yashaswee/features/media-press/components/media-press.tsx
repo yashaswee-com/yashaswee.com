@@ -116,7 +116,11 @@ const MediaPress = ({
                         className="size-12 border-3 border-background"
                       >
                         <AvatarImage
-                          src={post.publisherLogo}
+                          src={
+                            post.publisherLogo?.includes("www.lpu.in")
+                              ? "https://res.cloudinary.com/dmkku8emk/image/upload/c_fit,w_96,h_96,f_auto,q_auto/lpu_s9uxgb"
+                              : post.publisherLogo
+                          }
                           alt={`${post.publisher} logo`}
                           className="object-contain"
                         />
