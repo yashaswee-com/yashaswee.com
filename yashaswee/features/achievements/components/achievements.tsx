@@ -8,6 +8,9 @@ import { getPublicItems } from "@/lib/filtering";
 import { formatText } from "@/lib/utils";
 import { config } from "@/lib/config";
 import HeroVideoDialog from "@/components/magicui/hero-video-dialog";
+import { ContentState } from "@/components/ui/content-state";
+import { resolveDataState } from "@/lib/state/resolve-data-state";
+import { useLocale, interpolate } from "@/components/providers/locale-provider";
 
 import { ACHIEVEMENTS } from "../data/achievements";
 import { useAchievementsQuery } from "../hooks/use-achievements-query";
@@ -69,11 +72,13 @@ type RowType =
 const Achievements = ({
   achievements: propAchievements,
 }: AchievementsProps) => {
+  const { content } = useLocale();
   // Use TanStack Query to fetch achievements
   const {
     data: queryData,
     isLoading: queryLoading,
     error: queryError,
+    refetch,
   } = useAchievementsQuery({
     public: true,
     enabled: !propAchievements, // Only fetch if achievements not provided as props
@@ -104,19 +109,33 @@ const Achievements = ({
   const filteredAchievements = getPublicItems(achievements);
 
   // Show loading state
-  if (isLoading) {
+  const dataState = resolveDataState({
+    itemCount: filteredAchievements.length,
+    isLoading,
+    error: queryError,
+  });
+  if (dataState !== "available") {
+    const section = content.sections.achievements.title;
     return (
       <section className="py-8">
         <div className="container">
-          <p className="text-muted-foreground">Loading achievements...</p>
+          <ContentState
+            state={dataState}
+            section={section}
+            message={interpolate(
+              dataState === "error"
+                ? content.states.error
+                : dataState === "loading"
+                  ? content.states.loading
+                  : content.states.empty,
+              { section }
+            )}
+            onRetry={dataState === "error" ? () => void refetch() : undefined}
+            retryLabel={content.states.retry}
+          />
         </div>
       </section>
     );
-  }
-
-  // Don't render if no achievements after filtering
-  if (!filteredAchievements || filteredAchievements.length === 0) {
-    return null;
   }
 
   const { firstRowAchievements, secondRowAchievements } =

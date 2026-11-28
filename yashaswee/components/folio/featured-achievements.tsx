@@ -14,6 +14,9 @@ import {
 import { formatText } from "@/lib/utils";
 import { CldImageWrapper } from "@/components/ui/cld-image";
 import { config } from "@/lib/config";
+import { ContentState } from "@/components/ui/content-state";
+import { resolveDataState } from "@/lib/state/resolve-data-state";
+import { useLocale } from "@/components/providers/locale-provider";
 
 import { Status, StatusIndicator, StatusLabel } from "../ui/shadcn-io/status";
 import { RainbowButton } from "../magicui/rainbow-button";
@@ -33,6 +36,7 @@ interface FeaturedAchievementsProps {
 }
 // TODO: Add Achievement Number and Year to this Component
 const FeaturedAchievements = (props: FeaturedAchievementsProps) => {
+  const { content } = useLocale();
   // Fetch constants from database
   const { data: constantsData } = useConstantsQuery();
   const storeSiteConfig = useConstantsStore((state) => state.siteConfig);
@@ -42,11 +46,13 @@ const FeaturedAchievements = (props: FeaturedAchievementsProps) => {
 
   const heading =
     props.heading ||
+    content.sections.achievements.title ||
     siteConfig?.section?.featuredPatent?.title ||
     FALLBACK_SITE.section.featuredPatent.title;
 
   const description =
     props.description ||
+    content.sections.achievements.description ||
     siteConfig?.section?.featuredPatent?.description ||
     FALLBACK_SITE.section.featuredPatent.description;
 
@@ -65,6 +71,7 @@ const FeaturedAchievements = (props: FeaturedAchievementsProps) => {
     data: queryData,
     isLoading: queryLoading,
     error: queryError,
+    refetch,
   } = useAchievementsQuery({
     public: true,
     featured: true,
@@ -74,9 +81,12 @@ const FeaturedAchievements = (props: FeaturedAchievementsProps) => {
   // Get items from Zustand store or use props/fallback
   const storeItems = useAchievementsStore((state) => state.items);
   const achievements =
-    props.achievements ||
-    queryData ||
-    (storeItems.length > 0 ? storeItems : ACHIEVEMENTS);
+    props.achievements ??
+    (queryData?.length
+      ? queryData
+      : storeItems.length > 0
+        ? storeItems
+        : ACHIEVEMENTS);
   const isLoading = queryLoading && !props.achievements;
 
   // Log query results for debugging
@@ -99,21 +109,25 @@ const FeaturedAchievements = (props: FeaturedAchievementsProps) => {
     setShowConfetti(true);
   };
 
-  // Show loading state
-  if (isLoading) {
+  const dataState = resolveDataState({
+    itemCount: achievements.length,
+    isLoading,
+    error: queryError,
+  });
+  if (dataState !== "available") {
     return (
       <section className="py-8">
         <div className="container">
-          <p className="text-muted-foreground">Loading achievements...</p>
+          <ContentState
+            state={dataState}
+            section={content.sections.achievements.title}
+            onRetry={dataState === "error" ? () => void refetch() : undefined}
+          />
         </div>
       </section>
     );
   }
 
-  // Don't render if no achievements
-  if (!achievements || achievements.length === 0) {
-    return null;
-  }
   return (
     <section className="py-8">
       <div className="container max-w-6xl">

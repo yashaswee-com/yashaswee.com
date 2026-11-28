@@ -10,6 +10,9 @@ import { Post } from "@/types";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { LinkPreview } from "@/components/aceternity/link-preview";
 import { HeadingWithIcon } from "@/components/ui/heading";
+import { ContentState } from "@/components/ui/content-state";
+import { resolveDataState } from "@/lib/state/resolve-data-state";
+import { useLocale } from "@/components/providers/locale-provider";
 
 import { MEDIA_PRESS } from "../data/media-press";
 import { useMediaPressQuery } from "../hooks/use-media-press-query";
@@ -22,15 +25,17 @@ export interface MediaPressProps {
 }
 
 const MediaPress = ({
-  heading = SITE.section.mediaPress.title,
-  description = SITE.section.mediaPress.description,
+  heading,
+  description,
   posts: propPosts,
 }: MediaPressProps) => {
+  const { content } = useLocale();
   // Use TanStack Query to fetch media press
   const {
     data: queryData,
     isLoading: queryLoading,
     error: queryError,
+    refetch,
   } = useMediaPressQuery({
     public: true,
     enabled: !propPosts, // Only fetch if posts not provided as props
@@ -39,9 +44,12 @@ const MediaPress = ({
   // Get items from Zustand store or use props/fallback
   const storeItems = useMediaPressStore((state) => state.items);
   const posts =
-    propPosts ||
-    queryData ||
-    (storeItems.length > 0 ? storeItems : MEDIA_PRESS);
+    propPosts ??
+    (queryData?.length
+      ? queryData
+      : storeItems.length > 0
+        ? storeItems
+        : MEDIA_PRESS);
   const isLoading = queryLoading && !propPosts;
 
   // Log query results for debugging
@@ -57,20 +65,23 @@ const MediaPress = ({
     }
   }, [queryData, queryError]);
 
-  // Show loading state
-  if (isLoading) {
+  const dataState = resolveDataState({
+    itemCount: posts.length,
+    isLoading,
+    error: queryError,
+  });
+  if (dataState !== "available") {
     return (
       <section className="py-8">
         <div className="container">
-          <p className="text-muted-foreground">Loading media press...</p>
+          <ContentState
+            state={dataState}
+            section="media and press"
+            onRetry={dataState === "error" ? () => void refetch() : undefined}
+          />
         </div>
       </section>
     );
-  }
-
-  // Don't render if no posts
-  if (!posts || posts.length === 0) {
-    return null;
   }
 
   return (
@@ -81,10 +92,10 @@ const MediaPress = ({
             icon={SITE.section.mediaPress.icon}
             className="mx-auto mb-6 text-3xl font-semibold text-pretty md:text-4xl lg:max-w-3xl"
           >
-            {heading}
+            {heading ?? content.sections.media.title}
           </HeadingWithIcon>
           <p className="mx-auto max-w-2xl text-muted-foreground md:text-lg">
-            {description}
+            {description ?? content.sections.media.description}
           </p>
         </div>
 

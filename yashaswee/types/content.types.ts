@@ -510,10 +510,10 @@ export interface FooterSection {
 }
 
 /**
- * Educator/Author data structure.
- * @description Contains personal information for educators and authors.
+ * Software engineer profile data structure.
+ * @description Contains personal information for the portfolio owner.
  */
-export interface Educator {
+export interface SoftwareEngineerProfile {
   /** First name */
   firstName: string;
   /** Last name */

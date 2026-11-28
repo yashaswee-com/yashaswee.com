@@ -3,7 +3,12 @@
  * Fetches person, site config, and site sections from Supabase database
  */
 
-import { createBrowserClient, createServerClient } from "@/lib/supabase";
+import {
+  createBrowserClient,
+  createServerClient,
+  isSupabaseBrowserConfigured,
+  isSupabaseServerConfigured,
+} from "@/lib/supabase";
 import type { SiteConfig } from "@/types";
 import type { Database } from "@/types/supabase";
 
@@ -130,6 +135,10 @@ export async function fetchConstants(): Promise<{
   person: PersonFromDB | null;
   siteConfig: SiteConfig | null;
 }> {
+  if (!isSupabaseBrowserConfigured()) {
+    return { person: null, siteConfig: null };
+  }
+
   try {
     const client = createBrowserClient();
     // Fetch person (assuming single person record)
@@ -225,6 +234,10 @@ export async function fetchConstantsServer(): Promise<{
   person: PersonFromDB | null;
   siteConfig: SiteConfig | null;
 }> {
+  if (!isSupabaseServerConfigured()) {
+    return { person: null, siteConfig: null };
+  }
+
   try {
     const serverClient = createServerClient();
 

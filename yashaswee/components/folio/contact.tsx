@@ -8,6 +8,8 @@ import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { useConstantsQuery, SITE as FALLBACK_SITE } from "@/features/constants";
 import { useConstantsStore } from "@/features/constants/store/constants-store";
+import { useLocale } from "@/components/providers/locale-provider";
+import { FormState } from "@/lib/enums";
 
 import { RainbowButton } from "../magicui/rainbow-button";
 import { HeadingWithIcon } from "../ui/heading";
@@ -16,13 +18,8 @@ interface ContactProps {
   description?: string;
 }
 
-const CONTACT = {
-  title: "Contact Me",
-  description:
-    "I am available for questions, feedback, or collaboration opportunities. Let me know how can I help!",
-};
-
 const Contact = (props: ContactProps) => {
+  const { content } = useLocale();
   // Fetch constants from database
   const { data: constantsData } = useConstantsQuery();
   const storeSiteConfig = useConstantsStore((state) => state.siteConfig);
@@ -31,26 +28,28 @@ const Contact = (props: ContactProps) => {
   const siteConfig = constantsData?.siteConfig || storeSiteConfig;
 
   const title =
-    props.title || siteConfig?.section?.contact?.title || CONTACT.title;
+    props.title ??
+    content.contact.title ??
+    siteConfig?.section?.contact?.title ??
+    FALLBACK_SITE.section.contact.title;
 
   const description =
-    props.description ||
-    siteConfig?.section?.contact?.description ||
-    CONTACT.description;
+    props.description ??
+    content.contact.description ??
+    siteConfig?.section?.contact?.description ??
+    FALLBACK_SITE.section.contact.description;
 
   const icon =
     siteConfig?.section?.contact?.icon || FALLBACK_SITE.section.contact.icon;
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const [submitStatus, setSubmitStatus] = useState<
-    "idle" | "success" | "error"
-  >("idle");
+  const [submitStatus, setSubmitStatus] = useState<FormState>(FormState.Idle);
   const [errorMessage, setErrorMessage] = useState("");
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     const form = e.currentTarget;
     setIsSubmitting(true);
-    setSubmitStatus("idle");
+    setSubmitStatus(FormState.Submitting);
     setErrorMessage("");
 
     try {
@@ -68,19 +67,15 @@ const Contact = (props: ContactProps) => {
       const result = await response.json();
 
       if (response.ok) {
-        setSubmitStatus("success");
+        setSubmitStatus(FormState.Success);
         form.reset();
       } else {
-        setSubmitStatus("error");
-        setErrorMessage(
-          result.error || "Something went wrong. Please try again."
-        );
+        setSubmitStatus(FormState.Error);
+        setErrorMessage(result.error || content.contact.failure);
       }
     } catch {
-      setSubmitStatus("error");
-      setErrorMessage(
-        "Network error. Please check your connection and try again."
-      );
+      setSubmitStatus(FormState.Error);
+      setErrorMessage(content.contact.network);
     } finally {
       setIsSubmitting(false);
     }
@@ -107,59 +102,59 @@ const Contact = (props: ContactProps) => {
           >
             <div className="flex gap-4">
               <div className="grid w-full items-center gap-1.5">
-                <Label htmlFor="firstname">First Name</Label>
+                <Label htmlFor="firstname">{content.contact.firstName}</Label>
                 <Input
                   type="text"
                   id="firstname"
                   name="firstname"
-                  placeholder="First Name"
+                  placeholder={content.contact.firstName}
                 />
               </div>
               <div className="grid w-full items-center gap-1.5">
-                <Label htmlFor="lastname">Last Name</Label>
+                <Label htmlFor="lastname">{content.contact.lastName}</Label>
                 <Input
                   type="text"
                   id="lastname"
                   name="lastname"
-                  placeholder="Last Name"
+                  placeholder={content.contact.lastName}
                 />
               </div>
             </div>
             <div className="grid w-full items-center gap-1.5">
-              <Label htmlFor="email">Email</Label>
+              <Label htmlFor="email">{content.contact.email}</Label>
               <Input
                 type="email"
                 id="email"
                 name="email"
-                placeholder="Email"
+                placeholder={content.contact.email}
                 required
               />
             </div>
             <div className="grid w-full items-center gap-1.5">
-              <Label htmlFor="subject">Subject</Label>
+              <Label htmlFor="subject">{content.contact.subject}</Label>
               <Input
                 type="text"
                 id="subject"
                 name="subject"
-                placeholder="Subject"
+                placeholder={content.contact.subject}
               />
             </div>
             <div className="grid w-full gap-1.5">
-              <Label htmlFor="message">Message</Label>
+              <Label htmlFor="message">{content.contact.message}</Label>
               <Textarea
-                placeholder="Type your message here."
+                placeholder={content.contact.messagePlaceholder}
                 id="message"
                 name="message"
               />
             </div>
 
             {/* Status Messages */}
-            {submitStatus === "success" && (
+            {submitStatus === FormState.Success && (
               <div className="rounded-md bg-green-50 p-4 text-green-800">
-                Message sent successfully! I&apos;ll get back to you soon.
+                {content.contact.success}
               </div>
             )}
-            {submitStatus === "error" && (
+            {submitStatus === FormState.Error && (
               <div className="rounded-md bg-red-50 p-4 text-red-800">
                 {errorMessage}
               </div>
@@ -170,7 +165,7 @@ const Contact = (props: ContactProps) => {
               className="w-full"
               disabled={isSubmitting}
             >
-              {isSubmitting ? "Sending..." : "Send Message"}
+              {isSubmitting ? content.contact.sending : content.contact.send}
               <FaPaperPlane className="size-3 ml-1" />
             </RainbowButton>
           </form>

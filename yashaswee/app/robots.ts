@@ -1,4 +1,4 @@
-import { SITE } from "@/features/constants";
+import { baseURL } from "@/lib/config";
 
 export default function robots() {
   return {
@@ -8,6 +8,7 @@ export default function robots() {
         allow: "/",
       },
     ],
-    sitemap: `${SITE.url}/sitemap.xml`,
+    sitemap: `${baseURL}/sitemap.xml`,
+    host: baseURL,
   };
 }

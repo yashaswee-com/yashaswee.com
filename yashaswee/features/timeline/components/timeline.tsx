@@ -10,6 +10,9 @@ import { TimelineEntry } from "@/types";
 import { LinkPreview } from "@/components/aceternity/link-preview";
 import { BlurFade } from "@/components/magicui/blur-fade";
 import { HeadingWithIcon } from "@/components/ui/heading";
+import { ContentState } from "@/components/ui/content-state";
+import { resolveDataState } from "@/lib/state/resolve-data-state";
+import { useLocale } from "@/components/providers/locale-provider";
 
 import { TIMELINE_ITEMS } from "../data/timeline";
 import { useTimelineQuery } from "../hooks/use-timeline-query";
@@ -23,15 +26,17 @@ export interface TimelineProps {
 }
 
 const Timeline = ({
-  title = SITE.section.timeline.title,
-  description = SITE.section.timeline.description,
+  title,
+  description,
   entries: propEntries,
 }: TimelineProps) => {
+  const { content } = useLocale();
   // Use TanStack Query to fetch timeline entries
   const {
     data: queryData,
     isLoading: queryLoading,
     error: queryError,
+    refetch,
   } = useTimelineQuery({
     enabled: !propEntries, // Only fetch if entries not provided as props
   });
@@ -39,9 +44,12 @@ const Timeline = ({
   // Get items from Zustand store or use props/fallback
   const storeItems = useTimelineStore((state) => state.items);
   const entries =
-    propEntries ||
-    queryData ||
-    (storeItems.length > 0 ? storeItems : TIMELINE_ITEMS);
+    propEntries ??
+    (queryData?.length
+      ? queryData
+      : storeItems.length > 0
+        ? storeItems
+        : TIMELINE_ITEMS);
   const isLoading = queryLoading && !propEntries;
 
   // Log query results for debugging
@@ -60,20 +68,23 @@ const Timeline = ({
     }
   }, [queryData, queryError]);
 
-  // Show loading state
-  if (isLoading) {
+  const dataState = resolveDataState({
+    itemCount: entries.length,
+    isLoading,
+    error: queryError,
+  });
+  if (dataState !== "available") {
     return (
       <section className="py-8">
         <div className="container">
-          <p className="text-muted-foreground">Loading timeline...</p>
+          <ContentState
+            state={dataState}
+            section="timeline"
+            onRetry={dataState === "error" ? () => void refetch() : undefined}
+          />
         </div>
       </section>
     );
-  }
-
-  // Don't render if no entries
-  if (!entries || entries.length === 0) {
-    return null;
   }
 
   return (
@@ -84,10 +95,10 @@ const Timeline = ({
             icon={SITE.section.timeline.icon}
             className="mb-4 text-3xl font-bold tracking-tight md:text-5xl"
           >
-            {title}
+            {title ?? content.sections.timeline.title}
           </HeadingWithIcon>
           <p className="mb-6 text-base text-muted-foreground md:text-lg">
-            {description}
+            {description ?? content.sections.timeline.description}
           </p>
         </div>
         <div className="mx-auto mt-16 max-w-3xl space-y-16 md:mt-24 md:space-y-24">

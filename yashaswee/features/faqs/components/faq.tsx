@@ -13,6 +13,9 @@ import { SITE } from "@/features/constants";
 import { FaqItem } from "@/types";
 import { formatText } from "@/lib/utils";
 import { config } from "@/lib/config";
+import { ContentState } from "@/components/ui/content-state";
+import { resolveDataState } from "@/lib/state/resolve-data-state";
+import { useLocale } from "@/components/providers/locale-provider";
 
 import { FAQS } from "../data/faq";
 import { useFaqsQuery } from "../hooks/use-faqs-query";
@@ -24,16 +27,14 @@ export interface FaqProps {
   items?: FaqItem[];
 }
 
-const Faq = ({
-  heading = SITE.section.faq.title,
-  description = SITE.section.faq.description,
-  items: propItems,
-}: FaqProps) => {
+const Faq = ({ heading, description, items: propItems }: FaqProps) => {
+  const { content } = useLocale();
   // Use TanStack Query to fetch FAQs
   const {
     data: queryData,
     isLoading: queryLoading,
     error: queryError,
+    refetch,
   } = useFaqsQuery({
     enabled: !propItems, // Only fetch if items not provided as props
   });
@@ -41,7 +42,8 @@ const Faq = ({
   // Get items from Zustand store or use props/fallback
   const storeItems = useFaqsStore((state) => state.items);
   const items =
-    propItems || queryData || (storeItems.length > 0 ? storeItems : FAQS);
+    propItems ??
+    (queryData?.length ? queryData : storeItems.length > 0 ? storeItems : FAQS);
   const isLoading = queryLoading && !propItems;
 
   // Log query results for debugging
@@ -54,20 +56,23 @@ const Faq = ({
     }
   }, [queryData, queryError]);
 
-  // Show loading state
-  if (isLoading) {
+  const dataState = resolveDataState({
+    itemCount: items.length,
+    isLoading,
+    error: queryError,
+  });
+  if (dataState !== "available") {
     return (
       <section className="py-8">
         <div className="container">
-          <p className="text-muted-foreground">Loading FAQs...</p>
+          <ContentState
+            state={dataState}
+            section={content.sections.faq.title}
+            onRetry={dataState === "error" ? () => void refetch() : undefined}
+          />
         </div>
       </section>
     );
-  }
-
-  // Don't render if no FAQ items
-  if (!items || items.length === 0) {
-    return null;
   }
 
   return (
@@ -78,9 +83,11 @@ const Faq = ({
             icon={SITE.section.faq.icon}
             className="mb-3 text-3xl font-semibold md:mb-4 lg:mb-6 lg:text-4xl"
           >
-            {heading}
+            {heading ?? content.sections.faq.title}
           </HeadingWithIcon>
-          <p className="text-muted-foreground lg:text-lg">{description}</p>
+          <p className="text-muted-foreground lg:text-lg">
+            {description ?? content.sections.faq.description}
+          </p>
         </div>
         <Accordion
           type="single"

@@ -17,6 +17,9 @@ import { config } from "@/lib/config";
 import { SITE } from "@/features/constants";
 import { HeadingWithIcon } from "@/components/ui/heading";
 import HeroVideoDialog from "@/components/magicui/hero-video-dialog";
+import { ContentState } from "@/components/ui/content-state";
+import { resolveDataState } from "@/lib/state/resolve-data-state";
+import { useLocale } from "@/components/providers/locale-provider";
 
 import { useGalleryQuery } from "../hooks/use-gallery-query";
 import { GALLERY_ITEMS } from "../data/gallery";
@@ -28,10 +31,11 @@ export interface GalleryProps {
 }
 
 const Gallery = ({
-  heading = "Gallery",
+  heading,
   demoUrl = "/gallery", // or use a config value
   items: propItems,
 }: GalleryProps) => {
+  const { content } = useLocale();
   const [carouselApi, setCarouselApi] = useState<CarouselApi>();
   const [canScrollPrev, setCanScrollPrev] = useState(false);
   const [canScrollNext, setCanScrollNext] = useState(false);
@@ -42,6 +46,7 @@ const Gallery = ({
     data: queryData,
     isLoading: queryLoading,
     error: queryError,
+    refetch,
   } = useGalleryQuery({
     public: true,
     featured: true,
@@ -80,35 +85,23 @@ const Gallery = ({
     };
   }, [carouselApi]);
 
-  // Show loading state or don't render if no items
-  if (isLoading) {
+  const dataState = resolveDataState({
+    itemCount: items.length,
+    isLoading,
+    error: queryError,
+  });
+  if (dataState !== "available") {
     return (
       <section className="py-8">
         <div className="container">
-          <div className="mb-8 flex flex-col justify-between md:mb-14 md:flex-row md:items-end lg:mb-16">
-            <div>
-              <HeadingWithIcon
-                icon={SITE.section.gallery.icon}
-                className="mb-3 text-3xl font-semibold md:mb-4 md:text-4xl lg:mb-6"
-              >
-                {heading}
-              </HeadingWithIcon>
-              <p className="mb-4 text-muted-foreground italic">
-                {SITE.section.gallery.description}
-              </p>
-            </div>
-          </div>
-        </div>
-        <div className="container">
-          <p className="text-muted-foreground">Loading gallery...</p>
+          <ContentState
+            state={dataState}
+            section="gallery"
+            onRetry={dataState === "error" ? () => void refetch() : undefined}
+          />
         </div>
       </section>
     );
-  }
-
-  // Don't render if no items
-  if (!items || items.length === 0) {
-    return null;
   }
 
   return (
@@ -120,10 +113,10 @@ const Gallery = ({
               icon={SITE.section.gallery.icon}
               className="mb-3 text-3xl font-semibold md:mb-4 md:text-4xl lg:mb-6"
             >
-              {heading}
+              {heading ?? content.sections.gallery.title}
             </HeadingWithIcon>
             <p className="mb-4 text-muted-foreground italic">
-              {SITE.section.gallery.description}
+              {content.sections.gallery.description}
             </p>
             <a
               href={demoUrl}

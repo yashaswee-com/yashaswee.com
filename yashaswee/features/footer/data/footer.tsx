@@ -12,6 +12,7 @@ import {
 } from "react-icons/fa";
 
 import { FooterSection } from "@/types";
+import { brand } from "@/lib/config";
 
 export type { FooterSection };
 
@@ -28,7 +29,7 @@ export const FOOTER_SECTIONS: FooterSection[] = [
       },
       {
         name: "Achievements",
-        href: "#featured-achievements",
+        href: "#achievements",
         icon: <FaTrophy className="size-4" />,
       },
       {
@@ -48,27 +49,27 @@ export const FOOTER_SECTIONS: FooterSection[] = [
     links: [
       {
         name: "LinkedIn",
-        href: "https://www.linkedin.com/in/yashaswee/",
+        href: brand.linkedin,
         icon: <FaLinkedin className="size-4" />,
       },
       {
         name: "GitHub",
-        href: "https://github.com/career-yashaswee",
+        href: brand.github,
         icon: <FaGithub className="size-4" />,
       },
       {
         name: "Medium",
-        href: "https://medium.com/@yashaswee",
+        href: brand.medium,
         icon: <FaMedium className="size-4" />,
       },
       {
         name: "Email",
-        href: "mailto:career.yashaswee@gmail.com",
+        href: `mailto:${brand.email}`,
         icon: <FaEnvelope className="size-4" />,
       },
       {
         name: "Phone",
-        href: "tel:+916387408210",
+        href: `tel:${brand.phone}`,
         icon: <FaPhone className="size-4" />,
       },
     ],

@@ -1,4 +1,4 @@
-# Educator Portfolio
+# Software Engineer Portfolio
 
 A modern, high-performance portfolio website built with Next.js, TypeScript, and Tailwind CSS. This project showcases professional achievements, projects, and skills with a focus on performance, SEO, and user experience.
 
@@ -213,8 +213,8 @@ The portfolio has been continuously updated with new features and improvements:
 1. Clone the repository:
 
 ```bash
-git clone https://github.com/career-yashaswee/educator-portfolio.git
-cd educator-portfolio
+git clone https://github.com/yashaswee-com/yashaswee.com.git
+cd yashaswee.com/yashaswee
 ```
 
 2. Install dependencies:
@@ -238,7 +238,7 @@ cp .env.example .env.local
 4. Configure your environment variables in `.env.local`:
 
 ```env
-NEXT_PUBLIC_BASE_URL=https://yashaswee.classing.in
+NEXT_PUBLIC_BASE_URL=https://yashaswee.com
 NEXT_PUBLIC_GA_ID=your-google-analytics-id
 NEXT_PUBLIC_GTM_ID=your-google-tag-manager-id
 
@@ -274,7 +274,7 @@ bun dev
 ## Project Structure
 
 ```
-educator/
+yashaswee/
 ├── app/                          # Next.js App Router
 │   ├── api/                      # API routes
 │   │   ├── authenticate/         # Authentication endpoint
@@ -420,7 +420,7 @@ The application uses a centralized configuration system in `lib/config.ts`:
 
 ```typescript
 export const config = {
-  baseURL: "https://yashaswee.classing.in",
+  baseURL: "https://yashaswee.com",
   routes: { "/": true, "/about": true, "/contact": true, "/admin": true },
   protectedRoutes: { "/admin": true },
   display: {
@@ -504,7 +504,7 @@ export const config = {
 ### Environment Variables
 
 ```env
-NEXT_PUBLIC_BASE_URL=https://yashaswee.classing.in
+NEXT_PUBLIC_BASE_URL=https://yashaswee.com
 NEXT_PUBLIC_GA_ID=your-google-analytics-id
 NEXT_PUBLIC_GTM_ID=your-google-tag-manager-id
 
@@ -638,7 +638,7 @@ npm run format       # Format code with Prettier
 ### Environment Variables
 
 ```env
-NEXT_PUBLIC_BASE_URL=https://yashaswee.classing.in
+NEXT_PUBLIC_BASE_URL=https://yashaswee.com
 NEXT_PUBLIC_GA_ID=your-google-analytics-id
 NEXT_PUBLIC_GTM_ID=your-google-tag-manager-id
 

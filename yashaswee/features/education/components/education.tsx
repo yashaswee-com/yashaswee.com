@@ -1,13 +1,15 @@
 "use client";
 
 import { useEffect } from "react";
-import React from "react";
 
 import { CldLogoImage } from "@/components/ui/cld-image";
 import { EducationItem } from "@/types";
 import { getPublicItems } from "@/lib/filtering";
 import { SITE } from "@/features/constants";
 import { HeadingWithIcon } from "@/components/ui/heading";
+import { ContentState } from "@/components/ui/content-state";
+import { resolveDataState } from "@/lib/state/resolve-data-state";
+import { useLocale } from "@/components/providers/locale-provider";
 
 import { EDUCATION } from "../data/education";
 import { useEducationQuery } from "../hooks/use-education-query";
@@ -19,15 +21,14 @@ export interface EducationProps {
   gridCols?: string;
 }
 
-const Education = ({
-  title = "Education",
-  filteredData: propEducation,
-}: EducationProps) => {
+const Education = ({ title, filteredData: propEducation }: EducationProps) => {
+  const { content } = useLocale();
   // Use TanStack Query to fetch education
   const {
     data: queryData,
     isLoading: queryLoading,
     error: queryError,
+    refetch,
   } = useEducationQuery({
     public: true,
     enabled: !propEducation, // Only fetch if education not provided as props
@@ -36,9 +37,12 @@ const Education = ({
   // Get items from Zustand store or use props/fallback
   const storeItems = useEducationStore((state) => state.items);
   const education =
-    propEducation ||
-    queryData ||
-    (storeItems.length > 0 ? storeItems : EDUCATION);
+    propEducation ??
+    (queryData?.length
+      ? queryData
+      : storeItems.length > 0
+        ? storeItems
+        : EDUCATION);
   const isLoading = queryLoading && !propEducation;
 
   // Log query results for debugging
@@ -57,20 +61,23 @@ const Education = ({
   // Filter education using the three-level filtering system
   const publicEducation = getPublicItems(education);
 
-  // Show loading state
-  if (isLoading) {
+  const dataState = resolveDataState({
+    itemCount: publicEducation.length,
+    isLoading,
+    error: queryError,
+  });
+  if (dataState !== "available") {
     return (
       <section className="py-8">
         <div className="container">
-          <p className="text-muted-foreground">Loading education...</p>
+          <ContentState
+            state={dataState}
+            section={content.sections.education.title}
+            onRetry={dataState === "error" ? () => void refetch() : undefined}
+          />
         </div>
       </section>
     );
-  }
-
-  // Don't render if no publicEducation after filtering
-  if (!publicEducation || publicEducation.length === 0) {
-    return null;
   }
 
   return (
@@ -80,7 +87,7 @@ const Education = ({
           icon={SITE.section.education.icon}
           className="mb-8 text-left text-3xl font-semibold"
         >
-          {title}
+          {title ?? content.sections.education.title}
         </HeadingWithIcon>
         <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {publicEducation.map(

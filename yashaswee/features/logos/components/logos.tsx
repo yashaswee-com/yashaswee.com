@@ -12,6 +12,8 @@ import { HeadingWithIcon } from "@/components/ui/heading";
 import { SITE } from "@/features/constants";
 import { CldLogoImage } from "@/components/ui/cld-image";
 import { Logo } from "@/types";
+import { ContentState } from "@/components/ui/content-state";
+import { resolveDataState } from "@/lib/state/resolve-data-state";
 
 import { LOGOS } from "../data/logos";
 import { useLogosQuery } from "../hooks/use-logos-query";
@@ -32,6 +34,7 @@ const Logos = ({
     data: queryData,
     isLoading: queryLoading,
     error: queryError,
+    refetch,
   } = useLogosQuery({
     enabled: !propLogos, // Only fetch if logos not provided as props
   });
@@ -39,7 +42,12 @@ const Logos = ({
   // Get items from Zustand store or use props/fallback
   const storeItems = useLogosStore((state) => state.items);
   const logos =
-    propLogos || queryData || (storeItems.length > 0 ? storeItems : LOGOS);
+    propLogos ??
+    (queryData?.length
+      ? queryData
+      : storeItems.length > 0
+        ? storeItems
+        : LOGOS);
   const isLoading = queryLoading && !propLogos;
 
   // Log query results for debugging
@@ -52,20 +60,23 @@ const Logos = ({
     }
   }, [queryData, queryError]);
 
-  // Show loading state
-  if (isLoading) {
+  const dataState = resolveDataState({
+    itemCount: logos.length,
+    isLoading,
+    error: queryError,
+  });
+  if (dataState !== "available") {
     return (
       <section className="py-8">
         <div className="container">
-          <p className="text-muted-foreground">Loading logos...</p>
+          <ContentState
+            state={dataState}
+            section="institutions"
+            onRetry={dataState === "error" ? () => void refetch() : undefined}
+          />
         </div>
       </section>
     );
-  }
-
-  // Don't render if no logos
-  if (!logos || logos.length === 0) {
-    return null;
   }
 
   return (

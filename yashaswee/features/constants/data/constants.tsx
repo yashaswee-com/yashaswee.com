@@ -25,31 +25,35 @@ import {
 } from "react-icons/fa";
 
 import type { Person, SiteConfig } from "@/types";
+import { baseURL, brand } from "@/lib/config";
 
-export const EDUCATOR: Person = {
+export const PROFILE: Person = {
   firstName: "Yashaswee",
   lastName: "Kesharwani",
-  fullName: "Yashaswee Kesharwani",
-  email: "career.yashaswee@gmail.com",
-  phone: "+916387408210",
-  address: "The Grand Addiction, Green Valley, LPU, Phagwara, Punjab",
+  fullName: brand.name,
+  email: brand.email,
+  phone: brand.phone,
+  address:
+    process.env.NEXT_PUBLIC_PROFILE_ADDRESS ||
+    "Lovely Professional University, Phagwara, Punjab",
   city: "Phagwara",
   state: "Punjab",
   zip: "144401",
   country: "India",
   bio: "Yashaswee Kesharwani is a driven and versatile software engineer, entrepreneur, and innovator with a strong foundation in computer science and a proven track record of building impactful solutions. As the founder of Data First Marketing, he helped startups and creators grow revenues through data-driven strategies, while also excelling in competitive hackathons and international research conventions, winning national and global recognition. His projects span AI-powered platforms, interactive education tools, and accessible therapy applications, showcasing both technical depth and social impact. Yashaswee combines problem-solving, leadership, and teamwork to deliver meaningful results.",
   image:
+    process.env.NEXT_PUBLIC_PROFILE_IMAGE ||
     "https://res.cloudinary.com/dmkku8emk/image/upload/v1756879983/yashaswee-obbbgr_bbmtks.png",
   socialLinks: [
     {
       icon: <FaLinkedinIn />,
-      href: "https://www.linkedin.com/in/yashaswee/",
+      href: brand.linkedin,
       label: "LinkedIn",
       description: "Follow me on LinkedIn",
     },
     {
       icon: <FaGithub />,
-      href: "https://github.com/career-yashaswee",
+      href: brand.github,
       label: "GitHub",
       description: "Follow me on GitHub",
     },
@@ -57,40 +61,42 @@ export const EDUCATOR: Person = {
       icon: <FaEnvelope />,
       label: "Email",
       description: "Send me an email",
-      href: "mailto:career.yashaswee@gmail.com",
+      href: `mailto:${brand.email}`,
     },
     {
       icon: <FaPhone />,
       label: "Phone",
       description: "Call me",
-      href: "tel:+916387408210",
+      href: `tel:${brand.phone}`,
     },
     {
       icon: <FaChrome />,
       label: "Website",
       description: "This is where you are!",
-      href: "https://yashaswee.in",
+      href: baseURL,
     },
     {
       icon: <FaMedium />,
       label: "Medium",
-      href: "https://medium.com/@yashaswee",
+      href: brand.medium,
       description: "Follow me on Medium",
     },
   ],
-  designation: "Student",
+  designation: "Software Engineer",
   department: "Computer Science and Engineering",
   university: "Lovely Professional University",
   location: "Phagwara, Punjab",
   featuredImage: "yashaswee-featured",
 };
+
+export const EDUCATOR = PROFILE;
 export const AUTHOR = {
   firstName: "Yashaswee",
   lastName: "Kesharwani",
   fullName: "Yashaswee Kesharwani",
-  email: "acc.yashaswee@gmail.com",
-  phone: "+916387408210",
-  address: "The Grand Addiction, Green Valley, LPU, Phagwara, Punjab",
+  email: brand.email,
+  phone: brand.phone,
+  address: PROFILE.address,
   city: "Phagwara",
   state: "Punjab",
   zip: "144401",
@@ -98,11 +104,11 @@ export const AUTHOR = {
 };
 
 export const SITE: SiteConfig = {
-  name: "Yashaswee Kesharwani's Portfolio",
-  description:
-    "Yashaswee Kesharwani's Portfolio - Aspiring Full Stack Software Engineer, Innovator, and Entrepreneur",
-  url: "https://yashaswee.classing.in",
+  name: brand.title,
+  description: brand.description,
+  url: baseURL,
   image:
+    process.env.NEXT_PUBLIC_OG_IMAGE ||
     "https://deifkwefumgah.cloudfront.net/shadcnblocks/block/placeholder-1.svg",
   section: {
     community: {
@@ -122,17 +128,20 @@ export const SITE: SiteConfig = {
     },
     mentorshipImpact: {
       title: "Positions of Responsibility",
-      description: "These are the Hats I've juggled in the past",
+      description:
+        "Leadership and engineering ownership across teams and communities",
       icon: <FaUserTie />,
     },
     featuredProject: {
-      title: "Projects",
-      description: "Live End-to-End Full Stack Projects, that I've worked on",
+      title: "Software Engineering Projects",
+      description:
+        "Production-minded full-stack products, platforms, and research systems",
       icon: <FaProjectDiagram />,
     },
     statistic: {
-      title: "Statistics",
-      description: "Here I am, Summarised in Numbers",
+      title: "Impact in Numbers",
+      description:
+        "A concise view of the scale and outcomes of my engineering work",
       icon: <FaChartBar />,
       link: {
         text: "Read the full impact report",
@@ -174,7 +183,7 @@ export const SITE: SiteConfig = {
     faq: {
       title: "Frequently Asked Questions",
       description:
-        "Find answers to most common questions about me. Can't find what you're looking for? Contact me support team.",
+        "Answers to common questions about my software engineering work, projects, and availability.",
       icon: <FaQuestionCircle />,
     },
     timeline: {
@@ -207,7 +216,7 @@ export const SITE: SiteConfig = {
     technology: {
       title: "Technology Stack",
       description:
-        "Technologies and tools I use to build innovative solutions.",
+        "Languages, frameworks, cloud services, and engineering tools I use to ship software.",
       icon: <FaCogs />,
     },
     education: {
@@ -217,7 +226,8 @@ export const SITE: SiteConfig = {
     },
     projects: {
       title: "Projects",
-      description: "My portfolio of projects and work.",
+      description:
+        "Full-stack engineering projects and production applications.",
       icon: <FaCode />,
     },
     highlights: {
@@ -251,8 +261,8 @@ export const SITE: SiteConfig = {
       icon: <FaEnvelope />,
     },
     cta: {
-      title: "Call to Action",
-      description: "Take action and connect with me.",
+      title: "Start a Conversation",
+      description: "Discuss a role, project, or technical collaboration.",
       icon: <FaStar />,
     },
   },

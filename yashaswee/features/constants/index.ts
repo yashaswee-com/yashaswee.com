@@ -17,4 +17,4 @@ export { useConstantsStore } from "./store/constants-store";
 export { fetchConstants, fetchConstantsServer } from "./lib/constants";
 
 // Data
-export { SITE, EDUCATOR, AUTHOR } from "./data/constants";
+export { SITE, PROFILE, EDUCATOR, AUTHOR } from "./data/constants";

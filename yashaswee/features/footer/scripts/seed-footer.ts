@@ -2,6 +2,8 @@
  * Seed Footer
  */
 
+import { brand } from "@/lib/config";
+
 import { supabase, logResult } from "../../../scripts/utils";
 
 // Footer data without JSX
@@ -12,7 +14,7 @@ const FOOTER_SECTIONS_DATA = [
       { name: "Home", href: "#hero" },
       { name: "About", href: "#about" },
       { name: "Projects", href: "#projects" },
-      { name: "Achievements", href: "#featured-achievements" },
+      { name: "Achievements", href: "#achievements" },
       { name: "Timeline", href: "#timeline" },
       { name: "Contact", href: "#contact" },
     ],
@@ -20,11 +22,11 @@ const FOOTER_SECTIONS_DATA = [
   {
     title: "Socials",
     links: [
-      { name: "LinkedIn", href: "https://www.linkedin.com/in/yashaswee/" },
-      { name: "GitHub", href: "https://github.com/career-yashaswee" },
-      { name: "Medium", href: "https://medium.com/@yashaswee" },
-      { name: "Email", href: "mailto:career.yashaswee@gmail.com" },
-      { name: "Phone", href: "tel:+916387408210" },
+      { name: "LinkedIn", href: brand.linkedin },
+      { name: "GitHub", href: brand.github },
+      { name: "Medium", href: brand.medium },
+      { name: "Email", href: `mailto:${brand.email}` },
+      { name: "Phone", href: `tel:${brand.phone}` },
     ],
   },
 ];

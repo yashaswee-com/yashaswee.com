@@ -2,36 +2,33 @@
  * Seed Person and Site Config
  */
 
-import { supabase, logResult } from "../../../scripts/utils";
+import type { Database } from "@/types/supabase";
 
-import {
-  EDUCATOR_DATA,
-  SITE_DATA,
-  AUTHOR_DATA,
-} from "../../../scripts/constants-data";
+import { supabase, logResult } from "../../../scripts/utils";
+import { PROFILE_DATA, SITE_DATA } from "../../../scripts/constants-data";
 
 async function seedConstants() {
   console.log("[SEED] Seeding person and site config...");
 
   // Seed Person
   const personData = {
-    first_name: EDUCATOR_DATA.firstName,
-    last_name: EDUCATOR_DATA.lastName,
-    full_name: EDUCATOR_DATA.fullName,
-    email: EDUCATOR_DATA.email,
-    phone: EDUCATOR_DATA.phone,
-    address: EDUCATOR_DATA.address,
-    city: EDUCATOR_DATA.city,
-    state: EDUCATOR_DATA.state,
-    zip: EDUCATOR_DATA.zip,
-    country: EDUCATOR_DATA.country,
-    bio: EDUCATOR_DATA.bio,
-    image: EDUCATOR_DATA.image,
-    designation: EDUCATOR_DATA.designation,
-    department: EDUCATOR_DATA.department,
-    university: EDUCATOR_DATA.university,
-    location: EDUCATOR_DATA.location,
-    featured_image: EDUCATOR_DATA.featuredImage,
+    first_name: PROFILE_DATA.firstName,
+    last_name: PROFILE_DATA.lastName,
+    full_name: PROFILE_DATA.fullName,
+    email: PROFILE_DATA.email,
+    phone: PROFILE_DATA.phone,
+    address: PROFILE_DATA.address,
+    city: PROFILE_DATA.city,
+    state: PROFILE_DATA.state,
+    zip: PROFILE_DATA.zip,
+    country: PROFILE_DATA.country,
+    bio: PROFILE_DATA.bio,
+    image: PROFILE_DATA.image,
+    designation: PROFILE_DATA.designation,
+    department: PROFILE_DATA.department,
+    university: PROFILE_DATA.university,
+    location: PROFILE_DATA.location,
+    featured_image: PROFILE_DATA.featuredImage,
   };
 
   const { data: person, error: personError } = await supabase
@@ -51,8 +48,8 @@ async function seedConstants() {
   logResult("person", true, 1);
 
   // Seed Social Links
-  if (person && EDUCATOR_DATA.socialLinks) {
-    const socialLinksToInsert = EDUCATOR_DATA.socialLinks.map((link, index) => {
+  if (person && PROFILE_DATA.socialLinks) {
+    const socialLinksToInsert = PROFILE_DATA.socialLinks.map((link, index) => {
       // Map React icon component to platform string
       let platform = "website";
       const href = link.href.toLowerCase();
@@ -66,7 +63,8 @@ async function seedConstants() {
 
       return {
         person_id: person.id,
-        platform: platform as any,
+        platform:
+          platform as Database["public"]["Tables"]["social_links"]["Insert"]["platform"],
         href: link.href,
         label: link.label,
         description: link.description || null,
@@ -115,17 +113,23 @@ async function seedConstants() {
   // Seed Site Sections
   if (siteConfig && SITE_DATA.section) {
     const sectionsToInsert = Object.entries(SITE_DATA.section).map(
-      ([key, section]) => ({
-        site_config_id: siteConfig.id,
-        section_key: key,
-        title: section.title || null,
-        description: section.description || null,
-        config: {
-          icon: null, // React components can't be stored, would need serialization
-          link: (section as any).link || null,
-          buttons: (section as any).buttons || null,
-        },
-      })
+      ([key, section]) => {
+        const sectionConfig = section as typeof section & {
+          link?: unknown;
+          buttons?: unknown;
+        };
+        return {
+          site_config_id: siteConfig.id,
+          section_key: key,
+          title: section.title || null,
+          description: section.description || null,
+          config: {
+            icon: null, // React components can't be stored, would need serialization
+            link: sectionConfig.link || null,
+            buttons: sectionConfig.buttons || null,
+          },
+        };
+      }
     );
 
     // Delete existing sections

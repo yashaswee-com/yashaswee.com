@@ -11,6 +11,10 @@ import {
   FEATURED_PROJECTS as FALLBACK_FEATURED_PROJECTS,
 } from "@/features/projects";
 import { useProjectsStore } from "@/features/projects/store/projects-store";
+import { useLocale } from "@/components/providers/locale-provider";
+import { config } from "@/lib/config";
+import { ContentState } from "@/components/ui/content-state";
+import { DataState } from "@/lib/enums";
 
 import { AudioButton } from "../ui/audio-button";
 import { AvatarGroup, AvatarGroupTooltip } from "../ui/shadcn-io/avatar-group";
@@ -21,6 +25,7 @@ import { LoadingSkeleton } from "../ui/loading";
 
 // Wrapper component to conditionally render GitHub contributions card
 const GitHubContributionsCard = () => {
+  const { content } = useLocale();
   const [shouldRender, setShouldRender] = useState(false);
   const [isLoading, setIsLoading] = useState(true);
   const [hasError, setHasError] = useState(false);
@@ -28,7 +33,11 @@ const GitHubContributionsCard = () => {
 
   useEffect(() => {
     // Check if the API is working by making a test request
-    fetch("/api/github-contributions?username=career-yashaswee")
+    fetch(
+      `/api/github-contributions?username=${encodeURIComponent(
+        config.brand.githubUsername
+      )}`
+    )
       .then((res) => res.json())
       .then((json) => {
         if (json && json.years && !json.error) {
@@ -45,9 +54,18 @@ const GitHubContributionsCard = () => {
       });
   }, []);
 
-  // Remove card entirely if there's an error
   if (hasError) {
-    return null;
+    return (
+      <Card className="col-span-1 rounded-3xl md:col-span-4 lg:col-span-8">
+        <CardContent className="p-6">
+          <ContentState
+            state={DataState.Error}
+            section={content.about.contributions}
+            message={content.about.contributionsError}
+          />
+        </CardContent>
+      </Card>
+    );
   }
 
   // Show skeleton while loading
@@ -71,7 +89,7 @@ const GitHubContributionsCard = () => {
       <CardContent className="flex flex-col p-6">
         <div className="mb-2">
           <h3 className="text-sm font-semibold text-muted-foreground">
-            GitHub Contributions
+            {content.about.contributions}
           </h3>
         </div>
         <div className="w-full">
@@ -82,7 +100,7 @@ const GitHubContributionsCard = () => {
           )}
           <div className={canvasReady ? "block" : "hidden"}>
             <ContributionsCanvas
-              username="career-yashaswee"
+              username={config.brand.githubUsername}
               themeName="standard"
               onReady={() => setCanvasReady(true)}
               onError={() => setHasError(true)}
@@ -95,6 +113,7 @@ const GitHubContributionsCard = () => {
 };
 
 const About = () => {
+  const { content } = useLocale();
   // Fetch projects from database
   const { data: projectsData } = useProjectsQuery({
     public: true,
@@ -202,7 +221,7 @@ const About = () => {
                   </span>
                 </div>
                 <p className="text-muted-foreground mb-4 text-left text-sm md:text-sm italic">
-                  Professional Competition Winning Projects
+                  {content.about.projects}
                 </p>
                 <div className="flex -space-x-2">
                   <AvatarGroup variant="motion" className="h-12 -space-x-3">
@@ -236,11 +255,11 @@ const About = () => {
           <Card className="bg-muted relative col-span-1 h-60 rounded-3xl md:col-span-2 md:row-span-1 md:h-[300px] lg:col-span-4">
             <CardContent className="flex h-full flex-col items-center justify-center p-6">
               <p className="text-muted-foreground mb-4 text-left text-sm md:text-sm italic">
-                Check out my Resume
+                {content.about.resume}
               </p>
               <AudioButton asChild>
-                <a href="/Yashaswee_Kesharwani_CV.pdf" download>
-                  Download Resume <FaDownload />
+                <a href={config.brand.resumePath} download>
+                  {content.about.resumeAction} <FaDownload />
                 </a>
               </AudioButton>
             </CardContent>

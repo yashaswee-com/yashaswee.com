@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import localFont from "next/font/local";
 import { Inter } from "next/font/google";
 import { Toaster } from "sonner";
+import { headers } from "next/headers";
 
 import "./globals.css";
 import "devicon/devicon.min.css";
@@ -13,8 +14,10 @@ import { ThemeKeyboardShortcutHandler } from "@/components/theme-keyboard-shortc
 import { SmoothScrollProvider } from "@/components/smooth-scroll-provider";
 import { generateMetadata as generateSiteMetadata, config } from "@/lib/config";
 import { SITE } from "@/features/constants";
+import { Locale } from "@/lib/enums";
+import { isLocale } from "@/lib/i18n/config";
 
-const TestDomaineDisplayNarrow = localFont({
+const displayFont = localFont({
   src: [
     {
       path: "../public/fonts/TestDomaineDisplayNarrow-Regular.otf",
@@ -59,15 +62,15 @@ const TestDomaineDisplayNarrow = localFont({
   ],
   variable: "--font-test-domaine",
   display: "swap",
-  preload: true, // Preload the local font
+  preload: false,
   fallback: ["Inter", "system-ui", "sans-serif"], // Fallback to Inter
 });
 
-const inter = Inter({
+const bodyFont = Inter({
   subsets: ["latin"],
   variable: "--font-inter",
   display: "swap",
-  preload: true,
+  preload: false,
 });
 
 export const metadata: Metadata = generateSiteMetadata({
@@ -75,55 +78,41 @@ export const metadata: Metadata = generateSiteMetadata({
   description: SITE.description,
   image: SITE.image,
   path: "/",
+  locale: Locale.English,
 });
 
-export default function RootLayout({
+const structuredData = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: config.brand.name,
+  url: config.baseURL,
+  image: SITE.image,
+  jobTitle: "Software Engineer",
+  description: SITE.description,
+  email: `mailto:${config.brand.email}`,
+  sameAs: [config.brand.linkedin, config.brand.github, config.brand.medium],
+  knowsAbout: [
+    "Software Engineering",
+    "Full-Stack Development",
+    "Cloud Architecture",
+    "Artificial Intelligence",
+    "Accessible Web Applications",
+  ],
+};
+
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const requestHeaders = await headers();
+  const requestLocale = requestHeaders.get("x-site-locale") ?? "";
+  const locale = isLocale(requestLocale) ? requestLocale : Locale.English;
+
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang={locale} suppressHydrationWarning>
       <head>
-        {/* Preload critical resources */}
-        {/* eslint-disable @next/next/no-sync-scripts */}
-        {process.env.NODE_ENV === "development" && (
-          <script
-            crossOrigin="anonymous"
-            src="//unpkg.com/react-scan/dist/auto.global.js"
-          />
-        )}
-        {/* eslint-enable @next/next/no-sync-scripts */}
-        <link
-          rel="preload"
-          href="/fonts/TestDomaineDisplayNarrow-Regular.otf"
-          as="font"
-          type="font/otf"
-          crossOrigin="anonymous"
-        />
-        <link
-          rel="preload"
-          href="/fonts/TestDomaineDisplayNarrow-Medium.otf"
-          as="font"
-          type="font/otf"
-          crossOrigin="anonymous"
-        />
-        <link
-          rel="preload"
-          href="/fonts/TestDomaineDisplayNarrow-Semibold.otf"
-          as="font"
-          type="font/otf"
-          crossOrigin="anonymous"
-        />
-        <link
-          rel="preload"
-          href="/fonts/TestDomaineDisplayNarrow-Bold.otf"
-          as="font"
-          type="font/otf"
-          crossOrigin="anonymous"
-        />
-        {/* DNS prefetch for external resources */}
-        <link rel="dns-prefetch" href="//fonts.googleapis.com" />
+        {/* DNS prefetch for externally hosted media. */}
         <link rel="dns-prefetch" href="//res.cloudinary.com" />
         <link rel="dns-prefetch" href="//deifkwefumgah.cloudfront.net" />
         {/* Critical CSS inline */}
@@ -156,9 +145,13 @@ export default function RootLayout({
             `,
           }}
         />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
+        />
       </head>
       <body
-        className={`${TestDomaineDisplayNarrow.variable} ${inter.variable} antialiased`}
+        className={`${displayFont.variable} ${bodyFont.variable} antialiased`}
       >
         <ThemeProvider
           attribute="class"

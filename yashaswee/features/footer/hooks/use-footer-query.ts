@@ -4,7 +4,7 @@
 
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 
-import type { FooterSection } from "@/types";
+import { isSupabaseBrowserConfigured } from "@/lib/supabase";
 
 import { fetchFooter } from "../lib/footer";
 import { useFooterStore } from "../store/footer-store";
@@ -46,7 +46,7 @@ export function useFooterQuery(options: UseFooterQueryOptions = {}) {
         throw err;
       }
     },
-    enabled: options.enabled !== false,
+    enabled: options.enabled !== false && isSupabaseBrowserConfigured(),
     staleTime: 5 * 60 * 1000, // 5 minutes
     gcTime: 10 * 60 * 1000, // 10 minutes (formerly cacheTime)
   });

@@ -12,6 +12,9 @@ import {
 } from "@/features/projects";
 import { useProjectsStore } from "@/features/projects/store/projects-store";
 import { getFeaturedItems } from "@/lib/filtering";
+import { ContentState } from "@/components/ui/content-state";
+import { resolveDataState } from "@/lib/state/resolve-data-state";
+import { useLocale } from "@/components/providers/locale-provider";
 
 import { RainbowButton } from "../magicui/rainbow-button";
 import { HeadingWithIcon } from "../ui/heading";
@@ -31,13 +34,19 @@ interface ProjectsProps {
 }
 
 const FeaturedProjects = (props: ProjectsProps) => {
+  const { content } = useLocale();
   // Fetch constants from database
   const { data: constantsData, isLoading: constantsLoading } =
     useConstantsQuery();
   const storeSiteConfig = useConstantsStore((state) => state.siteConfig);
 
   // Fetch projects from database
-  const { data: projectsData, isLoading: projectsLoading } = useProjectsQuery({
+  const {
+    data: projectsData,
+    isLoading: projectsLoading,
+    error: projectsError,
+    refetch,
+  } = useProjectsQuery({
     public: true,
     featured: true,
   });
@@ -45,9 +54,11 @@ const FeaturedProjects = (props: ProjectsProps) => {
 
   // Use query data, store data, or fallback
   const siteConfig = constantsData?.siteConfig || storeSiteConfig;
-  const projects =
-    projectsData ||
-    (storeProjects.length > 0 ? storeProjects : FALLBACK_FEATURED_PROJECTS);
+  const projects = projectsData?.length
+    ? projectsData
+    : storeProjects.length > 0
+      ? storeProjects
+      : FALLBACK_FEATURED_PROJECTS;
 
   // Get top 5 featured projects with images, sorted by priority
   const featuredProjects = getFeaturedItems(projects, 5).filter((project) => {
@@ -56,11 +67,13 @@ const FeaturedProjects = (props: ProjectsProps) => {
 
   const title =
     props.title ||
+    content.sections.projects.title ||
     siteConfig?.section?.featuredProject?.title ||
     FALLBACK_SITE.section.featuredProject.title;
 
   const description =
     props.description ||
+    content.sections.projects.description ||
     siteConfig?.section?.featuredProject?.description ||
     FALLBACK_SITE.section.featuredProject.description;
 
@@ -68,20 +81,23 @@ const FeaturedProjects = (props: ProjectsProps) => {
     siteConfig?.section?.featuredProject?.icon ||
     FALLBACK_SITE.section.featuredProject.icon;
 
-  // Show loading state
-  if ((constantsLoading || projectsLoading) && !props.title) {
+  const dataState = resolveDataState({
+    itemCount: featuredProjects.length,
+    isLoading: constantsLoading || projectsLoading,
+    error: projectsError,
+  });
+  if (dataState !== "available") {
     return (
       <section className="py-8">
         <div className="container">
-          <p className="text-muted-foreground">Loading featured projects...</p>
+          <ContentState
+            state={dataState}
+            section={content.sections.projects.title}
+            onRetry={dataState === "error" ? () => void refetch() : undefined}
+          />
         </div>
       </section>
     );
-  }
-
-  // Don't render if no featured projects
-  if (!featuredProjects || featuredProjects.length === 0) {
-    return null;
   }
 
   return (

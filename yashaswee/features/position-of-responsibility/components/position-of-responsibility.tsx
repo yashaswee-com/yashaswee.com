@@ -8,6 +8,9 @@ import { SITE } from "@/features/constants";
 import { PositionOfResponsibilityItem, Metric } from "@/types";
 import { CountingNumber } from "@/components/ui/shadcn-io/counting-number";
 import { HeadingWithIcon } from "@/components/ui/heading";
+import { ContentState } from "@/components/ui/content-state";
+import { resolveDataState } from "@/lib/state/resolve-data-state";
+import { useLocale } from "@/components/providers/locale-provider";
 
 import { POSITIONS_OF_RESPONSIBILITY } from "../data/position-of-responsibility";
 import { usePositionsOfResponsibilityQuery } from "../hooks/use-position-of-responsibility-query";
@@ -20,15 +23,17 @@ export interface PositionOfResponsibilityProps {
 }
 
 const PositionOfResponsibilities = ({
-  title = SITE.section.mentorshipImpact.title,
-  description = SITE.section.mentorshipImpact.description,
+  title,
+  description,
   positionItems: propPositionItems,
 }: PositionOfResponsibilityProps) => {
+  const { content } = useLocale();
   // Use TanStack Query to fetch positions
   const {
     data: queryData,
     isLoading: queryLoading,
     error: queryError,
+    refetch,
   } = usePositionsOfResponsibilityQuery({
     public: true,
     enabled: !propPositionItems, // Only fetch if positions not provided as props
@@ -37,9 +42,12 @@ const PositionOfResponsibilities = ({
   // Get items from Zustand store or use props/fallback
   const storeItems = usePositionOfResponsibilityStore((state) => state.items);
   const positionItems =
-    propPositionItems ||
-    queryData ||
-    (storeItems.length > 0 ? storeItems : POSITIONS_OF_RESPONSIBILITY);
+    propPositionItems ??
+    (queryData?.length
+      ? queryData
+      : storeItems.length > 0
+        ? storeItems
+        : POSITIONS_OF_RESPONSIBILITY);
   const isLoading = queryLoading && !propPositionItems;
 
   // Log query results for debugging
@@ -58,22 +66,23 @@ const PositionOfResponsibilities = ({
     }
   }, [queryData, queryError]);
 
-  // Show loading state
-  if (isLoading) {
+  const dataState = resolveDataState({
+    itemCount: positionItems.length,
+    isLoading,
+    error: queryError,
+  });
+  if (dataState !== "available") {
     return (
       <section className="py-8">
         <div className="container">
-          <p className="text-muted-foreground">
-            Loading positions of responsibility...
-          </p>
+          <ContentState
+            state={dataState}
+            section="positions of responsibility"
+            onRetry={dataState === "error" ? () => void refetch() : undefined}
+          />
         </div>
       </section>
     );
-  }
-
-  // Don't render if no position items
-  if (!positionItems || positionItems.length === 0) {
-    return null;
   }
 
   // Filter and sort once, so we can use the array and its length for separator logic
@@ -90,9 +99,12 @@ const PositionOfResponsibilities = ({
               icon={SITE.section.positionOfResponsibilities.icon}
               className="mb-3 text-3xl font-semibold md:mb-4 md:text-4xl lg:mb-6"
             >
-              {title}
+              {title ?? content.sections.responsibility.title}
             </HeadingWithIcon>
-            <p className="mb-4 text-muted-foreground italic">{description}</p>
+            <p className="mb-4 text-muted-foreground italic">
+              {" "}
+              {description ?? content.sections.responsibility.description}
+            </p>
           </div>
         </div>
         <div className="mt-20">

@@ -6,6 +6,8 @@ import { FOOTER_SECTIONS } from "@/features/footer";
 import { AUTHOR, EDUCATOR, SITE } from "@/features/constants";
 import { FooterSection } from "@/types";
 import { AvatarCircles } from "@/components/magicui/avatar-circles";
+import { useLocale } from "@/components/providers/locale-provider";
+import { Locale } from "@/lib/enums";
 
 import { useFooterQuery } from "../hooks/use-footer-query";
 import { useFooterStore } from "../store/footer-store";
@@ -83,26 +85,31 @@ const Footer = ({
   },
   sections: propSections,
   description = EDUCATOR.bio,
-  copyright = `© 2025 ${AUTHOR.fullName}. All rights reserved.`,
+  copyright,
   legalLinks = defaultLegalLinks,
 }: FooterProps) => {
+  const { locale, content } = useLocale();
   // Use TanStack Query to fetch footer sections
-  const {
-    data: querySections,
-    isLoading: queryLoading,
-    error: queryError,
-  } = useFooterQuery({
+  const { data: querySections, error: queryError } = useFooterQuery({
     enabled: !propSections, // Only fetch if sections not provided as props
   });
 
   // Get sections from Zustand store or use props/query/fallback
   const storeSections = useFooterStore((state) => state.sections);
-  const sections =
+  const dataSections =
     propSections ||
     querySections ||
     storeSections ||
     FOOTER_SECTIONS ||
     defaultSections;
+  const sections =
+    locale === Locale.English
+      ? dataSections
+      : dataSections.map((section, index) => ({
+          ...section,
+          title:
+            index === 0 ? content.footer.explore : content.footer.professional,
+        }));
 
   // Log query results for debugging
   useEffect(() => {
@@ -176,7 +183,14 @@ const Footer = ({
           </div>
         </div>
         <div className="text-muted-foreground mt-8 flex flex-col justify-between gap-4 border-t py-8 text-xs font-medium md:flex-row md:items-center md:text-left">
-          <p className="order-2 lg:order-1">{copyright}</p>
+          <p className="order-2 lg:order-1">
+            {copyright ??
+              `© ${new Date().getFullYear()} ${AUTHOR.fullName}. ${
+                locale === Locale.English
+                  ? "All rights reserved."
+                  : content.footer.rights
+              }`}
+          </p>
           <ul className="order-1 flex flex-col gap-2 md:order-2 md:flex-row">
             {legalLinks.map((link, idx) => (
               <li key={idx} className="hover:text-primary">

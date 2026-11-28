@@ -1,5 +1,5 @@
 /**
- * Type definitions for the Educator Portfolio
+ * Type definitions for the Software Engineer Portfolio
  *
  * This file serves as the central export point for all type definitions
  * used throughout the application. Types are organized into two main categories:
@@ -7,7 +7,7 @@
  * - Config Types: Site configuration, component props, and application settings
  * - Content Types: Data models for content, achievements, projects, and other entities
  *
- * @fileoverview Central type exports for the educator portfolio application
+ * @fileoverview Central type exports for the software engineer portfolio application
  */
 
 // Export all configuration types
@@ -60,14 +60,14 @@ export type {
   CtaProps,
   FooterLink,
   FooterSection,
-  Educator,
+  SoftwareEngineerProfile,
   Author,
   SiteSection,
   Site,
 } from "./content.types";
 
 export type {
-  Person as EducatorProfile,
+  Person as SoftwareEngineer,
   SiteConfig as SiteConfiguration,
 } from "./config.types";
 

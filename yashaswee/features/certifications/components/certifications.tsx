@@ -7,6 +7,9 @@ import { CertificationItem } from "@/types";
 import { CldLogoImage } from "@/components/ui/cld-image";
 import { getPublicItems } from "@/lib/filtering";
 import { HeadingWithIcon } from "@/components/ui/heading";
+import { ContentState } from "@/components/ui/content-state";
+import { resolveDataState } from "@/lib/state/resolve-data-state";
+import { useLocale } from "@/components/providers/locale-provider";
 
 import { CERTIFICATIONS } from "../data/certifications";
 import { useCertificationsQuery } from "../hooks/use-certifications-query";
@@ -19,15 +22,17 @@ export interface CertificationsProps {
 }
 
 const Certifications = ({
-  heading = SITE.section.studentOutreach.title,
-  description = SITE.section.studentOutreach.description,
+  heading,
+  description,
   filteredCertifications: propCertifications,
 }: CertificationsProps) => {
+  const { content } = useLocale();
   // Use TanStack Query to fetch certifications
   const {
     data: queryData,
     isLoading: queryLoading,
     error: queryError,
+    refetch,
   } = useCertificationsQuery({
     public: true,
     enabled: !propCertifications, // Only fetch if certifications not provided as props
@@ -36,9 +41,12 @@ const Certifications = ({
   // Get items from Zustand store or use props/fallback
   const storeItems = useCertificationsStore((state) => state.items);
   const certifications =
-    propCertifications ||
-    queryData ||
-    (storeItems.length > 0 ? storeItems : CERTIFICATIONS);
+    propCertifications ??
+    (queryData?.length
+      ? queryData
+      : storeItems.length > 0
+        ? storeItems
+        : CERTIFICATIONS);
   const isLoading = queryLoading && !propCertifications;
 
   // Log query results for debugging
@@ -60,20 +68,23 @@ const Certifications = ({
   // Filter certifications using the three-level filtering system
   const publicCertifications = getPublicItems(certifications);
 
-  // Show loading state
-  if (isLoading) {
+  const dataState = resolveDataState({
+    itemCount: publicCertifications.length,
+    isLoading,
+    error: queryError,
+  });
+  if (dataState !== "available") {
     return (
       <section className="py-8">
         <div className="container">
-          <p className="text-muted-foreground">Loading certifications...</p>
+          <ContentState
+            state={dataState}
+            section={content.sections.certifications.title}
+            onRetry={dataState === "error" ? () => void refetch() : undefined}
+          />
         </div>
       </section>
     );
-  }
-
-  // Don't render if no certification items after filtering
-  if (!publicCertifications || publicCertifications.length === 0) {
-    return null;
   }
 
   return (
@@ -83,9 +94,11 @@ const Certifications = ({
           icon={SITE.section.certifications.icon}
           className="text-3xl font-medium lg:text-4xl"
         >
-          {heading}
+          {heading ?? content.sections.certifications.title}
         </HeadingWithIcon>
-        <p className="max-w-lg text-muted-foreground">{description}</p>
+        <p className="max-w-lg text-muted-foreground">
+          {description ?? content.sections.certifications.description}
+        </p>
         <div className="mt-20 grid gap-9 lg:grid-cols-2">
           {publicCertifications
             .filter((a) => a.featured)

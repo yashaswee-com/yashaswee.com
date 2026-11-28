@@ -14,10 +14,7 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
-import {
-  isRouteEnabled as routeIsEnabled,
-  isRouteProtected,
-} from "@/lib/routes/access-policy";
+import { isRouteProtected } from "@/lib/routes/access-policy";
 
 import { MorphingText } from "./magicui/morphing-text";
 
@@ -27,7 +24,6 @@ interface RouteGuardProps {
 
 const RouteGuard: React.FC<RouteGuardProps> = ({ children }) => {
   const pathname = usePathname();
-  const [isRouteEnabled, setIsRouteEnabled] = useState(false);
   const [isPasswordRequired, setIsPasswordRequired] = useState(false);
   const [password, setPassword] = useState("");
   const [isAuthenticated, setIsAuthenticated] = useState(false);
@@ -37,12 +33,8 @@ const RouteGuard: React.FC<RouteGuardProps> = ({ children }) => {
   useEffect(() => {
     const performChecks = async () => {
       setLoading(true);
-      setIsRouteEnabled(false);
       setIsPasswordRequired(false);
       setIsAuthenticated(false);
-
-      const routeEnabled = routeIsEnabled(pathname);
-      setIsRouteEnabled(routeEnabled);
 
       if (isRouteProtected(pathname)) {
         setIsPasswordRequired(true);
@@ -101,25 +93,6 @@ const RouteGuard: React.FC<RouteGuardProps> = ({ children }) => {
             className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold text-white h-auto min-h-[4rem] sm:min-h-[5rem] md:min-h-[6rem] lg:min-h-[7rem]"
           />
         </div>
-      </div>
-    );
-  }
-
-  if (!isRouteEnabled) {
-    return (
-      <div className="flex items-center justify-center min-h-screen">
-        <Card className="w-full max-w-md">
-          <CardHeader className="text-center">
-            <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-red-100">
-              <Lock className="h-6 w-6 text-red-600" />
-            </div>
-            <CardTitle>Page Not Found</CardTitle>
-            <CardDescription>
-              The page you&apos;re looking for doesn&apos;t exist or is not
-              available.
-            </CardDescription>
-          </CardHeader>
-        </Card>
       </div>
     );
   }

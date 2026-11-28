@@ -1,12 +1,43 @@
 import { Metadata } from "next";
 
-// Base URL configuration
+import { Locale } from "./enums";
+import {
+  DEFAULT_LOCALE,
+  LOCALE_LABELS,
+  OPEN_GRAPH_LOCALES,
+} from "./i18n/config";
+
+export const brand = {
+  name: process.env.NEXT_PUBLIC_SITE_NAME || "Yashaswee Kesharwani",
+  title:
+    process.env.NEXT_PUBLIC_SITE_TITLE ||
+    "Yashaswee Kesharwani — Software Engineer",
+  description:
+    process.env.NEXT_PUBLIC_SITE_DESCRIPTION ||
+    "Software engineer portfolio featuring production projects, engineering achievements, research, and technical leadership.",
+  email: process.env.NEXT_PUBLIC_CONTACT_EMAIL || "career.yashaswee@gmail.com",
+  phone: process.env.NEXT_PUBLIC_CONTACT_PHONE || "+916387408210",
+  github:
+    process.env.NEXT_PUBLIC_GITHUB_URL || "https://github.com/career-yashaswee",
+  githubUsername: process.env.NEXT_PUBLIC_GITHUB_USERNAME || "career-yashaswee",
+  linkedin:
+    process.env.NEXT_PUBLIC_LINKEDIN_URL ||
+    "https://www.linkedin.com/in/yashaswee/",
+  medium: process.env.NEXT_PUBLIC_MEDIUM_URL || "https://medium.com/@yashaswee",
+  twitterHandle: process.env.NEXT_PUBLIC_TWITTER_HANDLE || "@yashaswee",
+  resumePath:
+    process.env.NEXT_PUBLIC_RESUME_PATH || "/Yashaswee_Kesharwani_CV.pdf",
+} as const;
+
 export const baseURL =
-  process.env.NEXT_PUBLIC_BASE_URL || "https://yashaswee.classing.in";
+  process.env.NEXT_PUBLIC_BASE_URL || "https://yashaswee.com";
 
 // Route configuration
 export const routes = {
   "/": true,
+  "/en": true,
+  "/hi": true,
+  "/es": true,
   "/about": true,
   "/contact": true,
   "/admin": true,
@@ -47,9 +78,8 @@ export const performance = {
 
 // SEO configuration
 export const seo = {
-  defaultTitle: "Yashaswee Kesharwani - Portfolio",
-  defaultDescription:
-    "Yashaswee Kesharwani's Portfolio - Software Engineer, Entrepreneur, and Innovator",
+  defaultTitle: brand.title,
+  defaultDescription: brand.description,
   keywords: [
     "Yashaswee Kesharwani",
     "Software Engineer",
@@ -63,12 +93,12 @@ export const seo = {
   ] as string[],
   openGraph: {
     type: "website",
-    locale: "en_US",
-    siteName: "Yashaswee Kesharwani Portfolio",
+    locale: OPEN_GRAPH_LOCALES[DEFAULT_LOCALE],
+    siteName: brand.title,
   },
   twitter: {
     card: "summary_large_image",
-    creator: "@yashaswee",
+    creator: brand.twitterHandle,
   },
 } as const;
 
@@ -131,26 +161,41 @@ export function generateMetadata({
   description,
   image,
   path = "/",
+  locale = DEFAULT_LOCALE,
 }: {
   title: string;
   description: string;
   image?: string;
   path?: string;
+  locale?: Locale;
 }): Metadata {
   const fullTitle =
-    title === seo.defaultTitle ? title : `${title} | ${seo.defaultTitle}`;
+    title === seo.defaultTitle || title.startsWith(seo.defaultTitle)
+      ? title
+      : `${title} | ${seo.defaultTitle}`;
   const ogImage =
     image ||
     `/api/og/generate?title=${encodeURIComponent(title)}&description=${encodeURIComponent(description)}`;
+  const canonicalPath =
+    path === "/" && locale !== Locale.English ? `/${locale}` : path;
+  const languages = Object.fromEntries(
+    Object.values(Locale).map((supportedLocale) => [
+      supportedLocale,
+      new URL(
+        supportedLocale === Locale.English ? "/" : `/${supportedLocale}`,
+        baseURL
+      ).toString(),
+    ])
+  );
 
   return {
     metadataBase: new URL(baseURL),
     title: fullTitle,
     description,
     keywords: seo.keywords,
-    authors: [{ name: "Yashaswee Kesharwani" }],
-    creator: "Yashaswee Kesharwani",
-    publisher: "Yashaswee Kesharwani",
+    authors: [{ name: brand.name }],
+    creator: brand.name,
+    publisher: brand.name,
     robots: {
       index: true,
       follow: true,
@@ -164,8 +209,11 @@ export function generateMetadata({
     },
     openGraph: {
       type: seo.openGraph.type,
-      locale: seo.openGraph.locale,
-      url: `${baseURL}${path}`,
+      locale: OPEN_GRAPH_LOCALES[locale],
+      alternateLocale: Object.values(Locale)
+        .filter((item) => item !== locale)
+        .map((item) => OPEN_GRAPH_LOCALES[item]),
+      url: new URL(canonicalPath, baseURL).toString(),
       siteName: seo.openGraph.siteName,
       title: fullTitle,
       description,
@@ -186,13 +234,19 @@ export function generateMetadata({
       images: [ogImage],
     },
     alternates: {
-      canonical: `${baseURL}${path}`,
+      canonical: new URL(canonicalPath, baseURL).toString(),
+      languages,
+    },
+    other: {
+      "content-language": locale,
+      "x-language-name": LOCALE_LABELS[locale],
     },
   };
 }
 
 // Export all configuration
 export const config = {
+  brand,
   baseURL,
   routes,
   protectedRoutes,

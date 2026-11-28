@@ -15,6 +15,9 @@ import {
 import { TechnologyItem } from "@/types";
 import { LinkPreview } from "@/components/aceternity/link-preview";
 import { HeadingWithIcon } from "@/components/ui/heading";
+import { ContentState } from "@/components/ui/content-state";
+import { resolveDataState } from "@/lib/state/resolve-data-state";
+import { useLocale } from "@/components/providers/locale-provider";
 
 import { TECHNOLOGIES } from "../data/technology";
 import { useTechnologyQuery } from "../hooks/use-technology-query";
@@ -117,14 +120,16 @@ export interface TechnologyProps {
 
 const Technology = ({
   technologies: propTechnologies,
-  title = SITE.section.technology.title,
-  description = SITE.section.technology.description,
+  title,
+  description,
 }: TechnologyProps) => {
+  const { content } = useLocale();
   // Use TanStack Query to fetch technologies
   const {
     data: queryData,
     isLoading: queryLoading,
     error: queryError,
+    refetch,
   } = useTechnologyQuery({
     public: true,
     enabled: !propTechnologies, // Only fetch if technologies not provided as props
@@ -173,20 +178,23 @@ const Technology = ({
     };
   }, [carouselApi]);
 
-  // Show loading state
-  if (isLoading) {
+  const dataState = resolveDataState({
+    itemCount: filteredTechnologies.length,
+    isLoading,
+    error: queryError,
+  });
+  if (dataState !== "available") {
     return (
       <section className="py-8">
         <div className="container">
-          <p className="text-muted-foreground">Loading technologies...</p>
+          <ContentState
+            state={dataState}
+            section={content.sections.technology.title}
+            onRetry={dataState === "error" ? () => void refetch() : undefined}
+          />
         </div>
       </section>
     );
-  }
-
-  // Don't render if no technologies after filtering
-  if (!filteredTechnologies || filteredTechnologies.length === 0) {
-    return null;
   }
 
   // Filter featured technologies for display
@@ -203,9 +211,11 @@ const Technology = ({
               icon={SITE.section.technology.icon}
               className="mb-3 text-3xl font-semibold md:mb-4 md:text-4xl lg:mb-6"
             >
-              {title}
+              {title ?? content.sections.technology.title}
             </HeadingWithIcon>
-            <p className="mb-4 text-muted-foreground italic">{description}</p>
+            <p className="mb-4 text-muted-foreground italic">
+              {description ?? content.sections.technology.description}
+            </p>
           </div>
           <div className="mt-8 flex shrink-0 items-center justify-start gap-2">
             <Button

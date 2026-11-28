@@ -1,15 +1,17 @@
+import { baseURL, brand } from "@/lib/config";
+
 /**
  * Data-only version of constants for seeding
  * This avoids JSX/React dependencies in Node.js environment
  */
 
-export const EDUCATOR_DATA = {
+export const PROFILE_DATA = {
   firstName: "Yashaswee",
   lastName: "Kesharwani",
-  fullName: "Yashaswee Kesharwani",
-  email: "career.yashaswee@gmail.com",
-  phone: "+916387408210",
-  address: "The Grand Addiction, Green Valley, LPU, Phagwara, Punjab",
+  fullName: brand.name,
+  email: brand.email,
+  phone: brand.phone,
+  address: process.env.NEXT_PUBLIC_PROFILE_ADDRESS || "",
   city: "Phagwara",
   state: "Punjab",
   zip: "144401",
@@ -19,37 +21,37 @@ export const EDUCATOR_DATA = {
     "https://res.cloudinary.com/dmkku8emk/image/upload/v1756879983/yashaswee-obbbgr_bbmtks.png",
   socialLinks: [
     {
-      href: "https://www.linkedin.com/in/yashaswee/",
+      href: brand.linkedin,
       label: "LinkedIn",
       description: "Follow me on LinkedIn",
     },
     {
-      href: "https://github.com/career-yashaswee",
+      href: brand.github,
       label: "GitHub",
       description: "Follow me on GitHub",
     },
     {
       label: "Email",
       description: "Send me an email",
-      href: "mailto:career.yashaswee@gmail.com",
+      href: `mailto:${brand.email}`,
     },
     {
       label: "Phone",
       description: "Call me",
-      href: "tel:+916387408210",
+      href: `tel:${brand.phone}`,
     },
     {
       label: "Website",
       description: "This is where you are!",
-      href: "https://yashaswee.in",
+      href: baseURL,
     },
     {
       label: "Medium",
-      href: "https://medium.com/@yashaswee",
+      href: brand.medium,
       description: "Follow me on Medium",
     },
   ],
-  designation: "Student",
+  designation: "Software Engineer",
   department: "Computer Science and Engineering",
   university: "Lovely Professional University",
   location: "Phagwara, Punjab",
@@ -70,10 +72,9 @@ export const AUTHOR_DATA = {
 };
 
 export const SITE_DATA = {
-  name: "Yashaswee Kesharwani's Portfolio",
-  description:
-    "Yashaswee Kesharwani's Portfolio - Aspiring Full Stack Software Engineer, Innovator, and Entrepreneur",
-  url: "https://yashaswee.classing.in",
+  name: brand.title,
+  description: brand.description,
+  url: baseURL,
   image:
     "https://deifkwefumgah.cloudfront.net/shadcnblocks/block/placeholder-1.svg",
   section: {

@@ -9,6 +9,8 @@ import {
 } from "@/features/constants";
 import { convertSocialLinksToIcons } from "@/lib/platform-icons";
 import { useConstantsStore } from "@/features/constants/store/constants-store";
+import { ContentState } from "@/components/ui/content-state";
+import { DataState } from "@/lib/enums";
 
 import { LinkPreview } from "../aceternity/link-preview";
 import { HeadingWithIcon } from "../ui/heading";
@@ -26,7 +28,12 @@ interface CommunityProps {
 
 const Community = (props: CommunityProps) => {
   // Fetch constants from database
-  const { data: constantsData, isLoading } = useConstantsQuery();
+  const {
+    data: constantsData,
+    isLoading,
+    error,
+    refetch,
+  } = useConstantsQuery();
   const storePerson = useConstantsStore((state) => state.person);
   const storeSiteConfig = useConstantsStore((state) => state.siteConfig);
 
@@ -58,17 +65,21 @@ const Community = (props: CommunityProps) => {
     siteConfig?.section?.community?.icon ||
     FALLBACK_SITE.section.community.icon;
 
-  // Don't render if no social links
-  if (!socialLinks || socialLinks.length === 0) {
-    return null;
-  }
-
-  // Show loading state
-  if (isLoading && !props.socialLinks) {
+  if (socialLinks.length === 0) {
     return (
       <section className="py-8">
         <div className="container">
-          <p className="text-muted-foreground">Loading community links...</p>
+          <ContentState
+            state={
+              error
+                ? DataState.Error
+                : isLoading
+                  ? DataState.Loading
+                  : DataState.Empty
+            }
+            section="community links"
+            onRetry={error ? () => void refetch() : undefined}
+          />
         </div>
       </section>
     );

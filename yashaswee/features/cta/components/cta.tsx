@@ -4,9 +4,11 @@ import { useEffect } from "react";
 import { FaDownload } from "react-icons/fa";
 import { Check } from "lucide-react";
 
-import { CtaProps } from "@/types";
 import { AudioButton } from "@/components/ui/audio-button";
 import { TextAnimate } from "@/components/magicui/text-animate";
+import { useLocale } from "@/components/providers/locale-provider";
+import { Locale } from "@/lib/enums";
+import { Loading } from "@/components/ui/loading";
 
 import { CTA } from "../data/cta";
 import { useCtaQuery } from "../hooks/use-cta-query";
@@ -37,6 +39,7 @@ const Cta = ({
   buttonIcon: propButtonIcon,
   items: propItems,
 }: CtaComponentProps) => {
+  const { locale, content } = useLocale();
   // Use TanStack Query to fetch CTA
   const {
     data: queryData,
@@ -62,10 +65,26 @@ const Cta = ({
   }, [queryData, queryError]);
 
   // Use props if provided, otherwise use fetched data or fallback
-  const title = propTitle || ctaData?.title || CTA.title;
+  const localizedCta =
+    locale === Locale.English
+      ? null
+      : {
+          title: content.cta.title,
+          description: content.cta.description,
+          buttonText: content.cta.button,
+          items: content.cta.items,
+        };
+  const title = propTitle || localizedCta?.title || ctaData?.title || CTA.title;
   const description =
-    propDescription || ctaData?.description || CTA.description;
-  const buttonText = propButtonText || ctaData?.buttonText || CTA.buttonText;
+    propDescription ||
+    localizedCta?.description ||
+    ctaData?.description ||
+    CTA.description;
+  const buttonText =
+    propButtonText ||
+    localizedCta?.buttonText ||
+    ctaData?.buttonText ||
+    CTA.buttonText;
   const buttonUrl = propButtonUrl || ctaData?.buttonUrl || CTA.buttonUrl;
   // Ensure buttonIcon is a valid ReactNode (not an empty object from DB)
   const dbButtonIcon =
@@ -75,18 +94,25 @@ const Cta = ({
     (typeof dbButtonIcon !== "object" ||
       (typeof dbButtonIcon === "object" &&
         Object.keys(dbButtonIcon).length > 0));
-  const buttonIcon: React.ReactNode =
-    propButtonIcon ||
-    (isValidButtonIcon ? (dbButtonIcon as React.ReactNode) : undefined) ||
-    <FaDownload className="size-4" />;
-  const items = propItems || ctaData?.items || CTA.items || defaultItems;
+  const buttonIcon: React.ReactNode = propButtonIcon ||
+    (isValidButtonIcon ? (dbButtonIcon as React.ReactNode) : undefined) || (
+      <FaDownload className="size-4" />
+    );
+  const items =
+    propItems ||
+    localizedCta?.items ||
+    ctaData?.items ||
+    CTA.items ||
+    defaultItems;
 
   // Show loading state
   if (isLoading) {
     return (
       <section className="py-8">
         <div className="container mx-auto">
-          <p className="text-muted-foreground">Loading CTA...</p>
+          <Loading
+            text={`${content.states.loading.replace("{section}", "CTA")}`}
+          />
         </div>
       </section>
     );

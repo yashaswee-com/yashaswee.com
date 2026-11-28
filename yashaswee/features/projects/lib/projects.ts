@@ -1,6 +1,7 @@
 import { createSupabaseCollectionRepository } from "@/lib/data-access/supabase-repository";
 import type { Project } from "@/types";
 import type { Database } from "@/types/supabase";
+import { ProjectStatus } from "@/lib/enums";
 
 type ProjectRow = Database["public"]["Tables"]["projects"]["Row"];
 type CollaboratorRow =
@@ -34,7 +35,7 @@ interface ProjectFilters {
   public?: boolean;
   featured?: boolean;
   limit?: number;
-  status?: "Live" | "Development";
+  status?: ProjectStatus;
 }
 
 const projectSelect = `

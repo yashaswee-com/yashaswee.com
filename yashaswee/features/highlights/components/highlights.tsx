@@ -21,6 +21,9 @@ import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { HeadingWithIcon } from "@/components/ui/heading";
 import { getPublicItems } from "@/lib/filtering";
 import { Highlight } from "@/types";
+import { ContentState } from "@/components/ui/content-state";
+import { resolveDataState } from "@/lib/state/resolve-data-state";
+import { useLocale } from "@/components/providers/locale-provider";
 
 import { HIGHLIGHTS } from "../data/highlights";
 import { useHighlightsQuery } from "../hooks/use-highlights-query";
@@ -33,6 +36,7 @@ export interface HighlightsProps {
 }
 
 const Highlights = (props: HighlightsProps) => {
+  const { content } = useLocale();
   // Fetch constants from database for section config
   const { data: constantsData } = useConstantsQuery();
   const storeSiteConfig = useConstantsStoreForSite((state) => state.siteConfig);
@@ -42,9 +46,14 @@ const Highlights = (props: HighlightsProps) => {
   const highlightsSection =
     siteConfig?.section?.highlights || FALLBACK_SITE.section.highlights;
 
-  const title = props.title || highlightsSection?.title || "Highlights";
+  const title =
+    props.title ||
+    content.sections.highlights.title ||
+    highlightsSection?.title ||
+    "Highlights";
   const description =
     props.description ||
+    content.sections.highlights.description ||
     highlightsSection?.description ||
     "Discover the latest achievements and notable contributions.";
 
@@ -53,6 +62,7 @@ const Highlights = (props: HighlightsProps) => {
     data: queryData,
     isLoading: queryLoading,
     error: queryError,
+    refetch,
   } = useHighlightsQuery({
     public: true,
     enabled: !props.highlights, // Only fetch if highlights not provided as props
@@ -61,9 +71,12 @@ const Highlights = (props: HighlightsProps) => {
   // Get items from Zustand store or use props/fallback
   const storeItems = useHighlightsStore((state) => state.items);
   const highlights =
-    props.highlights ||
-    queryData ||
-    (storeItems.length > 0 ? storeItems : HIGHLIGHTS);
+    props.highlights ??
+    (queryData?.length
+      ? queryData
+      : storeItems.length > 0
+        ? storeItems
+        : HIGHLIGHTS);
   const isLoading = queryLoading && !props.highlights;
 
   // Log query results for debugging
@@ -103,20 +116,23 @@ const Highlights = (props: HighlightsProps) => {
     };
   }, [carouselApi]);
 
-  // Show loading state
-  if (isLoading) {
+  const dataState = resolveDataState({
+    itemCount: filteredHighlights.length,
+    isLoading,
+    error: queryError,
+  });
+  if (dataState !== "available") {
     return (
       <section className="py-8">
         <div className="container">
-          <p className="text-muted-foreground">Loading highlights...</p>
+          <ContentState
+            state={dataState}
+            section={content.sections.highlights.title}
+            onRetry={dataState === "error" ? () => void refetch() : undefined}
+          />
         </div>
       </section>
     );
-  }
-
-  // Don't render if no highlights
-  if (!filteredHighlights || filteredHighlights.length === 0) {
-    return null;
   }
 
   return (

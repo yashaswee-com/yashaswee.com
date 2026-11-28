@@ -63,6 +63,10 @@ import {
   useAchievementsStore,
 } from "@/features/achievements";
 import { Project, Highlight } from "@/types";
+import { ProjectStatus } from "@/lib/enums";
+import { config } from "@/lib/config";
+import { LanguageSwitcher } from "@/components/language-switcher";
+import { useLocale } from "@/components/providers/locale-provider";
 
 import { AvatarCircles } from "../magicui/avatar-circles";
 import { AnimatedThemeToggler } from "../magicui/animated-theme-toggler";
@@ -164,6 +168,23 @@ const achievementToMenuItem = (achievement: Achievement): MenuItem => ({
 });
 
 const Navbar = (props: Navbar1Props) => {
+  const { content } = useLocale();
+  const [mobileOpen, setMobileOpen] = useState(false);
+  const handleMobileNavigation = (url: string) => {
+    setMobileOpen(false);
+    if (!url.startsWith("#")) {
+      return;
+    }
+
+    window.setTimeout(() => {
+      const target = document.querySelector(url);
+      if (!target) {
+        return;
+      }
+      window.history.pushState(null, "", url);
+      target.scrollIntoView({ behavior: "smooth", block: "start" });
+    }, 320);
+  };
   // Fetch constants from database
   const { data: constantsData } = useConstantsQuery();
   const storePerson = useConstantsStore((state) => state.person);
@@ -173,7 +194,7 @@ const Navbar = (props: Navbar1Props) => {
   const { data: projectsData } = useProjectsQuery({
     public: true,
     featured: true,
-    status: "Live",
+    status: ProjectStatus.Live,
   });
   const storeProjects = useProjectsStore((state) => state.items);
 
@@ -217,18 +238,18 @@ const Navbar = (props: Navbar1Props) => {
 
   // Get auth props
   const auth = props.auth || {
-    login: { title: "Contact Me", url: "#contact" },
+    login: { title: content.nav.contact, url: "#contact" },
     signup: {
-      title: "Download Resume",
-      url: "/Yashaswee_Kesharwani_CV.pdf",
+      title: content.nav.resume,
+      url: config.brand.resumePath,
     },
   };
 
   // Build menu dynamically
   const menu: MenuItem[] = [
-    { title: "Home", url: "#", menuIcon: <FaHome /> },
+    { title: content.nav.home, url: "#hero", menuIcon: <FaHome /> },
     {
-      title: "Projects",
+      title: content.nav.projects,
       url: "#projects",
       menuIcon: <FaCode />,
       items: projects
@@ -236,7 +257,7 @@ const Navbar = (props: Navbar1Props) => {
         .map(projectToMenuItem),
     },
     {
-      title: "Achievements",
+      title: content.nav.achievements,
       url: "#achievements",
       menuIcon: <FaTrophy />,
       items: achievements
@@ -244,7 +265,7 @@ const Navbar = (props: Navbar1Props) => {
         .map(achievementToMenuItem),
     },
     {
-      title: "Highlights",
+      title: content.nav.highlights,
       url: "#highlights",
       menuIcon: <FaStar />,
       items: highlights
@@ -252,19 +273,19 @@ const Navbar = (props: Navbar1Props) => {
         .map(highightToMenuItem),
     },
     {
-      title: "Testimonials",
+      title: content.nav.testimonials,
       url: "#testimonial",
       menuIcon: <FaComments />,
     },
     {
-      title: "FAQ",
+      title: content.nav.faq,
       url: "#faq",
       menuIcon: <FaQuestionCircle />,
     },
   ];
 
   return (
-    <section className="sticky top-0 z-50 w-full bg-background p-4">
+    <section className="sticky top-0 z-50 w-full border-b bg-background/95 p-4 backdrop-blur supports-[backdrop-filter]:bg-background/80">
       <div className="container">
         {/* Desktop Menu */}
         <nav className="hidden justify-between lg:flex">
@@ -304,6 +325,7 @@ const Navbar = (props: Navbar1Props) => {
                 {auth.signup.title}
               </a>
             </AudioButton>
+            <LanguageSwitcher />
             <AnimatedThemeToggler className="h-9 px-3 rounded-md border border-input bg-background hover:bg-accent hover:text-accent-foreground" />
           </div>
         </nav>
@@ -319,67 +341,89 @@ const Navbar = (props: Navbar1Props) => {
                 className="max-h-8"
               />
             </span>
-            <Sheet>
-              <SheetTrigger asChild>
-                <Button variant="outline" size="icon">
-                  <Menu className="size-4" />
-                </Button>
-              </SheetTrigger>
-              <SheetContent className="overflow-y-auto">
-                <SheetHeader>
-                  <SheetTitle>
-                    <div className="flex items-center gap-2">
-                      <AvatarCircles
-                        numPeople={0}
-                        avatarUrls={avatar}
-                        className="max-h-8"
-                      />
-                      <div className="flex flex-col">
-                        <span className="text-lg font-semibold tracking-tighter">
-                          {person?.fullName || FALLBACK_EDUCATOR.fullName}
-                        </span>
-                        <span className="text-xs italic text-muted-foreground">
-                          &lt;Stellar/&gt;
-                        </span>
-                      </div>
-                    </div>
-                  </SheetTitle>
-                </SheetHeader>
-                <div className="flex flex-col gap-6 p-4">
-                  <Accordion
-                    type="single"
-                    collapsible
-                    className="flex w-full flex-col gap-4"
+            <div className="flex items-center gap-2">
+              <LanguageSwitcher />
+              <Sheet open={mobileOpen} onOpenChange={setMobileOpen}>
+                <SheetTrigger asChild>
+                  <Button
+                    variant="outline"
+                    size="icon"
+                    aria-label={content.nav.menu}
                   >
-                    {menu.map((item) => renderMobileMenuItem(item))}
-                  </Accordion>
-
-                  <div className="flex flex-col gap-3">
-                    <div className="flex items-center gap-2">
-                      <Button asChild variant="outline" className="flex-1">
-                        <a href={auth.login.url}>{auth.login.title}</a>
-                      </Button>
-                      <div className="rounded-sm border border-input bg-background hover:bg-accent hover:text-accent-foreground">
-                        <AnimatedThemeToggler className="h-9 px-3 rounded-sm" />
+                    <Menu className="size-4" />
+                  </Button>
+                </SheetTrigger>
+                <SheetContent
+                  side="right"
+                  className="w-[min(88vw,24rem)] overflow-y-auto px-0 sm:max-w-sm"
+                >
+                  <SheetHeader>
+                    <SheetTitle>
+                      <div className="flex items-center gap-2">
+                        <AvatarCircles
+                          numPeople={0}
+                          avatarUrls={avatar}
+                          className="max-h-8"
+                        />
+                        <div className="flex flex-col">
+                          <span className="text-lg font-semibold tracking-tighter">
+                            {person?.fullName || FALLBACK_EDUCATOR.fullName}
+                          </span>
+                          <span className="text-xs italic text-muted-foreground">
+                            &lt;Stellar/&gt;
+                          </span>
+                        </div>
                       </div>
-                    </div>
-                    <AudioButton
-                      asChild
-                      size="sm"
-                      className="rounded-sm border-sm bg-gradient-to-r from-purple-500 to-pink-500 hover:from-purple-600 hover:to-pink-600 !text-white dark:!text-white [&>a]:!text-white [&>a]:dark:!text-white"
+                    </SheetTitle>
+                  </SheetHeader>
+                  <div className="flex flex-col gap-6 p-4">
+                    <Accordion
+                      type="single"
+                      collapsible
+                      className="flex w-full flex-col gap-4"
                     >
-                      <a
-                        href={auth.signup.url}
-                        download
-                        className="!text-white dark:!text-white"
+                      {menu.map((item) =>
+                        renderMobileMenuItem(item, handleMobileNavigation, {
+                          expand: content.nav.expand,
+                        })
+                      )}
+                    </Accordion>
+
+                    <div className="flex flex-col gap-3">
+                      <div className="flex items-center gap-2">
+                        <Button asChild variant="outline" className="flex-1">
+                          <a
+                            href={auth.login.url}
+                            onClick={(event) => {
+                              event.preventDefault();
+                              handleMobileNavigation(auth.login.url);
+                            }}
+                          >
+                            {auth.login.title}
+                          </a>
+                        </Button>
+                        <div className="rounded-sm border border-input bg-background hover:bg-accent hover:text-accent-foreground">
+                          <AnimatedThemeToggler className="h-9 px-3 rounded-sm" />
+                        </div>
+                      </div>
+                      <AudioButton
+                        asChild
+                        size="sm"
+                        className="rounded-sm border-sm bg-gradient-to-r from-purple-500 to-pink-500 hover:from-purple-600 hover:to-pink-600 !text-white dark:!text-white [&>a]:!text-white [&>a]:dark:!text-white"
                       >
-                        {auth.signup.title}
-                      </a>
-                    </AudioButton>
+                        <a
+                          href={auth.signup.url}
+                          download
+                          className="!text-white dark:!text-white"
+                        >
+                          {auth.signup.title}
+                        </a>
+                      </AudioButton>
+                    </div>
                   </div>
-                </div>
-              </SheetContent>
-            </Sheet>
+                </SheetContent>
+              </Sheet>
+            </div>
           </div>
         </div>
       </div>
@@ -423,19 +467,44 @@ const renderMenuItem = (item: MenuItem) => {
   );
 };
 
-const renderMobileMenuItem = (item: MenuItem) => {
+const renderMobileMenuItem = (
+  item: MenuItem,
+  onNavigate: (url: string) => void,
+  labels: { expand: string }
+) => {
   if (item.items && item.items.length > 0) {
     return (
       <AccordionItem key={item.title} value={item.title} className="border-b-0">
-        <AccordionTrigger className="text-md py-0 font-semibold hover:no-underline w-full justify-between">
-          <div className="inline-flex items-center gap-2">
+        <div className="flex items-center gap-2">
+          <a
+            href={item.url}
+            onClick={(event) => {
+              if (item.url.startsWith("#")) {
+                event.preventDefault();
+              }
+              onNavigate(item.url);
+            }}
+            className="text-md inline-flex min-w-0 flex-1 items-center gap-2 py-2 font-semibold"
+          >
             {item.menuIcon && item.menuIcon}
-            {item.title}
-          </div>
-        </AccordionTrigger>
+            <span className="truncate">{item.title}</span>
+          </a>
+          <AccordionTrigger
+            className="w-auto flex-none p-2 hover:no-underline [&>svg]:size-4"
+            aria-label={`${labels.expand} ${item.title}`}
+          >
+            <span className="sr-only">
+              {labels.expand} {item.title}
+            </span>
+          </AccordionTrigger>
+        </div>
         <AccordionContent className="mt-2">
           {item.items.map((subItem) => (
-            <SubMenuLink key={subItem.title} item={subItem} />
+            <SubMenuLink
+              key={subItem.title}
+              item={subItem}
+              onNavigate={onNavigate}
+            />
           ))}
         </AccordionContent>
       </AccordionItem>
@@ -446,6 +515,12 @@ const renderMobileMenuItem = (item: MenuItem) => {
     <div key={item.title} className="w-full">
       <a
         href={item.url}
+        onClick={(event) => {
+          if (item.url.startsWith("#")) {
+            event.preventDefault();
+          }
+          onNavigate(item.url);
+        }}
         className="text-md font-semibold inline-flex items-center gap-2 w-full py-2"
       >
         {item.menuIcon && item.menuIcon}
@@ -455,7 +530,13 @@ const renderMobileMenuItem = (item: MenuItem) => {
   );
 };
 
-const SubMenuLink = ({ item }: { item: MenuItem }) => {
+const SubMenuLink = ({
+  item,
+  onNavigate,
+}: {
+  item: MenuItem;
+  onNavigate?: (url: string) => void;
+}) => {
   const [imageLoading, setImageLoading] = useState(true);
   const [imageError, setImageError] = useState(false);
 
@@ -463,6 +544,12 @@ const SubMenuLink = ({ item }: { item: MenuItem }) => {
     <a
       className="hover:bg-muted hover:text-accent-foreground flex select-none flex-row gap-4 rounded-md p-3 leading-none no-underline outline-none transition-colors"
       href={item.url}
+      onClick={(event) => {
+        if (item.url.startsWith("#")) {
+          event.preventDefault();
+        }
+        onNavigate?.(item.url);
+      }}
     >
       <div className="flex items-center gap-3">
         {item.image ? (

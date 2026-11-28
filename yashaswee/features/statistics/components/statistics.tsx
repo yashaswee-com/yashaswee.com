@@ -6,6 +6,9 @@ import { SITE } from "@/features/constants";
 import { Stat } from "@/types";
 import { CountingNumber } from "@/components/ui/shadcn-io/counting-number";
 import { HeadingWithIcon } from "@/components/ui/heading";
+import { ContentState } from "@/components/ui/content-state";
+import { resolveDataState } from "@/lib/state/resolve-data-state";
+import { useLocale } from "@/components/providers/locale-provider";
 
 import { STATISTICS } from "../data/statistics";
 import { useStatisticsQuery } from "../hooks/use-statistics-query";
@@ -18,15 +21,17 @@ export interface StatisticsProps {
 }
 
 const Statistics = ({
-  heading = SITE.section.statistic.title,
-  description = SITE.section.statistic.description,
+  heading,
+  description,
   stats: propStats,
 }: StatisticsProps) => {
+  const { content } = useLocale();
   // Use TanStack Query to fetch statistics
   const {
     data: queryData,
     isLoading: queryLoading,
     error: queryError,
+    refetch,
   } = useStatisticsQuery({
     enabled: !propStats, // Only fetch if stats not provided as props
   });
@@ -34,7 +39,12 @@ const Statistics = ({
   // Get items from Zustand store or use props/fallback
   const storeItems = useStatisticsStore((state) => state.items);
   const stats =
-    propStats || queryData || (storeItems.length > 0 ? storeItems : STATISTICS);
+    propStats ??
+    (queryData?.length
+      ? queryData
+      : storeItems.length > 0
+        ? storeItems
+        : STATISTICS);
   const isLoading = queryLoading && !propStats;
 
   // Log query results for debugging
@@ -50,20 +60,23 @@ const Statistics = ({
     }
   }, [queryData, queryError]);
 
-  // Show loading state
-  if (isLoading) {
+  const dataState = resolveDataState({
+    itemCount: stats.length,
+    isLoading,
+    error: queryError,
+  });
+  if (dataState !== "available") {
     return (
       <section className="py-8">
         <div className="container">
-          <p className="text-muted-foreground">Loading statistics...</p>
+          <ContentState
+            state={dataState}
+            section={content.sections.statistics.title}
+            onRetry={dataState === "error" ? () => void refetch() : undefined}
+          />
         </div>
       </section>
     );
-  }
-
-  // Don't render if no stats
-  if (!stats || stats.length === 0) {
-    return null;
   }
 
   return (
@@ -74,9 +87,9 @@ const Statistics = ({
             icon={SITE.section.statistic.icon}
             className="text-2xl font-bold md:text-4xl"
           >
-            {heading}
+            {heading ?? content.sections.statistics.title}
           </HeadingWithIcon>
-          <p>{description}</p>
+          <p>{description ?? content.sections.statistics.description}</p>
         </div>
         <div className="mt-14 grid gap-x-5 gap-y-8 md:grid-cols-2 lg:grid-cols-4">
           {stats.map((stat) => (

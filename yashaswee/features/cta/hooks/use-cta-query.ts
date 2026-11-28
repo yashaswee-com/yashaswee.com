@@ -4,7 +4,7 @@
 
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 
-import type { CtaProps } from "@/types";
+import { isSupabaseBrowserConfigured } from "@/lib/supabase";
 
 import { fetchCta } from "../lib/cta";
 import { useCtaStore } from "../store/cta-store";
@@ -48,7 +48,7 @@ export function useCtaQuery(options: UseCtaQueryOptions = {}) {
         throw err;
       }
     },
-    enabled: options.enabled !== false,
+    enabled: options.enabled !== false && isSupabaseBrowserConfigured(),
     staleTime: 5 * 60 * 1000, // 5 minutes
     gcTime: 10 * 60 * 1000, // 10 minutes (formerly cacheTime)
   });

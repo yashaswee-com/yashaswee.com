@@ -1,4 +1,5 @@
 import { Project } from "@/types";
+import { ProjectStatus } from "@/lib/enums";
 
 export const PROJECTS: Project[] = [
   {
@@ -62,7 +63,7 @@ export const PROJECTS: Project[] = [
           "Global edge network for deploying and scaling modern web applications.",
       },
     ],
-    status: "Live",
+    status: ProjectStatus.Live,
     year: "2025",
     collaborators: [
       {
@@ -152,7 +153,7 @@ export const PROJECTS: Project[] = [
           "Secure file upload and processing system for images, documents, and multimedia.",
       },
     ],
-    status: "Live",
+    status: ProjectStatus.Live,
     year: "2024",
     collaborators: [
       {
@@ -442,7 +443,7 @@ export const PROJECTS: Project[] = [
           "Stripe-powered subscription and payment system for premium features and templates.",
       },
     ],
-    status: "Live",
+    status: ProjectStatus.Live,
     year: "2025",
     collaborators: [
       {
@@ -494,7 +495,7 @@ export const PROJECTS: Project[] = [
       { name: "Real-time Communication", icon: "chat" },
       { name: "Vercel", icon: "vercel" },
     ],
-    status: "Live",
+    status: ProjectStatus.Live,
     year: "2025",
     collaborators: [
       {
@@ -580,7 +581,7 @@ export const PROJECTS: Project[] = [
           "Optimized performance with image optimization, lazy loading, and SEO best practices.",
       },
     ],
-    status: "Live",
+    status: ProjectStatus.Live,
     year: "2025",
     collaborators: [
       {
@@ -629,7 +630,7 @@ export const PROJECTS: Project[] = [
       { name: "Tailwind CSS", icon: "tailwindcss" },
       { name: "Framer Motion", icon: "animation" },
     ],
-    status: "Live",
+    status: ProjectStatus.Live,
     year: "2025",
     collaborators: [
       {
@@ -682,7 +683,7 @@ export const FEATURED_PROJECTS: Project[] = [
           "Strongly typed JavaScript that enhances developer experience and reduces runtime errors.",
       },
     ],
-    status: "Live",
+    status: ProjectStatus.Live,
     year: "2025",
     collaborators: [
       {
@@ -770,7 +771,7 @@ export const FEATURED_PROJECTS: Project[] = [
           "Stripe-powered subscription and payment system for premium features and templates.",
       },
     ],
-    status: "Live",
+    status: ProjectStatus.Live,
     year: "2025",
     collaborators: [
       {
@@ -822,7 +823,7 @@ export const FEATURED_PROJECTS: Project[] = [
       { name: "Real-time Communication", icon: "chat" },
       { name: "Vercel", icon: "vercel" },
     ],
-    status: "Live",
+    status: ProjectStatus.Live,
     year: "2025",
     collaborators: [
       {
@@ -908,7 +909,7 @@ export const FEATURED_PROJECTS: Project[] = [
           "Secure file upload and processing system for images, documents, and multimedia.",
       },
     ],
-    status: "Live",
+    status: ProjectStatus.Live,
     year: "2024",
     collaborators: [
       {
@@ -994,7 +995,7 @@ export const FEATURED_PROJECTS: Project[] = [
           "Global edge network for deploying and scaling modern web applications.",
       },
     ],
-    status: "Live",
+    status: ProjectStatus.Live,
     year: "2025",
     collaborators: [
       {
@@ -1080,7 +1081,7 @@ export const FEATURED_PROJECTS: Project[] = [
           "Optimized performance with image optimization, lazy loading, and SEO best practices.",
       },
     ],
-    status: "Live",
+    status: ProjectStatus.Live,
     year: "2025",
     collaborators: [
       {

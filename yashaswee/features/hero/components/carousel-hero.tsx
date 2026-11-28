@@ -19,6 +19,9 @@ import { AuroraText } from "@/components/magicui/aurora-text";
 import { Lens } from "@/components/magicui/lens";
 import { BlurFade } from "@/components/magicui/blur-fade";
 import HeroVideoDialog from "@/components/magicui/hero-video-dialog";
+import { useLocale } from "@/components/providers/locale-provider";
+import { ContentState } from "@/components/ui/content-state";
+import { DataState } from "@/lib/enums";
 
 import { useHeroStore } from "../store/hero-store";
 import { useHeroQuery } from "../hooks/use-hero-query";
@@ -30,16 +33,16 @@ export interface GalleryProps {
   items?: typeof HERO_ITEMS;
 }
 
-const CarouselHero = ({
-  tagline = "Driven software engineer, entrepreneur, and innovator building impactful solutions through technology and data-driven strategies.",
-  items: itemsProp,
-}: GalleryProps) => {
+const CarouselHero = ({ tagline, items: itemsProp }: GalleryProps) => {
+  const { content } = useLocale();
   // Fetch from database
   const { data: dbItems, isLoading } = useHeroQuery({ public: true });
   const { items: storeItems } = useHeroStore();
 
   // Use prop, then DB, then store, then fallback
-  const items = itemsProp || dbItems || storeItems || HERO_ITEMS;
+  const items =
+    itemsProp ??
+    (dbItems?.length ? dbItems : storeItems.length ? storeItems : HERO_ITEMS);
 
   useEffect(() => {
     if (dbItems && dbItems.length > 0) {
@@ -51,6 +54,7 @@ const CarouselHero = ({
   const [canScrollNext, setCanScrollNext] = useState(false);
   const [current, setCurrent] = useState(0);
   const [isVideoPlaying, setIsVideoPlaying] = useState(false);
+  const displayTagline = tagline ?? content.hero.tagline;
 
   // Audio functionality
   const handlePlayHeroVoice = async () => {
@@ -107,27 +111,41 @@ const CarouselHero = ({
     return () => clearInterval(interval);
   }, [carouselApi, isVideoPlaying]);
 
+  if (isLoading && !itemsProp && items.length === 0) {
+    return (
+      <section className="py-8">
+        <div className="container">
+          <ContentState
+            state={DataState.Loading}
+            section={content.sections.highlights.title}
+          />
+        </div>
+      </section>
+    );
+  }
+
   return (
     <section className="py-8">
       <div className="container">
         <div className="mb-8 flex flex-col justify-between md:mb-14 md:flex-row md:items-end lg:mb-16">
           <div>
             <h2 className="text-4xl italic font-semibold md:mb-4 md:text-4xl lg:mb-6">
-              Namaste, I am ‎<AuroraText>{EDUCATOR.fullName}</AuroraText>{" "}
-              <span className="wave font-normal">👋</span>‎ ‎ from{" "}
+              {content.hero.greeting} ‎
+              <AuroraText>{EDUCATOR.fullName}</AuroraText>{" "}
+              <span className="wave font-normal">👋</span>‎ ‎{content.hero.from}{" "}
               {EDUCATOR.country}
               <Button
                 size="icon"
                 variant="ghost"
                 onClick={handlePlayHeroVoice}
                 className="ml-3 h-8 w-8 rounded-full hover:bg-primary/10 transition-colors"
-                title="Play introduction"
+                title={content.hero.intro}
               >
                 <Volume2 className="h-4 w-4" />
               </Button>
             </h2>
             <a className="group flex items-center gap-1 text-sm font-medium md:text-base lg:text-lg italic mt-2">
-              {tagline}
+              {displayTagline}
               <ArrowUpRight className="size-4 transition-transform group-hover:translate-x-1" />
             </a>
           </div>
@@ -138,7 +156,7 @@ const CarouselHero = ({
               onClick={() => carouselApi?.scrollPrev()}
               disabled={!canScrollPrev}
               className="disabled:pointer-events-auto"
-              aria-label="Previous slide"
+              aria-label={content.hero.previous}
             >
               <ArrowLeft className="size-5" />
             </Button>
@@ -148,7 +166,7 @@ const CarouselHero = ({
               onClick={() => carouselApi?.scrollNext()}
               disabled={!canScrollNext}
               className="disabled:pointer-events-auto"
-              aria-label="Next slide"
+              aria-label={content.hero.next}
             >
               <ArrowRight className="size-5" />
             </Button>
@@ -236,8 +254,8 @@ const CarouselHero = ({
                   </div>
                   <div className="flex items-center text-sm">
                     {item.type === "video"
-                      ? `Watch video about ${item.title}`
-                      : `Read more about ${item.title}`}{" "}
+                      ? `${content.hero.video} ${item.title}`
+                      : `${content.hero.read} ${item.title}`}{" "}
                     <ArrowRight className="ml-2 size-5 transition-transform group-hover:translate-x-1" />
                   </div>
                 </div>

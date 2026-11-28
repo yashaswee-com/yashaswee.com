@@ -53,8 +53,8 @@ export function convertItemToPublicIds<
  * Cloudinary configuration for the project
  */
 export const CLOUDINARY_CONFIG = {
-  cloudName: "dmkku8emk",
-  version: "v1756073368", // Most common version found in the data
+  cloudName: process.env.NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME,
+  version: process.env.NEXT_PUBLIC_CLOUDINARY_VERSION,
 } as const;
 
 /**

@@ -28,6 +28,7 @@ import {
 } from "lucide-react";
 import { useTheme } from "next-themes";
 
+import { config } from "@/lib/config";
 import {
   CommandDialog,
   CommandEmpty,
@@ -90,7 +91,7 @@ const sections: Section[] = [
     keywords: ["projects", "portfolio", "work", "all", "complete"],
   },
   {
-    id: "featured-achievements",
+    id: "achievements",
     title: "Featured Achievements",
     description: "Key accomplishments and awards",
     icon: Trophy,
@@ -293,7 +294,7 @@ export function CommandPalette() {
         <CommandGroup heading="Quick Actions">
           <CommandItem
             onSelect={() => {
-              window.open("/Yashaswee_Kesharwani_CV.pdf", "_blank");
+              window.open(config.brand.resumePath, "_blank");
               setOpen(false);
             }}
             className="flex items-center gap-3"

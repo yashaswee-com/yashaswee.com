@@ -49,7 +49,7 @@ CREATE TABLE categories (
 -- PERSON & CONFIG TABLES
 -- =====================================================
 
--- Person/Educator profile
+-- Software engineer profile
 CREATE TABLE person (
   id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
   first_name VARCHAR(100) NOT NULL,
@@ -672,7 +672,7 @@ CREATE TRIGGER update_cta_updated_at BEFORE UPDATE ON cta
 -- COMMENTS
 -- =====================================================
 
-COMMENT ON TABLE person IS 'Main person/educator profile information';
+COMMENT ON TABLE person IS 'Main software engineer profile information';
 COMMENT ON TABLE achievements IS 'Achievements, awards, and recognitions';
 COMMENT ON TABLE projects IS 'Software projects and work samples';
 COMMENT ON TABLE certifications IS 'Professional certifications and credentials';

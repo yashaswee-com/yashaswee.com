@@ -12,6 +12,9 @@ import { config } from "@/lib/config";
 import { RatingBar } from "@/components/ui/rating-bar";
 import { TestimonialItem } from "@/types";
 import { HeadingWithIcon } from "@/components/ui/heading";
+import { ContentState } from "@/components/ui/content-state";
+import { resolveDataState } from "@/lib/state/resolve-data-state";
+import { useLocale } from "@/components/providers/locale-provider";
 
 import { TESTIMONIALS } from "../data/testimonial";
 import { useTestimonialQuery } from "../hooks/use-testimonial-query";
@@ -24,15 +27,17 @@ export interface TestimonialProps {
 }
 
 const Testimonial = ({
-  heading = SITE.section.testimonial.title,
-  description = SITE.section.testimonial.description,
+  heading,
+  description,
   testimonials: propTestimonials,
 }: TestimonialProps) => {
+  const { content } = useLocale();
   // Use TanStack Query to fetch testimonials
   const {
     data: queryData,
     isLoading: queryLoading,
     error: queryError,
+    refetch,
   } = useTestimonialQuery({
     public: true,
     enabled: !propTestimonials, // Only fetch if testimonials not provided as props
@@ -41,9 +46,12 @@ const Testimonial = ({
   // Get items from Zustand store or use props/fallback
   const storeItems = useTestimonialStore((state) => state.items);
   const testimonials =
-    propTestimonials ||
-    queryData ||
-    (storeItems.length > 0 ? storeItems : TESTIMONIALS);
+    propTestimonials ??
+    (queryData?.length
+      ? queryData
+      : storeItems.length > 0
+        ? storeItems
+        : TESTIMONIALS);
   const isLoading = queryLoading && !propTestimonials;
 
   // Log query results for debugging
@@ -59,20 +67,23 @@ const Testimonial = ({
     }
   }, [queryData, queryError]);
 
-  // Show loading state
-  if (isLoading) {
+  const dataState = resolveDataState({
+    itemCount: testimonials.length,
+    isLoading,
+    error: queryError,
+  });
+  if (dataState !== "available") {
     return (
       <section className="py-8">
         <div className="container">
-          <p className="text-muted-foreground">Loading testimonials...</p>
+          <ContentState
+            state={dataState}
+            section="testimonials"
+            onRetry={dataState === "error" ? () => void refetch() : undefined}
+          />
         </div>
       </section>
     );
-  }
-
-  // Don't render if no testimonials
-  if (!testimonials || testimonials.length === 0) {
-    return null;
   }
 
   return (
@@ -83,9 +94,11 @@ const Testimonial = ({
             icon={SITE.section.testimonial.icon}
             className="text-3xl font-medium lg:text-4xl"
           >
-            {heading}
+            {heading ?? content.sections.testimonials.title}
           </HeadingWithIcon>
-          <p className="max-w-lg text-muted-foreground">{description}</p>
+          <p className="max-w-lg text-muted-foreground">
+            {description ?? content.sections.testimonials.description}
+          </p>
           <div className="grid grid-cols-1 items-stretch gap-x-0 gap-y-4 lg:grid-cols-3 lg:gap-4">
             <CldImageWrapper
               src={testimonials[0].image}

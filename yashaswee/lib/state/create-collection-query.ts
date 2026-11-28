@@ -1,6 +1,8 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import type { StoreApi, UseBoundStore } from "zustand";
 
+import { isSupabaseBrowserConfigured } from "@/lib/supabase";
+
 import type { CollectionStoreState } from "./create-collection-store";
 
 type QueryStore<Item> = UseBoundStore<StoreApi<CollectionStoreState<Item>>>;
@@ -52,7 +54,7 @@ export function createCollectionQuery<
           setIsLoading(false);
         }
       },
-      enabled,
+      enabled: enabled && isSupabaseBrowserConfigured(),
       staleTime: 5 * 60 * 1000,
       gcTime: 10 * 60 * 1000,
     });

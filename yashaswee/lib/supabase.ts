@@ -12,6 +12,20 @@ type DatabaseClient = ReturnType<typeof createClient<Database>>;
 
 let browserClient: DatabaseClient | undefined;
 
+export function isSupabaseBrowserConfigured() {
+  return Boolean(
+    process.env.NEXT_PUBLIC_SUPABASE_ENABLED === "true" &&
+      process.env.NEXT_PUBLIC_SUPABASE_URL &&
+      process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY
+  );
+}
+
+export function isSupabaseServerConfigured() {
+  return Boolean(
+    isSupabaseBrowserConfigured() && process.env.SUPABASE_SERVICE_ROLE_KEY
+  );
+}
+
 function getPublicConfiguration() {
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
   const anonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;

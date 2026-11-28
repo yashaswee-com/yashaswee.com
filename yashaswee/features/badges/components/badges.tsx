@@ -12,6 +12,9 @@ import { SITE } from "@/features/constants";
 import { CldLogoImage } from "@/components/ui/cld-image";
 import type { Badge } from "@/types";
 import { HeadingWithIcon } from "@/components/ui/heading";
+import { ContentState } from "@/components/ui/content-state";
+import { resolveDataState } from "@/lib/state/resolve-data-state";
+import { useLocale } from "@/components/providers/locale-provider";
 
 import { BADGES } from "../data/badges";
 import { useBadgesQuery } from "../hooks/use-badges-query";
@@ -23,15 +26,14 @@ export interface BadgesProps {
   className?: string;
 }
 
-const Badges = ({
-  heading = SITE.section.badges.title,
-  badges: propBadges,
-}: BadgesProps) => {
+const Badges = ({ heading, badges: propBadges }: BadgesProps) => {
+  const { content } = useLocale();
   // Use TanStack Query to fetch badges
   const {
     data: queryData,
     isLoading: queryLoading,
     error: queryError,
+    refetch,
   } = useBadgesQuery({
     enabled: !propBadges, // Only fetch if badges not provided as props
   });
@@ -52,20 +54,23 @@ const Badges = ({
     }
   }, [queryData, queryError]);
 
-  // Show loading state
-  if (isLoading) {
+  const dataState = resolveDataState({
+    itemCount: badges.length,
+    isLoading,
+    error: queryError,
+  });
+  if (dataState !== "available") {
     return (
       <section className="py-8">
         <div className="container">
-          <p className="text-muted-foreground">Loading badges...</p>
+          <ContentState
+            state={dataState}
+            section="badges"
+            onRetry={dataState === "error" ? () => void refetch() : undefined}
+          />
         </div>
       </section>
     );
-  }
-
-  // Don't render if no badges
-  if (!badges || badges.length === 0) {
-    return null;
   }
 
   return (
@@ -75,7 +80,7 @@ const Badges = ({
           icon={SITE.section.badges.icon}
           className="text-2xl font-bold italic text-pretty lg:text-4xl"
         >
-          {heading}
+          {heading ?? content.sections.badges.title}
         </HeadingWithIcon>
       </div>
       <div className="pt-10 md:pt-16 lg:pt-20">

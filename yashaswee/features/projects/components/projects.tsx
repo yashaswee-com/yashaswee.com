@@ -26,6 +26,10 @@ import {
   StatusIndicator,
   StatusLabel,
 } from "@/components/ui/shadcn-io/status";
+import { ContentState } from "@/components/ui/content-state";
+import { ProjectStatus } from "@/lib/enums";
+import { resolveDataState } from "@/lib/state/resolve-data-state";
+import { useLocale, interpolate } from "@/components/providers/locale-provider";
 
 import { useProjectsStore } from "../store/projects-store";
 import { useProjectsQuery } from "../hooks/use-projects-query";
@@ -36,12 +40,24 @@ export interface ProjectProps {
 }
 
 const Projects = ({ projects: projectsProp }: ProjectProps) => {
+  const { content } = useLocale();
   // Fetch from database
-  const { data: dbProjects, isLoading } = useProjectsQuery({ public: true });
+  const {
+    data: dbProjects,
+    isLoading,
+    error,
+    refetch,
+  } = useProjectsQuery({ public: true });
   const { items: storeProjects } = useProjectsStore();
 
   // Use prop, then DB, then store, then fallback
-  const projects = projectsProp || dbProjects || storeProjects || PROJECTS;
+  const projects =
+    projectsProp ??
+    (dbProjects?.length
+      ? dbProjects
+      : storeProjects.length
+        ? storeProjects
+        : PROJECTS);
 
   useEffect(() => {
     if (dbProjects && dbProjects.length > 0) {
@@ -60,9 +76,33 @@ const Projects = ({ projects: projectsProp }: ProjectProps) => {
     filteredProjects[0]?.thumbnailUrl || filteredProjects[0]?.image || ""
   );
 
-  // Don't render if no projects after filtering
-  if (!filteredProjects || filteredProjects.length === 0) {
-    return null;
+  const dataState = resolveDataState({
+    itemCount: filteredProjects.length,
+    isLoading,
+    error,
+  });
+  if (dataState !== "available") {
+    const section = content.sections.projects.title;
+    return (
+      <section className="py-8">
+        <div className="container">
+          <ContentState
+            state={dataState}
+            section={section}
+            message={interpolate(
+              dataState === "error"
+                ? content.states.error
+                : dataState === "loading"
+                  ? content.states.loading
+                  : content.states.empty,
+              { section }
+            )}
+            onRetry={dataState === "error" ? () => void refetch() : undefined}
+            retryLabel={content.states.retry}
+          />
+        </div>
+      </section>
+    );
   }
 
   return (
@@ -103,12 +143,16 @@ const Projects = ({ projects: projectsProp }: ProjectProps) => {
                       </span>
                       <div className="flex items-center gap-2">
                         <Status
-                          status={tab.status === "Live" ? "online" : "ongoing"}
+                          status={
+                            tab.status === ProjectStatus.Live
+                              ? "online"
+                              : "ongoing"
+                          }
                         >
                           <StatusIndicator />
                           <StatusLabel>{tab.status}</StatusLabel>
                         </Status>
-                        {tab.status === "Live" && tab.url && (
+                        {tab.status === ProjectStatus.Live && tab.url && (
                           <a
                             href={tab.url}
                             target="_blank"

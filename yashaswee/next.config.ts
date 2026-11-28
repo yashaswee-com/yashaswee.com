@@ -4,13 +4,6 @@ import type { NextConfig } from "next";
 import { config } from "./lib/config";
 
 const nextConfig: NextConfig = {
-  typescript: {
-    ignoreBuildErrors: true,
-  },
-  env: {
-    NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME: "dmkku8emk",
-    NEXT_PUBLIC_BASE_URL: config.baseURL,
-  },
   images: {
     remotePatterns: [
       {
@@ -109,9 +102,9 @@ export default withSentryConfig(nextConfig, {
   // For all available options, see:
   // https://www.npmjs.com/package/@sentry/webpack-plugin#options
 
-  org: "stellar-classing",
+  org: process.env.SENTRY_ORG,
 
-  project: "folio",
+  project: process.env.SENTRY_PROJECT,
 
   // Only print logs for uploading source maps in CI
   silent: !process.env.CI,
