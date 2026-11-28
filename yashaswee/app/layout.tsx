@@ -12,6 +12,7 @@ import { QueryProvider } from "@/components/providers/query-provider";
 import { RouteGuard } from "@/components/route-guard";
 import { ThemeKeyboardShortcutHandler } from "@/components/theme-keyboard-shortcut-handler";
 import { SmoothScrollProvider } from "@/components/smooth-scroll-provider";
+import { Tracking } from "@/components/tracking";
 import { generateMetadata as generateSiteMetadata, config } from "@/lib/config";
 import { SITE } from "@/features/constants";
 import { Locale } from "@/lib/enums";
@@ -83,20 +84,34 @@ export const metadata: Metadata = generateSiteMetadata({
 
 const structuredData = {
   "@context": "https://schema.org",
-  "@type": "Person",
-  name: config.brand.name,
-  url: config.baseURL,
-  image: SITE.image,
-  jobTitle: "Software Engineer",
-  description: SITE.description,
-  email: `mailto:${config.brand.email}`,
-  sameAs: [config.brand.linkedin, config.brand.github, config.brand.medium],
-  knowsAbout: [
-    "Software Engineering",
-    "Full-Stack Development",
-    "Cloud Architecture",
-    "Artificial Intelligence",
-    "Accessible Web Applications",
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": `${config.baseURL}/#person`,
+      name: config.brand.name,
+      url: config.baseURL,
+      image: new URL(SITE.image, config.baseURL).toString(),
+      jobTitle: "Software Engineer",
+      description: SITE.description,
+      email: `mailto:${config.brand.email}`,
+      sameAs: [config.brand.linkedin, config.brand.github, config.brand.medium],
+      knowsAbout: [
+        "Software Engineering",
+        "Full-Stack Development",
+        "Cloud Architecture",
+        "Artificial Intelligence",
+        "Accessible Web Applications",
+      ],
+    },
+    {
+      "@type": "WebSite",
+      "@id": `${config.baseURL}/#website`,
+      url: config.baseURL,
+      name: config.brand.name,
+      description: SITE.description,
+      inLanguage: [Locale.English, Locale.Hindi, Locale.Spanish],
+      publisher: { "@id": `${config.baseURL}/#person` },
+    },
   ],
 };
 
@@ -147,12 +162,21 @@ export default async function RootLayout({
         />
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(structuredData)
+              .replaceAll("<", "\\u003c")
+              .replaceAll(">", "\\u003e"),
+          }}
         />
       </head>
       <body
         className={`${displayFont.variable} ${bodyFont.variable} antialiased`}
       >
+        <Tracking
+          enabled={config.isProductionDeployment}
+          gtmId={config.analytics.googleTagManager}
+          metaPixelId={config.analytics.metaPixel}
+        />
         <ThemeProvider
           attribute="class"
           defaultTheme={config.theme.defaultTheme}

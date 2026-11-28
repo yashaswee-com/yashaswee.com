@@ -239,8 +239,8 @@ cp .env.example .env.local
 
 ```env
 NEXT_PUBLIC_BASE_URL=https://yashaswee.com
-NEXT_PUBLIC_GA_ID=your-google-analytics-id
-NEXT_PUBLIC_GTM_ID=your-google-tag-manager-id
+NEXT_PUBLIC_GTM_ID=GTM-XXXXXXX
+NEXT_PUBLIC_META_PIXEL_ID=your-numeric-meta-pixel-id
 
 # Mailchimp Configuration (for contact form)
 MAILCHIMP_API_KEY=your_mailchimp_api_key_here
@@ -476,8 +476,8 @@ export const config = {
     },
   },
   analytics: {
-    googleAnalytics: process.env.NEXT_PUBLIC_GA_ID || "",
     googleTagManager: process.env.NEXT_PUBLIC_GTM_ID || "",
+    metaPixel: process.env.NEXT_PUBLIC_META_PIXEL_ID || "",
   },
   content: {
     enableRSS: true,
@@ -505,8 +505,8 @@ export const config = {
 
 ```env
 NEXT_PUBLIC_BASE_URL=https://yashaswee.com
-NEXT_PUBLIC_GA_ID=your-google-analytics-id
-NEXT_PUBLIC_GTM_ID=your-google-tag-manager-id
+NEXT_PUBLIC_GTM_ID=GTM-XXXXXXX
+NEXT_PUBLIC_META_PIXEL_ID=your-numeric-meta-pixel-id
 
 # Mailchimp Configuration (for contact form)
 MAILCHIMP_API_KEY=your_mailchimp_api_key_here
@@ -639,8 +639,8 @@ npm run format       # Format code with Prettier
 
 ```env
 NEXT_PUBLIC_BASE_URL=https://yashaswee.com
-NEXT_PUBLIC_GA_ID=your-google-analytics-id
-NEXT_PUBLIC_GTM_ID=your-google-tag-manager-id
+NEXT_PUBLIC_GTM_ID=GTM-XXXXXXX
+NEXT_PUBLIC_META_PIXEL_ID=your-numeric-meta-pixel-id
 
 # Mailchimp Configuration (for contact form)
 MAILCHIMP_API_KEY=your_mailchimp_api_key_here

@@ -32,6 +32,10 @@ export const brand = {
 export const baseURL =
   process.env.NEXT_PUBLIC_BASE_URL || "https://yashaswee.com";
 
+export const isProductionDeployment =
+  process.env.NODE_ENV === "production" &&
+  !["development", "preview"].includes(process.env.VERCEL_ENV ?? "");
+
 // Route configuration
 export const routes = {
   "/": true,
@@ -117,8 +121,8 @@ export const socialSharing = {
 
 // Analytics configuration
 export const analytics = {
-  googleAnalytics: process.env.NEXT_PUBLIC_GA_ID || "",
   googleTagManager: process.env.NEXT_PUBLIC_GTM_ID || "",
+  metaPixel: process.env.NEXT_PUBLIC_META_PIXEL_ID || "",
 } as const;
 
 // Content configuration
@@ -187,6 +191,7 @@ export function generateMetadata({
       ).toString(),
     ])
   );
+  languages["x-default"] = new URL("/", baseURL).toString();
 
   return {
     metadataBase: new URL(baseURL),
@@ -197,11 +202,11 @@ export function generateMetadata({
     creator: brand.name,
     publisher: brand.name,
     robots: {
-      index: true,
-      follow: true,
+      index: isProductionDeployment,
+      follow: isProductionDeployment,
       googleBot: {
-        index: true,
-        follow: true,
+        index: isProductionDeployment,
+        follow: isProductionDeployment,
         "max-video-preview": -1,
         "max-image-preview": "large",
         "max-snippet": -1,
@@ -254,6 +259,7 @@ export const config = {
   theme,
   performance,
   seo,
+  isProductionDeployment,
   socialSharing,
   analytics,
   content,
