@@ -15,7 +15,6 @@ export {
 } from "./hooks/use-testimonial-query";
 
 // Store
-export { useTestimonialStore } from "./store/testimonial-store";
 
 // Data fetching
 export { fetchTestimonials, fetchTestimonialsServer } from "./lib/testimonial";

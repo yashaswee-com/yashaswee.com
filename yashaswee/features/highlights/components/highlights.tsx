@@ -11,7 +11,6 @@ import {
   CarouselItem,
 } from "@/components/ui/carousel";
 import { useConstantsQuery, SITE as FALLBACK_SITE } from "@/features/constants";
-import { useConstantsStore as useConstantsStoreForSite } from "@/features/constants/store/constants-store";
 import { CldImageWrapper } from "@/components/ui/cld-image";
 import {
   AvatarGroup,
@@ -22,12 +21,12 @@ import { HeadingWithIcon } from "@/components/ui/heading";
 import { getPublicItems } from "@/lib/filtering";
 import { Highlight } from "@/types";
 import { ContentState } from "@/components/ui/content-state";
-import { resolveDataState } from "@/lib/state/resolve-data-state";
+import { resolveCollectionData } from "@/lib/state/resolve-data-state";
 import { useLocale } from "@/components/providers/locale-provider";
+import { DataState } from "@/lib/enums";
 
 import { HIGHLIGHTS } from "../data/highlights";
 import { useHighlightsQuery } from "../hooks/use-highlights-query";
-import { useHighlightsStore } from "../store/highlights-store";
 
 export interface HighlightsProps {
   title?: string;
@@ -39,10 +38,7 @@ const Highlights = (props: HighlightsProps) => {
   const { content } = useLocale();
   // Fetch constants from database for section config
   const { data: constantsData } = useConstantsQuery();
-  const storeSiteConfig = useConstantsStoreForSite((state) => state.siteConfig);
-
-  // Use query data, store data, or fallback
-  const siteConfig = constantsData?.siteConfig || storeSiteConfig;
+  const siteConfig = constantsData?.siteConfig;
   const highlightsSection =
     siteConfig?.section?.highlights || FALLBACK_SITE.section.highlights;
 
@@ -68,16 +64,13 @@ const Highlights = (props: HighlightsProps) => {
     enabled: !props.highlights, // Only fetch if highlights not provided as props
   });
 
-  // Get items from Zustand store or use props/fallback
-  const storeItems = useHighlightsStore((state) => state.items);
-  const highlights =
-    props.highlights ??
-    (queryData?.length
-      ? queryData
-      : storeItems.length > 0
-        ? storeItems
-        : HIGHLIGHTS);
-  const isLoading = queryLoading && !props.highlights;
+  const { items: highlights, state: dataState } = resolveCollectionData({
+    provided: props.highlights,
+    queryData,
+    fallback: HIGHLIGHTS,
+    isLoading: queryLoading,
+    error: queryError,
+  });
 
   // Log query results for debugging
   useEffect(() => {
@@ -116,19 +109,25 @@ const Highlights = (props: HighlightsProps) => {
     };
   }, [carouselApi]);
 
-  const dataState = resolveDataState({
-    itemCount: filteredHighlights.length,
-    isLoading,
-    error: queryError,
-  });
-  if (dataState !== "available") {
+  const contentState =
+    filteredHighlights.length === 0 && dataState === DataState.Available
+      ? DataState.Empty
+      : dataState;
+  if (
+    contentState !== DataState.Available &&
+    contentState !== DataState.Stale
+  ) {
     return (
       <section className="py-8">
         <div className="container">
           <ContentState
-            state={dataState}
+            state={contentState}
             section={content.sections.highlights.title}
-            onRetry={dataState === "error" ? () => void refetch() : undefined}
+            onRetry={
+              contentState === DataState.Error
+                ? () => void refetch()
+                : undefined
+            }
           />
         </div>
       </section>

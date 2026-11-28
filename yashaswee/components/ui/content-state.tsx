@@ -24,7 +24,7 @@ export function ContentState({
   retryLabel = "Try again",
   className,
 }: ContentStateProps) {
-  if (state === DataState.Available) {
+  if (state === DataState.Available || state === DataState.Stale) {
     return null;
   }
 

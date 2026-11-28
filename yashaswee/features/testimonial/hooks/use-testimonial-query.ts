@@ -2,7 +2,6 @@ import { createCollectionQuery } from "@/lib/state/create-collection-query";
 import type { TestimonialItem } from "@/types";
 
 import { fetchTestimonials } from "../lib/testimonial";
-import { useTestimonialStore } from "../store/testimonial-store";
 
 interface TestimonialFilters {
   public?: boolean;
@@ -13,7 +12,6 @@ interface TestimonialFilters {
 const query = createCollectionQuery<TestimonialItem, TestimonialFilters>({
   resource: "testimonials",
   fetcher: fetchTestimonials,
-  store: useTestimonialStore,
 });
 
 export const testimonialQueryKeys = query.queryKeys;

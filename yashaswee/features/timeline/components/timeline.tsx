@@ -11,12 +11,12 @@ import { LinkPreview } from "@/components/aceternity/link-preview";
 import { BlurFade } from "@/components/magicui/blur-fade";
 import { HeadingWithIcon } from "@/components/ui/heading";
 import { ContentState } from "@/components/ui/content-state";
-import { resolveDataState } from "@/lib/state/resolve-data-state";
+import { resolveCollectionData } from "@/lib/state/resolve-data-state";
 import { useLocale } from "@/components/providers/locale-provider";
+import { DataState } from "@/lib/enums";
 
 import { TIMELINE_ITEMS } from "../data/timeline";
 import { useTimelineQuery } from "../hooks/use-timeline-query";
-import { useTimelineStore } from "../store/timeline-store";
 
 export interface TimelineProps {
   title?: string;
@@ -41,16 +41,13 @@ const Timeline = ({
     enabled: !propEntries, // Only fetch if entries not provided as props
   });
 
-  // Get items from Zustand store or use props/fallback
-  const storeItems = useTimelineStore((state) => state.items);
-  const entries =
-    propEntries ??
-    (queryData?.length
-      ? queryData
-      : storeItems.length > 0
-        ? storeItems
-        : TIMELINE_ITEMS);
-  const isLoading = queryLoading && !propEntries;
+  const { items: entries, state: dataState } = resolveCollectionData({
+    provided: propEntries,
+    queryData,
+    fallback: TIMELINE_ITEMS,
+    isLoading: queryLoading,
+    error: queryError,
+  });
 
   // Log query results for debugging
   useEffect(() => {
@@ -68,19 +65,16 @@ const Timeline = ({
     }
   }, [queryData, queryError]);
 
-  const dataState = resolveDataState({
-    itemCount: entries.length,
-    isLoading,
-    error: queryError,
-  });
-  if (dataState !== "available") {
+  if (dataState !== DataState.Available && dataState !== DataState.Stale) {
     return (
       <section className="py-8">
         <div className="container">
           <ContentState
             state={dataState}
             section="timeline"
-            onRetry={dataState === "error" ? () => void refetch() : undefined}
+            onRetry={
+              dataState === DataState.Error ? () => void refetch() : undefined
+            }
           />
         </div>
       </section>

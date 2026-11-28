@@ -15,7 +15,6 @@ export {
 } from "./hooks/use-timeline-query";
 
 // Store
-export { useTimelineStore } from "./store/timeline-store";
 
 // Data fetching
 export {

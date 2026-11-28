@@ -9,12 +9,12 @@ import { formatText } from "@/lib/utils";
 import { config } from "@/lib/config";
 import HeroVideoDialog from "@/components/magicui/hero-video-dialog";
 import { ContentState } from "@/components/ui/content-state";
-import { resolveDataState } from "@/lib/state/resolve-data-state";
+import { resolveCollectionData } from "@/lib/state/resolve-data-state";
 import { useLocale, interpolate } from "@/components/providers/locale-provider";
+import { DataState } from "@/lib/enums";
 
 import { ACHIEVEMENTS } from "../data/achievements";
 import { useAchievementsQuery } from "../hooks/use-achievements-query";
-import { useAchievementsStore } from "../store/achievements-store";
 
 export interface AchievementsProps {
   achievements?: Achievement[];
@@ -84,13 +84,17 @@ const Achievements = ({
     enabled: !propAchievements, // Only fetch if achievements not provided as props
   });
 
-  // Get items from Zustand store or use props/fallback
-  const storeItems = useAchievementsStore((state) => state.items);
-  const achievements =
-    propAchievements ||
-    queryData ||
-    (storeItems.length > 0 ? storeItems : ACHIEVEMENTS);
-  const isLoading = queryLoading && !propAchievements;
+  const {
+    items: achievements,
+    state: dataState,
+    isFallback,
+  } = resolveCollectionData({
+    provided: propAchievements,
+    queryData,
+    fallback: ACHIEVEMENTS,
+    isLoading: queryLoading,
+    error: queryError,
+  });
 
   // Log query results for debugging
   useEffect(() => {
@@ -109,28 +113,31 @@ const Achievements = ({
   const filteredAchievements = getPublicItems(achievements);
 
   // Show loading state
-  const dataState = resolveDataState({
-    itemCount: filteredAchievements.length,
-    isLoading,
-    error: queryError,
-  });
-  if (dataState !== "available") {
+  const contentState =
+    filteredAchievements.length === 0 && dataState === DataState.Available
+      ? DataState.Empty
+      : dataState;
+  if (contentState !== DataState.Available && !isFallback) {
     const section = content.sections.achievements.title;
     return (
       <section className="py-8">
         <div className="container">
           <ContentState
-            state={dataState}
+            state={contentState}
             section={section}
             message={interpolate(
-              dataState === "error"
+              contentState === DataState.Error
                 ? content.states.error
-                : dataState === "loading"
+                : contentState === DataState.Loading
                   ? content.states.loading
                   : content.states.empty,
               { section }
             )}
-            onRetry={dataState === "error" ? () => void refetch() : undefined}
+            onRetry={
+              contentState === DataState.Error
+                ? () => void refetch()
+                : undefined
+            }
             retryLabel={content.states.retry}
           />
         </div>

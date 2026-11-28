@@ -6,7 +6,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 
-import { audioManager, PlayOptions } from "@/lib/audio-manager";
+import { getAudioManager, PlayOptions } from "@/lib/audio-manager";
 import { AUDIO_SOUNDS } from "@/features/audio";
 
 export interface UseAudioOptions extends PlayOptions {
@@ -38,7 +38,7 @@ export function useAudio(
         setError(null);
         setIsPlaying(true);
 
-        const audio = await audioManager.play(soundKey, {
+        const audio = await getAudioManager().play(soundKey, {
           ...optionsRef.current,
           ...customOptions,
           onStart: () => {
@@ -79,22 +79,28 @@ export function useAudio(
 
   // Auto-play on mount/unmount
   useEffect(() => {
+    let cancelled = false;
     if (options.autoPlay && options.trigger === "mount") {
-      play();
+      queueMicrotask(() => {
+        if (!cancelled) {
+          void play();
+        }
+      });
     }
 
     return () => {
+      cancelled = true;
       if (options.trigger === "unmount") {
-        play();
+        void getAudioManager().play(soundKey, optionsRef.current);
       }
       stop();
     };
-  }, [play, stop, options.autoPlay, options.trigger]);
+  }, [play, stop, options.autoPlay, options.trigger, soundKey]);
 
   // Dependencies trigger
   useEffect(() => {
     if (options.dependencies && options.dependencies.length > 0) {
-      play();
+      queueMicrotask(() => void play());
     }
   }, [options.dependencies, play]);
 
@@ -152,43 +158,45 @@ export function useAudioInteraction(
  */
 export function useAudioManager() {
   const [masterVolume, setMasterVolume] = useState(
-    audioManager.getMasterVolume()
+    getAudioManager().getMasterVolume()
   );
-  const [isEnabled, setIsEnabled] = useState(audioManager.isAudioEnabled());
+  const [isEnabled, setIsEnabled] = useState(
+    getAudioManager().isAudioEnabled()
+  );
   const [hasUserInteracted, setHasUserInteracted] = useState(
-    audioManager.hasUserInteracted()
+    getAudioManager().hasUserInteracted()
   );
 
   const updateMasterVolume = useCallback((volume: number) => {
-    audioManager.setMasterVolume(volume);
+    getAudioManager().setMasterVolume(volume);
     setMasterVolume(volume);
   }, []);
 
   const toggleEnabled = useCallback(() => {
     const newEnabled = !isEnabled;
-    audioManager.setEnabled(newEnabled);
+    getAudioManager().setEnabled(newEnabled);
     setIsEnabled(newEnabled);
   }, [isEnabled]);
 
   const playSound = useCallback(
     async (soundKey: keyof typeof AUDIO_SOUNDS, options?: PlayOptions) => {
-      return await audioManager.play(soundKey, options);
+      return await getAudioManager().play(soundKey, options);
     },
     []
   );
 
   const stopAll = useCallback(() => {
-    audioManager.stop();
+    getAudioManager().stop();
   }, []);
 
   const stopSound = useCallback((soundKey: keyof typeof AUDIO_SOUNDS) => {
-    audioManager.stop(soundKey);
+    getAudioManager().stop(soundKey);
   }, []);
 
   // Listen for user interaction
   useEffect(() => {
     const checkInteraction = () => {
-      setHasUserInteracted(audioManager.hasUserInteracted());
+      setHasUserInteracted(getAudioManager().hasUserInteracted());
     };
 
     document.addEventListener("click", checkInteraction);

@@ -11,7 +11,6 @@ export {
 export type { PersonFromDB } from "./hooks/use-constants-query";
 
 // Store
-export { useConstantsStore } from "./store/constants-store";
 
 // Data fetching
 export { fetchConstants, fetchConstantsServer } from "./lib/constants";

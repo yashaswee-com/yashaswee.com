@@ -8,9 +8,9 @@ import { FooterSection } from "@/types";
 import { AvatarCircles } from "@/components/magicui/avatar-circles";
 import { useLocale } from "@/components/providers/locale-provider";
 import { Locale } from "@/lib/enums";
+import { resolveCollectionData } from "@/lib/state/resolve-data-state";
 
 import { useFooterQuery } from "../hooks/use-footer-query";
-import { useFooterStore } from "../store/footer-store";
 
 interface FooterProps {
   logo?: {
@@ -90,18 +90,21 @@ const Footer = ({
 }: FooterProps) => {
   const { locale, content } = useLocale();
   // Use TanStack Query to fetch footer sections
-  const { data: querySections, error: queryError } = useFooterQuery({
+  const {
+    data: querySections,
+    isLoading,
+    error: queryError,
+  } = useFooterQuery({
     enabled: !propSections, // Only fetch if sections not provided as props
   });
 
-  // Get sections from Zustand store or use props/query/fallback
-  const storeSections = useFooterStore((state) => state.sections);
-  const dataSections =
-    propSections ||
-    querySections ||
-    storeSections ||
-    FOOTER_SECTIONS ||
-    defaultSections;
+  const { items: dataSections } = resolveCollectionData({
+    provided: propSections,
+    queryData: querySections,
+    fallback: FOOTER_SECTIONS ?? defaultSections,
+    isLoading,
+    error: queryError,
+  });
   const sections =
     locale === Locale.English
       ? dataSections
@@ -127,12 +130,6 @@ const Footer = ({
     }
   }, [querySections, queryError]);
 
-  // Update store when query data is available
-  useEffect(() => {
-    if (querySections && querySections.length > 0) {
-      useFooterStore.getState().setSections(querySections);
-    }
-  }, [querySections]);
   return (
     <section className="py-8">
       <div className="container">

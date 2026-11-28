@@ -5,16 +5,15 @@ import { ArrowUpRight } from "lucide-react";
 
 import { Card, CardContent } from "@/components/ui/card";
 import { useConstantsQuery, SITE as FALLBACK_SITE } from "@/features/constants";
-import { useConstantsStore } from "@/features/constants/store/constants-store";
 import {
   useProjectsQuery,
   FEATURED_PROJECTS as FALLBACK_FEATURED_PROJECTS,
 } from "@/features/projects";
-import { useProjectsStore } from "@/features/projects/store/projects-store";
 import { getFeaturedItems } from "@/lib/filtering";
 import { ContentState } from "@/components/ui/content-state";
-import { resolveDataState } from "@/lib/state/resolve-data-state";
+import { resolveCollectionData } from "@/lib/state/resolve-data-state";
 import { useLocale } from "@/components/providers/locale-provider";
+import { DataState } from "@/lib/enums";
 
 import { RainbowButton } from "../magicui/rainbow-button";
 import { HeadingWithIcon } from "../ui/heading";
@@ -36,9 +35,7 @@ interface ProjectsProps {
 const FeaturedProjects = (props: ProjectsProps) => {
   const { content } = useLocale();
   // Fetch constants from database
-  const { data: constantsData, isLoading: constantsLoading } =
-    useConstantsQuery();
-  const storeSiteConfig = useConstantsStore((state) => state.siteConfig);
+  const { data: constantsData } = useConstantsQuery();
 
   // Fetch projects from database
   const {
@@ -50,15 +47,13 @@ const FeaturedProjects = (props: ProjectsProps) => {
     public: true,
     featured: true,
   });
-  const storeProjects = useProjectsStore((state) => state.items);
-
-  // Use query data, store data, or fallback
-  const siteConfig = constantsData?.siteConfig || storeSiteConfig;
-  const projects = projectsData?.length
-    ? projectsData
-    : storeProjects.length > 0
-      ? storeProjects
-      : FALLBACK_FEATURED_PROJECTS;
+  const siteConfig = constantsData?.siteConfig ?? null;
+  const { items: projects, state: projectState } = resolveCollectionData({
+    queryData: projectsData,
+    fallback: FALLBACK_FEATURED_PROJECTS,
+    isLoading: projectsLoading,
+    error: projectsError,
+  });
 
   // Get top 5 featured projects with images, sorted by priority
   const featuredProjects = getFeaturedItems(projects, 5).filter((project) => {
@@ -81,12 +76,11 @@ const FeaturedProjects = (props: ProjectsProps) => {
     siteConfig?.section?.featuredProject?.icon ||
     FALLBACK_SITE.section.featuredProject.icon;
 
-  const dataState = resolveDataState({
-    itemCount: featuredProjects.length,
-    isLoading: constantsLoading || projectsLoading,
-    error: projectsError,
-  });
-  if (dataState !== "available") {
+  const dataState =
+    featuredProjects.length === 0 && projectState === DataState.Available
+      ? DataState.Empty
+      : projectState;
+  if (dataState !== DataState.Available && dataState !== DataState.Stale) {
     return (
       <section className="py-8">
         <div className="container">

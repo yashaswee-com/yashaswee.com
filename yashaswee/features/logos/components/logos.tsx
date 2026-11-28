@@ -13,11 +13,11 @@ import { SITE } from "@/features/constants";
 import { CldLogoImage } from "@/components/ui/cld-image";
 import { Logo } from "@/types";
 import { ContentState } from "@/components/ui/content-state";
-import { resolveDataState } from "@/lib/state/resolve-data-state";
+import { resolveCollectionData } from "@/lib/state/resolve-data-state";
+import { DataState } from "@/lib/enums";
 
 import { LOGOS } from "../data/logos";
 import { useLogosQuery } from "../hooks/use-logos-query";
-import { useLogosStore } from "../store/logos-store";
 
 export interface LogosProps {
   heading?: string;
@@ -39,16 +39,13 @@ const Logos = ({
     enabled: !propLogos, // Only fetch if logos not provided as props
   });
 
-  // Get items from Zustand store or use props/fallback
-  const storeItems = useLogosStore((state) => state.items);
-  const logos =
-    propLogos ??
-    (queryData?.length
-      ? queryData
-      : storeItems.length > 0
-        ? storeItems
-        : LOGOS);
-  const isLoading = queryLoading && !propLogos;
+  const { items: logos, state: dataState } = resolveCollectionData({
+    provided: propLogos,
+    queryData,
+    fallback: LOGOS,
+    isLoading: queryLoading,
+    error: queryError,
+  });
 
   // Log query results for debugging
   useEffect(() => {
@@ -60,19 +57,16 @@ const Logos = ({
     }
   }, [queryData, queryError]);
 
-  const dataState = resolveDataState({
-    itemCount: logos.length,
-    isLoading,
-    error: queryError,
-  });
-  if (dataState !== "available") {
+  if (dataState !== DataState.Available && dataState !== DataState.Stale) {
     return (
       <section className="py-8">
         <div className="container">
           <ContentState
             state={dataState}
             section="institutions"
-            onRetry={dataState === "error" ? () => void refetch() : undefined}
+            onRetry={
+              dataState === DataState.Error ? () => void refetch() : undefined
+            }
           />
         </div>
       </section>

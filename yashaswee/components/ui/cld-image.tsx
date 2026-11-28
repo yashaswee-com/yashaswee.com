@@ -27,6 +27,16 @@ export interface CldImageWrapperProps extends Omit<CldImageProps, "src"> {
   height?: number;
 }
 
+const IMAGE_PRESETS = {
+  thumbnail: { width: 300, height: 200, quality: 80 },
+  small: { width: 400, height: 400, quality: 75 },
+  medium: { width: 800, height: 800, quality: 75 },
+  large: { width: 1600, height: 1200, quality: 85 },
+  hero: { width: 1920, height: 1080, quality: 90 },
+  logo: { width: 200, height: 200, quality: 85 },
+  avatar: { width: 100, height: 100, quality: 85 },
+} as const;
+
 // Note: parseTransformations function removed as it's not used in current implementation
 
 /**
@@ -42,11 +52,13 @@ function CldImageWrapperBase({
   format = "auto",
   placeholder = "empty",
   loading = "lazy",
+  preset,
   width,
   height,
   ...props
 }: CldImageWrapperProps) {
   const [hasError, setHasError] = useState(false);
+  const presetValues = preset ? IMAGE_PRESETS[preset] : undefined;
 
   // Memoize expensive computations
   const { publicId, isNonCloudinaryUrl } = useMemo(() => {
@@ -63,8 +75,8 @@ function CldImageWrapperBase({
 
   const { finalWidth, finalHeight } = useMemo(() => {
     // Generate responsive sizes if width/height provided
-    let responsiveWidth = width;
-    let responsiveHeight = height;
+    let responsiveWidth = width ?? presetValues?.width;
+    let responsiveHeight = height ?? presetValues?.height;
 
     if (typeof width === "number" && typeof height === "number") {
       const sizes = getResponsiveSizes(Math.max(width, height));
@@ -74,10 +86,10 @@ function CldImageWrapperBase({
 
     // Provide default dimensions if not specified
     return {
-      finalWidth: responsiveWidth || width || 800,
-      finalHeight: responsiveHeight || height || 600,
+      finalWidth: responsiveWidth || 800,
+      finalHeight: responsiveHeight || 600,
     };
-  }, [width, height]);
+  }, [height, presetValues?.height, presetValues?.width, width]);
 
   // Note: Individual props are used instead of merged transformations object
 
@@ -124,7 +136,7 @@ function CldImageWrapperBase({
       className={className}
       priority={priority}
       sizes={sizes}
-      quality={quality}
+      quality={presetValues?.quality ?? quality}
       format={format}
       placeholder={placeholder}
       loading={priority ? undefined : loading}

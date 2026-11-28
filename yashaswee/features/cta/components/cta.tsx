@@ -12,7 +12,6 @@ import { Loading } from "@/components/ui/loading";
 
 import { CTA } from "../data/cta";
 import { useCtaQuery } from "../hooks/use-cta-query";
-import { useCtaStore } from "../store/cta-store";
 
 interface CtaComponentProps {
   title?: string;
@@ -49,9 +48,7 @@ const Cta = ({
     enabled: !propTitle && !propDescription && !propButtonText, // Only fetch if props not provided
   });
 
-  // Get item from Zustand store or use props/fallback
-  const storeItem = useCtaStore((state) => state.item);
-  const ctaData = queryData || storeItem || CTA;
+  const ctaData = queryData === undefined ? CTA : (queryData ?? CTA);
   const isLoading = queryLoading && !propTitle;
 
   // Log query results for debugging

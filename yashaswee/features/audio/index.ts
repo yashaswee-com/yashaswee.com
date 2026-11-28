@@ -7,7 +7,6 @@
 export { useAudioQuery, useRefetchAudio } from "./hooks/use-audio-query";
 
 // Store
-export { useAudioStore } from "./store/audio-store";
 
 // Data fetching
 export { fetchAudio, fetchAudioServer } from "./lib/audio";

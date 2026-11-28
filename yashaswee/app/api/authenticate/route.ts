@@ -1,9 +1,17 @@
 import { NextRequest, NextResponse } from "next/server";
 import * as cookie from "cookie";
 
+import { createSessionToken, SESSION_COOKIE } from "@/lib/auth/session";
+
 export async function POST(request: NextRequest) {
-  const body = await request.json();
-  const { password } = body;
+  const body: unknown = await request.json();
+  const password =
+    typeof body === "object" &&
+    body !== null &&
+    "password" in body &&
+    typeof body.password === "string"
+      ? body.password
+      : "";
   const correctPassword = process.env.PAGE_ACCESS_PASSWORD;
 
   if (!correctPassword) {
@@ -19,10 +27,10 @@ export async function POST(request: NextRequest) {
 
     response.headers.set(
       "Set-Cookie",
-      cookie.serialize("authToken", "authenticated", {
+      cookie.serialize(SESSION_COOKIE, createSessionToken(correctPassword), {
         httpOnly: true,
         secure: process.env.NODE_ENV === "production",
-        maxAge: 60 * 60, // 1 hour
+        maxAge: 60 * 60,
         sameSite: "strict",
         path: "/",
       })

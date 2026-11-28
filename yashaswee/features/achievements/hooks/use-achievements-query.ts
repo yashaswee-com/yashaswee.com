@@ -2,7 +2,6 @@ import { createCollectionQuery } from "@/lib/state/create-collection-query";
 import type { Achievement } from "@/types";
 
 import { fetchAchievements } from "../lib/achievements";
-import { useAchievementsStore } from "../store/achievements-store";
 
 interface AchievementsFilters {
   public?: boolean;
@@ -13,7 +12,6 @@ interface AchievementsFilters {
 const query = createCollectionQuery<Achievement, AchievementsFilters>({
   resource: "achievements",
   fetcher: fetchAchievements,
-  store: useAchievementsStore,
 });
 
 export const achievementsQueryKeys = query.queryKeys;

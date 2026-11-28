@@ -15,7 +15,6 @@ export {
 } from "./hooks/use-certifications-query";
 
 // Store
-export { useCertificationsStore } from "./store/certifications-store";
 
 // Data fetching
 export {

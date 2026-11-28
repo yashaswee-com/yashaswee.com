@@ -17,7 +17,6 @@ import {
   useConstantsQuery,
   EDUCATOR as FALLBACK_EDUCATOR,
 } from "@/features/constants";
-import { useConstantsStore } from "@/features/constants/store/constants-store";
 import { config } from "@/lib/config";
 import { getAudioManager } from "@/lib/audio-manager";
 
@@ -38,10 +37,7 @@ const CarouselHero = ({
 }: GalleryProps) => {
   // Fetch constants from database
   const { data: constantsData } = useConstantsQuery();
-  const storePerson = useConstantsStore((state) => state.person);
-
-  // Use query data, store data, or fallback
-  const person = constantsData?.person || storePerson;
+  const person = constantsData?.person ?? null;
   const educator = person || FALLBACK_EDUCATOR;
 
   const [carouselApi, setCarouselApi] = useState<CarouselApi>();

@@ -25,33 +25,53 @@ import { seedTestimonial } from "../features/testimonial/scripts/seed-testimonia
 import { seedTimeline } from "../features/timeline/scripts/seed-timeline";
 
 import { seedCategories } from "./seed-categories";
+import { runSeedCommands, type SeedCommand } from "./seed-runner";
+
+const SEED_COMMANDS: SeedCommand[] = [
+  { name: "constants", execute: seedConstants },
+  {
+    name: "categories",
+    execute: seedCategories,
+    dependsOn: ["constants"],
+  },
+  {
+    name: "achievements",
+    execute: seedAchievements,
+    dependsOn: ["categories"],
+  },
+  { name: "badges", execute: seedBadges, dependsOn: ["constants"] },
+  {
+    name: "certifications",
+    execute: seedCertifications,
+    dependsOn: ["constants"],
+  },
+  { name: "education", execute: seedEducation, dependsOn: ["constants"] },
+  { name: "faq", execute: seedFaq, dependsOn: ["constants"] },
+  { name: "gallery", execute: seedGallery, dependsOn: ["categories"] },
+  { name: "hero", execute: seedHero, dependsOn: ["categories"] },
+  { name: "highlights", execute: seedHighlights, dependsOn: ["constants"] },
+  { name: "logos", execute: seedLogos, dependsOn: ["constants"] },
+  {
+    name: "media-press",
+    execute: seedMediaPress,
+    dependsOn: ["constants"],
+  },
+  { name: "positions", execute: seedPositions, dependsOn: ["constants"] },
+  { name: "projects", execute: seedProjects, dependsOn: ["categories"] },
+  { name: "statistics", execute: seedStatistics },
+  { name: "technology", execute: seedTechnology },
+  { name: "testimonials", execute: seedTestimonial },
+  { name: "timeline", execute: seedTimeline },
+  { name: "cta", execute: seedCta },
+  { name: "footer", execute: seedFooter },
+  { name: "audio", execute: seedAudio },
+];
 
 async function seedAll() {
   console.log("[SEED] Starting full database seed...\n");
 
   try {
-    // Seed in order (dependencies first)
-    await seedConstants();
-    await seedCategories();
-    await seedAchievements();
-    await seedBadges();
-    await seedCertifications();
-    await seedEducation();
-    await seedFaq();
-    await seedGallery();
-    await seedHero();
-    await seedHighlights();
-    await seedLogos();
-    await seedMediaPress();
-    await seedPositions();
-    await seedProjects();
-    await seedStatistics();
-    await seedTechnology();
-    await seedTestimonial();
-    await seedTimeline();
-    await seedCta();
-    await seedFooter();
-    await seedAudio();
+    await runSeedCommands(SEED_COMMANDS);
 
     console.log("\n[OK] All seeding completed successfully!");
   } catch (error) {

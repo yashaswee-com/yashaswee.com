@@ -39,34 +39,19 @@ import {
   SheetTrigger,
 } from "@/components/ui/sheet";
 import {
-  useConstantsQuery,
   PersonFromDB,
   EDUCATOR as FALLBACK_EDUCATOR,
   SITE as FALLBACK_SITE,
 } from "@/features/constants";
-import { useConstantsStore } from "@/features/constants/store/constants-store";
 import { convertSocialLinksToIcons } from "@/lib/platform-icons";
-import {
-  useProjectsQuery,
-  FEATURED_PROJECTS as FALLBACK_FEATURED_PROJECTS,
-} from "@/features/projects";
-import { useProjectsStore } from "@/features/projects/store/projects-store";
-import {
-  useHighlightsQuery,
-  HIGHLIGHTS as FALLBACK_HIGHLIGHTS,
-} from "@/features/highlights";
-import { useHighlightsStore } from "@/features/highlights/store/highlights-store";
-import {
-  Achievement,
-  ACHIEVEMENTS,
-  useAchievementsQuery,
-  useAchievementsStore,
-} from "@/features/achievements";
+import { FEATURED_PROJECTS as FALLBACK_FEATURED_PROJECTS } from "@/features/projects";
+import { HIGHLIGHTS as FALLBACK_HIGHLIGHTS } from "@/features/highlights";
+import { Achievement, ACHIEVEMENTS } from "@/features/achievements";
 import { Project, Highlight } from "@/types";
-import { ProjectStatus } from "@/lib/enums";
 import { config } from "@/lib/config";
 import { LanguageSwitcher } from "@/components/language-switcher";
 import { useLocale } from "@/components/providers/locale-provider";
+import { usePortfolioNavigation } from "@/hooks/use-portfolio-navigation";
 
 import { AvatarCircles } from "../magicui/avatar-circles";
 import { AnimatedThemeToggler } from "../magicui/animated-theme-toggler";
@@ -185,45 +170,20 @@ const Navbar = (props: Navbar1Props) => {
       target.scrollIntoView({ behavior: "smooth", block: "start" });
     }, 320);
   };
-  // Fetch constants from database
-  const { data: constantsData } = useConstantsQuery();
-  const storePerson = useConstantsStore((state) => state.person);
-  const storeSiteConfig = useConstantsStore((state) => state.siteConfig);
-
-  // Fetch projects from database
-  const { data: projectsData } = useProjectsQuery({
-    public: true,
-    featured: true,
-    status: ProjectStatus.Live,
-  });
-  const storeProjects = useProjectsStore((state) => state.items);
-
-  // Fetch highlights from database
-  const { data: highlightsData } = useHighlightsQuery({
-    public: true,
-    featured: true,
-  });
-  const storeHighlights = useHighlightsStore((state) => state.items);
-
-  // Fetch achievements from database
-  const { data: achievementsData } = useAchievementsQuery({
-    public: true,
-    featured: true,
-  });
-  const storeAchievements = useAchievementsStore((state) => state.items);
+  const { data: navigation } = usePortfolioNavigation();
 
   // Use query data, store data, or fallback
-  const person = constantsData?.person || storePerson;
-  const siteConfig = constantsData?.siteConfig || storeSiteConfig;
-  const projects =
-    projectsData ||
-    (storeProjects.length > 0 ? storeProjects : FALLBACK_FEATURED_PROJECTS);
-  const highlights =
-    highlightsData ||
-    (storeHighlights.length > 0 ? storeHighlights : FALLBACK_HIGHLIGHTS);
-  const achievements =
-    achievementsData ||
-    (storeAchievements.length > 0 ? storeAchievements : ACHIEVEMENTS);
+  const person = navigation?.person ?? null;
+  const siteConfig = navigation?.siteConfig ?? null;
+  const projects = navigation?.projects.length
+    ? navigation.projects
+    : FALLBACK_FEATURED_PROJECTS;
+  const highlights = navigation?.highlights.length
+    ? navigation.highlights
+    : FALLBACK_HIGHLIGHTS;
+  const achievements = navigation?.achievements.length
+    ? navigation.achievements
+    : ACHIEVEMENTS;
 
   // Get avatar from person data
   const avatar = [getAvatarFromPerson(person)];

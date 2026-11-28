@@ -2,7 +2,6 @@
 
 import { useState } from "react";
 import { ExternalLink } from "lucide-react";
-import { useEffect } from "react";
 
 import {
   Accordion,
@@ -27,11 +26,10 @@ import {
   StatusLabel,
 } from "@/components/ui/shadcn-io/status";
 import { ContentState } from "@/components/ui/content-state";
-import { ProjectStatus } from "@/lib/enums";
-import { resolveDataState } from "@/lib/state/resolve-data-state";
+import { DataState, ProjectStatus } from "@/lib/enums";
+import { resolveCollectionData } from "@/lib/state/resolve-data-state";
 import { useLocale, interpolate } from "@/components/providers/locale-provider";
 
-import { useProjectsStore } from "../store/projects-store";
 import { useProjectsQuery } from "../hooks/use-projects-query";
 import { PROJECTS } from "../data/project";
 
@@ -48,22 +46,13 @@ const Projects = ({ projects: projectsProp }: ProjectProps) => {
     error,
     refetch,
   } = useProjectsQuery({ public: true });
-  const { items: storeProjects } = useProjectsStore();
-
-  // Use prop, then DB, then store, then fallback
-  const projects =
-    projectsProp ??
-    (dbProjects?.length
-      ? dbProjects
-      : storeProjects.length
-        ? storeProjects
-        : PROJECTS);
-
-  useEffect(() => {
-    if (dbProjects && dbProjects.length > 0) {
-      useProjectsStore.getState().setItems(dbProjects);
-    }
-  }, [dbProjects]);
+  const { items: projects, state: dataState } = resolveCollectionData({
+    provided: projectsProp,
+    queryData: dbProjects,
+    fallback: PROJECTS,
+    isLoading,
+    error,
+  });
 
   // Filter projects using the three-level filtering system
   const filteredProjects = getPublicItems(projects);
@@ -76,28 +65,34 @@ const Projects = ({ projects: projectsProp }: ProjectProps) => {
     filteredProjects[0]?.thumbnailUrl || filteredProjects[0]?.image || ""
   );
 
-  const dataState = resolveDataState({
-    itemCount: filteredProjects.length,
-    isLoading,
-    error,
-  });
-  if (dataState !== "available") {
+  const contentState =
+    filteredProjects.length === 0 && dataState === DataState.Available
+      ? DataState.Empty
+      : dataState;
+  if (
+    contentState !== DataState.Available &&
+    contentState !== DataState.Stale
+  ) {
     const section = content.sections.projects.title;
     return (
       <section className="py-8">
         <div className="container">
           <ContentState
-            state={dataState}
+            state={contentState}
             section={section}
             message={interpolate(
-              dataState === "error"
+              contentState === DataState.Error
                 ? content.states.error
-                : dataState === "loading"
+                : contentState === DataState.Loading
                   ? content.states.loading
                   : content.states.empty,
               { section }
             )}
-            onRetry={dataState === "error" ? () => void refetch() : undefined}
+            onRetry={
+              contentState === DataState.Error
+                ? () => void refetch()
+                : undefined
+            }
             retryLabel={content.states.retry}
           />
         </div>

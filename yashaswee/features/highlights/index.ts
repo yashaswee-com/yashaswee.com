@@ -15,7 +15,6 @@ export {
 } from "./hooks/use-highlights-query";
 
 // Store
-export { useHighlightsStore } from "./store/highlights-store";
 
 // Data fetching
 export { fetchHighlights, fetchHighlightsServer } from "./lib/highlights";

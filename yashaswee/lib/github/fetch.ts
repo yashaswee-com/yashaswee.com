@@ -9,14 +9,14 @@ const COLOR_MAP: Record<string, string> = {
   4: "#216e39",
 } as const;
 
-interface ContributionValue {
+export interface ContributionValue {
   date: string;
   count: number;
   color: string;
   intensity: string | number;
 }
 
-interface YearData {
+export interface YearData {
   year: string;
   total: number;
   range: {
@@ -33,12 +33,25 @@ type NestedContributions = Record<
   Record<string, Record<string, ContributionValue>>
 >;
 
+export interface ContributionData {
+  years:
+    | Omit<YearData, "contributions">[]
+    | Record<string, Omit<YearData, "contributions">>;
+  contributions: ContributionValue[] | NestedContributions;
+}
+
 async function fetchYears(username: string) {
-  const data = await fetch(`https://github.com/${username}?tab=contributions`, {
-    headers: {
-      "x-requested-with": "XMLHttpRequest",
-    },
-  });
+  const data = await fetch(
+    `https://github.com/${encodeURIComponent(username)}?tab=contributions`,
+    {
+      headers: {
+        "x-requested-with": "XMLHttpRequest",
+      },
+    }
+  );
+  if (!data.ok) {
+    throw new Error(`GitHub contribution profile failed (${data.status})`);
+  }
   const body = await data.text();
   const $ = cheerio.load(body);
   return $(".js-year-link.filter-item")
@@ -67,6 +80,9 @@ async function fetchDataForYear(
       "x-requested-with": "XMLHttpRequest",
     },
   });
+  if (!data.ok) {
+    throw new Error(`GitHub contribution year failed (${data.status})`);
+  }
   const $ = cheerio.load(await data.text());
   const $days = $(
     "table.ContributionCalendar-grid td.ContributionCalendar-day"
@@ -143,8 +159,8 @@ export async function fetchDataForAllYears(
   format: "flat" | "nested" = "flat"
 ) {
   const years = await fetchYears(username);
-  const resp = await Promise.all(
-    years.map((year) => fetchDataForYear(year.href, year.text, format))
+  const resp = await mapWithConcurrency(years, 4, (year) =>
+    fetchDataForYear(year.href, year.text, format)
   );
   return {
     years: (() => {
@@ -177,5 +193,26 @@ export async function fetchDataForAllYears(
               else if (a.date > b.date) return -1;
               return 0;
             }),
-  } as const;
+  } as ContributionData;
+}
+
+async function mapWithConcurrency<Input, Output>(
+  values: Input[],
+  limit: number,
+  mapper: (value: Input) => Promise<Output>
+): Promise<Output[]> {
+  const results = new Array<Output>(values.length);
+  let nextIndex = 0;
+
+  async function worker() {
+    while (nextIndex < values.length) {
+      const index = nextIndex++;
+      results[index] = await mapper(values[index]);
+    }
+  }
+
+  await Promise.all(
+    Array.from({ length: Math.min(limit, values.length) }, worker)
+  );
+  return results;
 }

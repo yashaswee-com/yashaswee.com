@@ -8,7 +8,6 @@ import {
   EDUCATOR as FALLBACK_EDUCATOR,
 } from "@/features/constants";
 import { convertSocialLinksToIcons } from "@/lib/platform-icons";
-import { useConstantsStore } from "@/features/constants/store/constants-store";
 import { ContentState } from "@/components/ui/content-state";
 import { DataState } from "@/lib/enums";
 
@@ -34,12 +33,8 @@ const Community = (props: CommunityProps) => {
     error,
     refetch,
   } = useConstantsQuery();
-  const storePerson = useConstantsStore((state) => state.person);
-  const storeSiteConfig = useConstantsStore((state) => state.siteConfig);
-
-  // Use query data, store data, or fallback
-  const person = constantsData?.person || storePerson;
-  const siteConfig = constantsData?.siteConfig || storeSiteConfig;
+  const person = constantsData?.person ?? null;
+  const siteConfig = constantsData?.siteConfig ?? null;
 
   // Convert PersonFromDB socialLinks to Person socialLinks with icons
   const dbSocialLinks = person

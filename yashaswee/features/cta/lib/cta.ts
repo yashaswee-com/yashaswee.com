@@ -4,6 +4,7 @@
  */
 
 import { createBrowserClient, createServerClient } from "@/lib/supabase";
+import { DataAccessError } from "@/lib/data-access/supabase-repository";
 import type { CtaProps } from "@/types";
 import type { Database } from "@/types/supabase";
 
@@ -28,27 +29,7 @@ function transformCta(row: CtaRow): CtaProps {
  * @returns CTA props or null
  */
 export async function fetchCta(): Promise<CtaProps | null> {
-  try {
-    const { data, error } = await createBrowserClient()
-      .from("cta")
-      .select("*")
-      .limit(1)
-      .single();
-
-    if (error) {
-      console.error("Error fetching CTA:", error);
-      return null;
-    }
-
-    if (!data) {
-      return null;
-    }
-
-    return transformCta(data);
-  } catch (error) {
-    console.error("Error fetching CTA:", error);
-    return null;
-  }
+  return loadCta(createBrowserClient());
 }
 
 /**
@@ -58,27 +39,19 @@ export async function fetchCta(): Promise<CtaProps | null> {
  * @returns CTA props or null
  */
 export async function fetchCtaServer(): Promise<CtaProps | null> {
-  try {
-    const serverClient = createServerClient();
+  return loadCta(createServerClient());
+}
 
-    const { data, error } = await serverClient
-      .from("cta")
-      .select("*")
-      .limit(1)
-      .single();
+async function loadCta(client: ReturnType<typeof createBrowserClient>) {
+  const { data, error } = await client
+    .from("cta")
+    .select("*")
+    .limit(1)
+    .single();
 
-    if (error) {
-      console.error("Error fetching CTA (server):", error);
-      return null;
-    }
-
-    if (!data) {
-      return null;
-    }
-
-    return transformCta(data);
-  } catch (error) {
-    console.error("Error fetching CTA (server):", error);
-    return null;
+  if (error) {
+    throw new DataAccessError("call to action", error);
   }
+
+  return data ? transformCta(data) : null;
 }

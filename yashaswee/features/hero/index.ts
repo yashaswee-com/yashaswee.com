@@ -15,7 +15,6 @@ export {
 } from "./hooks/use-hero-query";
 
 // Store
-export { useHeroStore } from "./store/hero-store";
 
 // Data fetching
 export { fetchHero, fetchHeroServer } from "./lib/hero";

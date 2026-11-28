@@ -15,7 +15,6 @@ export {
 } from "./hooks/use-technology-query";
 
 // Store
-export { useTechnologyStore } from "./store/technology-store";
 
 // Data fetching
 export { fetchTechnologies, fetchTechnologiesServer } from "./lib/technology";

@@ -4,6 +4,7 @@
  */
 
 import { createBrowserClient, createServerClient } from "@/lib/supabase";
+import { DataAccessError } from "@/lib/data-access/supabase-repository";
 import type { AudioConfig } from "@/features/audio";
 import type { Database } from "@/types/supabase";
 
@@ -28,32 +29,7 @@ function transformAudioConfig(row: AudioConfigRow): AudioConfig {
  * @returns Record of audio configs keyed by name
  */
 export async function fetchAudio(): Promise<Record<string, AudioConfig>> {
-  try {
-    const { data, error } = await createBrowserClient()
-      .from("audio_config")
-      .select("*")
-      .returns<AudioConfigRow[]>();
-
-    if (error) {
-      console.error("Error fetching audio config:", error);
-      return {};
-    }
-
-    if (!data || data.length === 0) {
-      return {};
-    }
-
-    // Transform to record keyed by name
-    const audioConfigs: Record<string, AudioConfig> = {};
-    data.forEach((row) => {
-      audioConfigs[row.name] = transformAudioConfig(row);
-    });
-
-    return audioConfigs;
-  } catch (error) {
-    console.error("Error fetching audio:", error);
-    return {};
-  }
+  return loadAudio(createBrowserClient());
 }
 
 /**
@@ -62,32 +38,20 @@ export async function fetchAudio(): Promise<Record<string, AudioConfig>> {
  * @returns Record of audio configs keyed by name
  */
 export async function fetchAudioServer(): Promise<Record<string, AudioConfig>> {
-  try {
-    const serverClient = createServerClient();
+  return loadAudio(createServerClient());
+}
 
-    const { data, error } = await serverClient
-      .from("audio_config")
-      .select("*")
-      .returns<AudioConfigRow[]>();
+async function loadAudio(client: ReturnType<typeof createBrowserClient>) {
+  const { data, error } = await client
+    .from("audio_config")
+    .select("*")
+    .returns<AudioConfigRow[]>();
 
-    if (error) {
-      console.error("Error fetching audio config (server):", error);
-      return {};
-    }
-
-    if (!data || data.length === 0) {
-      return {};
-    }
-
-    // Transform to record keyed by name
-    const audioConfigs: Record<string, AudioConfig> = {};
-    data.forEach((row) => {
-      audioConfigs[row.name] = transformAudioConfig(row);
-    });
-
-    return audioConfigs;
-  } catch (error) {
-    console.error("Error fetching audio (server):", error);
-    return {};
+  if (error) {
+    throw new DataAccessError("audio configuration", error);
   }
+
+  return Object.fromEntries(
+    (data ?? []).map((row) => [row.name, transformAudioConfig(row)])
+  );
 }

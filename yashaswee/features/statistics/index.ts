@@ -15,7 +15,6 @@ export {
 } from "./hooks/use-statistics-query";
 
 // Store
-export { useStatisticsStore } from "./store/statistics-store";
 
 // Data fetching
 export { fetchStatistics, fetchStatisticsServer } from "./lib/statistics";

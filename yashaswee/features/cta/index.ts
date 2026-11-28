@@ -14,7 +14,6 @@ export {
 } from "./hooks/use-cta-query";
 
 // Store
-export { useCtaStore } from "./store/cta-store";
 
 // Data fetching
 export { fetchCta, fetchCtaServer } from "./lib/cta";

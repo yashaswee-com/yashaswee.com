@@ -5,7 +5,6 @@ import { useState } from "react";
 
 import { Button } from "@/components/ui/button";
 import { useConstantsQuery, SITE as FALLBACK_SITE } from "@/features/constants";
-import { useConstantsStore } from "@/features/constants/store/constants-store";
 
 import { TextAnimate } from "../magicui/text-animate";
 
@@ -20,10 +19,7 @@ interface BannerProps {
 const Banner = (props: BannerProps) => {
   // Fetch constants from database
   const { data: constantsData } = useConstantsQuery();
-  const storeSiteConfig = useConstantsStore((state) => state.siteConfig);
-
-  // Use query data, store data, or fallback
-  const siteConfig = constantsData?.siteConfig || storeSiteConfig;
+  const siteConfig = constantsData?.siteConfig ?? null;
   const bannerSection =
     siteConfig?.section?.banner || FALLBACK_SITE.section.banner;
 

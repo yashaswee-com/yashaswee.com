@@ -10,11 +10,12 @@ import {
   useProjectsQuery,
   FEATURED_PROJECTS as FALLBACK_FEATURED_PROJECTS,
 } from "@/features/projects";
-import { useProjectsStore } from "@/features/projects/store/projects-store";
 import { useLocale } from "@/components/providers/locale-provider";
 import { config } from "@/lib/config";
 import { ContentState } from "@/components/ui/content-state";
 import { DataState } from "@/lib/enums";
+import { useGitHubContributions } from "@/hooks/use-github-contributions";
+import type { ContributionData, YearData } from "@/lib/github/fetch";
 
 import { AudioButton } from "../ui/audio-button";
 import { AvatarGroup, AvatarGroupTooltip } from "../ui/shadcn-io/avatar-group";
@@ -26,35 +27,13 @@ import { LoadingSkeleton } from "../ui/loading";
 // Wrapper component to conditionally render GitHub contributions card
 const GitHubContributionsCard = () => {
   const { content } = useLocale();
-  const [shouldRender, setShouldRender] = useState(false);
-  const [isLoading, setIsLoading] = useState(true);
-  const [hasError, setHasError] = useState(false);
+  const { data, isLoading, error } = useGitHubContributions(
+    config.brand.githubUsername
+  );
   const [canvasReady, setCanvasReady] = useState(false);
+  const [canvasError, setCanvasError] = useState(false);
 
-  useEffect(() => {
-    // Check if the API is working by making a test request
-    fetch(
-      `/api/github-contributions?username=${encodeURIComponent(
-        config.brand.githubUsername
-      )}`
-    )
-      .then((res) => res.json())
-      .then((json) => {
-        if (json && json.years && !json.error) {
-          setShouldRender(true);
-        } else {
-          setHasError(true);
-        }
-        setIsLoading(false);
-        return undefined;
-      })
-      .catch(() => {
-        setHasError(true);
-        setIsLoading(false);
-      });
-  }, []);
-
-  if (hasError) {
+  if (error || canvasError) {
     return (
       <Card className="col-span-1 rounded-3xl md:col-span-4 lg:col-span-8">
         <CardContent className="p-6">
@@ -69,7 +48,7 @@ const GitHubContributionsCard = () => {
   }
 
   // Show skeleton while loading
-  if (isLoading || !shouldRender) {
+  if (isLoading || !data) {
     return (
       <Card className="relative col-span-1 rounded-3xl md:col-span-4 md:row-span-2 lg:col-span-8">
         <CardContent className="flex flex-col p-6">
@@ -100,10 +79,11 @@ const GitHubContributionsCard = () => {
           )}
           <div className={canvasReady ? "block" : "hidden"}>
             <ContributionsCanvas
+              data={data}
               username={config.brand.githubUsername}
               themeName="standard"
               onReady={() => setCanvasReady(true)}
-              onError={() => setHasError(true)}
+              onError={() => setCanvasError(true)}
             />
           </div>
         </div>
@@ -119,14 +99,8 @@ const About = () => {
     public: true,
     featured: true,
   });
-  const storeProjects = useProjectsStore((state) => state.items);
-
-  // Use query data, store data, or fallback
   const featuredProjects =
-    projectsData ||
-    (storeProjects.length > 0
-      ? storeProjects.filter((p) => p.featured)
-      : FALLBACK_FEATURED_PROJECTS);
+    projectsData === undefined ? FALLBACK_FEATURED_PROJECTS : projectsData;
 
   return (
     <section className="py-8">
@@ -276,56 +250,19 @@ export { About };
 type ThemeName = keyof typeof themes;
 
 const ContributionsCanvas: React.FC<{
+  data: ContributionData;
   username: string;
   themeName: ThemeName;
   onReady?: () => void;
   onError?: () => void;
-}> = ({ username, themeName, onReady, onError }) => {
+}> = ({ data, username, themeName, onReady, onError }) => {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const containerRef = useRef<HTMLDivElement | null>(null);
-  const [data, setData] = useState<{
-    years?: Array<{ year: string | number }>;
-    contributions?: Array<{ date: string }>;
-  } | null>(null);
   const [error, setError] = useState<string | null>(null);
-  const [isLoading, setIsLoading] = useState(true);
   const [canvasDimensions, setCanvasDimensions] = useState<{
     width: number;
     height: number;
   } | null>(null);
-
-  useEffect(() => {
-    const controller = new AbortController();
-    fetch(
-      `/api/github-contributions?username=${encodeURIComponent(username)}`,
-      { signal: controller.signal }
-    )
-      .then((res) => res.json())
-      .then((json) => {
-        if (!json || !json.years) {
-          setError("Could not load contributions");
-          setIsLoading(false);
-          onError?.();
-          return undefined;
-        }
-        setData(json);
-        setIsLoading(false);
-        setError(null);
-        return undefined;
-      })
-      .catch((err) => {
-        // Ignore abort errors (they're expected during cleanup)
-        if (err.name === "AbortError" || err instanceof DOMException) {
-          return undefined;
-        }
-        console.error("Failed to fetch contributions:", err);
-        setError("Failed to load contributions");
-        setIsLoading(false);
-        onError?.();
-        return undefined;
-      });
-    return () => controller.abort();
-  }, [username, onError]);
 
   useEffect(() => {
     const draw = async () => {
@@ -341,33 +278,41 @@ const ContributionsCanvas: React.FC<{
           "github-contributions-canvas"
         );
 
-        // Filter data for 2025 only - check both string and number formats
+        const rawYears = data.years;
+        const years: Omit<YearData, "contributions">[] = Array.isArray(rawYears)
+          ? (rawYears as Omit<YearData, "contributions">[])
+          : Object.values(
+              rawYears as Record<string, Omit<YearData, "contributions">>
+            );
+        const latestYear = years
+          .map((year) => String(year.year))
+          .sort((a, b) => Number(b) - Number(a))[0];
+        const targetYear = years.some(
+          (year) => String(year.year) === String(new Date().getFullYear())
+        )
+          ? String(new Date().getFullYear())
+          : latestYear;
         const filteredData = {
-          years: Array.isArray(data.years)
-            ? data.years.filter(
-                (year: { year: string | number }) =>
-                  String(year.year) === "2025" || year.year === 2025
-              )
-            : [],
+          years: years.filter((year) => String(year.year) === targetYear),
           contributions: Array.isArray(data.contributions)
             ? data.contributions.filter(
-                (contrib: { date?: string }) =>
-                  contrib.date && String(contrib.date).startsWith("2025-")
+                (contrib) =>
+                  contrib.date &&
+                  String(contrib.date).startsWith(`${targetYear}-`)
               )
             : [],
         };
 
-        // If no 2025 data, try to show the most recent year instead
         if (
           filteredData.years.length === 0 ||
           filteredData.contributions.length === 0
         ) {
-          // Fallback: use all data if 2025 doesn't exist
-          console.log("No 2025 data found, using all available data", {
-            availableYears: data.years?.map(
-              (y: { year: string | number }) => y.year
-            ),
-            totalContributions: data.contributions?.length,
+          // Fallback to the complete series when the current year is absent.
+          console.log("No current-year data found, using all available data", {
+            availableYears: years.map((year) => year.year),
+            totalContributions: Array.isArray(data.contributions)
+              ? data.contributions.length
+              : Object.keys(data.contributions).length,
           });
 
           drawContributions(canvasRef.current, {
@@ -414,17 +359,6 @@ const ContributionsCanvas: React.FC<{
     draw();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [data, themeName, username]);
-
-  // Show loading state
-  if (isLoading) {
-    return (
-      <div className="flex h-full w-full items-center justify-center">
-        <p className="text-sm text-muted-foreground">
-          Loading contributions...
-        </p>
-      </div>
-    );
-  }
 
   // Show error state
   if (error) {

@@ -22,8 +22,8 @@ import HeroVideoDialog from "@/components/magicui/hero-video-dialog";
 import { useLocale } from "@/components/providers/locale-provider";
 import { ContentState } from "@/components/ui/content-state";
 import { DataState } from "@/lib/enums";
+import { resolveCollectionData } from "@/lib/state/resolve-data-state";
 
-import { useHeroStore } from "../store/hero-store";
 import { useHeroQuery } from "../hooks/use-hero-query";
 import { HERO_ITEMS } from "../data/hero";
 
@@ -36,19 +36,22 @@ export interface GalleryProps {
 const CarouselHero = ({ tagline, items: itemsProp }: GalleryProps) => {
   const { content } = useLocale();
   // Fetch from database
-  const { data: dbItems, isLoading } = useHeroQuery({ public: true });
-  const { items: storeItems } = useHeroStore();
-
-  // Use prop, then DB, then store, then fallback
-  const items =
-    itemsProp ??
-    (dbItems?.length ? dbItems : storeItems.length ? storeItems : HERO_ITEMS);
-
-  useEffect(() => {
-    if (dbItems && dbItems.length > 0) {
-      useHeroStore.getState().setItems(dbItems);
-    }
-  }, [dbItems]);
+  const {
+    data: dbItems,
+    isLoading,
+    error,
+    refetch,
+  } = useHeroQuery({
+    public: true,
+    enabled: !itemsProp,
+  });
+  const { items, state: dataState } = resolveCollectionData({
+    provided: itemsProp,
+    queryData: dbItems,
+    fallback: HERO_ITEMS,
+    isLoading,
+    error,
+  });
   const [carouselApi, setCarouselApi] = useState<CarouselApi>();
   const [canScrollPrev, setCanScrollPrev] = useState(false);
   const [canScrollNext, setCanScrollNext] = useState(false);
@@ -111,13 +114,16 @@ const CarouselHero = ({ tagline, items: itemsProp }: GalleryProps) => {
     return () => clearInterval(interval);
   }, [carouselApi, isVideoPlaying]);
 
-  if (isLoading && !itemsProp && items.length === 0) {
+  if (dataState !== DataState.Available && dataState !== DataState.Stale) {
     return (
       <section className="py-8">
         <div className="container">
           <ContentState
-            state={DataState.Loading}
+            state={dataState}
             section={content.sections.highlights.title}
+            onRetry={
+              dataState === DataState.Error ? () => void refetch() : undefined
+            }
           />
         </div>
       </section>

@@ -15,7 +15,6 @@ export {
 } from "./hooks/use-achievements-query";
 
 // Store
-export { useAchievementsStore } from "./store/achievements-store";
 
 // Data fetching
 export { fetchAchievements, fetchAchievementsServer } from "./lib/achievements";

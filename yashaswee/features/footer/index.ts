@@ -10,7 +10,6 @@ export { Footer } from "./components/footer";
 export { useFooterQuery, useRefetchFooter } from "./hooks/use-footer-query";
 
 // Store
-export { useFooterStore } from "./store/footer-store";
 
 // Data fetching
 export { fetchFooter, fetchFooterServer } from "./lib/footer";

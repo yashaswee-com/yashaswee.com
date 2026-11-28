@@ -4,18 +4,16 @@ import { useState, useEffect } from "react";
 
 import { Button } from "@/components/ui/button";
 import { useConstantsQuery, SITE as FALLBACK_SITE } from "@/features/constants";
-import { useConstantsStore } from "@/features/constants/store/constants-store";
 import {
   ACHIEVEMENTS,
   Achievement,
   useAchievementsQuery,
-  useAchievementsStore,
 } from "@/features/achievements";
 import { formatText } from "@/lib/utils";
 import { CldImageWrapper } from "@/components/ui/cld-image";
 import { config } from "@/lib/config";
 import { ContentState } from "@/components/ui/content-state";
-import { resolveDataState } from "@/lib/state/resolve-data-state";
+import { resolveCollectionData } from "@/lib/state/resolve-data-state";
 import { useLocale } from "@/components/providers/locale-provider";
 
 import { Status, StatusIndicator, StatusLabel } from "../ui/shadcn-io/status";
@@ -39,10 +37,7 @@ const FeaturedAchievements = (props: FeaturedAchievementsProps) => {
   const { content } = useLocale();
   // Fetch constants from database
   const { data: constantsData } = useConstantsQuery();
-  const storeSiteConfig = useConstantsStore((state) => state.siteConfig);
-
-  // Use query data, store data, or fallback
-  const siteConfig = constantsData?.siteConfig || storeSiteConfig;
+  const siteConfig = constantsData?.siteConfig ?? null;
 
   const heading =
     props.heading ||
@@ -78,16 +73,13 @@ const FeaturedAchievements = (props: FeaturedAchievementsProps) => {
     enabled: !props.achievements, // Only fetch if achievements not provided as props
   });
 
-  // Get items from Zustand store or use props/fallback
-  const storeItems = useAchievementsStore((state) => state.items);
-  const achievements =
-    props.achievements ??
-    (queryData?.length
-      ? queryData
-      : storeItems.length > 0
-        ? storeItems
-        : ACHIEVEMENTS);
-  const isLoading = queryLoading && !props.achievements;
+  const { items: achievements, state: dataState } = resolveCollectionData({
+    provided: props.achievements,
+    queryData,
+    fallback: ACHIEVEMENTS,
+    isLoading: queryLoading,
+    error: queryError,
+  });
 
   // Log query results for debugging
   useEffect(() => {
@@ -109,12 +101,7 @@ const FeaturedAchievements = (props: FeaturedAchievementsProps) => {
     setShowConfetti(true);
   };
 
-  const dataState = resolveDataState({
-    itemCount: achievements.length,
-    isLoading,
-    error: queryError,
-  });
-  if (dataState !== "available") {
+  if (dataState !== "available" && dataState !== "stale") {
     return (
       <section className="py-8">
         <div className="container">

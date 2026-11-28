@@ -30,7 +30,24 @@ export interface PlayOptions {
   onError?: (error: Error) => void;
 }
 
-export class AudioManager {
+export interface AudioService {
+  play(
+    soundKey: AudioSoundKey,
+    options?: PlayOptions
+  ): Promise<HTMLAudioElement | null>;
+  stop(soundKey?: string): void;
+  setMasterVolume(volume: number): void;
+  setEnabled(enabled: boolean): void;
+  getMasterVolume(): number;
+  isAudioEnabled(): boolean;
+  hasUserInteracted(): boolean;
+  preloadAllAudio(): Promise<void>;
+  forceUnlockAudio(): Promise<boolean>;
+  isAudioReady(): boolean;
+  destroy(): void;
+}
+
+export class AudioManager implements AudioService {
   private audioCache = new Map<string, HTMLAudioElement>();
   private isEnabled: boolean;
   private masterVolume: number;
@@ -566,33 +583,28 @@ export class AudioManager {
 // Lazy initialization for SSR compatibility
 let audioManagerInstance: AudioManager | null = null;
 
-export const getAudioManager = (): AudioManager => {
+const serverAudioService: AudioService = {
+  play: async () => null,
+  stop: () => undefined,
+  setMasterVolume: () => undefined,
+  setEnabled: () => undefined,
+  getMasterVolume: () => 0,
+  isAudioEnabled: () => false,
+  hasUserInteracted: () => false,
+  preloadAllAudio: async () => undefined,
+  forceUnlockAudio: async () => false,
+  isAudioReady: () => false,
+  destroy: () => undefined,
+};
+
+export const getAudioManager = (): AudioService => {
+  if (typeof window === "undefined" || typeof Audio === "undefined") {
+    return serverAudioService;
+  }
   if (!audioManagerInstance) {
-    // Only create instance in browser environment
-    if (typeof window !== "undefined" && typeof Audio !== "undefined") {
-      audioManagerInstance = new AudioManager({
-        debug: process.env.NODE_ENV === "development",
-      });
-    } else {
-      // Return a mock instance for SSR
-      audioManagerInstance = new AudioManager({
-        debug: false,
-        enabled: false,
-      });
-    }
+    audioManagerInstance = new AudioManager({
+      debug: process.env.NODE_ENV === "development",
+    });
   }
   return audioManagerInstance;
 };
-
-// For backward compatibility, export a getter
-export const audioManager = new Proxy({} as AudioManager, {
-  get(target, prop) {
-    const manager = getAudioManager();
-    return (manager as unknown as Record<string | symbol, unknown>)[prop];
-  },
-  set(target, prop, value) {
-    const manager = getAudioManager();
-    (manager as unknown as Record<string | symbol, unknown>)[prop] = value;
-    return true;
-  },
-});

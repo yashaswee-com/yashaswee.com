@@ -12,6 +12,8 @@ export function SmoothScrollProvider({ children }: SmoothScrollProviderProps) {
 
   useEffect(() => {
     let mounted = true;
+    let animationFrame: number | undefined;
+    let removeResizeListener: (() => void) | undefined;
 
     const initSmoothScroll = async () => {
       if (!mounted || lenisRef.current || typeof window === "undefined") return;
@@ -35,13 +37,13 @@ export function SmoothScrollProvider({ children }: SmoothScrollProviderProps) {
         });
 
         // Animation frame loop for smooth scrolling
-        function raf(time: number) {
+        const raf = (time: number) => {
           if (lenisRef.current) {
             lenisRef.current.raf(time);
-            requestAnimationFrame(raf);
+            animationFrame = requestAnimationFrame(raf);
           }
-        }
-        requestAnimationFrame(raf);
+        };
+        animationFrame = requestAnimationFrame(raf);
 
         // Handle window resize
         const handleResize = () => {
@@ -51,8 +53,7 @@ export function SmoothScrollProvider({ children }: SmoothScrollProviderProps) {
         };
 
         window.addEventListener("resize", handleResize);
-
-        return () => {
+        removeResizeListener = () => {
           window.removeEventListener("resize", handleResize);
         };
       } catch (error) {
@@ -66,6 +67,10 @@ export function SmoothScrollProvider({ children }: SmoothScrollProviderProps) {
     return () => {
       mounted = false;
       clearTimeout(timer);
+      if (animationFrame !== undefined) {
+        cancelAnimationFrame(animationFrame);
+      }
+      removeResizeListener?.();
       if (lenisRef.current) {
         try {
           lenisRef.current.destroy();

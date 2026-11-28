@@ -15,7 +15,6 @@ export {
 } from "./hooks/use-projects-query";
 
 // Store
-export { useProjectsStore } from "./store/projects-store";
 
 // Data fetching
 export { fetchProjects, fetchProjectsServer } from "./lib/projects";

@@ -2,7 +2,6 @@ import { createCollectionQuery } from "@/lib/state/create-collection-query";
 import type { GalleryItem } from "@/types";
 
 import { fetchGalleryItems } from "../lib/gallery";
-import { useGalleryStore } from "../store/gallery-store";
 
 interface GalleryFilters {
   public?: boolean;
@@ -13,7 +12,6 @@ interface GalleryFilters {
 const query = createCollectionQuery<GalleryItem, GalleryFilters>({
   resource: "gallery",
   fetcher: fetchGalleryItems,
-  store: useGalleryStore,
 });
 
 export const galleryQueryKeys = query.queryKeys;

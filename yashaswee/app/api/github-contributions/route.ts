@@ -7,13 +7,27 @@ export const revalidate = 3600;
 export async function GET(req: NextRequest) {
   const { searchParams } = new URL(req.url);
   const username = searchParams.get("username");
-  const format = (searchParams.get("format") as "flat" | "nested") || "flat";
+  const requestedFormat = searchParams.get("format");
+  const format = requestedFormat === "nested" ? "nested" : "flat";
 
   if (!username) {
     return new Response(JSON.stringify({ error: "username is required" }), {
       status: 400,
       headers: { "content-type": "application/json" },
     });
+  }
+  if (!/^[A-Za-z0-9](?:[A-Za-z0-9-]{0,38})$/.test(username)) {
+    return Response.json({ error: "username is invalid" }, { status: 400 });
+  }
+  if (
+    requestedFormat &&
+    requestedFormat !== "flat" &&
+    requestedFormat !== "nested"
+  ) {
+    return Response.json(
+      { error: "format must be flat or nested" },
+      { status: 400 }
+    );
   }
 
   try {

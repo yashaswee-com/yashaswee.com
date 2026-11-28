@@ -15,7 +15,6 @@ export {
 } from "./hooks/use-education-query";
 
 // Store
-export { useEducationStore } from "./store/education-store";
 
 // Data fetching
 export { fetchEducation, fetchEducationServer } from "./lib/education";

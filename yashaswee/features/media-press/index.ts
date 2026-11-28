@@ -15,7 +15,6 @@ export {
 } from "./hooks/use-media-press-query";
 
 // Store
-export { useMediaPressStore } from "./store/media-press-store";
 
 // Data fetching
 export { fetchMediaPress, fetchMediaPressServer } from "./lib/media-press";

@@ -8,7 +8,7 @@
 
 import React, { createContext, useContext, useEffect, useState } from "react";
 
-import { audioManager } from "@/lib/audio-manager";
+import { getAudioManager } from "@/lib/audio-manager";
 import { AUDIO_SOUNDS } from "@/features/audio";
 
 interface AudioContextType {
@@ -44,15 +44,15 @@ export function AudioProvider({
 
   // Initialize audio manager
   useEffect(() => {
-    audioManager.setMasterVolume(initialVolume);
-    audioManager.setEnabled(initialEnabled);
+    getAudioManager().setMasterVolume(initialVolume);
+    getAudioManager().setEnabled(initialEnabled);
 
     // Pre-warm audio system for better first-click performance
     if (typeof window !== "undefined") {
       // Preload all audio files for immediate playback
       const prepareAudio = async () => {
         try {
-          await audioManager.preloadAllAudio();
+          await getAudioManager().preloadAllAudio();
           console.log("[AudioProvider] Audio system preloaded successfully");
         } catch (error) {
           console.log("[AudioProvider] Failed to preload audio system:", error);
@@ -74,7 +74,7 @@ export function AudioProvider({
     if (typeof document === "undefined") return;
 
     const checkInteraction = () => {
-      setHasUserInteracted(audioManager.hasUserInteracted());
+      setHasUserInteracted(getAudioManager().hasUserInteracted());
     };
 
     const events = ["click", "keydown", "touchstart"];
@@ -92,28 +92,28 @@ export function AudioProvider({
   const updateMasterVolume = (volume: number) => {
     const clampedVolume = Math.max(0, Math.min(1, volume));
     setMasterVolume(clampedVolume);
-    audioManager.setMasterVolume(clampedVolume);
+    getAudioManager().setMasterVolume(clampedVolume);
   };
 
   const toggleEnabled = () => {
     const newEnabled = !isEnabled;
     setIsEnabled(newEnabled);
-    audioManager.setEnabled(newEnabled);
+    getAudioManager().setEnabled(newEnabled);
   };
 
   const playSound = async (
     soundKey: keyof typeof AUDIO_SOUNDS,
     options?: Record<string, unknown>
   ) => {
-    return await audioManager.play(soundKey, options);
+    return await getAudioManager().play(soundKey, options);
   };
 
   const stopAll = () => {
-    audioManager.stop();
+    getAudioManager().stop();
   };
 
   const stopSound = (soundKey: keyof typeof AUDIO_SOUNDS) => {
-    audioManager.stop(soundKey);
+    getAudioManager().stop(soundKey);
   };
 
   const value: AudioContextType = {

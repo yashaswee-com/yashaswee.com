@@ -3,7 +3,6 @@ import type { Project } from "@/types";
 import { ProjectStatus } from "@/lib/enums";
 
 import { fetchProjects } from "../lib/projects";
-import { useProjectsStore } from "../store/projects-store";
 
 interface ProjectFilters {
   public?: boolean;
@@ -15,7 +14,6 @@ interface ProjectFilters {
 const query = createCollectionQuery<Project, ProjectFilters>({
   resource: "projects",
   fetcher: fetchProjects,
-  store: useProjectsStore,
 });
 
 export const projectsQueryKeys = query.queryKeys;

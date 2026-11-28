@@ -2,7 +2,6 @@ import { createCollectionQuery } from "@/lib/state/create-collection-query";
 import type { Badge } from "@/types";
 
 import { fetchBadges } from "../lib/badges";
-import { useBadgesStore } from "../store/badges-store";
 
 interface BadgeFilters {
   limit?: number;
@@ -11,7 +10,6 @@ interface BadgeFilters {
 const query = createCollectionQuery<Badge, BadgeFilters>({
   resource: "badges",
   fetcher: fetchBadges,
-  store: useBadgesStore,
 });
 
 export const badgesQueryKeys = query.queryKeys;

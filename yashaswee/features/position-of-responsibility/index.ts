@@ -15,7 +15,6 @@ export {
 } from "./hooks/use-position-of-responsibility-query";
 
 // Store
-export { usePositionOfResponsibilityStore } from "./store/position-of-responsibility-store";
 
 // Data fetching
 export {

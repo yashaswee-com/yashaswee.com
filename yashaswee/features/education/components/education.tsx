@@ -8,12 +8,12 @@ import { getPublicItems } from "@/lib/filtering";
 import { SITE } from "@/features/constants";
 import { HeadingWithIcon } from "@/components/ui/heading";
 import { ContentState } from "@/components/ui/content-state";
-import { resolveDataState } from "@/lib/state/resolve-data-state";
+import { resolveCollectionData } from "@/lib/state/resolve-data-state";
 import { useLocale } from "@/components/providers/locale-provider";
+import { DataState } from "@/lib/enums";
 
 import { EDUCATION } from "../data/education";
 import { useEducationQuery } from "../hooks/use-education-query";
-import { useEducationStore } from "../store/education-store";
 
 export interface EducationProps {
   title?: string;
@@ -34,16 +34,17 @@ const Education = ({ title, filteredData: propEducation }: EducationProps) => {
     enabled: !propEducation, // Only fetch if education not provided as props
   });
 
-  // Get items from Zustand store or use props/fallback
-  const storeItems = useEducationStore((state) => state.items);
-  const education =
-    propEducation ??
-    (queryData?.length
-      ? queryData
-      : storeItems.length > 0
-        ? storeItems
-        : EDUCATION);
-  const isLoading = queryLoading && !propEducation;
+  const {
+    items: education,
+    state: dataState,
+    isFallback,
+  } = resolveCollectionData({
+    provided: propEducation,
+    queryData,
+    fallback: EDUCATION,
+    isLoading: queryLoading,
+    error: queryError,
+  });
 
   // Log query results for debugging
   useEffect(() => {
@@ -61,19 +62,22 @@ const Education = ({ title, filteredData: propEducation }: EducationProps) => {
   // Filter education using the three-level filtering system
   const publicEducation = getPublicItems(education);
 
-  const dataState = resolveDataState({
-    itemCount: publicEducation.length,
-    isLoading,
-    error: queryError,
-  });
-  if (dataState !== "available") {
+  const contentState =
+    publicEducation.length === 0 && dataState === DataState.Available
+      ? DataState.Empty
+      : dataState;
+  if (contentState !== DataState.Available && !isFallback) {
     return (
       <section className="py-8">
         <div className="container">
           <ContentState
-            state={dataState}
+            state={contentState}
             section={content.sections.education.title}
-            onRetry={dataState === "error" ? () => void refetch() : undefined}
+            onRetry={
+              contentState === DataState.Error
+                ? () => void refetch()
+                : undefined
+            }
           />
         </div>
       </section>

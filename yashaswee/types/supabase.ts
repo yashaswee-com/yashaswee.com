@@ -1151,12 +1151,6 @@ export interface Database {
           Database["public"]["Tables"]["project_project_accordions"]["Row"]
         >;
       };
-      // Add other tables as needed
-      [key: string]: {
-        Row: Record<string, unknown>;
-        Insert: Record<string, unknown>;
-        Update: Record<string, unknown>;
-      };
     };
     Views: {
       [_ in never]: never;

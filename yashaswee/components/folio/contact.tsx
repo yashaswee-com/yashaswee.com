@@ -7,7 +7,6 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { useConstantsQuery, SITE as FALLBACK_SITE } from "@/features/constants";
-import { useConstantsStore } from "@/features/constants/store/constants-store";
 import { useLocale } from "@/components/providers/locale-provider";
 import { FormState } from "@/lib/enums";
 
@@ -22,10 +21,7 @@ const Contact = (props: ContactProps) => {
   const { content } = useLocale();
   // Fetch constants from database
   const { data: constantsData } = useConstantsQuery();
-  const storeSiteConfig = useConstantsStore((state) => state.siteConfig);
-
-  // Use query data, store data, or fallback
-  const siteConfig = constantsData?.siteConfig || storeSiteConfig;
+  const siteConfig = constantsData?.siteConfig ?? null;
 
   const title =
     props.title ??

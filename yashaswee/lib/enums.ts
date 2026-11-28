@@ -9,6 +9,7 @@ export enum DataState {
   Available = "available",
   Empty = "empty",
   Error = "error",
+  Stale = "stale",
 }
 
 export enum ProjectStatus {

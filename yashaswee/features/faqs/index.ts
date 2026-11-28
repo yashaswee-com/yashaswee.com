@@ -15,7 +15,6 @@ export {
 } from "./hooks/use-faqs-query";
 
 // Store
-export { useFaqsStore } from "./store/faqs-store";
 
 // Data fetching
 export { fetchFaqs, fetchFaqsServer } from "./lib/faqs";

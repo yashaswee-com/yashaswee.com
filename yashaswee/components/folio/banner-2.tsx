@@ -1,16 +1,12 @@
 "use client";
 
 import { useConstantsQuery, SITE as FALLBACK_SITE } from "@/features/constants";
-import { useConstantsStore } from "@/features/constants/store/constants-store";
 import { StickyBanner } from "@/components/ui/sticky-banner";
 
 export function BannerSticky() {
   // Fetch constants from database
   const { data: constantsData } = useConstantsQuery();
-  const storeSiteConfig = useConstantsStore((state) => state.siteConfig);
-
-  // Use query data, store data, or fallback
-  const siteConfig = constantsData?.siteConfig || storeSiteConfig;
+  const siteConfig = constantsData?.siteConfig ?? null;
   const bannerSection =
     siteConfig?.section?.banner || FALLBACK_SITE.section.banner;
 

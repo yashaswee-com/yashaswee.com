@@ -11,12 +11,12 @@ import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { LinkPreview } from "@/components/aceternity/link-preview";
 import { HeadingWithIcon } from "@/components/ui/heading";
 import { ContentState } from "@/components/ui/content-state";
-import { resolveDataState } from "@/lib/state/resolve-data-state";
+import { resolveCollectionData } from "@/lib/state/resolve-data-state";
 import { useLocale } from "@/components/providers/locale-provider";
+import { DataState } from "@/lib/enums";
 
 import { MEDIA_PRESS } from "../data/media-press";
 import { useMediaPressQuery } from "../hooks/use-media-press-query";
-import { useMediaPressStore } from "../store/media-press-store";
 
 export interface MediaPressProps {
   heading?: string;
@@ -41,16 +41,13 @@ const MediaPress = ({
     enabled: !propPosts, // Only fetch if posts not provided as props
   });
 
-  // Get items from Zustand store or use props/fallback
-  const storeItems = useMediaPressStore((state) => state.items);
-  const posts =
-    propPosts ??
-    (queryData?.length
-      ? queryData
-      : storeItems.length > 0
-        ? storeItems
-        : MEDIA_PRESS);
-  const isLoading = queryLoading && !propPosts;
+  const { items: posts, state: dataState } = resolveCollectionData({
+    provided: propPosts,
+    queryData,
+    fallback: MEDIA_PRESS,
+    isLoading: queryLoading,
+    error: queryError,
+  });
 
   // Log query results for debugging
   useEffect(() => {
@@ -65,19 +62,16 @@ const MediaPress = ({
     }
   }, [queryData, queryError]);
 
-  const dataState = resolveDataState({
-    itemCount: posts.length,
-    isLoading,
-    error: queryError,
-  });
-  if (dataState !== "available") {
+  if (dataState !== DataState.Available && dataState !== DataState.Stale) {
     return (
       <section className="py-8">
         <div className="container">
           <ContentState
             state={dataState}
             section="media and press"
-            onRetry={dataState === "error" ? () => void refetch() : undefined}
+            onRetry={
+              dataState === DataState.Error ? () => void refetch() : undefined
+            }
           />
         </div>
       </section>

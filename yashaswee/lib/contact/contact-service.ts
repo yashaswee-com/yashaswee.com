@@ -71,14 +71,6 @@ export class MailchimpContactProvider implements ContactProvider {
   }
 }
 
-export class ContactService {
-  constructor(private readonly provider: ContactProvider) {}
-
-  submit(message: ContactMessage) {
-    return this.provider.submit(message);
-  }
-}
-
 export function parseContactMessage(value: unknown): ContactMessage {
   if (!isRecord(value)) {
     throw new TypeError("Request body must be an object");
@@ -102,9 +94,9 @@ export function parseContactMessage(value: unknown): ContactMessage {
   return message;
 }
 
-export function createContactService(
+export function createContactProvider(
   env: NodeJS.ProcessEnv = process.env
-): ContactService {
+): ContactProvider {
   const { MAILCHIMP_API_KEY, MAILCHIMP_DC, MAILCHIMP_AUDIENCE_ID } = env;
 
   if (!MAILCHIMP_API_KEY || !MAILCHIMP_DC || !MAILCHIMP_AUDIENCE_ID) {
@@ -113,12 +105,10 @@ export function createContactService(
     );
   }
 
-  return new ContactService(
-    new MailchimpContactProvider(
-      MAILCHIMP_API_KEY,
-      MAILCHIMP_DC,
-      MAILCHIMP_AUDIENCE_ID
-    )
+  return new MailchimpContactProvider(
+    MAILCHIMP_API_KEY,
+    MAILCHIMP_DC,
+    MAILCHIMP_AUDIENCE_ID
   );
 }
 

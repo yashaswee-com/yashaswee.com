@@ -16,12 +16,12 @@ import { TechnologyItem } from "@/types";
 import { LinkPreview } from "@/components/aceternity/link-preview";
 import { HeadingWithIcon } from "@/components/ui/heading";
 import { ContentState } from "@/components/ui/content-state";
-import { resolveDataState } from "@/lib/state/resolve-data-state";
+import { resolveCollectionData } from "@/lib/state/resolve-data-state";
 import { useLocale } from "@/components/providers/locale-provider";
+import { DataState } from "@/lib/enums";
 
 import { TECHNOLOGIES } from "../data/technology";
 import { useTechnologyQuery } from "../hooks/use-technology-query";
-import { useTechnologyStore } from "../store/technology-store";
 
 // Mapping technology names to Devicon class names
 const getDeviconClass = (iconName: string): string | null => {
@@ -135,13 +135,13 @@ const Technology = ({
     enabled: !propTechnologies, // Only fetch if technologies not provided as props
   });
 
-  // Get items from Zustand store or use props/fallback
-  const storeItems = useTechnologyStore((state) => state.items);
-  const technologies =
-    propTechnologies ||
-    queryData ||
-    (storeItems.length > 0 ? storeItems : TECHNOLOGIES);
-  const isLoading = queryLoading && !propTechnologies;
+  const { items: technologies, state: dataState } = resolveCollectionData({
+    provided: propTechnologies,
+    queryData,
+    fallback: TECHNOLOGIES,
+    isLoading: queryLoading,
+    error: queryError,
+  });
 
   // Log query results for debugging
   useEffect(() => {
@@ -178,19 +178,25 @@ const Technology = ({
     };
   }, [carouselApi]);
 
-  const dataState = resolveDataState({
-    itemCount: filteredTechnologies.length,
-    isLoading,
-    error: queryError,
-  });
-  if (dataState !== "available") {
+  const contentState =
+    filteredTechnologies.length === 0 && dataState === DataState.Available
+      ? DataState.Empty
+      : dataState;
+  if (
+    contentState !== DataState.Available &&
+    contentState !== DataState.Stale
+  ) {
     return (
       <section className="py-8">
         <div className="container">
           <ContentState
-            state={dataState}
+            state={contentState}
             section={content.sections.technology.title}
-            onRetry={dataState === "error" ? () => void refetch() : undefined}
+            onRetry={
+              contentState === DataState.Error
+                ? () => void refetch()
+                : undefined
+            }
           />
         </div>
       </section>

@@ -9,11 +9,27 @@ async function seedProjects() {
   console.log("[SEED] Seeding projects...");
 
   // Delete existing project relationships and projects
-  await supabase.from("project_project_accordions").delete().neq("id", "");
-  await supabase.from("project_project_components").delete().neq("id", "");
-  await supabase.from("project_project_technologies").delete().neq("id", "");
-  await supabase.from("project_project_collaborators").delete().neq("id", "");
-  await supabase.from("projects").delete().neq("id", "");
+  const cleanupOperations = [
+    supabase.from("project_project_accordions").delete().neq("project_id", ""),
+    supabase.from("project_project_components").delete().neq("project_id", ""),
+    supabase
+      .from("project_project_technologies")
+      .delete()
+      .neq("project_id", ""),
+    supabase
+      .from("project_project_collaborators")
+      .delete()
+      .neq("project_id", ""),
+  ];
+  for (const operation of cleanupOperations) {
+    const { error } = await operation;
+    if (error) throw error;
+  }
+  const { error: projectCleanupError } = await supabase
+    .from("projects")
+    .delete()
+    .neq("id", "");
+  if (projectCleanupError) throw projectCleanupError;
 
   // First, insert projects (without IDs - let DB generate UUIDs)
   const projectsToInsert = PROJECTS.map((project) => ({
@@ -225,10 +241,13 @@ async function seedProjects() {
       const key = `${collaborator.name}-${collaborator.role}`;
       const collaboratorId = collaboratorMap.get(key);
       if (collaboratorId) {
-        await supabase.from("project_project_collaborators").insert({
-          project_id: projectUuid,
-          collaborator_id: collaboratorId,
-        });
+        const { error } = await supabase
+          .from("project_project_collaborators")
+          .insert({
+            project_id: projectUuid,
+            collaborator_id: collaboratorId,
+          });
+        if (error) throw error;
       }
     }
 
@@ -237,10 +256,13 @@ async function seedProjects() {
       const key = `${tech.name}-${tech.icon}`;
       const techId = technologyMap.get(key);
       if (techId) {
-        await supabase.from("project_project_technologies").insert({
-          project_id: projectUuid,
-          technology_id: techId,
-        });
+        const { error } = await supabase
+          .from("project_project_technologies")
+          .insert({
+            project_id: projectUuid,
+            technology_id: techId,
+          });
+        if (error) throw error;
       }
     }
 
@@ -248,10 +270,13 @@ async function seedProjects() {
     for (const component of project.components || []) {
       const componentId = componentMap.get(component.name);
       if (componentId) {
-        await supabase.from("project_project_components").insert({
-          project_id: projectUuid,
-          component_id: componentId,
-        });
+        const { error } = await supabase
+          .from("project_project_components")
+          .insert({
+            project_id: projectUuid,
+            component_id: componentId,
+          });
+        if (error) throw error;
       }
     }
 
@@ -261,11 +286,14 @@ async function seedProjects() {
       const key = `${accordion.title}-${accordion.content.substring(0, 50)}`;
       const accordionId = accordionMap.get(key);
       if (accordionId) {
-        await supabase.from("project_project_accordions").insert({
-          project_id: projectUuid,
-          accordion_id: accordionId,
-          display_order: accordionOrder++,
-        });
+        const { error } = await supabase
+          .from("project_project_accordions")
+          .insert({
+            project_id: projectUuid,
+            accordion_id: accordionId,
+            display_order: accordionOrder++,
+          });
+        if (error) throw error;
       }
     }
   }

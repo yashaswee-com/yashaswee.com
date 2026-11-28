@@ -15,7 +15,6 @@ export {
 } from "./hooks/use-badges-query";
 
 // Store
-export { useBadgesStore } from "./store/badges-store";
 
 // Data fetching
 export { fetchBadges, fetchBadgesServer } from "./lib/badges";

@@ -2,7 +2,6 @@ import { createCollectionQuery } from "@/lib/state/create-collection-query";
 import type { Post } from "@/types";
 
 import { fetchMediaPress } from "../lib/media-press";
-import { useMediaPressStore } from "../store/media-press-store";
 
 interface MediaPressFilters {
   public?: boolean;
@@ -13,7 +12,6 @@ interface MediaPressFilters {
 const query = createCollectionQuery<Post, MediaPressFilters>({
   resource: "media-press",
   fetcher: fetchMediaPress,
-  store: useMediaPressStore,
 });
 
 export const mediaPressQueryKeys = query.queryKeys;

@@ -9,12 +9,12 @@ import { PositionOfResponsibilityItem, Metric } from "@/types";
 import { CountingNumber } from "@/components/ui/shadcn-io/counting-number";
 import { HeadingWithIcon } from "@/components/ui/heading";
 import { ContentState } from "@/components/ui/content-state";
-import { resolveDataState } from "@/lib/state/resolve-data-state";
+import { resolveCollectionData } from "@/lib/state/resolve-data-state";
 import { useLocale } from "@/components/providers/locale-provider";
+import { DataState } from "@/lib/enums";
 
 import { POSITIONS_OF_RESPONSIBILITY } from "../data/position-of-responsibility";
 import { usePositionsOfResponsibilityQuery } from "../hooks/use-position-of-responsibility-query";
-import { usePositionOfResponsibilityStore } from "../store/position-of-responsibility-store";
 
 export interface PositionOfResponsibilityProps {
   title?: string;
@@ -39,16 +39,13 @@ const PositionOfResponsibilities = ({
     enabled: !propPositionItems, // Only fetch if positions not provided as props
   });
 
-  // Get items from Zustand store or use props/fallback
-  const storeItems = usePositionOfResponsibilityStore((state) => state.items);
-  const positionItems =
-    propPositionItems ??
-    (queryData?.length
-      ? queryData
-      : storeItems.length > 0
-        ? storeItems
-        : POSITIONS_OF_RESPONSIBILITY);
-  const isLoading = queryLoading && !propPositionItems;
+  const { items: positionItems, state: dataState } = resolveCollectionData({
+    provided: propPositionItems,
+    queryData,
+    fallback: POSITIONS_OF_RESPONSIBILITY,
+    isLoading: queryLoading,
+    error: queryError,
+  });
 
   // Log query results for debugging
   useEffect(() => {
@@ -66,19 +63,16 @@ const PositionOfResponsibilities = ({
     }
   }, [queryData, queryError]);
 
-  const dataState = resolveDataState({
-    itemCount: positionItems.length,
-    isLoading,
-    error: queryError,
-  });
-  if (dataState !== "available") {
+  if (dataState !== DataState.Available && dataState !== DataState.Stale) {
     return (
       <section className="py-8">
         <div className="container">
           <ContentState
             state={dataState}
             section="positions of responsibility"
-            onRetry={dataState === "error" ? () => void refetch() : undefined}
+            onRetry={
+              dataState === DataState.Error ? () => void refetch() : undefined
+            }
           />
         </div>
       </section>

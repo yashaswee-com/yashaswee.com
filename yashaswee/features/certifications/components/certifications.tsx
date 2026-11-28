@@ -8,12 +8,12 @@ import { CldLogoImage } from "@/components/ui/cld-image";
 import { getPublicItems } from "@/lib/filtering";
 import { HeadingWithIcon } from "@/components/ui/heading";
 import { ContentState } from "@/components/ui/content-state";
-import { resolveDataState } from "@/lib/state/resolve-data-state";
+import { resolveCollectionData } from "@/lib/state/resolve-data-state";
 import { useLocale } from "@/components/providers/locale-provider";
+import { DataState } from "@/lib/enums";
 
 import { CERTIFICATIONS } from "../data/certifications";
 import { useCertificationsQuery } from "../hooks/use-certifications-query";
-import { useCertificationsStore } from "../store/certifications-store";
 
 export interface CertificationsProps {
   heading?: string;
@@ -38,16 +38,13 @@ const Certifications = ({
     enabled: !propCertifications, // Only fetch if certifications not provided as props
   });
 
-  // Get items from Zustand store or use props/fallback
-  const storeItems = useCertificationsStore((state) => state.items);
-  const certifications =
-    propCertifications ??
-    (queryData?.length
-      ? queryData
-      : storeItems.length > 0
-        ? storeItems
-        : CERTIFICATIONS);
-  const isLoading = queryLoading && !propCertifications;
+  const { items: certifications, state: dataState } = resolveCollectionData({
+    provided: propCertifications,
+    queryData,
+    fallback: CERTIFICATIONS,
+    isLoading: queryLoading,
+    error: queryError,
+  });
 
   // Log query results for debugging
   useEffect(() => {
@@ -68,19 +65,25 @@ const Certifications = ({
   // Filter certifications using the three-level filtering system
   const publicCertifications = getPublicItems(certifications);
 
-  const dataState = resolveDataState({
-    itemCount: publicCertifications.length,
-    isLoading,
-    error: queryError,
-  });
-  if (dataState !== "available") {
+  const contentState =
+    publicCertifications.length === 0 && dataState === DataState.Available
+      ? DataState.Empty
+      : dataState;
+  if (
+    contentState !== DataState.Available &&
+    contentState !== DataState.Stale
+  ) {
     return (
       <section className="py-8">
         <div className="container">
           <ContentState
-            state={dataState}
+            state={contentState}
             section={content.sections.certifications.title}
-            onRetry={dataState === "error" ? () => void refetch() : undefined}
+            onRetry={
+              contentState === DataState.Error
+                ? () => void refetch()
+                : undefined
+            }
           />
         </div>
       </section>

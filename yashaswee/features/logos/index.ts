@@ -15,7 +15,6 @@ export {
 } from "./hooks/use-logos-query";
 
 // Store
-export { useLogosStore } from "./store/logos-store";
 
 // Data fetching
 export { fetchLogos, fetchLogosServer } from "./lib/logos";

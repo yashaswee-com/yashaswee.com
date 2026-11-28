@@ -3,7 +3,7 @@ import { NextRequest, NextResponse } from "next/server";
 import {
   ContactConfigurationError,
   ContactProviderError,
-  createContactService,
+  createContactProvider,
   parseContactMessage,
 } from "@/lib/contact/contact-service";
 
@@ -18,7 +18,7 @@ export async function POST(request: NextRequest) {
   }
 
   try {
-    const submission = await createContactService().submit(message);
+    const submission = await createContactProvider().submit(message);
     return NextResponse.json(
       { message: "Contact form submitted successfully", data: submission },
       { status: 201 }

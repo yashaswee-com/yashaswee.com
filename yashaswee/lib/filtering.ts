@@ -25,7 +25,7 @@ export interface FilterOptions {
  * @returns Filtered and sorted array
  */
 export function filterItems<T extends BaseItem>(
-  items: T[],
+  items: readonly T[],
   options: FilterOptions = {}
 ): T[] {
   const {
@@ -35,7 +35,7 @@ export function filterItems<T extends BaseItem>(
     limit,
   } = options;
 
-  let filtered = items;
+  let filtered = [...items];
 
   // Level 1: Public visibility filter
   if (publicOnly) {
@@ -67,7 +67,7 @@ export function filterItems<T extends BaseItem>(
  * @returns true if there are items after filtering, false otherwise
  */
 export function hasFilteredItems<T extends BaseItem>(
-  items: T[],
+  items: readonly T[],
   options: FilterOptions = {}
 ): boolean {
   return filterItems(items, options).length > 0;
@@ -80,7 +80,7 @@ export function hasFilteredItems<T extends BaseItem>(
  * @returns Array of featured items
  */
 export function getFeaturedItems<T extends BaseItem>(
-  items: T[],
+  items: readonly T[],
   limit?: number
 ): T[] {
   return filterItems(items, {

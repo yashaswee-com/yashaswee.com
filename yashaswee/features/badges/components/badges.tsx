@@ -13,12 +13,12 @@ import { CldLogoImage } from "@/components/ui/cld-image";
 import type { Badge } from "@/types";
 import { HeadingWithIcon } from "@/components/ui/heading";
 import { ContentState } from "@/components/ui/content-state";
-import { resolveDataState } from "@/lib/state/resolve-data-state";
+import { resolveCollectionData } from "@/lib/state/resolve-data-state";
 import { useLocale } from "@/components/providers/locale-provider";
+import { DataState } from "@/lib/enums";
 
 import { BADGES } from "../data/badges";
 import { useBadgesQuery } from "../hooks/use-badges-query";
-import { useBadgesStore } from "../store/badges-store";
 
 export interface BadgesProps {
   heading?: string;
@@ -38,11 +38,13 @@ const Badges = ({ heading, badges: propBadges }: BadgesProps) => {
     enabled: !propBadges, // Only fetch if badges not provided as props
   });
 
-  // Get items from Zustand store or use props/fallback
-  const storeItems = useBadgesStore((state) => state.items);
-  const badges =
-    propBadges || queryData || (storeItems.length > 0 ? storeItems : BADGES);
-  const isLoading = queryLoading && !propBadges;
+  const { items: badges, state: dataState } = resolveCollectionData({
+    provided: propBadges,
+    queryData,
+    fallback: BADGES,
+    isLoading: queryLoading,
+    error: queryError,
+  });
 
   // Log query results for debugging
   useEffect(() => {
@@ -54,19 +56,16 @@ const Badges = ({ heading, badges: propBadges }: BadgesProps) => {
     }
   }, [queryData, queryError]);
 
-  const dataState = resolveDataState({
-    itemCount: badges.length,
-    isLoading,
-    error: queryError,
-  });
-  if (dataState !== "available") {
+  if (dataState !== DataState.Available && dataState !== DataState.Stale) {
     return (
       <section className="py-8">
         <div className="container">
           <ContentState
             state={dataState}
             section="badges"
-            onRetry={dataState === "error" ? () => void refetch() : undefined}
+            onRetry={
+              dataState === DataState.Error ? () => void refetch() : undefined
+            }
           />
         </div>
       </section>

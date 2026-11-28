@@ -13,12 +13,12 @@ import { RatingBar } from "@/components/ui/rating-bar";
 import { TestimonialItem } from "@/types";
 import { HeadingWithIcon } from "@/components/ui/heading";
 import { ContentState } from "@/components/ui/content-state";
-import { resolveDataState } from "@/lib/state/resolve-data-state";
+import { resolveCollectionData } from "@/lib/state/resolve-data-state";
 import { useLocale } from "@/components/providers/locale-provider";
+import { DataState } from "@/lib/enums";
 
 import { TESTIMONIALS } from "../data/testimonial";
 import { useTestimonialQuery } from "../hooks/use-testimonial-query";
-import { useTestimonialStore } from "../store/testimonial-store";
 
 export interface TestimonialProps {
   heading?: string;
@@ -43,16 +43,13 @@ const Testimonial = ({
     enabled: !propTestimonials, // Only fetch if testimonials not provided as props
   });
 
-  // Get items from Zustand store or use props/fallback
-  const storeItems = useTestimonialStore((state) => state.items);
-  const testimonials =
-    propTestimonials ??
-    (queryData?.length
-      ? queryData
-      : storeItems.length > 0
-        ? storeItems
-        : TESTIMONIALS);
-  const isLoading = queryLoading && !propTestimonials;
+  const { items: testimonials, state: dataState } = resolveCollectionData({
+    provided: propTestimonials,
+    queryData,
+    fallback: TESTIMONIALS,
+    isLoading: queryLoading,
+    error: queryError,
+  });
 
   // Log query results for debugging
   useEffect(() => {
@@ -67,19 +64,16 @@ const Testimonial = ({
     }
   }, [queryData, queryError]);
 
-  const dataState = resolveDataState({
-    itemCount: testimonials.length,
-    isLoading,
-    error: queryError,
-  });
-  if (dataState !== "available") {
+  if (dataState !== DataState.Available && dataState !== DataState.Stale) {
     return (
       <section className="py-8">
         <div className="container">
           <ContentState
             state={dataState}
             section="testimonials"
-            onRetry={dataState === "error" ? () => void refetch() : undefined}
+            onRetry={
+              dataState === DataState.Error ? () => void refetch() : undefined
+            }
           />
         </div>
       </section>

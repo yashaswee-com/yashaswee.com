@@ -14,12 +14,12 @@ import { FaqItem } from "@/types";
 import { formatText } from "@/lib/utils";
 import { config } from "@/lib/config";
 import { ContentState } from "@/components/ui/content-state";
-import { resolveDataState } from "@/lib/state/resolve-data-state";
+import { resolveCollectionData } from "@/lib/state/resolve-data-state";
 import { useLocale } from "@/components/providers/locale-provider";
+import { DataState } from "@/lib/enums";
 
 import { FAQS } from "../data/faq";
 import { useFaqsQuery } from "../hooks/use-faqs-query";
-import { useFaqsStore } from "../store/faqs-store";
 
 export interface FaqProps {
   heading?: string;
@@ -39,12 +39,13 @@ const Faq = ({ heading, description, items: propItems }: FaqProps) => {
     enabled: !propItems, // Only fetch if items not provided as props
   });
 
-  // Get items from Zustand store or use props/fallback
-  const storeItems = useFaqsStore((state) => state.items);
-  const items =
-    propItems ??
-    (queryData?.length ? queryData : storeItems.length > 0 ? storeItems : FAQS);
-  const isLoading = queryLoading && !propItems;
+  const { items, state: dataState } = resolveCollectionData({
+    provided: propItems,
+    queryData,
+    fallback: FAQS,
+    isLoading: queryLoading,
+    error: queryError,
+  });
 
   // Log query results for debugging
   useEffect(() => {
@@ -56,19 +57,16 @@ const Faq = ({ heading, description, items: propItems }: FaqProps) => {
     }
   }, [queryData, queryError]);
 
-  const dataState = resolveDataState({
-    itemCount: items.length,
-    isLoading,
-    error: queryError,
-  });
-  if (dataState !== "available") {
+  if (dataState !== DataState.Available && dataState !== DataState.Stale) {
     return (
       <section className="py-8">
         <div className="container">
           <ContentState
             state={dataState}
             section={content.sections.faq.title}
-            onRetry={dataState === "error" ? () => void refetch() : undefined}
+            onRetry={
+              dataState === DataState.Error ? () => void refetch() : undefined
+            }
           />
         </div>
       </section>
