@@ -1,7 +1,6 @@
 import type { MetadataRoute } from "next";
 
 import { SITE } from "@/features/constants";
-import { baseURL } from "@/lib/config";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
@@ -15,9 +14,9 @@ export default function manifest(): MetadataRoute.Manifest {
     theme_color: "#667eea",
     icons: [
       {
-        src: `${baseURL}/favicon.ico`,
+        src: "/app-icon.svg",
         sizes: "any",
-        type: "image/x-icon",
+        type: "image/svg+xml",
       },
     ],
   };

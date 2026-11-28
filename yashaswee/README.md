@@ -424,6 +424,11 @@ The application uses a centralized configuration system in `lib/config.ts`:
 Both `NEXT_PUBLIC_STATIC_CONTENT` and `NEXT_PUBLIC_SUPABASE_ENABLED` are
 required and must be set explicitly to `true` or `false`.
 
+To load Vercel Analytics and Speed Insights, enable Web Analytics in the
+Vercel project first and set `NEXT_PUBLIC_VERCEL_ANALYTICS_ENABLED=true`.
+Leaving it disabled avoids loading the analytics script on deployments where
+Web Analytics has not been configured.
+
 | Static content | Supabase | Result                                                                                       |
 | -------------- | -------- | -------------------------------------------------------------------------------------------- |
 | `true`         | `false`  | Build static pages from checked-in `features/*/data` files.                                  |

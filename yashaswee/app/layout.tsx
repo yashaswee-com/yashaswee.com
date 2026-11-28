@@ -124,6 +124,7 @@ export default function RootLayout({
   return (
     <html lang={locale} suppressHydrationWarning>
       <head>
+        <link rel="icon" href="/app-icon.svg" type="image/svg+xml" />
         {/* DNS prefetch for externally hosted media. */}
         <link rel="dns-prefetch" href="//res.cloudinary.com" />
         <link rel="dns-prefetch" href="//deifkwefumgah.cloudfront.net" />
@@ -189,8 +190,12 @@ export default function RootLayout({
             </SmoothScrollProvider>
           </QueryProvider>
         </ThemeProvider>
-        <Analytics />
-        <SpeedInsights />
+        {process.env.NEXT_PUBLIC_VERCEL_ANALYTICS_ENABLED === "true" && (
+          <>
+            <Analytics />
+            <SpeedInsights />
+          </>
+        )}
       </body>
     </html>
   );
