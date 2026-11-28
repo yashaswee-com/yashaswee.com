@@ -9,8 +9,13 @@ async function seedHighlights() {
   console.log("[SEED] Seeding highlights...");
 
   // Delete existing highlights to avoid duplicates
-  await supabase.from("highlight_related").delete().neq("id", "");
-  await supabase.from("highlights").delete().neq("id", "");
+  const [{ error: relationDeleteError }, { error: highlightDeleteError }] =
+    await Promise.all([
+      supabase.from("highlight_related").delete().neq("highlight_id", ""),
+      supabase.from("highlights").delete().neq("id", ""),
+    ]);
+  if (relationDeleteError) throw relationDeleteError;
+  if (highlightDeleteError) throw highlightDeleteError;
 
   // First, insert highlights (without IDs - let DB generate UUIDs)
   const highlightsToInsert = HIGHLIGHTS.map((highlight) => ({
@@ -97,10 +102,11 @@ async function seedHighlights() {
     for (const related of highlight.related || []) {
       const relatedPersonId = relatedPeopleMap.get(related.name);
       if (relatedPersonId) {
-        await supabase.from("highlight_related").insert({
+        const { error } = await supabase.from("highlight_related").insert({
           highlight_id: highlightUuid,
           related_person_id: relatedPersonId,
         });
+        if (error) throw error;
       }
     }
   }
@@ -109,19 +115,6 @@ async function seedHighlights() {
   console.log("[OK] Highlight relationships created");
 
   return highlightsData;
-}
-
-// Run if executed directly
-if (require.main === module) {
-  seedHighlights()
-    .then(() => {
-      console.log("[OK] Highlights seeding completed");
-      process.exit(0);
-    })
-    .catch((error) => {
-      console.error("[ERROR] Fatal error:", error);
-      process.exit(1);
-    });
 }
 
 export { seedHighlights };

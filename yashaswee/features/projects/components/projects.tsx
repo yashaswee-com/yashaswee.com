@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { ExternalLink } from "lucide-react";
+import { ExternalLink, Users } from "lucide-react";
 
 import {
   Accordion,
@@ -25,6 +25,7 @@ import {
   StatusIndicator,
   StatusLabel,
 } from "@/components/ui/shadcn-io/status";
+import { Badge } from "@/components/ui/badge";
 import { ContentState } from "@/components/ui/content-state";
 import { DataState, ProjectStatus } from "@/lib/enums";
 import { resolveCollectionData } from "@/lib/state/resolve-data-state";
@@ -137,7 +138,7 @@ const Projects = ({ projects: projectsProp }: ProjectProps) => {
                             {tab.title}
                           </span>
                         </span>
-                        <div className="flex items-center gap-2">
+                        <div className="flex flex-wrap items-center justify-end gap-2">
                           <Status
                             status={
                               tab.status === ProjectStatus.Live
@@ -148,6 +149,15 @@ const Projects = ({ projects: projectsProp }: ProjectProps) => {
                             <StatusIndicator />
                             <StatusLabel>{tab.status}</StatusLabel>
                           </Status>
+                          {tab.userCount && (
+                            <Badge
+                              variant="secondary"
+                              className="flex items-center gap-1.5 whitespace-nowrap"
+                            >
+                              <Users className="size-3.5" aria-hidden="true" />
+                              {tab.userCount} users
+                            </Badge>
+                          )}
                         </div>
                       </AccordionTrigger>
                       {tab.status === ProjectStatus.Live && tab.url && (

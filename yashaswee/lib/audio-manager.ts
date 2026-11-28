@@ -45,10 +45,19 @@ export interface AudioService {
   forceUnlockAudio(): Promise<boolean>;
   isAudioReady(): boolean;
   destroy(): void;
+  subscribe(listener: (state: AudioStateSnapshot) => void): () => void;
+}
+
+export interface AudioStateSnapshot {
+  masterVolume: number;
+  isEnabled: boolean;
+  hasUserInteracted: boolean;
 }
 
 export class AudioManager implements AudioService {
   private audioCache = new Map<string, HTMLAudioElement>();
+  private activeAudio = new Set<HTMLAudioElement>();
+  private listeners = new Set<(state: AudioStateSnapshot) => void>();
   private isEnabled: boolean;
   private masterVolume: number;
   private respectUserPreferences: boolean;
@@ -219,6 +228,7 @@ export class AudioManager implements AudioService {
 
     // Store original volume for master volume adjustments
     audio.dataset.originalVolume = String(config.volume ?? 1);
+    audio.dataset.soundKey = key;
 
     // Add error handling for audio loading
     audio.addEventListener("error", (e) => {
@@ -235,6 +245,25 @@ export class AudioManager implements AudioService {
     if (this.debug) {
       console.log("[AudioManager]", ...args);
     }
+  }
+
+  subscribe(listener: (state: AudioStateSnapshot) => void): () => void {
+    this.listeners.add(listener);
+    listener(this.snapshot());
+    return () => this.listeners.delete(listener);
+  }
+
+  private snapshot(): AudioStateSnapshot {
+    return {
+      masterVolume: this.masterVolume,
+      isEnabled: this.isEnabled,
+      hasUserInteracted: this.userInteracted,
+    };
+  }
+
+  private notify(): void {
+    const state = this.snapshot();
+    this.listeners.forEach((listener) => listener(state));
   }
 
   private canPlayAudio(): boolean {
@@ -312,6 +341,8 @@ export class AudioManager implements AudioService {
 
       // Clone audio element to allow overlapping sounds
       const audioClone = audio.cloneNode(true) as HTMLAudioElement;
+      audioClone.dataset.soundKey = soundKey;
+      this.activeAudio.add(audioClone);
 
       // Apply options
       audioClone.volume =
@@ -320,8 +351,9 @@ export class AudioManager implements AudioService {
 
       // Apply fade in
       if (options.fadeIn && options.fadeIn > 0) {
+        const targetVolume =
+          (options.volume ?? config.volume ?? 1) * this.masterVolume;
         audioClone.volume = 0;
-        const targetVolume = audioClone.volume;
         const fadeStep = targetVolume / (options.fadeIn / 16); // 60fps
         const fadeInterval = setInterval(() => {
           audioClone.volume = Math.min(
@@ -336,11 +368,13 @@ export class AudioManager implements AudioService {
 
       // Set up event listeners
       audioClone.addEventListener("ended", () => {
+        this.activeAudio.delete(audioClone);
         options.onEnd?.();
         this.log(`Sound '${soundKey}' ended`);
       });
 
       audioClone.addEventListener("error", (e) => {
+        this.activeAudio.delete(audioClone);
         const error = new Error(`Failed to play sound '${soundKey}': ${e}`);
         this.log("Audio error:", error);
         options.onError?.(error);
@@ -412,12 +446,24 @@ export class AudioManager implements AudioService {
         audio.pause();
         audio.currentTime = 0;
       }
+      this.activeAudio.forEach((active) => {
+        if (active.dataset.soundKey === soundKey) {
+          active.pause();
+          active.currentTime = 0;
+          this.activeAudio.delete(active);
+        }
+      });
     } else {
       // Stop all sounds
       this.audioCache.forEach((audio) => {
         audio.pause();
         audio.currentTime = 0;
       });
+      this.activeAudio.forEach((audio) => {
+        audio.pause();
+        audio.currentTime = 0;
+      });
+      this.activeAudio.clear();
     }
   }
 
@@ -432,6 +478,11 @@ export class AudioManager implements AudioService {
       const originalVolume = parseFloat(audio.dataset.originalVolume || "1");
       audio.volume = originalVolume * this.masterVolume;
     });
+    this.activeAudio.forEach((audio) => {
+      audio.volume =
+        Number(audio.dataset.originalVolume ?? "1") * this.masterVolume;
+    });
+    this.notify();
   }
 
   /**
@@ -442,6 +493,7 @@ export class AudioManager implements AudioService {
     if (!enabled) {
       this.stop(); // Stop all sounds when disabled
     }
+    this.notify();
   }
 
   /**
@@ -544,6 +596,7 @@ export class AudioManager implements AudioService {
       }
 
       this.userInteracted = true;
+      this.notify();
       this.log("Audio system force unlocked successfully");
       return true;
     } catch (error) {
@@ -574,6 +627,8 @@ export class AudioManager implements AudioService {
   destroy(): void {
     this.stop();
     this.audioCache.clear();
+    this.activeAudio.clear();
+    this.listeners.clear();
     if (this.audioContext) {
       this.audioContext.close();
     }
@@ -595,6 +650,7 @@ const serverAudioService: AudioService = {
   forceUnlockAudio: async () => false,
   isAudioReady: () => false,
   destroy: () => undefined,
+  subscribe: () => () => undefined,
 };
 
 export const getAudioManager = (): AudioService => {

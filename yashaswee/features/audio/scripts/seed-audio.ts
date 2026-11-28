@@ -8,7 +8,7 @@ import { supabase, logResult } from "../../../scripts/utils";
 async function seedAudio() {
   console.log("[SEED] Seeding audio config...");
 
-  const audioToInsert = Object.entries(AUDIO_SOUNDS).map(([key, audio]) => ({
+  const audioToInsert = Object.values(AUDIO_SOUNDS).map((audio) => ({
     name: audio.name,
     data: audio.data,
     duration: audio.duration || null,
@@ -29,23 +29,10 @@ async function seedAudio() {
 
   if (error) {
     console.error("Error details:", error);
-    process.exit(1);
+    throw error;
   }
 
   return data;
-}
-
-// Run if executed directly
-if (require.main === module) {
-  seedAudio()
-    .then(() => {
-      console.log("[OK] Audio config seeding completed");
-      process.exit(0);
-    })
-    .catch((error) => {
-      console.error("[ERROR] Fatal error:", error);
-      process.exit(1);
-    });
 }
 
 export { seedAudio };

@@ -1093,6 +1093,7 @@ export interface Database {
           link: string | null;
           year: string;
           status: string | null;
+          user_count: string | null;
           progress: number | null;
           public: boolean;
           featured: boolean;

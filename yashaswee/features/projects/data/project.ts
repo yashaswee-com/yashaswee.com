@@ -241,6 +241,7 @@ export const PROJECTS: Project[] = [
       },
     ],
     status: "Development",
+    userCount: "20K+",
     year: "2025",
     collaborators: [
       {
@@ -345,6 +346,7 @@ export const PROJECTS: Project[] = [
       },
     ],
     status: "Development",
+    userCount: "200+",
     year: "2024",
     collaborators: [
       {

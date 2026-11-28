@@ -34,23 +34,10 @@ async function seedTestimonial() {
 
   if (error) {
     console.error("Error details:", error);
-    process.exit(1);
+    throw error;
   }
 
   return data;
-}
-
-// Run if executed directly
-if (require.main === module) {
-  seedTestimonial()
-    .then(() => {
-      console.log("[OK] Testimonials seeding completed");
-      process.exit(0);
-    })
-    .catch((error) => {
-      console.error("[ERROR] Fatal error:", error);
-      process.exit(1);
-    });
 }
 
 export { seedTestimonial };

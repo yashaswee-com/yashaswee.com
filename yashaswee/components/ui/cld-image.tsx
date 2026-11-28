@@ -4,6 +4,7 @@ import { memo, useMemo, useState } from "react";
 import type { ImgHTMLAttributes } from "react";
 
 import { extractPublicId } from "@/lib/cloudinary";
+import { cn } from "@/lib/utils";
 
 export interface CldImageWrapperProps
   extends Omit<
@@ -57,9 +58,12 @@ function CldImageWrapperBase({
   preset,
   width,
   height,
+  onLoad,
+  onError,
   ...props
 }: CldImageWrapperProps) {
-  const [hasError, setHasError] = useState(false);
+  const [loadedSource, setLoadedSource] = useState<string | null>(null);
+  const [failedSource, setFailedSource] = useState<string | null>(null);
   const presetValues = preset ? IMAGE_PRESETS[preset] : undefined;
 
   // Memoize expensive computations
@@ -112,52 +116,36 @@ function CldImageWrapperBase({
     src,
   ]);
 
-  // If source is non-Cloudinary URL, return regular img
-  if (isNonCloudinaryUrl) {
-    return (
-      <img
-        src={imageUrl}
-        alt={alt}
-        className={className}
-        width={finalWidth}
-        height={finalHeight}
-        loading={loading}
-        onError={(e) => {
-          const target = e.target as HTMLImageElement;
-          target.src = `https://placehold.co/${finalWidth}x${finalHeight}/6366f1/ffffff?text=Image+Not+Available`;
-        }}
-        {...props}
-      />
-    );
-  }
-
-  // If there was an error, fallback to placeholder image
-  if (hasError) {
-    return (
-      <img
-        src="https://via.placeholder.com/400x300/6366f1/ffffff?text=Image+Not+Available"
-        alt={alt}
-        className={className}
-        width={finalWidth}
-        height={finalHeight}
-        loading={loading}
-        {...props}
-      />
-    );
-  }
+  const hasError = failedSource === imageUrl;
+  const isLoading = loadedSource !== imageUrl && !hasError;
+  const placeholderUrl = `data:image/svg+xml,${encodeURIComponent(
+    `<svg xmlns="http://www.w3.org/2000/svg" width="${finalWidth}" height="${finalHeight}" viewBox="0 0 ${finalWidth} ${finalHeight}"><rect width="100%" height="100%" fill="#e5e7eb"/><text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" fill="#6b7280" font-family="sans-serif" font-size="18">Image unavailable</text></svg>`
+  )}`;
 
   return (
     <img
-      src={imageUrl}
+      src={hasError ? placeholderUrl : imageUrl}
       alt={alt}
       width={finalWidth}
       height={finalHeight}
-      className={className}
+      className={cn(
+        className,
+        "transition-opacity duration-300",
+        isLoading && "animate-pulse bg-muted text-transparent"
+      )}
+      aria-busy={isLoading}
       loading={priority ? undefined : loading}
       fetchPriority={priority ? "high" : "auto"}
       decoding="async"
       sizes={sizes ?? `(max-width: 767px) 100vw, ${finalWidth}px`}
-      onError={() => setHasError(true)}
+      onLoad={(event) => {
+        setLoadedSource(imageUrl);
+        onLoad?.(event);
+      }}
+      onError={(event) => {
+        if (!hasError) setFailedSource(imageUrl);
+        onError?.(event);
+      }}
       {...props}
     />
   );

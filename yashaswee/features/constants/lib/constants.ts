@@ -166,8 +166,18 @@ export async function fetchConstantsServer(): Promise<{
 
 async function loadConstants(client: AppSupabaseClient) {
   const [personResult, siteResult] = await Promise.all([
-    client.from("person").select("*, social_links (*)").limit(1).single(),
-    client.from("site_config").select("*, site_sections (*)").limit(1).single(),
+    client
+      .from("person")
+      .select("*, social_links (*)")
+      .returns<PersonWithLinks[]>()
+      .limit(1)
+      .single(),
+    client
+      .from("site_config")
+      .select("*, site_sections (*)")
+      .returns<SiteConfigWithSections[]>()
+      .limit(1)
+      .single(),
   ]);
 
   if (personResult.error) {
@@ -177,9 +187,8 @@ async function loadConstants(client: AppSupabaseClient) {
     throw new DataAccessError("site configuration", siteResult.error);
   }
 
-  const person = personResult.data as unknown as PersonWithLinks | null;
-  const siteConfig =
-    siteResult.data as unknown as SiteConfigWithSections | null;
+  const person = personResult.data;
+  const siteConfig = siteResult.data;
 
   return {
     person: person ? transformPerson(person, person.social_links) : null,

@@ -1,5 +1,6 @@
 "use client";
 
+import { useState } from "react";
 import { FaPaperPlane } from "react-icons/fa";
 
 import { Input } from "@/components/ui/input";
@@ -11,6 +12,7 @@ import { calendar } from "@/lib/config";
 
 import { RainbowButton } from "../magicui/rainbow-button";
 import { HeadingWithIcon } from "../ui/heading";
+import { LoadingSkeleton } from "../ui/loading";
 interface ContactProps {
   title?: string;
   description?: string;
@@ -18,6 +20,7 @@ interface ContactProps {
 
 const Contact = (props: ContactProps) => {
   const { content } = useLocale();
+  const [calendarLoading, setCalendarLoading] = useState(true);
   // Fetch constants from database
   const { data: constantsData } = useConstantsQuery();
   const siteConfig = constantsData?.siteConfig ?? null;
@@ -36,6 +39,10 @@ const Contact = (props: ContactProps) => {
 
   const icon =
     siteConfig?.section?.contact?.icon || FALLBACK_SITE.section.contact.icon;
+  const bookingUrl = `${calendar.bookingUrl}${
+    calendar.bookingUrl.includes("?") ? "&" : "?"
+  }embed=true`;
+
   return (
     <section className="py-8">
       <div className="container">
@@ -123,13 +130,29 @@ const Contact = (props: ContactProps) => {
           <h2 className="mb-6 text-center text-3xl font-semibold">
             Book a conversation
           </h2>
-          <iframe
-            src={`${calendar.bookingUrl}?embed=true`}
-            title="Book a meeting with Yashaswee Kesharwani"
-            className="h-[720px] w-full rounded-lg border bg-background"
-            loading="lazy"
-            referrerPolicy="strict-origin-when-cross-origin"
-          />
+          <div className="relative min-h-[720px] overflow-hidden rounded-lg border bg-background">
+            {calendarLoading && (
+              <div
+                className="absolute inset-0 z-10"
+                role="status"
+                aria-label="Loading booking calendar"
+              >
+                <LoadingSkeleton className="h-full w-full rounded-none" />
+              </div>
+            )}
+            <iframe
+              src={bookingUrl}
+              title="Book a meeting with Yashaswee Kesharwani"
+              className={`cal-booking-frame h-[720px] w-full border-0 bg-background transition-opacity duration-300 ${
+                calendarLoading ? "opacity-0" : "opacity-100"
+              }`}
+              loading="lazy"
+              referrerPolicy="strict-origin-when-cross-origin"
+              allow="camera; microphone; fullscreen; payment"
+              data-lenis-prevent
+              onLoad={() => setCalendarLoading(false)}
+            />
+          </div>
         </div>
       </div>
     </section>

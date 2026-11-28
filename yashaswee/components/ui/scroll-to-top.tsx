@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect, useRef } from "react";
+import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { ChevronUp } from "lucide-react";
 
@@ -15,23 +15,10 @@ interface ScrollToTopProps {
 
 export function ScrollToTop({ className, threshold = 300 }: ScrollToTopProps) {
   const [isVisible, setIsVisible] = useState(false);
-  const hasScrolledDown = useRef(false);
 
   useEffect(() => {
     const toggleVisibility = () => {
-      const currentScrollY = window.scrollY;
-
-      if (currentScrollY > threshold) {
-        // Once we've scrolled down past threshold, mark it and show button
-        hasScrolledDown.current = true;
-        setIsVisible(true);
-      } else {
-        // Only hide when we're back at the top AND we had previously scrolled down
-        if (hasScrolledDown.current) {
-          setIsVisible(false);
-          hasScrolledDown.current = false; // Reset for next scroll session
-        }
-      }
+      setIsVisible(window.scrollY > threshold);
     };
 
     window.addEventListener("scroll", toggleVisibility, { passive: true });
@@ -45,10 +32,11 @@ export function ScrollToTop({ className, threshold = 300 }: ScrollToTopProps) {
   }, [threshold]);
 
   const scrollToTop = () => {
-    window.scrollTo({
-      top: 0,
-      behavior: "smooth",
+    const event = new CustomEvent("portfolio:scroll-to-top", {
+      cancelable: true,
     });
+    if (!window.dispatchEvent(event)) return;
+    window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
   return (
@@ -63,10 +51,8 @@ export function ScrollToTop({ className, threshold = 300 }: ScrollToTopProps) {
             stiffness: 300,
             damping: 30,
           }}
-          className={cn(
-            "fixed bottom-6 left-1/2 transform -translate-x-1/2 z-50",
-            className
-          )}
+          style={{ x: "-50%" }}
+          className={cn("fixed bottom-6 left-1/2 z-50", className)}
         >
           <motion.div
             whileHover={{ scale: 1.1 }}

@@ -39,8 +39,13 @@ async function seedPositions() {
   );
 
   // Delete existing positions and metrics to avoid duplicates
-  await supabase.from("position_metrics").delete().neq("id", "");
-  await supabase.from("positions_of_responsibility").delete().neq("id", "");
+  const [{ error: relationDeleteError }, { error: positionDeleteError }] =
+    await Promise.all([
+      supabase.from("position_metrics").delete().neq("position_id", ""),
+      supabase.from("positions_of_responsibility").delete().neq("id", ""),
+    ]);
+  if (relationDeleteError) throw relationDeleteError;
+  if (positionDeleteError) throw positionDeleteError;
 
   const { data: positionsData, error: positionsError } = await supabase
     .from("positions_of_responsibility")
@@ -97,10 +102,11 @@ async function seedPositions() {
 
       // Link metric to position
       if (metricData) {
-        await supabase.from("position_metrics").insert({
+        const { error } = await supabase.from("position_metrics").insert({
           position_id: positionUuid,
           metric_id: metricData.id,
         });
+        if (error) throw error;
       }
     }
   }
@@ -108,19 +114,6 @@ async function seedPositions() {
   console.log("[OK] Position metrics created");
 
   return positionsData;
-}
-
-// Run if executed directly
-if (require.main === module) {
-  seedPositions()
-    .then(() => {
-      console.log("[OK] Positions seeding completed");
-      process.exit(0);
-    })
-    .catch((error) => {
-      console.error("[ERROR] Fatal error:", error);
-      process.exit(1);
-    });
 }
 
 export { seedPositions };

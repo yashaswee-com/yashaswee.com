@@ -25,6 +25,11 @@ html.lenis {
   pointer-events: none;
 }
 
+.lenis.lenis-scrolling iframe.cal-booking-frame,
+iframe.cal-booking-frame {
+  pointer-events: auto;
+}
+
 /* Smooth scroll performance optimizations */
 html {
   scroll-behavior: auto;

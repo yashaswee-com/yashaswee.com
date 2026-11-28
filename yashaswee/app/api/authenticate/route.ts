@@ -1,17 +1,42 @@
 import { NextRequest, NextResponse } from "next/server";
 import * as cookie from "cookie";
 
-import { createSessionToken, SESSION_COOKIE } from "@/lib/auth/session";
+import { SESSION_COOKIE } from "@/lib/auth/session";
+import {
+  createAuthenticationService,
+  AuthenticationRateLimiter,
+  parsePassword,
+} from "@/lib/auth/authentication";
+
+const rateLimiter = new AuthenticationRateLimiter();
 
 export async function POST(request: NextRequest) {
-  const body: unknown = await request.json();
-  const password =
-    typeof body === "object" &&
-    body !== null &&
-    "password" in body &&
-    typeof body.password === "string"
-      ? body.password
-      : "";
+  const client =
+    request.headers.get("x-forwarded-for")?.split(",")[0] ?? "local";
+  if (!rateLimiter.consume(client)) {
+    return NextResponse.json(
+      { message: "Too many attempts. Please try again later." },
+      { status: 429 }
+    );
+  }
+  let body: unknown;
+  try {
+    body = await request.json();
+  } catch {
+    return NextResponse.json(
+      { message: "Invalid request body" },
+      { status: 400 }
+    );
+  }
+  let password: string;
+  try {
+    password = parsePassword(body);
+  } catch (error) {
+    return NextResponse.json(
+      { message: error instanceof Error ? error.message : "Invalid request" },
+      { status: 400 }
+    );
+  }
   const correctPassword = process.env.PAGE_ACCESS_PASSWORD;
 
   if (!correctPassword) {
@@ -22,12 +47,14 @@ export async function POST(request: NextRequest) {
     );
   }
 
-  if (password === correctPassword) {
+  const token =
+    createAuthenticationService(correctPassword).authenticate(password);
+  if (token) {
     const response = NextResponse.json({ success: true }, { status: 200 });
 
     response.headers.set(
       "Set-Cookie",
-      cookie.serialize(SESSION_COOKIE, createSessionToken(correctPassword), {
+      cookie.serialize(SESSION_COOKIE, token, {
         httpOnly: true,
         secure: process.env.NODE_ENV === "production",
         maxAge: 60 * 60,

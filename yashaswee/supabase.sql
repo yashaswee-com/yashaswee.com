@@ -404,6 +404,7 @@ CREATE TABLE projects (
   link VARCHAR(1000),
   year VARCHAR(10) NOT NULL,
   status VARCHAR(100),
+  user_count VARCHAR(50),
   progress INTEGER CHECK (progress >= 0 AND progress <= 100),
   public BOOLEAN DEFAULT true,
   featured BOOLEAN DEFAULT false,

@@ -63,30 +63,17 @@ export function AudioProvider({
       prepareAudio();
 
       return () => {
-        // Cleanup if needed
+        return;
       };
     }
   }, [initialVolume, initialEnabled]);
 
-  // Listen for user interaction
   useEffect(() => {
-    // Only add event listeners in browser environment
-    if (typeof document === "undefined") return;
-
-    const checkInteraction = () => {
-      setHasUserInteracted(getAudioManager().hasUserInteracted());
-    };
-
-    const events = ["click", "keydown", "touchstart"];
-    events.forEach((event) => {
-      document.addEventListener(event, checkInteraction, { once: true });
+    return getAudioManager().subscribe((state) => {
+      setMasterVolume(state.masterVolume);
+      setIsEnabled(state.isEnabled);
+      setHasUserInteracted(state.hasUserInteracted);
     });
-
-    return () => {
-      events.forEach((event) => {
-        document.removeEventListener(event, checkInteraction);
-      });
-    };
   }, []);
 
   const updateMasterVolume = (volume: number) => {
@@ -103,7 +90,7 @@ export function AudioProvider({
 
   const playSound = async (
     soundKey: keyof typeof AUDIO_SOUNDS,
-    options?: Record<string, unknown>
+    options?: Parameters<ReturnType<typeof getAudioManager>["play"]>[1]
   ) => {
     return await getAudioManager().play(soundKey, options);
   };

@@ -80,25 +80,12 @@ async function seedTimeline() {
 
   if (error) {
     console.error("Error details:", error);
-    process.exit(1);
+    throw error;
   }
 
   console.log(`[OK] Created ${buttonMap.size} timeline buttons`);
 
   return data;
-}
-
-// Run if executed directly
-if (require.main === module) {
-  seedTimeline()
-    .then(() => {
-      console.log("[OK] Timeline seeding completed");
-      process.exit(0);
-    })
-    .catch((error) => {
-      console.error("[ERROR] Fatal error:", error);
-      process.exit(1);
-    });
 }
 
 export { seedTimeline };

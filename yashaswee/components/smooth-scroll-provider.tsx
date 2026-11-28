@@ -56,6 +56,18 @@ export function SmoothScrollProvider({ children }: SmoothScrollProviderProps) {
         removeResizeListener = () => {
           window.removeEventListener("resize", handleResize);
         };
+
+        const scrollToTop = (event: Event) => {
+          if (!lenisRef.current) return;
+          event.preventDefault();
+          lenisRef.current.scrollTo(0, { duration: 1.1 });
+        };
+        window.addEventListener("portfolio:scroll-to-top", scrollToTop);
+        const previousRemoveResizeListener = removeResizeListener;
+        removeResizeListener = () => {
+          previousRemoveResizeListener();
+          window.removeEventListener("portfolio:scroll-to-top", scrollToTop);
+        };
       } catch (error) {
         console.warn("Failed to load smooth scroll:", error);
       }

@@ -2,7 +2,10 @@
 
 import { useQuery } from "@tanstack/react-query";
 
-import type { PortfolioNavigationSummary } from "@/lib/portfolio/types";
+import {
+  decodePortfolioNavigation,
+  type PortfolioNavigationSummary,
+} from "@/lib/portfolio/types";
 
 export const portfolioNavigationQueryKey = ["portfolio", "navigation"] as const;
 
@@ -11,7 +14,7 @@ async function fetchPortfolioNavigation(): Promise<PortfolioNavigationSummary> {
   if (!response.ok) {
     throw new Error(`Portfolio navigation request failed (${response.status})`);
   }
-  return response.json() as Promise<PortfolioNavigationSummary>;
+  return decodePortfolioNavigation(await response.json());
 }
 
 export function usePortfolioNavigation() {

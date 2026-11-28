@@ -46,6 +46,7 @@ async function seedProjects() {
     link: project.link || null,
     year: project.year,
     status: project.status || null,
+    user_count: project.userCount || null,
     progress: project.progress || null,
     public: project.public ?? true,
     featured: project.featured ?? false,
@@ -305,19 +306,6 @@ async function seedProjects() {
   console.log("[OK] Project relationships created");
 
   return projectsData;
-}
-
-// Run if executed directly
-if (require.main === module) {
-  seedProjects()
-    .then(() => {
-      console.log("[OK] Projects seeding completed");
-      process.exit(0);
-    })
-    .catch((error) => {
-      console.error("[ERROR] Fatal error:", error);
-      process.exit(1);
-    });
 }
 
 export { seedProjects };

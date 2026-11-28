@@ -5,7 +5,7 @@ import { FileText, Mail, Sun, Moon, Monitor, Keyboard } from "lucide-react";
 import { useTheme } from "next-themes";
 
 import { config } from "@/lib/config";
-import { portfolioSections } from "@/lib/portfolio/section-registry";
+import { portfolioSections } from "@/lib/portfolio/sections";
 import {
   CommandDialog,
   CommandEmpty,
@@ -93,7 +93,7 @@ export function CommandPalette() {
           </CommandItem>
           <CommandItem
             onSelect={() => {
-              window.open("mailto:yashaswee.kesharwani@gmail.com", "_blank");
+              window.open(`mailto:${config.brand.email}`, "_blank");
               setOpen(false);
             }}
             className="flex items-center gap-3"

@@ -137,6 +137,7 @@ const repository = createSupabaseCollectionRepository<
       link: row.link ?? undefined,
       year: row.year,
       status: row.status ?? undefined,
+      userCount: row.user_count ?? undefined,
       progress: row.progress ?? undefined,
       collaborators,
       technologies: technologies.length ? technologies : undefined,

@@ -2,10 +2,12 @@ export interface SeedCommand {
   name: string;
   execute: () => Promise<unknown>;
   dependsOn?: string[];
+  rollback?: () => Promise<void>;
 }
 
 export async function runSeedCommands(commands: readonly SeedCommand[]) {
   const completed = new Set<string>();
+  const history: SeedCommand[] = [];
   const available = new Map(commands.map((command) => [command.name, command]));
 
   for (const command of commands) {
@@ -33,8 +35,16 @@ export async function runSeedCommands(commands: readonly SeedCommand[]) {
 
     for (const command of ready) {
       console.log(`\n[SEED] ${command.name}`);
-      await command.execute();
-      completed.add(command.name);
+      try {
+        await command.execute();
+        completed.add(command.name);
+        history.push(command);
+      } catch (error) {
+        for (const previous of history.reverse()) {
+          await previous.rollback?.();
+        }
+        throw error;
+      }
     }
   }
 }

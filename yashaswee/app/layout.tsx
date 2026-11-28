@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import localFont from "next/font/local";
 import { Inter } from "next/font/google";
 import { Toaster } from "sonner";
-import { headers } from "next/headers";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 
@@ -16,7 +15,6 @@ import { Tracking } from "@/components/tracking";
 import { generateMetadata as generateSiteMetadata, config } from "@/lib/config";
 import { SITE } from "@/features/constants";
 import { Locale } from "@/lib/enums";
-import { isLocale } from "@/lib/i18n/config";
 
 const displayFont = localFont({
   src: [
@@ -115,14 +113,12 @@ const structuredData = {
   ],
 };
 
-export default async function RootLayout({
+export default function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const requestHeaders = await headers();
-  const requestLocale = requestHeaders.get("x-site-locale") ?? "";
-  const locale = isLocale(requestLocale) ? requestLocale : Locale.English;
+  const locale = Locale.English;
 
   return (
     <html lang={locale} suppressHydrationWarning>

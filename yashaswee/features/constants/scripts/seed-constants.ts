@@ -152,17 +152,4 @@ async function seedConstants() {
   return { person, siteConfig };
 }
 
-// Run if executed directly
-if (require.main === module) {
-  seedConstants()
-    .then(() => {
-      console.log("[OK] Constants seeding completed");
-      process.exit(0);
-    })
-    .catch((error) => {
-      console.error("[ERROR] Fatal error:", error);
-      process.exit(1);
-    });
-}
-
 export { seedConstants };

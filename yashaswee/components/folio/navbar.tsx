@@ -2,15 +2,7 @@
 
 import { Book, Menu } from "lucide-react";
 import { getCldImageUrl } from "next-cloudinary";
-import {
-  FaDownload,
-  FaHome,
-  FaCode,
-  FaTrophy,
-  FaStar,
-  FaComments,
-  FaQuestionCircle,
-} from "react-icons/fa";
+import { FaDownload } from "react-icons/fa";
 import Image from "next/image";
 import { useState } from "react";
 
@@ -39,19 +31,24 @@ import {
   SheetTrigger,
 } from "@/components/ui/sheet";
 import {
-  PersonFromDB,
   EDUCATOR as FALLBACK_EDUCATOR,
   SITE as FALLBACK_SITE,
 } from "@/features/constants";
 import { convertSocialLinksToIcons } from "@/lib/platform-icons";
 import { FEATURED_PROJECTS as FALLBACK_FEATURED_PROJECTS } from "@/features/projects";
 import { HIGHLIGHTS as FALLBACK_HIGHLIGHTS } from "@/features/highlights";
-import { Achievement, ACHIEVEMENTS } from "@/features/achievements";
-import { Project, Highlight } from "@/types";
+import { ACHIEVEMENTS } from "@/features/achievements";
 import { config } from "@/lib/config";
 import { LanguageSwitcher } from "@/components/language-switcher";
 import { useLocale } from "@/components/providers/locale-provider";
 import { usePortfolioNavigation } from "@/hooks/use-portfolio-navigation";
+import { portfolioSections } from "@/lib/portfolio/sections";
+import type {
+  NavigationAchievement,
+  NavigationHighlight,
+  NavigationPerson,
+  NavigationProject,
+} from "@/lib/portfolio/types";
 
 import { AvatarCircles } from "../magicui/avatar-circles";
 import { AnimatedThemeToggler } from "../magicui/animated-theme-toggler";
@@ -88,7 +85,7 @@ interface Navbar1Props {
 }
 
 // Helper to get avatar from person data
-const getAvatarFromPerson = (person: PersonFromDB | null) => {
+const getAvatarFromPerson = (person: NavigationPerson | null) => {
   if (!person || !person.image) {
     return {
       imageUrl: getCldImageUrl({
@@ -120,7 +117,7 @@ const getAvatarFromPerson = (person: PersonFromDB | null) => {
 };
 
 // Helper: map project to menu item
-const projectToMenuItem = (project: Project): MenuItem => ({
+const projectToMenuItem = (project: NavigationProject): MenuItem => ({
   title: project.title,
   url: project.url || "#projects",
   description: project.tagline || project.description,
@@ -138,14 +135,16 @@ const projectToMenuItem = (project: Project): MenuItem => ({
   image: project.icon,
 });
 
-const highightToMenuItem = (highlight: Highlight): MenuItem => ({
+const highightToMenuItem = (highlight: NavigationHighlight): MenuItem => ({
   title: highlight.title,
   url: highlight.url,
   description: highlight.description,
   image: highlight.image,
 });
 
-const achievementToMenuItem = (achievement: Achievement): MenuItem => ({
+const achievementToMenuItem = (
+  achievement: NavigationAchievement
+): MenuItem => ({
   title: achievement.title,
   url: achievement.url || "#achievements",
   description: achievement.description,
@@ -173,16 +172,16 @@ const Navbar = (props: Navbar1Props) => {
   const { data: navigation } = usePortfolioNavigation();
 
   // Use query data, store data, or fallback
-  const person = navigation?.person ?? null;
-  const siteConfig = navigation?.siteConfig ?? null;
-  const projects = navigation?.projects.length
-    ? navigation.projects
+  const person = navigation?.person.items[0] ?? null;
+  const site = navigation?.site.items[0] ?? null;
+  const projects = navigation?.projects.items.length
+    ? navigation.projects.items
     : FALLBACK_FEATURED_PROJECTS;
-  const highlights = navigation?.highlights.length
-    ? navigation.highlights
+  const highlights = navigation?.highlights.items.length
+    ? navigation.highlights.items
     : FALLBACK_HIGHLIGHTS;
-  const achievements = navigation?.achievements.length
-    ? navigation.achievements
+  const achievements = navigation?.achievements.items.length
+    ? navigation.achievements.items
     : ACHIEVEMENTS;
 
   // Get avatar from person data
@@ -190,7 +189,7 @@ const Navbar = (props: Navbar1Props) => {
 
   // Get logo props
   const logo = props.logo || {
-    url: siteConfig?.url || FALLBACK_SITE.url,
+    url: site?.url || FALLBACK_SITE.url,
     src: person?.image || FALLBACK_EDUCATOR.image,
     alt: "logo",
     title: person?.fullName || FALLBACK_EDUCATOR.fullName,
@@ -205,50 +204,42 @@ const Navbar = (props: Navbar1Props) => {
     },
   };
 
-  // Build menu dynamically
-  const menu: MenuItem[] = [
-    { title: content.nav.home, url: "#hero", menuIcon: <FaHome /> },
-    {
-      title: content.nav.projects,
-      url: "#projects",
-      menuIcon: <FaCode />,
-      items: projects
-        .filter((project) => project.featured === true)
-        .map(projectToMenuItem),
-    },
-    {
-      title: content.nav.achievements,
-      url: "#achievements",
-      menuIcon: <FaTrophy />,
-      items: achievements
-        .filter((achievement) => achievement.featured === true)
-        .map(achievementToMenuItem),
-    },
-    {
-      title: content.nav.highlights,
-      url: "#highlights",
-      menuIcon: <FaStar />,
-      items: highlights
-        .filter((highlight) => highlight.featured === true)
-        .map(highightToMenuItem),
-    },
-    {
-      title: content.nav.testimonials,
-      url: "#testimonial",
-      menuIcon: <FaComments />,
-    },
-    {
-      title: content.nav.faq,
-      url: "#faq",
-      menuIcon: <FaQuestionCircle />,
-    },
-  ];
+  const localizedTitles: Record<string, string> = {
+    hero: content.nav.home,
+    projects: content.nav.projects,
+    achievements: content.nav.achievements,
+    highlights: content.nav.highlights,
+    testimonial: content.nav.testimonials,
+    faq: content.nav.faq,
+  };
+  const nestedItems: Record<string, MenuItem[]> = {
+    projects: projects
+      .filter((project) => project.featured)
+      .map(projectToMenuItem),
+    achievements: achievements
+      .filter((achievement) => achievement.featured)
+      .map(achievementToMenuItem),
+    highlights: highlights
+      .filter((highlight) => highlight.featured)
+      .map(highightToMenuItem),
+  };
+  const menu: MenuItem[] = portfolioSections
+    .filter((section) => section.inMainNavigation)
+    .map((section) => {
+      const Icon = section.icon;
+      return {
+        title: localizedTitles[section.id] ?? section.title,
+        url: `#${section.id}`,
+        items: nestedItems[section.id],
+        menuIcon: <Icon />,
+      };
+    });
 
   return (
     <section className="sticky top-0 z-50 w-full border-b bg-background/95 p-4 backdrop-blur supports-[backdrop-filter]:bg-background/80">
       <div className="container">
         {/* Desktop Menu */}
-        <nav className="hidden justify-between lg:flex">
+        <nav className="hidden justify-between xl:flex">
           <div className="flex items-center gap-6">
             {/* Logo */}
             <div className="flex items-center gap-2">
@@ -291,7 +282,7 @@ const Navbar = (props: Navbar1Props) => {
         </nav>
 
         {/* Mobile Menu */}
-        <div className="block lg:hidden">
+        <div className="block xl:hidden">
           <div className="flex items-center justify-between">
             {/* Logo */}
             <span className="flex items-center gap-2">
@@ -395,9 +386,11 @@ const renderMenuItem = (item: MenuItem) => {
   if (item.items && item.items.length > 0) {
     return (
       <NavigationMenuItem key={item.title}>
-        <NavigationMenuTrigger className="inline-flex items-center gap-2">
-          {item.menuIcon && item.menuIcon}
-          {item.title}
+        <NavigationMenuTrigger className="inline-flex items-center gap-2 whitespace-nowrap">
+          <span className="flex shrink-0 items-center gap-2 [&>svg]:size-4">
+            {item.menuIcon}
+            <span>{item.title}</span>
+          </span>
         </NavigationMenuTrigger>
         <NavigationMenuContent>
           <ul className="grid w-[400px] gap-3 p-4 md:w-[500px] md:grid-cols-2 lg:w-[600px] navbar-scrollbar">
@@ -418,10 +411,12 @@ const renderMenuItem = (item: MenuItem) => {
     <NavigationMenuItem key={item.title}>
       <NavigationMenuLink
         href={item.url}
-        className="bg-background hover:bg-muted hover:text-accent-foreground group inline-flex h-10 w-max items-center justify-center gap-2 rounded-md px-4 py-2 text-sm font-medium transition-colors"
+        className="bg-background hover:bg-muted hover:text-accent-foreground group inline-flex h-10 w-max items-center justify-center gap-2 whitespace-nowrap rounded-md px-4 py-2 text-sm font-medium transition-colors"
       >
-        <span className="flex items-center">{item.menuIcon}</span>
-        {item.title}
+        <span className="flex shrink-0 items-center gap-2 [&>svg]:size-4">
+          {item.menuIcon}
+          <span>{item.title}</span>
+        </span>
       </NavigationMenuLink>
     </NavigationMenuItem>
   );

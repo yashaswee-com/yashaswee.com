@@ -310,6 +310,8 @@ export interface Project extends BaseItem {
   components?: ComponentItem[];
   /** Current status of the project */
   status?: string;
+  /** Number of users the project serves, formatted for display */
+  userCount?: string;
   /** Link to project details */
   link?: string;
   /** Progress percentage (0-100) */

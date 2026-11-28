@@ -96,17 +96,4 @@ async function seedFooter() {
   return sectionsData;
 }
 
-// Run if executed directly
-if (require.main === module) {
-  seedFooter()
-    .then(() => {
-      console.log("[OK] Footer seeding completed");
-      process.exit(0);
-    })
-    .catch((error) => {
-      console.error("[ERROR] Fatal error:", error);
-      process.exit(1);
-    });
-}
-
 export { seedFooter };

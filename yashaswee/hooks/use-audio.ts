@@ -193,21 +193,12 @@ export function useAudioManager() {
     getAudioManager().stop(soundKey);
   }, []);
 
-  // Listen for user interaction
   useEffect(() => {
-    const checkInteraction = () => {
-      setHasUserInteracted(getAudioManager().hasUserInteracted());
-    };
-
-    document.addEventListener("click", checkInteraction);
-    document.addEventListener("keydown", checkInteraction);
-    document.addEventListener("touchstart", checkInteraction);
-
-    return () => {
-      document.removeEventListener("click", checkInteraction);
-      document.removeEventListener("keydown", checkInteraction);
-      document.removeEventListener("touchstart", checkInteraction);
-    };
+    return getAudioManager().subscribe((state) => {
+      setMasterVolume(state.masterVolume);
+      setIsEnabled(state.isEnabled);
+      setHasUserInteracted(state.hasUserInteracted);
+    });
   }, []);
 
   return {
