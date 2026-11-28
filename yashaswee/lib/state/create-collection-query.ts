@@ -1,5 +1,10 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 
+import {
+  filterSnapshotCollection,
+  usePortfolioSnapshot,
+} from "@/components/providers/portfolio-content-provider";
+import { getContentMode } from "@/lib/config/content-mode";
 import { isSupabaseBrowserConfigured } from "@/lib/supabase";
 
 import { withQueryLogging } from "./with-query-logging";
@@ -24,12 +29,20 @@ export function createCollectionQuery<
 
   function useCollectionQuery(options: QueryOptions<Options> = {} as never) {
     const { enabled = true, ...filters } = options;
+    const snapshot = usePortfolioSnapshot();
+    const { staticContent } = getContentMode();
+    const snapshotItems = snapshot?.collections[resource] as Item[] | undefined;
+    const initialData = snapshotItems
+      ? filterSnapshotCollection(snapshotItems, filters)
+      : undefined;
+
     return useQuery({
       queryKey: queryKeys.list(filters as Options),
       queryFn: () =>
         withQueryLogging(resource, () => fetcher(filters as Options)),
-      enabled: enabled && isSupabaseBrowserConfigured(),
-      staleTime: 5 * 60 * 1000,
+      enabled: enabled && !staticContent && isSupabaseBrowserConfigured(),
+      initialData,
+      staleTime: staticContent ? Number.POSITIVE_INFINITY : 5 * 60 * 1000,
       gcTime: 10 * 60 * 1000,
     });
   }

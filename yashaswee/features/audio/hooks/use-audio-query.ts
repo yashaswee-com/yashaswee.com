@@ -4,7 +4,10 @@
 
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 
+import { usePortfolioSnapshot } from "@/components/providers/portfolio-content-provider";
+import { getContentMode } from "@/lib/config/content-mode";
 import { withQueryLogging } from "@/lib/state/with-query-logging";
+import { isSupabaseBrowserConfigured } from "@/lib/supabase";
 
 import { fetchAudio } from "../lib/audio";
 export const audioQueryKeys = {
@@ -20,11 +23,17 @@ interface UseAudioQueryOptions {
  * Hook to fetch audio configurations using TanStack Query
  */
 export function useAudioQuery(options: UseAudioQueryOptions = {}) {
+  const snapshot = usePortfolioSnapshot();
+  const { staticContent } = getContentMode();
   return useQuery({
     queryKey: audioQueryKeys.list(),
     queryFn: () => withQueryLogging("audio", fetchAudio),
-    enabled: options.enabled !== false,
-    staleTime: 5 * 60 * 1000, // 5 minutes
+    enabled:
+      options.enabled !== false &&
+      !staticContent &&
+      isSupabaseBrowserConfigured(),
+    initialData: snapshot?.audio,
+    staleTime: staticContent ? Number.POSITIVE_INFINITY : 5 * 60 * 1000,
     gcTime: 10 * 60 * 1000, // 10 minutes (formerly cacheTime)
   });
 }

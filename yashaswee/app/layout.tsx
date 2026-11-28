@@ -12,6 +12,7 @@ import { QueryProvider } from "@/components/providers/query-provider";
 import { ThemeKeyboardShortcutHandler } from "@/components/theme-keyboard-shortcut-handler";
 import { SmoothScrollProvider } from "@/components/smooth-scroll-provider";
 import { Tracking } from "@/components/tracking";
+import { ServiceWorkerRegistration } from "@/components/service-worker-registration";
 import { generateMetadata as generateSiteMetadata, config } from "@/lib/config";
 import { SITE } from "@/features/constants";
 import { Locale } from "@/lib/enums";
@@ -168,6 +169,7 @@ export default function RootLayout({
       <body
         className={`${displayFont.variable} ${bodyFont.variable} antialiased`}
       >
+        <ServiceWorkerRegistration />
         <Tracking
           enabled={config.isProductionDeployment}
           gtmId={config.analytics.googleTagManager}

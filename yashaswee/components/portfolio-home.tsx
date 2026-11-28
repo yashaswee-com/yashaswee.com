@@ -1,7 +1,9 @@
 import { Suspense } from "react";
 
 import { Locale } from "@/lib/enums";
+import type { PortfolioSnapshot } from "@/lib/content/portfolio-snapshot";
 import { LocaleProvider } from "@/components/providers/locale-provider";
+import { PortfolioContentProvider } from "@/components/providers/portfolio-content-provider";
 import ErrorBoundary from "@/components/error-boundary";
 import { Footer, Navbar } from "@/components/folio";
 import { Loading } from "@/components/ui/loading";
@@ -71,22 +73,26 @@ function HomeContent() {
 
 export function PortfolioHome({
   locale = Locale.English,
+  snapshot,
 }: {
   locale?: Locale;
+  snapshot?: PortfolioSnapshot;
 }) {
   return (
-    <LocaleProvider locale={locale}>
-      <ErrorBoundary>
-        <Suspense
-          fallback={
-            <div className="flex min-h-screen items-center justify-center">
-              <Loading text="Loading portfolio..." />
-            </div>
-          }
-        >
-          <HomeContent />
-        </Suspense>
-      </ErrorBoundary>
-    </LocaleProvider>
+    <PortfolioContentProvider snapshot={snapshot}>
+      <LocaleProvider locale={locale}>
+        <ErrorBoundary>
+          <Suspense
+            fallback={
+              <div className="flex min-h-screen items-center justify-center">
+                <Loading text="Loading portfolio..." />
+              </div>
+            }
+          >
+            <HomeContent />
+          </Suspense>
+        </ErrorBoundary>
+      </LocaleProvider>
+    </PortfolioContentProvider>
   );
 }

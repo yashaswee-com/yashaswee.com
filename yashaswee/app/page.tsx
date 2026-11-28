@@ -4,11 +4,12 @@ import {
   SITE as FALLBACK_SITE,
 } from "@/features/constants";
 import { PortfolioHome } from "@/components/portfolio-home";
+import { loadPortfolioSnapshot } from "@/lib/content/portfolio-snapshot";
 import { Locale } from "@/lib/enums";
 
 export async function generateMetadata() {
-  // Fetch constants from database (server-side)
-  const { siteConfig } = await fetchConstantsServer();
+  const snapshot = await loadPortfolioSnapshot();
+  const { siteConfig } = snapshot?.constants ?? (await fetchConstantsServer());
 
   const site = siteConfig || FALLBACK_SITE;
 
@@ -21,6 +22,7 @@ export async function generateMetadata() {
   });
 }
 
-export default function Home() {
-  return <PortfolioHome />;
+export default async function Home() {
+  const snapshot = await loadPortfolioSnapshot();
+  return <PortfolioHome snapshot={snapshot} />;
 }

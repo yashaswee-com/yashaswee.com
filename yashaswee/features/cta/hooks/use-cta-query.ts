@@ -4,6 +4,8 @@
 
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 
+import { usePortfolioSnapshot } from "@/components/providers/portfolio-content-provider";
+import { getContentMode } from "@/lib/config/content-mode";
 import { withQueryLogging } from "@/lib/state/with-query-logging";
 import { isSupabaseBrowserConfigured } from "@/lib/supabase";
 
@@ -21,11 +23,17 @@ interface UseCtaQueryOptions {
  * Hook to fetch CTA using TanStack Query
  */
 export function useCtaQuery(options: UseCtaQueryOptions = {}) {
+  const snapshot = usePortfolioSnapshot();
+  const { staticContent } = getContentMode();
   return useQuery({
     queryKey: ctaQueryKeys.detail(),
     queryFn: () => withQueryLogging("cta", fetchCta),
-    enabled: options.enabled !== false && isSupabaseBrowserConfigured(),
-    staleTime: 5 * 60 * 1000, // 5 minutes
+    enabled:
+      options.enabled !== false &&
+      !staticContent &&
+      isSupabaseBrowserConfigured(),
+    initialData: snapshot?.cta,
+    staleTime: staticContent ? Number.POSITIVE_INFINITY : 5 * 60 * 1000,
     gcTime: 10 * 60 * 1000, // 10 minutes (formerly cacheTime)
   });
 }

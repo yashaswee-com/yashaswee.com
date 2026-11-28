@@ -5,6 +5,7 @@
 
 import { createClient } from "@supabase/supabase-js";
 
+import { getContentMode } from "@/lib/config/content-mode";
 import type { Database } from "@/types/supabase";
 
 // Get Supabase configuration from environment variables
@@ -13,8 +14,9 @@ type DatabaseClient = ReturnType<typeof createClient<Database>>;
 let browserClient: DatabaseClient | undefined;
 
 export function isSupabaseBrowserConfigured() {
+  const { supabaseEnabled } = getContentMode();
   return Boolean(
-    process.env.NEXT_PUBLIC_SUPABASE_ENABLED === "true" &&
+    supabaseEnabled &&
       process.env.NEXT_PUBLIC_SUPABASE_URL &&
       process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY
   );

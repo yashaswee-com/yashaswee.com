@@ -38,5 +38,6 @@ jobs:
 
       - name: Build
         env:
+          NEXT_PUBLIC_STATIC_CONTENT: "true"
           NEXT_PUBLIC_SUPABASE_ENABLED: "false"
         run: npm run build

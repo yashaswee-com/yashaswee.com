@@ -4,8 +4,11 @@
 
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 
+import { usePortfolioSnapshot } from "@/components/providers/portfolio-content-provider";
+import { getContentMode } from "@/lib/config/content-mode";
 import { isSupabaseBrowserConfigured } from "@/lib/supabase";
 import { withQueryLogging } from "@/lib/state/with-query-logging";
+import type { FooterSection } from "@/types";
 
 import { fetchFooter } from "../lib/footer";
 export const footerQueryKeys = {
@@ -21,11 +24,17 @@ interface UseFooterQueryOptions {
  * Hook to fetch footer sections using TanStack Query
  */
 export function useFooterQuery(options: UseFooterQueryOptions = {}) {
+  const snapshot = usePortfolioSnapshot();
+  const { staticContent } = getContentMode();
   return useQuery({
     queryKey: footerQueryKeys.list(),
     queryFn: () => withQueryLogging("footer", fetchFooter),
-    enabled: options.enabled !== false && isSupabaseBrowserConfigured(),
-    staleTime: 5 * 60 * 1000, // 5 minutes
+    enabled:
+      options.enabled !== false &&
+      !staticContent &&
+      isSupabaseBrowserConfigured(),
+    initialData: snapshot?.collections.footer as FooterSection[] | undefined,
+    staleTime: staticContent ? Number.POSITIVE_INFINITY : 5 * 60 * 1000,
     gcTime: 10 * 60 * 1000, // 10 minutes (formerly cacheTime)
   });
 }

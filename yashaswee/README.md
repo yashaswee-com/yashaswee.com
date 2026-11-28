@@ -419,6 +419,26 @@ yashaswee/
 
 The application uses a centralized configuration system in `lib/config.ts`:
 
+### Portfolio content modes
+
+Both `NEXT_PUBLIC_STATIC_CONTENT` and `NEXT_PUBLIC_SUPABASE_ENABLED` are
+required and must be set explicitly to `true` or `false`.
+
+| Static content | Supabase | Result                                                                                       |
+| -------------- | -------- | -------------------------------------------------------------------------------------------- |
+| `true`         | `false`  | Build static pages from checked-in `features/*/data` files.                                  |
+| `true`         | `true`   | Fetch and validate all portfolio data during build, then publish it statically.              |
+| `false`        | `false`  | Deploy without Supabase and use checked-in data in the browser.                              |
+| `false`        | `true`   | Fetch portfolio data from Supabase in the browser, while keeping the existing fallback data. |
+
+Static builds fail when required hardcoded collections are empty, Supabase is
+enabled without valid public configuration, or an enabled static Supabase
+build cannot retrieve every required portfolio collection.
+
+The production service worker caches public pages and successfully visited
+assets for offline reloads. API routes, admin pages, and monitoring traffic are
+always network-only and are never served from the offline cache.
+
 ### Base Configuration
 
 ```typescript

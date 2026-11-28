@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
 import { PortfolioHome } from "@/components/portfolio-home";
+import { loadPortfolioSnapshot } from "@/lib/content/portfolio-snapshot";
 import { Locale } from "@/lib/enums";
 import { generateMetadata as generateSiteMetadata } from "@/lib/config";
 import { isLocale, SUPPORTED_LOCALES } from "@/lib/i18n/config";
@@ -40,5 +41,6 @@ export default async function LocalizedHome({ params }: LocalePageProps) {
   if (!isLocale(locale)) {
     notFound();
   }
-  return <PortfolioHome locale={locale} />;
+  const snapshot = await loadPortfolioSnapshot();
+  return <PortfolioHome locale={locale} snapshot={snapshot} />;
 }
