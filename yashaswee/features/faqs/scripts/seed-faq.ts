@@ -2,11 +2,15 @@
  * Seed FAQs
  */
 
+import { createLogger } from "@/lib/logger";
+
 import { FAQS } from "../data/faq";
 import { supabase, logResult } from "../../../scripts/utils";
 
+const logger = createLogger({ module: "features/faqs/scripts/seed-faq" });
+
 async function seedFaq() {
-  console.log("[SEED] Seeding FAQs...");
+  logger.info("[SEED] Seeding FAQs...");
 
   const faqsToInsert = FAQS.map((faq) => ({
     // Don't include id - let database generate UUID
@@ -25,7 +29,7 @@ async function seedFaq() {
   logResult("faqs", !error, faqsToInsert.length, error);
 
   if (error) {
-    console.error("Error details:", error);
+    logger.error({ err: error }, "Error details:");
     throw error;
   }
 

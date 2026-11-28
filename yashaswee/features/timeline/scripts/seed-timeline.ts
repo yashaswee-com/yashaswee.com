@@ -2,11 +2,17 @@
  * Seed Timeline
  */
 
+import { createLogger } from "@/lib/logger";
+
 import { TIMELINE_ITEMS } from "../data/timeline";
 import { supabase, logResult } from "../../../scripts/utils";
 
+const logger = createLogger({
+  module: "features/timeline/scripts/seed-timeline",
+});
+
 async function seedTimeline() {
-  console.log("[SEED] Seeding timeline...");
+  logger.info("[SEED] Seeding timeline...");
 
   // First, create buttons if they exist
   const buttonMap = new Map<string, string>(); // url+text -> id
@@ -37,7 +43,7 @@ async function seedTimeline() {
             .single();
 
           if (error) {
-            console.error(`Error creating button:`, error);
+            logger.error({ err: error }, `Error creating button:`);
             continue;
           }
 
@@ -79,11 +85,11 @@ async function seedTimeline() {
   logResult("timeline", !error, timelineToInsert.length, error);
 
   if (error) {
-    console.error("Error details:", error);
+    logger.error({ err: error }, "Error details:");
     throw error;
   }
 
-  console.log(`[OK] Created ${buttonMap.size} timeline buttons`);
+  logger.info(`[OK] Created ${buttonMap.size} timeline buttons`);
 
   return data;
 }

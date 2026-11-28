@@ -2,6 +2,8 @@
  * Seed Hero Items
  */
 
+import { createLogger } from "@/lib/logger";
+
 import { HERO_ITEMS } from "../data/hero";
 import {
   supabase,
@@ -9,8 +11,10 @@ import {
   logResult,
 } from "../../../scripts/utils";
 
+const logger = createLogger({ module: "features/hero/scripts/seed-hero" });
+
 async function seedHero() {
-  console.log("[SEED] Seeding hero items...");
+  logger.info("[SEED] Seeding hero items...");
 
   const heroToInsert = await Promise.all(
     HERO_ITEMS.map(async (item) => {
@@ -47,7 +51,7 @@ async function seedHero() {
   logResult("hero", !error, heroToInsert.length, error);
 
   if (error) {
-    console.error("Error details:", error);
+    logger.error({ err: error }, "Error details:");
     throw error;
   }
 

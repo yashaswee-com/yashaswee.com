@@ -2,6 +2,8 @@
  * Seed Positions of Responsibility
  */
 
+import { createLogger } from "@/lib/logger";
+
 import { POSITIONS_OF_RESPONSIBILITY } from "../data/position-of-responsibility";
 import {
   supabase,
@@ -9,8 +11,12 @@ import {
   logResult,
 } from "../../../scripts/utils";
 
+const logger = createLogger({
+  module: "features/position-of-responsibility/scripts/seed-positions",
+});
+
 async function seedPositions() {
-  console.log("[SEED] Seeding positions of responsibility...");
+  logger.info("[SEED] Seeding positions of responsibility...");
 
   const positionsToInsert = await Promise.all(
     POSITIONS_OF_RESPONSIBILITY.map(async (position) => {
@@ -93,9 +99,9 @@ async function seedPositions() {
         .single();
 
       if (metricError) {
-        console.error(
-          `Error creating metric for position ${position.title}:`,
-          metricError
+        logger.error(
+          { err: metricError },
+          `Error creating metric for position ${position.title}:`
         );
         continue;
       }
@@ -111,7 +117,7 @@ async function seedPositions() {
     }
   }
 
-  console.log("[OK] Position metrics created");
+  logger.info("[OK] Position metrics created");
 
   return positionsData;
 }

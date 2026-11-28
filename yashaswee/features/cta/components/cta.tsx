@@ -1,6 +1,5 @@
 "use client";
 
-import { useEffect } from "react";
 import { FaDownload } from "react-icons/fa";
 import { Check } from "lucide-react";
 
@@ -40,26 +39,12 @@ const Cta = ({
 }: CtaComponentProps) => {
   const { locale, content } = useLocale();
   // Use TanStack Query to fetch CTA
-  const {
-    data: queryData,
-    isLoading: queryLoading,
-    error: queryError,
-  } = useCtaQuery({
+  const { data: queryData, isLoading: queryLoading } = useCtaQuery({
     enabled: !propTitle && !propDescription && !propButtonText, // Only fetch if props not provided
   });
 
   const ctaData = queryData === undefined ? CTA : (queryData ?? CTA);
   const isLoading = queryLoading && !propTitle;
-
-  // Log query results for debugging
-  useEffect(() => {
-    if (queryData) {
-      console.log("[OK] CTA loaded from Supabase");
-    }
-    if (queryError) {
-      console.error("[ERROR] Error loading CTA from database:", queryError);
-    }
-  }, [queryData, queryError]);
 
   // Use props if provided, otherwise use fetched data or fallback
   const localizedCta =

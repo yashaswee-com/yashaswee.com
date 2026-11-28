@@ -3,6 +3,8 @@
  * This script seeds all data files in the correct order
  */
 
+import { createLogger } from "@/lib/logger";
+
 import { seedAchievements } from "../features/achievements/scripts/seed-achievements";
 import { seedAudio } from "../features/audio/scripts/seed-audio";
 import { seedBadges } from "../features/badges/scripts/seed-badges";
@@ -26,6 +28,8 @@ import { seedTimeline } from "../features/timeline/scripts/seed-timeline";
 
 import { seedCategories } from "./seed-categories";
 import { runSeedCommands, type SeedCommand } from "./seed-runner";
+
+const logger = createLogger({ module: "scripts/seed-all" });
 
 const SEED_COMMANDS: SeedCommand[] = [
   { name: "constants", execute: seedConstants },
@@ -68,14 +72,14 @@ const SEED_COMMANDS: SeedCommand[] = [
 ];
 
 async function seedAll() {
-  console.log("[SEED] Starting full database seed...\n");
+  logger.info("[SEED] Starting full database seed...\n");
 
   try {
     await runSeedCommands(SEED_COMMANDS);
 
-    console.log("\n[OK] All seeding completed successfully!");
+    logger.info("\n[OK] All seeding completed successfully!");
   } catch (error) {
-    console.error("\n[ERROR] Seeding failed:", error);
+    logger.error({ err: error }, "\n[ERROR] Seeding failed:");
     process.exit(1);
   }
 }
@@ -87,7 +91,7 @@ if (require.main === module) {
       process.exit(0);
     })
     .catch((error) => {
-      console.error("[ERROR] Fatal error:", error);
+      logger.error({ err: error }, "[ERROR] Fatal error:");
       process.exit(1);
     });
 }

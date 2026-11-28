@@ -3,6 +3,10 @@
 import { useEffect, useRef } from "react";
 import type Lenis from "lenis";
 
+import { createLogger } from "@/lib/logger";
+
+const logger = createLogger({ module: "components/smooth-scroll-provider" });
+
 interface SmoothScrollProviderProps {
   children: React.ReactNode;
 }
@@ -69,7 +73,7 @@ export function SmoothScrollProvider({ children }: SmoothScrollProviderProps) {
           window.removeEventListener("portfolio:scroll-to-top", scrollToTop);
         };
       } catch (error) {
-        console.warn("Failed to load smooth scroll:", error);
+        logger.warn({ err: error }, "Failed to load smooth scroll:");
       }
     };
 
@@ -87,7 +91,7 @@ export function SmoothScrollProvider({ children }: SmoothScrollProviderProps) {
         try {
           lenisRef.current.destroy();
         } catch (error) {
-          console.warn("Error destroying smooth scroll:", error);
+          logger.warn({ err: error }, "Error destroying smooth scroll:");
         }
         lenisRef.current = null;
       }

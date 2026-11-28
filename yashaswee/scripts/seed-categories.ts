@@ -3,14 +3,18 @@
  * This extracts unique categories from achievements, gallery, and hero items
  */
 
+import { createLogger } from "@/lib/logger";
+
 import { ACHIEVEMENTS } from "../features/achievements/data/achievements";
 import { GALLERY_ITEMS } from "../features/gallery/data/gallery";
 import { HERO_ITEMS } from "../features/hero/data/hero";
 
 import { supabase, logResult } from "./utils";
 
+const logger = createLogger({ module: "scripts/seed-categories" });
+
 async function seedCategories() {
-  console.log("[SEED] Seeding categories...");
+  logger.info("[SEED] Seeding categories...");
 
   // Extract unique categories
   const categorySet = new Set<string>();
@@ -33,7 +37,7 @@ async function seedCategories() {
   }));
 
   if (categoriesToInsert.length === 0) {
-    console.log("[WARN] No categories found to seed");
+    logger.info("[WARN] No categories found to seed");
     return [];
   }
 
@@ -49,7 +53,7 @@ async function seedCategories() {
   logResult("categories", !error, categoriesToInsert.length, error);
 
   if (error) {
-    console.error("Error details:", error);
+    logger.error({ err: error }, "Error details:");
     process.exit(1);
   }
 
@@ -60,11 +64,11 @@ async function seedCategories() {
 if (require.main === module) {
   seedCategories()
     .then(() => {
-      console.log("[OK] Categories seeding completed");
+      logger.info("[OK] Categories seeding completed");
       process.exit(0);
     })
     .catch((error) => {
-      console.error("[ERROR] Fatal error:", error);
+      logger.error({ err: error }, "[ERROR] Fatal error:");
       process.exit(1);
     });
 }

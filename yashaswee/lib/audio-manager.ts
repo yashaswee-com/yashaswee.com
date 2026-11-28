@@ -11,6 +11,9 @@ import {
   type AudioSoundKey,
   DEFAULT_AUDIO_SETTINGS,
 } from "@/features/audio";
+import { createLogger } from "@/lib/logger";
+
+const logger = createLogger({ module: "lib/audio-manager" });
 
 export interface AudioManagerOptions {
   masterVolume?: number;
@@ -243,7 +246,7 @@ export class AudioManager implements AudioService {
 
   private log(...args: unknown[]): void {
     if (this.debug) {
-      console.log("[AudioManager]", ...args);
+      logger.debug({ context: "AudioManager", details: args }, "Audio event");
     }
   }
 

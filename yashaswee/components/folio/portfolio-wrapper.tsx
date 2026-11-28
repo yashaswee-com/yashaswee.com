@@ -9,6 +9,9 @@
 import { useEffect } from "react";
 
 import { useAudio } from "@/hooks/use-audio";
+import { createLogger } from "@/lib/logger";
+
+const logger = createLogger({ module: "components/folio/portfolio-wrapper" });
 
 interface PortfolioWrapperProps {
   children: React.ReactNode;
@@ -25,13 +28,13 @@ export function PortfolioWrapper({
     delay,
     volume: 0.6,
     onStart: () => {
-      console.log("[AUDIO] Playing page-turn sound for portfolio mount");
+      logger.info("[AUDIO] Playing page-turn sound for portfolio mount");
     },
     onEnd: () => {
-      console.log("[AUDIO] Page-turn sound completed");
+      logger.info("[AUDIO] Page-turn sound completed");
     },
     onError: (error) => {
-      console.warn("[AUDIO] Failed to play page-turn sound:", error);
+      logger.warn({ err: error }, "[AUDIO] Failed to play page-turn sound:");
     },
   });
 

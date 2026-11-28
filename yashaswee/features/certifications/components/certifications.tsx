@@ -1,7 +1,5 @@
 "use client";
 
-import { useEffect } from "react";
-
 import { SITE } from "@/features/constants";
 import { CertificationItem } from "@/types";
 import { CldLogoImage } from "@/components/ui/cld-image";
@@ -45,22 +43,6 @@ const Certifications = ({
     isLoading: queryLoading,
     error: queryError,
   });
-
-  // Log query results for debugging
-  useEffect(() => {
-    if (queryData && queryData.length > 0) {
-      console.log(
-        "[OK] Certifications loaded from Supabase:",
-        queryData.length
-      );
-    }
-    if (queryError) {
-      console.error(
-        "[ERROR] Error loading certifications from database:",
-        queryError
-      );
-    }
-  }, [queryData, queryError]);
 
   // Filter certifications using the three-level filtering system
   const publicCertifications = getPublicItems(certifications);

@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect } from "react";
+import React from "react";
 
 import { FOOTER_SECTIONS } from "@/features/footer";
 import { AUTHOR, EDUCATOR, SITE } from "@/features/constants";
@@ -113,22 +113,6 @@ const Footer = ({
           title:
             index === 0 ? content.footer.explore : content.footer.professional,
         }));
-
-  // Log query results for debugging
-  useEffect(() => {
-    if (querySections && querySections.length > 0) {
-      console.log(
-        "[OK] Footer sections loaded from Supabase:",
-        querySections.length
-      );
-    }
-    if (queryError) {
-      console.error(
-        "[ERROR] Error loading footer sections from database:",
-        queryError
-      );
-    }
-  }, [querySections, queryError]);
 
   return (
     <section className="py-8">

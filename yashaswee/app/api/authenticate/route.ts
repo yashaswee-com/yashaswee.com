@@ -7,6 +7,9 @@ import {
   AuthenticationRateLimiter,
   parsePassword,
 } from "@/lib/auth/authentication";
+import { createLogger } from "@/lib/logger";
+
+const logger = createLogger({ module: "app/api/authenticate/route" });
 
 const rateLimiter = new AuthenticationRateLimiter();
 
@@ -40,7 +43,7 @@ export async function POST(request: NextRequest) {
   const correctPassword = process.env.PAGE_ACCESS_PASSWORD;
 
   if (!correctPassword) {
-    console.error("PAGE_ACCESS_PASSWORD environment variable is not set");
+    logger.error("PAGE_ACCESS_PASSWORD environment variable is not set");
     return NextResponse.json(
       { message: "Internal server error" },
       { status: 500 }

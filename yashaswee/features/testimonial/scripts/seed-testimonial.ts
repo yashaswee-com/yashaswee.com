@@ -2,11 +2,17 @@
  * Seed Testimonials
  */
 
+import { createLogger } from "@/lib/logger";
+
 import { TESTIMONIALS } from "../data/testimonial";
 import { supabase, logResult } from "../../../scripts/utils";
 
+const logger = createLogger({
+  module: "features/testimonial/scripts/seed-testimonial",
+});
+
 async function seedTestimonial() {
-  console.log("[SEED] Seeding testimonials...");
+  logger.info("[SEED] Seeding testimonials...");
 
   const testimonialsToInsert = TESTIMONIALS.map((testimonial) => ({
     // Don't include id - let database generate UUID
@@ -33,7 +39,7 @@ async function seedTestimonial() {
   logResult("testimonials", !error, testimonialsToInsert.length, error);
 
   if (error) {
-    console.error("Error details:", error);
+    logger.error({ err: error }, "Error details:");
     throw error;
   }
 

@@ -1,6 +1,10 @@
 import { useRef, useEffect, useState } from "react";
 import { Renderer, Program, Triangle, Mesh } from "ogl";
 
+import { createLogger } from "@/lib/logger";
+
+const logger = createLogger({ module: "components/LightRays" });
+
 export type RaysOrigin =
   | "top-center"
   | "top-left"
@@ -342,7 +346,7 @@ void main() {
           renderer.render({ scene: mesh });
           animationIdRef.current = requestAnimationFrame(loop);
         } catch (error) {
-          console.warn("WebGL rendering error:", error);
+          logger.warn({ err: error }, "WebGL rendering error:");
           return;
         }
       };
@@ -372,7 +376,7 @@ void main() {
               canvas.parentNode.removeChild(canvas);
             }
           } catch (error) {
-            console.warn("Error during WebGL cleanup:", error);
+            logger.warn({ err: error }, "Error during WebGL cleanup:");
           }
         }
 

@@ -2,11 +2,17 @@
  * Seed Media/Press Posts
  */
 
+import { createLogger } from "@/lib/logger";
+
 import { MEDIA_PRESS } from "../data/media-press";
 import { supabase, logResult } from "../../../scripts/utils";
 
+const logger = createLogger({
+  module: "features/media-press/scripts/seed-media-press",
+});
+
 async function seedMediaPress() {
-  console.log("[SEED] Seeding media/press...");
+  logger.info("[SEED] Seeding media/press...");
 
   const postsToInsert = MEDIA_PRESS.map((post) => ({
     // Don't include id - let database generate UUID
@@ -37,7 +43,7 @@ async function seedMediaPress() {
   logResult("media_press", !error, postsToInsert.length, error);
 
   if (error) {
-    console.error("Error details:", error);
+    logger.error({ err: error }, "Error details:");
     throw error;
   }
 

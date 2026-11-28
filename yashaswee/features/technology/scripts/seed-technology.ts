@@ -2,11 +2,17 @@
  * Seed Technologies
  */
 
+import { createLogger } from "@/lib/logger";
+
 import { TECHNOLOGIES } from "../data/technology";
 import { supabase, logResult } from "../../../scripts/utils";
 
+const logger = createLogger({
+  module: "features/technology/scripts/seed-technology",
+});
+
 async function seedTechnology() {
-  console.log("[SEED] Seeding technologies...");
+  logger.info("[SEED] Seeding technologies...");
 
   const technologiesToInsert = TECHNOLOGIES.map((tech) => ({
     // Don't include id - let database generate UUID
@@ -30,7 +36,7 @@ async function seedTechnology() {
   logResult("technologies", !error, technologiesToInsert.length, error);
 
   if (error) {
-    console.error("Error details:", error);
+    logger.error({ err: error }, "Error details:");
     throw error;
   }
 

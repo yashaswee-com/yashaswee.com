@@ -16,11 +16,14 @@ import { ContentState } from "@/components/ui/content-state";
 import { DataState } from "@/lib/enums";
 import { useGitHubContributions } from "@/hooks/use-github-contributions";
 import type { ContributionData, YearData } from "@/lib/github/fetch";
+import { createLogger } from "@/lib/logger";
 
 import { AudioButton } from "../ui/audio-button";
 import { AvatarGroup, AvatarGroupTooltip } from "../ui/shadcn-io/avatar-group";
 import { CldImageWrapper } from "../ui/cld-image";
 import { LoadingSkeleton } from "../ui/loading";
+
+const logger = createLogger({ module: "components/folio/about" });
 
 // GitHub contributions card (adapted from github-contributions-chart)
 
@@ -308,12 +311,15 @@ const ContributionsCanvas: React.FC<{
           filteredData.contributions.length === 0
         ) {
           // Fallback to the complete series when the current year is absent.
-          console.log("No current-year data found, using all available data", {
-            availableYears: years.map((year) => year.year),
-            totalContributions: Array.isArray(data.contributions)
-              ? data.contributions.length
-              : Object.keys(data.contributions).length,
-          });
+          logger.info(
+            {
+              availableYears: years.map((year) => year.year),
+              totalContributions: Array.isArray(data.contributions)
+                ? data.contributions.length
+                : Object.keys(data.contributions).length,
+            },
+            "No current-year data found, using all available data"
+          );
 
           drawContributions(canvasRef.current, {
             data: data as Parameters<typeof drawContributions>[1]["data"],
@@ -351,7 +357,7 @@ const ContributionsCanvas: React.FC<{
         setError(null);
         onReady?.();
       } catch (err) {
-        console.error("Error drawing contributions:", err);
+        logger.error({ err: err }, "Error drawing contributions:");
         setError("Failed to render contributions chart");
         onError?.();
       }

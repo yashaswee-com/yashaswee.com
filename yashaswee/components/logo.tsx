@@ -9,6 +9,9 @@ import {
   ContextMenuItem,
   ContextMenuTrigger,
 } from "@/components/ui/context-menu";
+import { createLogger } from "@/lib/logger";
+
+const logger = createLogger({ module: "components/logo" });
 
 interface LogoProps extends React.HTMLAttributes<HTMLAnchorElement> {
   url: string;
@@ -57,7 +60,7 @@ const LogoBrandDownload = ({
       document.body.removeChild(link);
       window.URL.revokeObjectURL(url);
     } catch (error) {
-      console.error("Failed to download file:", error);
+      logger.error({ err: error }, "Failed to download file:");
     }
   };
 

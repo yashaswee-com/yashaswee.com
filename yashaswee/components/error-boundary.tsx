@@ -12,6 +12,9 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
+import { createLogger } from "@/lib/logger";
+
+const logger = createLogger({ module: "components/error-boundary" });
 
 interface ErrorBoundaryState {
   hasError: boolean;
@@ -46,7 +49,7 @@ class ErrorBoundary extends React.Component<
   }
 
   componentDidCatch(error: Error, errorInfo: React.ErrorInfo) {
-    console.error("ErrorBoundary caught an error:", error, errorInfo);
+    logger.error({ err: error, errorInfo }, "ErrorBoundary caught an error");
     this.setState({
       error,
       errorInfo,

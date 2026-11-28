@@ -3,11 +3,16 @@
  */
 
 import { supabase, getOrCreateCategory, logResult } from "@/scripts/utils";
+import { createLogger } from "@/lib/logger";
 
 import { GALLERY_ITEMS } from "../data/gallery";
 
+const logger = createLogger({
+  module: "features/gallery/scripts/seed-gallery",
+});
+
 async function seedGallery() {
-  console.log("[SEED] Seeding gallery...");
+  logger.info("[SEED] Seeding gallery...");
 
   const galleryToInsert = await Promise.all(
     GALLERY_ITEMS.map(async (item) => {
@@ -45,7 +50,7 @@ async function seedGallery() {
   logResult("gallery", !error, galleryToInsert.length, error);
 
   if (error) {
-    console.error("Error details:", error);
+    logger.error({ err: error }, "Error details:");
     throw error;
   }
 

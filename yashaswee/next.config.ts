@@ -4,6 +4,7 @@ import type { NextConfig } from "next";
 import { config } from "./lib/config";
 
 const nextConfig: NextConfig = {
+  serverExternalPackages: ["pino"],
   images: {
     remotePatterns: [
       {
@@ -37,9 +38,6 @@ const nextConfig: NextConfig = {
   experimental: {
     optimizePackageImports: ["react-icons", "lucide-react"],
     webVitalsAttribution: ["CLS", "LCP"],
-  },
-  compiler: {
-    removeConsole: process.env.NODE_ENV === "production",
   },
   modularizeImports: {
     "lucide-react": {

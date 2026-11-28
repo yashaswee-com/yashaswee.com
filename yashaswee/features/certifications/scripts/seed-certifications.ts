@@ -2,6 +2,8 @@
  * Seed Certifications
  */
 
+import { createLogger } from "@/lib/logger";
+
 import { CERTIFICATIONS } from "../data/certifications";
 import {
   supabase,
@@ -9,8 +11,12 @@ import {
   logResult,
 } from "../../../scripts/utils";
 
+const logger = createLogger({
+  module: "features/certifications/scripts/seed-certifications",
+});
+
 async function seedCertifications() {
-  console.log("[SEED] Seeding certifications...");
+  logger.info("[SEED] Seeding certifications...");
 
   const certificationsToInsert = await Promise.all(
     CERTIFICATIONS.map(async (cert) => {
@@ -48,7 +54,7 @@ async function seedCertifications() {
   logResult("certifications", !error, certificationsToInsert.length, error);
 
   if (error) {
-    console.error("Error details:", error);
+    logger.error({ err: error }, "Error details:");
     throw error;
   }
 

@@ -4,6 +4,7 @@
 
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 
+import { withQueryLogging } from "@/lib/state/with-query-logging";
 import { isSupabaseBrowserConfigured } from "@/lib/supabase";
 
 import { fetchCta } from "../lib/cta";
@@ -22,7 +23,7 @@ interface UseCtaQueryOptions {
 export function useCtaQuery(options: UseCtaQueryOptions = {}) {
   return useQuery({
     queryKey: ctaQueryKeys.detail(),
-    queryFn: fetchCta,
+    queryFn: () => withQueryLogging("cta", fetchCta),
     enabled: options.enabled !== false && isSupabaseBrowserConfigured(),
     staleTime: 5 * 60 * 1000, // 5 minutes
     gcTime: 10 * 60 * 1000, // 10 minutes (formerly cacheTime)
@@ -36,7 +37,7 @@ export function useRefetchCta() {
   const queryClient = useQueryClient();
   return useMutation({
     mutationFn: async () => {
-      const item = await fetchCta();
+      const item = await withQueryLogging("cta", fetchCta);
       queryClient.setQueryData(ctaQueryKeys.detail(), item);
       return item;
     },

@@ -1,7 +1,11 @@
 import { createClient } from "@supabase/supabase-js";
 
+import { createLogger } from "@/lib/logger";
+
 import { supabaseConfig } from "./config";
 import { getOrCreate } from "./idempotent-entity";
+
+const logger = createLogger({ module: "scripts/utils" });
 
 export const supabase = createClient(
   supabaseConfig.url,
@@ -63,8 +67,8 @@ export function logResult(
   error?: unknown
 ) {
   if (success) {
-    console.log(`[OK] Seeded ${count} ${table}`);
+    logger.info({ table, count }, "Seed completed");
   } else {
-    console.error(`[ERROR] Error seeding ${table}:`, error);
+    logger.error({ err: error, table }, "Seed failed");
   }
 }

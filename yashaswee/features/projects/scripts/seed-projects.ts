@@ -2,11 +2,17 @@
  * Seed Projects
  */
 
+import { createLogger } from "@/lib/logger";
+
 import { PROJECTS } from "../data/project";
 import { supabase, logResult } from "../../../scripts/utils";
 
+const logger = createLogger({
+  module: "features/projects/scripts/seed-projects",
+});
+
 async function seedProjects() {
-  console.log("[SEED] Seeding projects...");
+  logger.info("[SEED] Seeding projects...");
 
   // Delete existing project relationships and projects
   const cleanupOperations = [
@@ -105,9 +111,9 @@ async function seedProjects() {
             .single();
 
           if (error) {
-            console.error(
-              `Error creating collaborator ${collaborator.name}:`,
-              error
+            logger.error(
+              { err: error },
+              `Error creating collaborator ${collaborator.name}:`
             );
             continue;
           }
@@ -149,7 +155,10 @@ async function seedProjects() {
             .single();
 
           if (error) {
-            console.error(`Error creating technology ${tech.name}:`, error);
+            logger.error(
+              { err: error },
+              `Error creating technology ${tech.name}:`
+            );
             continue;
           }
 
@@ -190,7 +199,10 @@ async function seedProjects() {
             .single();
 
           if (error) {
-            console.error(`Error creating component ${component.name}:`, error);
+            logger.error(
+              { err: error },
+              `Error creating component ${component.name}:`
+            );
             continue;
           }
 
@@ -220,7 +232,10 @@ async function seedProjects() {
           .single();
 
         if (error) {
-          console.error(`Error creating accordion ${accordion.title}:`, error);
+          logger.error(
+            { err: error },
+            `Error creating accordion ${accordion.title}:`
+          );
           continue;
         }
 
@@ -299,11 +314,11 @@ async function seedProjects() {
     }
   }
 
-  console.log(`[OK] Created ${collaboratorMap.size} collaborators`);
-  console.log(`[OK] Created ${technologyMap.size} technologies`);
-  console.log(`[OK] Created ${componentMap.size} components`);
-  console.log(`[OK] Created ${accordionMap.size} accordions`);
-  console.log("[OK] Project relationships created");
+  logger.info(`[OK] Created ${collaboratorMap.size} collaborators`);
+  logger.info(`[OK] Created ${technologyMap.size} technologies`);
+  logger.info(`[OK] Created ${componentMap.size} components`);
+  logger.info(`[OK] Created ${accordionMap.size} accordions`);
+  logger.info("[OK] Project relationships created");
 
   return projectsData;
 }

@@ -3,11 +3,14 @@
  */
 
 import { supabase, logResult } from "@/scripts/utils";
+import { createLogger } from "@/lib/logger";
 
 import { BADGES } from "../data/badges";
 
+const logger = createLogger({ module: "features/badges/scripts/seed-badges" });
+
 async function seedBadges() {
-  console.log("[SEED] Seeding badges...");
+  logger.info("[SEED] Seeding badges...");
 
   const badgesToInsert = BADGES.map((badge) => ({
     // Don't include id - let database generate UUID
@@ -30,7 +33,7 @@ async function seedBadges() {
   logResult("badges", !error, badgesToInsert.length, error);
 
   if (error) {
-    console.error("Error details:", error);
+    logger.error({ err: error }, "Error details:");
     throw error;
   }
 

@@ -2,11 +2,17 @@
  * Seed Statistics
  */
 
+import { createLogger } from "@/lib/logger";
+
 import { STATISTICS } from "../data/statistics";
 import { supabase, logResult } from "../../../scripts/utils";
 
+const logger = createLogger({
+  module: "features/statistics/scripts/seed-statistics",
+});
+
 async function seedStatistics() {
-  console.log("[SEED] Seeding statistics...");
+  logger.info("[SEED] Seeding statistics...");
 
   const statsToInsert = STATISTICS.map((stat) => ({
     // Don't include id - let database generate UUID
@@ -27,7 +33,7 @@ async function seedStatistics() {
   logResult("statistics", !error, statsToInsert.length, error);
 
   if (error) {
-    console.error("Error details:", error);
+    logger.error({ err: error }, "Error details:");
     throw error;
   }
 

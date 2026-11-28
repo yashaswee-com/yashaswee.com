@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState } from "react";
 
 import { Button } from "@/components/ui/button";
 import { useConstantsQuery, SITE as FALLBACK_SITE } from "@/features/constants";
@@ -80,22 +80,6 @@ const FeaturedAchievements = (props: FeaturedAchievementsProps) => {
     isLoading: queryLoading,
     error: queryError,
   });
-
-  // Log query results for debugging
-  useEffect(() => {
-    if (queryData && queryData.length > 0) {
-      console.log(
-        "[OK] Featured achievements loaded from Supabase:",
-        queryData.length
-      );
-    }
-    if (queryError) {
-      console.error(
-        "[ERROR] Error loading featured achievements from database:",
-        queryError
-      );
-    }
-  }, [queryData, queryError]);
 
   const handleCelebrate = () => {
     setShowConfetti(true);

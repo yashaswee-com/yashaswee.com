@@ -23,9 +23,14 @@ import { useLocale } from "@/components/providers/locale-provider";
 import { ContentState } from "@/components/ui/content-state";
 import { DataState } from "@/lib/enums";
 import { resolveCollectionData } from "@/lib/state/resolve-data-state";
+import { createLogger } from "@/lib/logger";
 
 import { useHeroQuery } from "../hooks/use-hero-query";
 import { HERO_ITEMS } from "../data/hero";
+
+const logger = createLogger({
+  module: "features/hero/components/carousel-hero",
+});
 
 export interface GalleryProps {
   tagline?: string;
@@ -66,17 +71,17 @@ const CarouselHero = ({ tagline, items: itemsProp }: GalleryProps) => {
       await audioManager.play("HERO_VOICE", {
         volume: 0.8,
         onStart: () => {
-          console.log("Playing hero voice introduction");
+          logger.info("Playing hero voice introduction");
         },
         onEnd: () => {
-          console.log("Hero voice introduction completed");
+          logger.info("Hero voice introduction completed");
         },
         onError: (error) => {
-          console.error("Error playing hero voice:", error);
+          logger.error({ err: error }, "Error playing hero voice:");
         },
       });
     } catch (error) {
-      console.error("Failed to play hero voice:", error);
+      logger.error({ err: error }, "Failed to play hero voice:");
     }
   };
 

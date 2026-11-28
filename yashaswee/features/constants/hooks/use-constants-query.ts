@@ -4,6 +4,7 @@
 
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 
+import { withQueryLogging } from "@/lib/state/with-query-logging";
 import { isSupabaseBrowserConfigured } from "@/lib/supabase";
 
 import { fetchConstants } from "../lib/constants";
@@ -26,7 +27,7 @@ interface UseConstantsQueryOptions {
 export function useConstantsQuery(options: UseConstantsQueryOptions = {}) {
   return useQuery({
     queryKey: constantsQueryKeys.detail(),
-    queryFn: fetchConstants,
+    queryFn: () => withQueryLogging("constants", fetchConstants),
     enabled: options.enabled !== false && isSupabaseBrowserConfigured(),
     staleTime: 5 * 60 * 1000, // 5 minutes
     gcTime: 10 * 60 * 1000, // 10 minutes (formerly cacheTime)
@@ -40,7 +41,7 @@ export function useRefetchConstants() {
   const queryClient = useQueryClient();
   return useMutation({
     mutationFn: async () => {
-      const constants = await fetchConstants();
+      const constants = await withQueryLogging("constants", fetchConstants);
       queryClient.setQueryData(constantsQueryKeys.detail(), constants);
       return constants;
     },

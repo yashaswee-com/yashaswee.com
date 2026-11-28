@@ -1,7 +1,5 @@
 "use client";
 
-import { useEffect } from "react";
-
 import { SITE } from "@/features/constants";
 import { Stat } from "@/types";
 import { CountingNumber } from "@/components/ui/shadcn-io/counting-number";
@@ -43,19 +41,6 @@ const Statistics = ({
     isLoading: queryLoading,
     error: queryError,
   });
-
-  // Log query results for debugging
-  useEffect(() => {
-    if (queryData && queryData.length > 0) {
-      console.log("[OK] Statistics loaded from Supabase:", queryData.length);
-    }
-    if (queryError) {
-      console.error(
-        "[ERROR] Error loading statistics from database:",
-        queryError
-      );
-    }
-  }, [queryData, queryError]);
 
   if (dataState !== DataState.Available && dataState !== DataState.Stale) {
     return (

@@ -1,7 +1,5 @@
 "use client";
 
-import { useEffect } from "react";
-
 import { CldLogoImage } from "@/components/ui/cld-image";
 import { EducationItem } from "@/types";
 import { getPublicItems } from "@/lib/filtering";
@@ -45,19 +43,6 @@ const Education = ({ title, filteredData: propEducation }: EducationProps) => {
     isLoading: queryLoading,
     error: queryError,
   });
-
-  // Log query results for debugging
-  useEffect(() => {
-    if (queryData && queryData.length > 0) {
-      console.log("[OK] Education loaded from Supabase:", queryData.length);
-    }
-    if (queryError) {
-      console.error(
-        "[ERROR] Error loading education from database:",
-        queryError
-      );
-    }
-  }, [queryData, queryError]);
 
   // Filter education using the three-level filtering system
   const publicEducation = getPublicItems(education);

@@ -3,11 +3,16 @@
  */
 
 import { supabase, getOrCreateCategory, logResult } from "@/scripts/utils";
+import { createLogger } from "@/lib/logger";
 
 import { ACHIEVEMENTS } from "../data/achievements";
 
+const logger = createLogger({
+  module: "features/achievements/scripts/seed-achievements",
+});
+
 async function seedAchievements() {
-  console.log("[SEED] Seeding achievements...");
+  logger.info("[SEED] Seeding achievements...");
 
   const achievementsToInsert = await Promise.all(
     ACHIEVEMENTS.map(async (achievement) => {
@@ -52,7 +57,7 @@ async function seedAchievements() {
   logResult("achievements", !error, achievementsToInsert.length, error);
 
   if (error) {
-    console.error("Error details:", error);
+    logger.error({ err: error }, "Error details:");
     throw error;
   }
 

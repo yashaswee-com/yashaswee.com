@@ -2,6 +2,8 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 
 import { isSupabaseBrowserConfigured } from "@/lib/supabase";
 
+import { withQueryLogging } from "./with-query-logging";
+
 interface CollectionQueryConfig<Item, Options extends object> {
   resource: string;
   fetcher: (options?: Options) => Promise<Item[]>;
@@ -24,7 +26,8 @@ export function createCollectionQuery<
     const { enabled = true, ...filters } = options;
     return useQuery({
       queryKey: queryKeys.list(filters as Options),
-      queryFn: () => fetcher(filters as Options),
+      queryFn: () =>
+        withQueryLogging(resource, () => fetcher(filters as Options)),
       enabled: enabled && isSupabaseBrowserConfigured(),
       staleTime: 5 * 60 * 1000,
       gcTime: 10 * 60 * 1000,
@@ -35,7 +38,7 @@ export function createCollectionQuery<
     const queryClient = useQueryClient();
     return useMutation({
       mutationFn: async (options?: Options) => {
-        const items = await fetcher(options);
+        const items = await withQueryLogging(resource, () => fetcher(options));
         queryClient.setQueryData(queryKeys.list(options), items);
         return items;
       },

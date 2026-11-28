@@ -62,19 +62,6 @@ const Gallery = ({
     error: queryError,
   });
 
-  // Log query results for debugging
-  useEffect(() => {
-    if (queryData && queryData.length > 0) {
-      console.log("[OK] Gallery items loaded from Supabase:", queryData.length);
-    }
-    if (queryError) {
-      console.error(
-        "[ERROR] Error loading gallery items from database:",
-        queryError
-      );
-    }
-  }, [queryData, queryError]);
-
   useEffect(() => {
     if (!carouselApi) {
       return;

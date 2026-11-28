@@ -1,6 +1,5 @@
 "use client";
 
-import { useEffect } from "react";
 import AutoScroll from "embla-carousel-auto-scroll";
 
 import {
@@ -45,16 +44,6 @@ const Badges = ({ heading, badges: propBadges }: BadgesProps) => {
     isLoading: queryLoading,
     error: queryError,
   });
-
-  // Log query results for debugging
-  useEffect(() => {
-    if (queryData && queryData.length > 0) {
-      console.log("[OK] Badges loaded from Supabase:", queryData.length);
-    }
-    if (queryError) {
-      console.error("[ERROR] Error loading badges from database:", queryError);
-    }
-  }, [queryData, queryError]);
 
   if (dataState !== DataState.Available && dataState !== DataState.Stale) {
     return (

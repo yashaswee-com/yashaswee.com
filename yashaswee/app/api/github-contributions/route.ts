@@ -1,6 +1,9 @@
 import { NextRequest } from "next/server";
 
 import { fetchDataForAllYears } from "@/lib/github/fetch";
+import { createLogger } from "@/lib/logger";
+
+const logger = createLogger({ module: "app/api/github-contributions/route" });
 
 export const revalidate = 3600;
 
@@ -47,7 +50,7 @@ export async function GET(req: NextRequest) {
       },
     });
   } catch (err) {
-    console.error(err);
+    logger.error({ err }, "Failed to fetch GitHub contributions");
     return new Response(JSON.stringify({ error: "failed to fetch" }), {
       status: 500,
       headers: { "content-type": "application/json" },

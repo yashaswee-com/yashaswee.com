@@ -1,3 +1,6 @@
+import { createLogger } from "@/lib/logger";
+
+const logger = createLogger({ module: "scripts/seed-runner" });
 export interface SeedCommand {
   name: string;
   execute: () => Promise<unknown>;
@@ -34,7 +37,7 @@ export async function runSeedCommands(commands: readonly SeedCommand[]) {
     }
 
     for (const command of ready) {
-      console.log(`\n[SEED] ${command.name}`);
+      logger.info(`\n[SEED] ${command.name}`);
       try {
         await command.execute();
         completed.add(command.name);

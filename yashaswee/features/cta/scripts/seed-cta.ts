@@ -2,7 +2,11 @@
  * Seed CTA
  */
 
+import { createLogger } from "@/lib/logger";
+
 import { supabase, logResult } from "../../../scripts/utils";
+
+const logger = createLogger({ module: "features/cta/scripts/seed-cta" });
 
 // CTA data without JSX
 const CTA_DATA = {
@@ -16,7 +20,7 @@ const CTA_DATA = {
 };
 
 async function seedCta() {
-  console.log("[SEED] Seeding CTA...");
+  logger.info("[SEED] Seeding CTA...");
 
   // Delete existing CTA (there should only be one)
   await supabase.from("cta").delete().neq("id", "");
@@ -34,7 +38,7 @@ async function seedCta() {
   logResult("cta", !error, 1, error);
 
   if (error) {
-    console.error("Error details:", error);
+    logger.error({ err: error }, "Error details:");
     throw error;
   }
 

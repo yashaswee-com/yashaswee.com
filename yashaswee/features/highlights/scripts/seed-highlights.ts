@@ -2,11 +2,17 @@
  * Seed Highlights
  */
 
+import { createLogger } from "@/lib/logger";
+
 import { HIGHLIGHTS } from "../data/highlights";
 import { supabase, logResult } from "../../../scripts/utils";
 
+const logger = createLogger({
+  module: "features/highlights/scripts/seed-highlights",
+});
+
 async function seedHighlights() {
-  console.log("[SEED] Seeding highlights...");
+  logger.info("[SEED] Seeding highlights...");
 
   // Delete existing highlights to avoid duplicates
   const [{ error: relationDeleteError }, { error: highlightDeleteError }] =
@@ -78,9 +84,9 @@ async function seedHighlights() {
             .single();
 
           if (error) {
-            console.error(
-              `Error creating related person ${related.name}:`,
-              error
+            logger.error(
+              { err: error },
+              `Error creating related person ${related.name}:`
             );
             continue;
           }
@@ -111,8 +117,8 @@ async function seedHighlights() {
     }
   }
 
-  console.log(`[OK] Created ${relatedPeopleMap.size} related people`);
-  console.log("[OK] Highlight relationships created");
+  logger.info(`[OK] Created ${relatedPeopleMap.size} related people`);
+  logger.info("[OK] Highlight relationships created");
 
   return highlightsData;
 }

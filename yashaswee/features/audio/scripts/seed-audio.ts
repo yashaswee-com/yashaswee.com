@@ -2,11 +2,15 @@
  * Seed Audio Config
  */
 
+import { createLogger } from "@/lib/logger";
+
 import { AUDIO_SOUNDS } from "../data/audio";
 import { supabase, logResult } from "../../../scripts/utils";
 
+const logger = createLogger({ module: "features/audio/scripts/seed-audio" });
+
 async function seedAudio() {
-  console.log("[SEED] Seeding audio config...");
+  logger.info("[SEED] Seeding audio config...");
 
   const audioToInsert = Object.values(AUDIO_SOUNDS).map((audio) => ({
     name: audio.name,
@@ -28,7 +32,7 @@ async function seedAudio() {
   logResult("audio_config", !error, audioToInsert.length, error);
 
   if (error) {
-    console.error("Error details:", error);
+    logger.error({ err: error }, "Error details:");
     throw error;
   }
 

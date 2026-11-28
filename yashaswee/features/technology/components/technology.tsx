@@ -147,19 +147,6 @@ const Technology = ({
     error: queryError,
   });
 
-  // Log query results for debugging
-  useEffect(() => {
-    if (queryData && queryData.length > 0) {
-      console.log("[OK] Technologies loaded from Supabase:", queryData.length);
-    }
-    if (queryError) {
-      console.error(
-        "[ERROR] Error loading technologies from database:",
-        queryError
-      );
-    }
-  }, [queryData, queryError]);
-
   // Filter technologies using the three-level filtering system
   const filteredTechnologies = getPublicItems(technologies);
 

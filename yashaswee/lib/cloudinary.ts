@@ -4,6 +4,10 @@
 
 import { getCldImageUrl } from "next-cloudinary";
 
+import { createLogger } from "@/lib/logger";
+
+const logger = createLogger({ module: "lib/cloudinary" });
+
 export interface CloudinaryConfig {
   cloudName: string;
   version?: string;
@@ -55,7 +59,7 @@ export function extractPublicId(url: string): string | null {
     // Remove file extension if present
     return publicId.replace(/\.[^/.]+$/, "");
   } catch {
-    console.warn("Invalid Cloudinary URL:", url);
+    logger.warn("Invalid Cloudinary URL");
     return null;
   }
 }
@@ -90,7 +94,7 @@ export function extractCloudinaryConfig(url: string): CloudinaryConfig | null {
       transformations: urlObj.searchParams.get("t") || undefined,
     };
   } catch {
-    console.warn("Invalid Cloudinary URL:", url);
+    logger.warn("Invalid Cloudinary URL");
     return null;
   }
 }
@@ -183,7 +187,7 @@ export function getOptimizedUrl(
 
     return getCldImageUrl(options);
   } catch (error) {
-    console.warn("Failed to generate optimized URL:", error);
+    logger.warn({ err: error }, "Failed to generate optimized URL:");
     // Fallback to basic URL
     return buildCloudinaryUrl(publicId, config);
   }
@@ -209,7 +213,7 @@ export function createFallbackUrl(url: string): string {
     // Create a basic fallback URL with the public ID
     return buildCloudinaryUrl(publicId, config);
   } catch (error) {
-    console.warn("Failed to create fallback URL:", error);
+    logger.warn({ err: error }, "Failed to create fallback URL:");
     return url; // Return original URL as last resort
   }
 }

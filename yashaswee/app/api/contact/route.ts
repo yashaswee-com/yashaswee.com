@@ -6,6 +6,9 @@ import {
   createContactProvider,
   parseContactMessage,
 } from "@/lib/contact/contact-service";
+import { createLogger } from "@/lib/logger";
+
+const logger = createLogger({ module: "app/api/contact/route" });
 
 export async function POST(request: NextRequest) {
   let message;
@@ -25,7 +28,7 @@ export async function POST(request: NextRequest) {
     );
   } catch (error) {
     if (error instanceof ContactConfigurationError) {
-      console.error(error.message);
+      logger.error(error.message);
       return NextResponse.json(
         { error: "Server configuration error" },
         { status: 500 }
@@ -33,14 +36,14 @@ export async function POST(request: NextRequest) {
     }
 
     if (error instanceof ContactProviderError) {
-      console.error("Contact provider error:", error.message);
+      logger.error({ errorMessage: error.message }, "Contact provider error:");
       return NextResponse.json(
         { error: error.message },
         { status: error.status >= 500 ? 502 : 400 }
       );
     }
 
-    console.error("Contact form error:", error);
+    logger.error({ err: error }, "Contact form error:");
     return NextResponse.json(
       { error: "Internal server error" },
       { status: 500 }

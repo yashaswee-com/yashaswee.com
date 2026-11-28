@@ -3,8 +3,11 @@
  */
 
 import { brand } from "@/lib/config";
+import { createLogger } from "@/lib/logger";
 
 import { supabase, logResult } from "../../../scripts/utils";
+
+const logger = createLogger({ module: "features/footer/scripts/seed-footer" });
 
 // Footer data without JSX
 const FOOTER_SECTIONS_DATA = [
@@ -32,7 +35,7 @@ const FOOTER_SECTIONS_DATA = [
 ];
 
 async function seedFooter() {
-  console.log("[SEED] Seeding footer...");
+  logger.info("[SEED] Seeding footer...");
 
   // Delete existing footer sections and links
   await supabase.from("footer_links").delete().neq("id", "");
@@ -82,12 +85,12 @@ async function seedFooter() {
       .insert(linksToInsert);
 
     if (linksError) {
-      console.error(
-        `Error seeding links for section ${section.title}:`,
-        linksError
+      logger.error(
+        { err: linksError },
+        `Error seeding links for section ${section.title}:`
       );
     } else {
-      console.log(
+      logger.info(
         `[OK] Seeded ${linksToInsert.length} links for ${section.title}`
       );
     }

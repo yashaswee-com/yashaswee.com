@@ -1,6 +1,5 @@
 "use client";
 
-import { useEffect } from "react";
 import { ArrowRight } from "lucide-react";
 
 import { CldImageWrapper } from "@/components/ui/cld-image";
@@ -48,19 +47,6 @@ const MediaPress = ({
     isLoading: queryLoading,
     error: queryError,
   });
-
-  // Log query results for debugging
-  useEffect(() => {
-    if (queryData && queryData.length > 0) {
-      console.log("[OK] Media press loaded from Supabase:", queryData.length);
-    }
-    if (queryError) {
-      console.error(
-        "[ERROR] Error loading media press from database:",
-        queryError
-      );
-    }
-  }, [queryData, queryError]);
 
   if (dataState !== DataState.Available && dataState !== DataState.Stale) {
     return (

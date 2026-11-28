@@ -2,6 +2,8 @@
  * Seed Education
  */
 
+import { createLogger } from "@/lib/logger";
+
 import { EDUCATION } from "../data/education";
 import {
   supabase,
@@ -9,8 +11,12 @@ import {
   logResult,
 } from "../../../scripts/utils";
 
+const logger = createLogger({
+  module: "features/education/scripts/seed-education",
+});
+
 async function seedEducation() {
-  console.log("[SEED] Seeding education...");
+  logger.info("[SEED] Seeding education...");
 
   const educationToInsert = await Promise.all(
     EDUCATION.map(async (edu) => {
@@ -43,7 +49,7 @@ async function seedEducation() {
   logResult("education", !error, educationToInsert.length, error);
 
   if (error) {
-    console.error("Error details:", error);
+    logger.error({ err: error }, "Error details:");
     throw error;
   }
 

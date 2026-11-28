@@ -1,6 +1,5 @@
 "use client";
 
-import { useEffect } from "react";
 import { getCldImageUrl } from "next-cloudinary";
 
 import { Avatar, AvatarImage } from "@/components/ui/avatar";
@@ -50,19 +49,6 @@ const Testimonial = ({
     isLoading: queryLoading,
     error: queryError,
   });
-
-  // Log query results for debugging
-  useEffect(() => {
-    if (queryData && queryData.length > 0) {
-      console.log("[OK] Testimonials loaded from Supabase:", queryData.length);
-    }
-    if (queryError) {
-      console.error(
-        "[ERROR] Error loading testimonials from database:",
-        queryError
-      );
-    }
-  }, [queryData, queryError]);
 
   if (dataState !== DataState.Available && dataState !== DataState.Stale) {
     return (

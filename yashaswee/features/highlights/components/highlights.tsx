@@ -72,19 +72,6 @@ const Highlights = (props: HighlightsProps) => {
     error: queryError,
   });
 
-  // Log query results for debugging
-  useEffect(() => {
-    if (queryData && queryData.length > 0) {
-      console.log("[OK] Highlights loaded from Supabase:", queryData.length);
-    }
-    if (queryError) {
-      console.error(
-        "[ERROR] Error loading highlights from database:",
-        queryError
-      );
-    }
-  }, [queryData, queryError]);
-
   // Filter highlights using the three-level filtering system
   const filteredHighlights = getPublicItems(highlights);
 

@@ -10,6 +10,9 @@ import React, { createContext, useContext, useEffect, useState } from "react";
 
 import { getAudioManager } from "@/lib/audio-manager";
 import { AUDIO_SOUNDS } from "@/features/audio";
+import { createLogger } from "@/lib/logger";
+
+const logger = createLogger({ module: "components/audio-provider" });
 
 interface AudioContextType {
   masterVolume: number;
@@ -53,9 +56,9 @@ export function AudioProvider({
       const prepareAudio = async () => {
         try {
           await getAudioManager().preloadAllAudio();
-          console.log("[AudioProvider] Audio system preloaded successfully");
+          logger.debug("Audio system preloaded");
         } catch (error) {
-          console.log("[AudioProvider] Failed to preload audio system:", error);
+          logger.error({ err: error }, "Failed to preload audio system");
         }
       };
 

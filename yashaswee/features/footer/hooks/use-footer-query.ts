@@ -5,6 +5,7 @@
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 
 import { isSupabaseBrowserConfigured } from "@/lib/supabase";
+import { withQueryLogging } from "@/lib/state/with-query-logging";
 
 import { fetchFooter } from "../lib/footer";
 export const footerQueryKeys = {
@@ -22,7 +23,7 @@ interface UseFooterQueryOptions {
 export function useFooterQuery(options: UseFooterQueryOptions = {}) {
   return useQuery({
     queryKey: footerQueryKeys.list(),
-    queryFn: () => fetchFooter(),
+    queryFn: () => withQueryLogging("footer", fetchFooter),
     enabled: options.enabled !== false && isSupabaseBrowserConfigured(),
     staleTime: 5 * 60 * 1000, // 5 minutes
     gcTime: 10 * 60 * 1000, // 10 minutes (formerly cacheTime)
@@ -36,7 +37,7 @@ export function useRefetchFooter() {
   const queryClient = useQueryClient();
   return useMutation({
     mutationFn: async () => {
-      const sections = await fetchFooter();
+      const sections = await withQueryLogging("footer", fetchFooter);
       queryClient.setQueryData(footerQueryKeys.list(), sections);
       return sections;
     },

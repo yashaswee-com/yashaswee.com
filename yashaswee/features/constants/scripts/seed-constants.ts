@@ -3,12 +3,17 @@
  */
 
 import type { Database } from "@/types/supabase";
+import { createLogger } from "@/lib/logger";
 
 import { supabase, logResult } from "../../../scripts/utils";
 import { PROFILE_DATA, SITE_DATA } from "../../../scripts/constants-data";
 
+const logger = createLogger({
+  module: "features/constants/scripts/seed-constants",
+});
+
 async function seedConstants() {
-  console.log("[SEED] Seeding person and site config...");
+  logger.info("[SEED] Seeding person and site config...");
 
   // Seed Person
   const personData = {
@@ -80,9 +85,9 @@ async function seedConstants() {
       .insert(socialLinksToInsert);
 
     if (socialError) {
-      console.error("Error seeding social links:", socialError);
+      logger.error({ err: socialError }, "Error seeding social links:");
     } else {
-      console.log(`[OK] Seeded ${socialLinksToInsert.length} social links`);
+      logger.info(`[OK] Seeded ${socialLinksToInsert.length} social links`);
     }
   }
 
@@ -143,9 +148,9 @@ async function seedConstants() {
       .insert(sectionsToInsert);
 
     if (sectionsError) {
-      console.error("Error seeding site sections:", sectionsError);
+      logger.error({ err: sectionsError }, "Error seeding site sections:");
     } else {
-      console.log(`[OK] Seeded ${sectionsToInsert.length} site sections`);
+      logger.info(`[OK] Seeded ${sectionsToInsert.length} site sections`);
     }
   }
 

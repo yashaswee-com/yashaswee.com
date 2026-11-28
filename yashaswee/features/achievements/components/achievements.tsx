@@ -1,7 +1,5 @@
 "use client";
 
-import { useEffect } from "react";
-
 import { Achievement } from "@/types";
 import { CldImageWrapper } from "@/components/ui/cld-image";
 import { getPublicItems } from "@/lib/filtering";
@@ -95,19 +93,6 @@ const Achievements = ({
     isLoading: queryLoading,
     error: queryError,
   });
-
-  // Log query results for debugging
-  useEffect(() => {
-    if (queryData && queryData.length > 0) {
-      console.log("[OK] Achievements loaded from Supabase:", queryData.length);
-    }
-    if (queryError) {
-      console.error(
-        "[ERROR] Error loading achievements from database:",
-        queryError
-      );
-    }
-  }, [queryData, queryError]);
 
   // Filter achievements using the three-level filtering system
   const filteredAchievements = getPublicItems(achievements);

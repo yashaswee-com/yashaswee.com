@@ -1,7 +1,5 @@
 "use client";
 
-import { useEffect } from "react";
-
 import { CldImageWrapper, CldLogoImage } from "@/components/ui/cld-image";
 import { Separator } from "@/components/ui/separator";
 import { SITE } from "@/features/constants";
@@ -46,22 +44,6 @@ const PositionOfResponsibilities = ({
     isLoading: queryLoading,
     error: queryError,
   });
-
-  // Log query results for debugging
-  useEffect(() => {
-    if (queryData && queryData.length > 0) {
-      console.log(
-        "[OK] Positions of responsibility loaded from Supabase:",
-        queryData.length
-      );
-    }
-    if (queryError) {
-      console.error(
-        "[ERROR] Error loading positions from database:",
-        queryError
-      );
-    }
-  }, [queryData, queryError]);
 
   if (dataState !== DataState.Available && dataState !== DataState.Stale) {
     return (
