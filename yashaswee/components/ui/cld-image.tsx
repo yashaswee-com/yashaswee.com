@@ -1,11 +1,15 @@
 "use client";
 
-import { CldImage as NextCldImage, CldImageProps } from "next-cloudinary";
-import { useState, memo, useMemo } from "react";
+import { memo, useMemo, useState } from "react";
+import type { ImgHTMLAttributes } from "react";
 
 import { extractPublicId } from "@/lib/cloudinary";
 
-export interface CldImageWrapperProps extends Omit<CldImageProps, "src"> {
+export interface CldImageWrapperProps
+  extends Omit<
+    ImgHTMLAttributes<HTMLImageElement>,
+    "src" | "width" | "height"
+  > {
   src: string;
   alt: string;
   className?: string;
@@ -13,7 +17,6 @@ export interface CldImageWrapperProps extends Omit<CldImageProps, "src"> {
   sizes?: string;
   quality?: number;
   format?: "auto" | "webp" | "avif" | "jpg" | "png";
-  placeholder?: "blur" | "empty";
   loading?: "lazy" | "eager";
   preset?:
     | "thumbnail"
@@ -50,7 +53,6 @@ function CldImageWrapperBase({
   sizes,
   quality = 50,
   format = "auto",
-  placeholder = "empty",
   loading = "lazy",
   preset,
   width,
@@ -85,13 +87,36 @@ function CldImageWrapperBase({
     };
   }, [height, presetValues?.height, presetValues?.width, width]);
 
-  // Note: Individual props are used instead of merged transformations object
+  const imageUrl = useMemo(() => {
+    if (isNonCloudinaryUrl) return src;
+
+    const cloudName =
+      process.env.NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME ?? "dmkku8emk";
+    const transformations = [
+      "c_limit",
+      `w_${finalWidth}`,
+      `h_${finalHeight}`,
+      `f_${format}`,
+      `q_${presetValues?.quality ?? quality}`,
+    ].join(",");
+
+    return `https://res.cloudinary.com/${cloudName}/image/upload/${transformations}/${publicId}`;
+  }, [
+    finalHeight,
+    finalWidth,
+    format,
+    isNonCloudinaryUrl,
+    presetValues?.quality,
+    publicId,
+    quality,
+    src,
+  ]);
 
   // If source is non-Cloudinary URL, return regular img
   if (isNonCloudinaryUrl) {
     return (
       <img
-        src={src}
+        src={imageUrl}
         alt={alt}
         className={className}
         width={finalWidth}
@@ -122,18 +147,16 @@ function CldImageWrapperBase({
   }
 
   return (
-    <NextCldImage
-      src={publicId}
+    <img
+      src={imageUrl}
       alt={alt}
       width={finalWidth}
       height={finalHeight}
       className={className}
-      priority={priority}
-      sizes={sizes ?? `(max-width: 767px) 100vw, ${finalWidth}px`}
-      quality={presetValues?.quality ?? quality}
-      format={format}
-      placeholder={placeholder}
       loading={priority ? undefined : loading}
+      fetchPriority={priority ? "high" : "auto"}
+      decoding="async"
+      sizes={sizes ?? `(max-width: 767px) 100vw, ${finalWidth}px`}
       onError={() => setHasError(true)}
       {...props}
     />

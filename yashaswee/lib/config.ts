@@ -125,6 +125,10 @@ export const analytics = {
   metaPixel: process.env.NEXT_PUBLIC_META_PIXEL_ID || "",
 } as const;
 
+export const calendar = {
+  bookingUrl: process.env.NEXT_PUBLIC_CALCOM_URL || "https://cal.com/yashaswee",
+} as const;
+
 // Content configuration
 export const content = {
   enableRSS: true,

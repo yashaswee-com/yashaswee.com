@@ -1,0 +1,24 @@
+name: Production Release
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: production-release
+  cancel-in-progress: false
+
+jobs:
+  quality:
+    uses: ./.github/workflows/quality.yml
+
+  release:
+    needs: quality
+    runs-on: ubuntu-latest
+    steps:
+      - name: Mark Production Build Ready
+        run: echo "Checks passed. Vercel will deploy this revision automatically."

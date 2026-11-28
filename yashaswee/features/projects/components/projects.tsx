@@ -127,7 +127,7 @@ const Projects = ({ projects: projectsProp }: ProjectProps) => {
                               className="size-12"
                             />
                           )}
-                          <h3
+                          <span
                             className={`text-xl font-semibold ${
                               tab.id === activeTabId
                                 ? "text-foreground"
@@ -135,7 +135,7 @@ const Projects = ({ projects: projectsProp }: ProjectProps) => {
                             }`}
                           >
                             {tab.title}
-                          </h3>
+                          </span>
                         </span>
                         <div className="flex items-center gap-2">
                           <Status
@@ -205,7 +205,7 @@ const Projects = ({ projects: projectsProp }: ProjectProps) => {
                               }}
                               className="cursor-pointer py-5 no-underline! transition"
                             >
-                              <h4
+                              <span
                                 className={`text-xl font-semibold ${
                                   tab.id === activeTabId
                                     ? "text-foreground"
@@ -216,7 +216,7 @@ const Projects = ({ projects: projectsProp }: ProjectProps) => {
                                   acc.title,
                                   config.textLengths.medium
                                 )}
-                              </h4>
+                              </span>
                             </AccordionTrigger>
                             <AccordionContent>
                               <p className="mt-3 text-muted-foreground">

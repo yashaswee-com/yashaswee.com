@@ -1,6 +1,5 @@
 "use client";
 
-import React, { useState } from "react";
 import { FaPaperPlane } from "react-icons/fa";
 
 import { Input } from "@/components/ui/input";
@@ -8,7 +7,7 @@ import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { useConstantsQuery, SITE as FALLBACK_SITE } from "@/features/constants";
 import { useLocale } from "@/components/providers/locale-provider";
-import { FormState } from "@/lib/enums";
+import { calendar } from "@/lib/config";
 
 import { RainbowButton } from "../magicui/rainbow-button";
 import { HeadingWithIcon } from "../ui/heading";
@@ -37,46 +36,6 @@ const Contact = (props: ContactProps) => {
 
   const icon =
     siteConfig?.section?.contact?.icon || FALLBACK_SITE.section.contact.icon;
-  const [isSubmitting, setIsSubmitting] = useState(false);
-  const [submitStatus, setSubmitStatus] = useState<FormState>(FormState.Idle);
-  const [errorMessage, setErrorMessage] = useState("");
-
-  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
-    e.preventDefault();
-    const form = e.currentTarget;
-    setIsSubmitting(true);
-    setSubmitStatus(FormState.Submitting);
-    setErrorMessage("");
-
-    try {
-      const values = new FormData(form);
-      const formData = Object.fromEntries(values);
-
-      const response = await fetch("/api/contact", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify(formData),
-      });
-
-      const result = await response.json();
-
-      if (response.ok) {
-        setSubmitStatus(FormState.Success);
-        form.reset();
-      } else {
-        setSubmitStatus(FormState.Error);
-        setErrorMessage(result.error || content.contact.failure);
-      }
-    } catch {
-      setSubmitStatus(FormState.Error);
-      setErrorMessage(content.contact.network);
-    } finally {
-      setIsSubmitting(false);
-    }
-  };
-
   return (
     <section className="py-8">
       <div className="container">
@@ -92,79 +51,85 @@ const Contact = (props: ContactProps) => {
               <p className="text-muted-foreground italic">{description}</p>
             </div>
           </div>
-          <form
-            onSubmit={handleSubmit}
-            className="mx-auto flex max-w-3xl flex-col gap-6 rounded-lg border p-10"
-          >
-            <div className="flex gap-4">
-              <div className="grid w-full items-center gap-1.5">
-                <Label htmlFor="firstname">{content.contact.firstName}</Label>
-                <Input
-                  type="text"
-                  id="firstname"
-                  name="firstname"
-                  placeholder={content.contact.firstName}
-                />
-              </div>
-              <div className="grid w-full items-center gap-1.5">
-                <Label htmlFor="lastname">{content.contact.lastName}</Label>
-                <Input
-                  type="text"
-                  id="lastname"
-                  name="lastname"
-                  placeholder={content.contact.lastName}
-                />
-              </div>
-            </div>
-            <div className="grid w-full items-center gap-1.5">
-              <Label htmlFor="email">{content.contact.email}</Label>
-              <Input
-                type="email"
-                id="email"
-                name="email"
-                placeholder={content.contact.email}
-                required
-              />
-            </div>
-            <div className="grid w-full items-center gap-1.5">
-              <Label htmlFor="subject">{content.contact.subject}</Label>
-              <Input
-                type="text"
-                id="subject"
-                name="subject"
-                placeholder={content.contact.subject}
-              />
-            </div>
-            <div className="grid w-full gap-1.5">
-              <Label htmlFor="message">{content.contact.message}</Label>
-              <Textarea
-                placeholder={content.contact.messagePlaceholder}
-                id="message"
-                name="message"
-              />
-            </div>
-
-            {/* Status Messages */}
-            {submitStatus === FormState.Success && (
-              <div className="rounded-md bg-green-50 p-4 text-green-800">
-                {content.contact.success}
-              </div>
-            )}
-            {submitStatus === FormState.Error && (
-              <div className="rounded-md bg-red-50 p-4 text-red-800">
-                {errorMessage}
-              </div>
-            )}
-
-            <RainbowButton
-              type="submit"
-              className="w-full"
-              disabled={isSubmitting}
+          <form className="mx-auto flex max-w-3xl flex-col gap-6 rounded-lg border p-10">
+            <fieldset
+              className="flex flex-col gap-6 opacity-60"
+              disabled
+              aria-describedby="contact-form-disabled"
             >
-              {isSubmitting ? content.contact.sending : content.contact.send}
-              <FaPaperPlane className="size-3 ml-1" />
-            </RainbowButton>
+              <p
+                id="contact-form-disabled"
+                className="text-muted-foreground text-sm"
+              >
+                The contact form is temporarily unavailable. Please use the
+                calendar below to book a time with me.
+              </p>
+              <div className="flex gap-4">
+                <div className="grid w-full items-center gap-1.5">
+                  <Label htmlFor="firstname">{content.contact.firstName}</Label>
+                  <Input
+                    type="text"
+                    id="firstname"
+                    name="firstname"
+                    placeholder={content.contact.firstName}
+                  />
+                </div>
+                <div className="grid w-full items-center gap-1.5">
+                  <Label htmlFor="lastname">{content.contact.lastName}</Label>
+                  <Input
+                    type="text"
+                    id="lastname"
+                    name="lastname"
+                    placeholder={content.contact.lastName}
+                  />
+                </div>
+              </div>
+              <div className="grid w-full items-center gap-1.5">
+                <Label htmlFor="email">{content.contact.email}</Label>
+                <Input
+                  type="email"
+                  id="email"
+                  name="email"
+                  placeholder={content.contact.email}
+                  required
+                />
+              </div>
+              <div className="grid w-full items-center gap-1.5">
+                <Label htmlFor="subject">{content.contact.subject}</Label>
+                <Input
+                  type="text"
+                  id="subject"
+                  name="subject"
+                  placeholder={content.contact.subject}
+                />
+              </div>
+              <div className="grid w-full gap-1.5">
+                <Label htmlFor="message">{content.contact.message}</Label>
+                <Textarea
+                  placeholder={content.contact.messagePlaceholder}
+                  id="message"
+                  name="message"
+                />
+              </div>
+
+              <RainbowButton type="button" className="w-full" disabled>
+                {content.contact.send}
+                <FaPaperPlane className="ml-1 size-3" />
+              </RainbowButton>
+            </fieldset>
           </form>
+        </div>
+        <div className="mx-auto mt-12 max-w-5xl">
+          <h2 className="mb-6 text-center text-3xl font-semibold">
+            Book a conversation
+          </h2>
+          <iframe
+            src={`${calendar.bookingUrl}?embed=true`}
+            title="Book a meeting with Yashaswee Kesharwani"
+            className="h-[720px] w-full rounded-lg border bg-background"
+            loading="lazy"
+            referrerPolicy="strict-origin-when-cross-origin"
+          />
         </div>
       </div>
     </section>

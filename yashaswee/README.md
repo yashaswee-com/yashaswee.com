@@ -106,7 +106,7 @@ The portfolio has been continuously updated with new features and improvements:
 - **Testimonials**: Client and colleague recommendations with rating system
 - **FAQ**: Frequently asked questions
 - **Community**: Social links and community engagement
-- **Contact**: Contact form with Mailchimp integration
+- **Contact**: Disabled contact form retained for future Mailchimp integration, plus an embedded Cal.com booking calendar
 
 ### Developer Experience
 
@@ -193,6 +193,8 @@ The portfolio has been continuously updated with new features and improvements:
 - **Sentry 10.10.0**: Error tracking and performance monitoring with automatic instrumentation
 - **Google Analytics**: Web analytics (configurable)
 - **Google Tag Manager**: Tag management (configurable)
+- **Vercel Web Analytics**: Visitor and page analytics
+- **Vercel Speed Insights**: Real-user performance monitoring
 - **Vercel Cron Monitors**: Automatic monitoring integration
 
 ### Styling & Typography
@@ -241,6 +243,7 @@ cp .env.example .env.local
 NEXT_PUBLIC_BASE_URL=https://yashaswee.com
 NEXT_PUBLIC_GTM_ID=GTM-XXXXXXX
 NEXT_PUBLIC_META_PIXEL_ID=your-numeric-meta-pixel-id
+NEXT_PUBLIC_CALCOM_URL=https://cal.com/yashaswee
 
 # Mailchimp Configuration (for contact form)
 MAILCHIMP_API_KEY=your_mailchimp_api_key_here
@@ -507,6 +510,7 @@ export const config = {
 NEXT_PUBLIC_BASE_URL=https://yashaswee.com
 NEXT_PUBLIC_GTM_ID=GTM-XXXXXXX
 NEXT_PUBLIC_META_PIXEL_ID=your-numeric-meta-pixel-id
+NEXT_PUBLIC_CALCOM_URL=https://cal.com/yashaswee
 
 # Mailchimp Configuration (for contact form)
 MAILCHIMP_API_KEY=your_mailchimp_api_key_here
@@ -641,6 +645,7 @@ npm run format       # Format code with Prettier
 NEXT_PUBLIC_BASE_URL=https://yashaswee.com
 NEXT_PUBLIC_GTM_ID=GTM-XXXXXXX
 NEXT_PUBLIC_META_PIXEL_ID=your-numeric-meta-pixel-id
+NEXT_PUBLIC_CALCOM_URL=https://cal.com/yashaswee
 
 # Mailchimp Configuration (for contact form)
 MAILCHIMP_API_KEY=your_mailchimp_api_key_here
