@@ -32,9 +32,9 @@ export function LanguageSwitcher() {
       <DropdownMenuTrigger asChild>
         <Button
           variant="outline"
-          size="sm"
+          size="icon"
           aria-label={`${locale.toUpperCase()} — ${content.language}: ${LOCALE_LABELS[locale]}`}
-          className="min-w-16"
+          className="size-10"
         >
           {locale.toUpperCase()}
         </Button>

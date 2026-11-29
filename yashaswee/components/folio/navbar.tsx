@@ -278,7 +278,7 @@ const Navbar = (props: Navbar1Props) => {
               </a>
             </AudioButton>
             <LanguageSwitcher />
-            <AnimatedThemeToggler className="h-9 px-3 rounded-md border border-input bg-background hover:bg-accent hover:text-accent-foreground" />
+            <AnimatedThemeToggler className="flex size-10 shrink-0 items-center justify-center rounded-md border border-input bg-background p-0 hover:bg-accent hover:text-accent-foreground" />
           </div>
         </nav>
 
@@ -354,8 +354,8 @@ const Navbar = (props: Navbar1Props) => {
                             {auth.login.title}
                           </a>
                         </Button>
-                        <div className="rounded-sm border border-input bg-background hover:bg-accent hover:text-accent-foreground">
-                          <AnimatedThemeToggler className="h-9 px-3 rounded-sm" />
+                        <div className="size-10 shrink-0 rounded-md border border-input bg-background hover:bg-accent hover:text-accent-foreground">
+                          <AnimatedThemeToggler className="flex size-full items-center justify-center rounded-md p-0" />
                         </div>
                       </div>
                       <AudioButton
