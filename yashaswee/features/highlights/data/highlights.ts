@@ -25,7 +25,7 @@ export const HIGHLIGHTS: Highlight[] = [
         affiliation: "Classing",
       },
     ],
-    url: "#",
+    url: "/projects/classing",
   },
   {
     id: "highlight-2",
@@ -49,7 +49,7 @@ export const HIGHLIGHTS: Highlight[] = [
         affiliation: "Component Library",
       },
     ],
-    url: "#",
+    url: "/projects/cleverfab",
   },
   {
     id: "highlight-3",
@@ -84,7 +84,7 @@ export const HIGHLIGHTS: Highlight[] = [
       "Represented as a delegate in global forums, contributing to innovation-driven discussions and collaborations at the international level.",
     image: "internnation_abys9s",
     related: [],
-    url: "#",
+    url: "/achievements#achievement-9",
   },
   {
     id: "highlight-5",

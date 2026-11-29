@@ -2,10 +2,10 @@ export const brand = {
   name: process.env.NEXT_PUBLIC_SITE_NAME || "Yashaswee Kesharwani",
   title:
     process.env.NEXT_PUBLIC_SITE_TITLE ||
-    "Yashaswee Kesharwani — Software Engineer",
+    "Yashaswee Kesharwani | Full-Stack & AI Software Engineer",
   description:
     process.env.NEXT_PUBLIC_SITE_DESCRIPTION ||
-    "Software engineer portfolio featuring production projects, engineering achievements, research, and technical leadership.",
+    "Full-stack and AI software engineer in Phagwara, India. Explore production projects, technical achievements, research, and ways to collaborate with Yashaswee.",
   email: process.env.NEXT_PUBLIC_CONTACT_EMAIL || "career.yashaswee@gmail.com",
   phone: process.env.NEXT_PUBLIC_CONTACT_PHONE || "+916387408210",
   github:

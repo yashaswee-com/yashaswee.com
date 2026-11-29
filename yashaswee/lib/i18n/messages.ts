@@ -20,7 +20,7 @@ export const messages = {
       greeting: "Hello, I am",
       from: "from",
       tagline:
-        "Software engineer, entrepreneur, and innovator building reliable products with thoughtful engineering and data-driven decisions.",
+        "I build reliable AI and full-stack products, and I am open to software engineering roles and technical collaborations.",
       intro: "Play introduction",
       previous: "Previous slide",
       next: "Next slide",

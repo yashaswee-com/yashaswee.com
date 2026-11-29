@@ -6,6 +6,7 @@ import { CldImageWrapper } from "@/components/ui/cld-image";
 interface Avatar {
   imageUrl: string;
   profileUrl: string;
+  alt?: string;
 }
 interface AvatarCirclesProps {
   className?: string;
@@ -32,7 +33,7 @@ export const AvatarCircles = ({
             className="h-10 w-10 rounded-full border-2 border-white dark:border-gray-800"
             width={56}
             height={56}
-            alt={`Avatar ${index + 1}`}
+            alt={url.alt ?? "Yashaswee Kesharwani"}
           />
         </a>
       ))}

@@ -2,15 +2,11 @@
 
 import { useState } from "react";
 
-import { FaPaperPlane } from "@/components/icons";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
-import { Textarea } from "@/components/ui/textarea";
 import { useConstantsQuery, SITE as FALLBACK_SITE } from "@/features/constants";
 import { useLocale } from "@/components/providers/locale-provider";
 import { calendar } from "@/lib/config";
+import { config } from "@/lib/config";
 
-import { RainbowButton } from "../magicui/rainbow-button";
 import { HeadingWithIcon } from "../ui/heading";
 import { LoadingSkeleton } from "../ui/loading";
 interface ContactProps {
@@ -58,73 +54,21 @@ const Contact = (props: ContactProps) => {
               <p className="text-muted-foreground italic">{description}</p>
             </div>
           </div>
-          <form className="mx-auto flex max-w-3xl flex-col gap-6 rounded-lg border p-10">
-            <fieldset
-              className="flex flex-col gap-6 opacity-60"
-              disabled
-              aria-describedby="contact-form-disabled"
-            >
-              <p
-                id="contact-form-disabled"
-                className="text-muted-foreground text-sm"
+          <div className="mx-auto max-w-xl rounded-lg border bg-muted/30 p-8 text-center lg:text-left">
+            <p className="text-lg font-semibold">
+              Open to software engineering roles and technical collaborations.
+            </p>
+            <p className="mt-3 text-muted-foreground">
+              Email{" "}
+              <a
+                href={`mailto:${config.brand.email}`}
+                className="font-medium text-primary underline-offset-4 hover:underline"
               >
-                The contact form is temporarily unavailable. Please use the
-                calendar below to book a time with me.
-              </p>
-              <div className="flex gap-4">
-                <div className="grid w-full items-center gap-1.5">
-                  <Label htmlFor="firstname">{content.contact.firstName}</Label>
-                  <Input
-                    type="text"
-                    id="firstname"
-                    name="firstname"
-                    placeholder={content.contact.firstName}
-                  />
-                </div>
-                <div className="grid w-full items-center gap-1.5">
-                  <Label htmlFor="lastname">{content.contact.lastName}</Label>
-                  <Input
-                    type="text"
-                    id="lastname"
-                    name="lastname"
-                    placeholder={content.contact.lastName}
-                  />
-                </div>
-              </div>
-              <div className="grid w-full items-center gap-1.5">
-                <Label htmlFor="email">{content.contact.email}</Label>
-                <Input
-                  type="email"
-                  id="email"
-                  name="email"
-                  placeholder={content.contact.email}
-                  required
-                />
-              </div>
-              <div className="grid w-full items-center gap-1.5">
-                <Label htmlFor="subject">{content.contact.subject}</Label>
-                <Input
-                  type="text"
-                  id="subject"
-                  name="subject"
-                  placeholder={content.contact.subject}
-                />
-              </div>
-              <div className="grid w-full gap-1.5">
-                <Label htmlFor="message">{content.contact.message}</Label>
-                <Textarea
-                  placeholder={content.contact.messagePlaceholder}
-                  id="message"
-                  name="message"
-                />
-              </div>
-
-              <RainbowButton type="button" className="w-full" disabled>
-                {content.contact.send}
-                <FaPaperPlane className="ml-1 size-3" />
-              </RainbowButton>
-            </fieldset>
-          </form>
+                {config.brand.email}
+              </a>{" "}
+              or book a conversation below.
+            </p>
+          </div>
         </div>
         <div className="mx-auto mt-12 max-w-5xl">
           <h2 className="mb-6 text-center text-3xl font-semibold">

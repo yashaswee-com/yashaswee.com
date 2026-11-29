@@ -17,6 +17,7 @@ import { DataState } from "@/lib/enums";
 import { useGitHubContributions } from "@/hooks/use-github-contributions";
 import type { ContributionData, YearData } from "@/lib/github/fetch";
 import { createLogger } from "@/lib/logger";
+import { projectSlug } from "@/lib/portfolio/project-routes";
 
 import { AudioButton } from "../ui/audio-button";
 import { AvatarGroup, AvatarGroupTooltip } from "../ui/shadcn-io/avatar-group";
@@ -108,6 +109,23 @@ const About = () => {
   return (
     <section className="py-8">
       <div className="container">
+        <div className="mb-10 max-w-4xl">
+          <h2 className="text-3xl font-semibold md:text-4xl">
+            About Yashaswee Kesharwani
+          </h2>
+          <p className="mt-4 text-lg text-muted-foreground">
+            Yashaswee is a full-stack and AI software engineer based in
+            Phagwara, India. He has completed a B.Tech. in Computer Science and
+            Engineering, continues a B.S. in Data Science at IIT Madras, and is
+            open to software engineering roles and technical collaborations.
+          </p>
+          <p className="mt-3 text-muted-foreground">
+            His experience includes founding Final Take (Data First Marketing),
+            leading a 105-plus member team at Wissen, contributing to open
+            source, and building award-winning products for education,
+            accessibility, design, and developer tooling.
+          </p>
+        </div>
         <div className="grid grid-cols-1 gap-4 md:grid-cols-6 lg:grid-cols-12">
           <Card className="bg-primary dark:bg-background relative h-60 overflow-hidden rounded-3xl md:col-span-2 md:row-span-2 md:h-[400px] lg:col-span-4 lg:h-full py-0">
             {/* <FlickeringGrid
@@ -120,7 +138,7 @@ const About = () => {
             /> */}
             <CldImageWrapper
               src="https://res.cloudinary.com/dmkku8emk/image/upload/v1756932638/internnation_zt3lkl.png"
-              alt="I hail from Uttar Pradesh"
+              alt="Yashaswee representing students at InternNation"
               className="absolute inset-0 h-full w-full object-cover object-top"
               preset="medium"
               priority={true}
@@ -140,7 +158,7 @@ const About = () => {
           <Card className="bg-primary dark:bg-background relative h-60 overflow-hidden rounded-3xl md:col-span-2 md:row-span-2 md:h-[400px] lg:col-span-4 lg:h-full py-0">
             <CldImageWrapper
               src="https://res.cloudinary.com/dmkku8emk/image/upload/v1756932605/wissen_mmypg6.png"
-              alt="I hail from Uttar Pradesh"
+              alt="Yashaswee with the Wissen student organization"
               className="absolute inset-0 h-full w-full object-cover object-top"
               preset="medium"
               priority={true}
@@ -204,9 +222,7 @@ const About = () => {
                   <AvatarGroup variant="motion" className="h-12 -space-x-3">
                     {featuredProjects.map((project) => (
                       <a
-                        href={project?.url}
-                        target="_blank"
-                        rel="noopener noreferrer"
+                        href={`/projects/${projectSlug(project.title)}`}
                         aria-label={`Open ${project.title}`}
                         key={project.id}
                       >

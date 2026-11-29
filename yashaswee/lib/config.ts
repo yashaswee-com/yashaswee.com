@@ -38,17 +38,6 @@ export {
 export const seo = {
   defaultTitle: brand.title,
   defaultDescription: brand.description,
-  keywords: [
-    "Yashaswee Kesharwani",
-    "Software Engineer",
-    "Portfolio",
-    "Computer Science",
-    "LPU",
-    "Data First Marketing",
-    "AI",
-    "Machine Learning",
-    "Web Development",
-  ] as string[],
   openGraph: {
     type: "website",
     locale: OPEN_GRAPH_LOCALES[DEFAULT_LOCALE],
@@ -102,7 +91,6 @@ export function generateMetadata({
     metadataBase: new URL(baseURL),
     title: fullTitle,
     description,
-    keywords: seo.keywords,
     authors: [{ name: brand.name }],
     creator: brand.name,
     publisher: brand.name,

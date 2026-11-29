@@ -33,40 +33,8 @@ interface FooterProps {
   }>;
 }
 
-const defaultSections: FooterSection[] = [
-  {
-    title: "Product",
-    links: [
-      { name: "Overview", href: "#" },
-      { name: "Pricing", href: "#" },
-      { name: "Marketplace", href: "#" },
-      { name: "Features", href: "#" },
-    ],
-  },
-  {
-    title: "Company",
-    links: [
-      { name: "About", href: "#" },
-      { name: "Team", href: "#" },
-      { name: "Blog", href: "#" },
-      { name: "Careers", href: "#" },
-    ],
-  },
-  {
-    title: "Resources",
-    links: [
-      { name: "Help", href: "#" },
-      { name: "Sales", href: "#" },
-      { name: "Advertise", href: "#" },
-      { name: "Privacy", href: "#" },
-    ],
-  },
-];
-
-const defaultLegalLinks = [
-  { name: "Terms and Conditions", href: "#" },
-  { name: "Privacy Policy", href: "#" },
-];
+const defaultSections = FOOTER_SECTIONS;
+const defaultLegalLinks: Array<{ name: string; href: string }> = [];
 
 const avatar = [
   {
@@ -80,7 +48,7 @@ const Footer = ({
   logo = {
     url: SITE.url,
     src: EDUCATOR.image,
-    alt: "logo",
+    alt: "Yashaswee Kesharwani",
     title: EDUCATOR.fullName,
   },
   sections: propSections,

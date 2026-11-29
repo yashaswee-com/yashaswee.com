@@ -87,7 +87,7 @@ const Faq = ({ heading, description, items: propItems }: FaqProps) => {
                   {formatText(item.question, config.textLengths.medium)}
                 </div>
               </AccordionTrigger>
-              <AccordionContent className="sm:mb-1 lg:mb-2">
+              <AccordionContent forceMount className="sm:mb-1 lg:mb-2">
                 <div className="text-muted-foreground lg:text-lg italic">
                   {formatText(item.answer, config.textLengths.faqAnswer)}
                 </div>

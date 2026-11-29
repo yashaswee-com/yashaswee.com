@@ -5,7 +5,10 @@ import {
 } from "react";
 
 export const iconPalette = {
-  primary: "#FFFFFF",
+  primary: {
+    light: "#18181B",
+    dark: "#FFFFFF",
+  },
   secondary: "#2F88FF",
 } as const;
 
@@ -91,7 +94,8 @@ export type IconProps = Omit<
 };
 
 type IconStyle = CSSProperties & {
-  "--icon-primary": string;
+  "--icon-primary-light": string;
+  "--icon-primary-dark": string;
   "--icon-secondary": string;
 };
 
@@ -107,12 +111,14 @@ function createIcon(symbol: IconParkSymbol, displayName: string) {
         height={height ?? size}
         viewBox="0 0 48 48"
         fill="none"
+        data-iconpark-icon
         aria-hidden={ariaLabel ? undefined : true}
         aria-label={ariaLabel}
         focusable="false"
         style={
           {
-            "--icon-primary": iconPalette.primary,
+            "--icon-primary-light": iconPalette.primary.light,
+            "--icon-primary-dark": iconPalette.primary.dark,
             "--icon-secondary": iconPalette.secondary,
             ...style,
           } as IconStyle

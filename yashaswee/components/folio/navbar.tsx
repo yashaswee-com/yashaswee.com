@@ -49,6 +49,7 @@ import type {
   NavigationPerson,
   NavigationProject,
 } from "@/lib/portfolio/types";
+import { projectSlug } from "@/lib/portfolio/project-routes";
 
 import { AvatarCircles } from "../magicui/avatar-circles";
 import { AnimatedThemeToggler } from "../magicui/animated-theme-toggler";
@@ -119,7 +120,7 @@ const getAvatarFromPerson = (person: NavigationPerson | null) => {
 // Helper: map project to menu item
 const projectToMenuItem = (project: NavigationProject): MenuItem => ({
   title: project.title,
-  url: project.url || "#projects",
+  url: `/projects/${projectSlug(project.title)}`,
   description: project.tagline || project.description,
   icon: project.icon ? (
     <Image
@@ -191,7 +192,7 @@ const Navbar = (props: Navbar1Props) => {
   const logo = props.logo || {
     url: site?.url || FALLBACK_SITE.url,
     src: person?.image || FALLBACK_EDUCATOR.image,
-    alt: "logo",
+    alt: "Yashaswee Kesharwani",
     title: person?.fullName || FALLBACK_EDUCATOR.fullName,
   };
 
@@ -254,7 +255,7 @@ const Navbar = (props: Navbar1Props) => {
                   {logo.title}
                 </span>
                 <span className="text-xs italic text-muted-foreground">
-                  &lt;Stellar/&gt;
+                  Software Engineer
                 </span>
               </div>
             </div>
@@ -321,7 +322,7 @@ const Navbar = (props: Navbar1Props) => {
                             {person?.fullName || FALLBACK_EDUCATOR.fullName}
                           </span>
                           <span className="text-xs italic text-muted-foreground">
-                            &lt;Stellar/&gt;
+                            Software Engineer
                           </span>
                         </div>
                       </div>

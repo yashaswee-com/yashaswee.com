@@ -5,44 +5,74 @@ export type { FaqItem };
 export const FAQS: FaqItem[] = [
   {
     id: "faq-1",
-    question: "What makes Yashaswee stand out as a software engineer?",
+    question: "Who is Yashaswee Kesharwani?",
     answer:
-      "Yashaswee blends strong technical expertise with a proven ability to deliver real-world impact. From winning national and international hackathons to building SaaS platforms and AI-powered tools, his work consistently bridges innovation with practical application.",
+      "Yashaswee Kesharwani is a full-stack and AI software engineer based in Phagwara, Punjab, India. He builds production-minded web products, AI-powered platforms, and accessible applications, and has earned recognition through hackathons, research conventions, open-source work, and technical leadership.",
   },
   {
     id: "faq-2",
-    question: "What kind of projects has Yashaswee built?",
+    question: "Where is Yashaswee based?",
     answer:
-      "He has developed full-stack SaaS platforms, AI-based video interview systems, interactive education tools, and accessibility-focused applications. These include CareerPlus, Classing, and Bolchaal—projects that have won Smart India Hackathon, Anveshan International, and other global competitions.",
+      "Yashaswee is based in Phagwara, Punjab, India. He is open to software engineering roles and technical collaborations, including remote opportunities and projects that benefit from full-stack development, artificial intelligence, product engineering, and data-driven problem solving.",
   },
   {
     id: "faq-3",
-    question: "Has Yashaswee received recognition for his work?",
+    question: "Is Yashaswee available for software engineering roles?",
     answer:
-      "Yes, his achievements include leading a team to victory at Smart India Hackathon 2024, becoming an International Winner at A.I.U Anveshan 2024, and ranking among the top 0.2% at Google Cloud Agentic AI Day 2025. His contributions have been recognized nationally and globally.",
+      "Yes. Yashaswee is open to software engineering roles and technical collaborations. He is interested in work involving full-stack development, applied AI, scalable web systems, and products with measurable user impact. Prospective collaborators can email career.yashaswee@gmail.com or book a conversation.",
   },
   {
     id: "faq-4",
-    question: "What technologies and skills does Yashaswee specialize in?",
+    question: "What makes Yashaswee stand out as a software engineer?",
     answer:
-      "He is skilled in modern stacks including React, Node.js, Next.js, Docker, AWS, and GCP, with expertise in building scalable SaaS applications, real-time systems, and AI-driven solutions. His core strengths also lie in problem-solving, leadership, and teamwork.",
+      "Yashaswee combines full-stack product development with applied AI, research, and hands-on leadership. He has won major national and international competitions, shipped open-source and production applications, and led technical communities. His work is distinguished by practical execution, measurable outcomes, and a focus on users rather than demos alone.",
   },
   {
     id: "faq-5",
-    question: "How does Yashaswee balance technical work with leadership?",
+    question: "What kind of projects has Yashaswee built?",
     answer:
-      "Beyond engineering, he has led student organizations of 100+ members, hosted events for 7,000+ students, and mentored peers in technical and research projects. This balance of leadership and innovation allows him to deliver results while building strong collaborative teams.",
+      "His projects include Recompose, a web-development practice platform; Canvasly, an open-source graphic design editor; Circles, CleverFAB, Classing, CareerPlus, and Innoseum. These products span developer tooling, AI, education, accessibility, and full-stack web platforms, with dedicated case studies covering each project's problem, approach, technology, and outcome.",
   },
   {
     id: "faq-6",
-    question: "What drives Yashaswee’s work beyond academics?",
+    question: "Has Yashaswee received recognition for his work?",
     answer:
-      "He is deeply motivated by creating technology that benefits society. For example, his project Bolchaal used AI to make speech therapy more accessible for children with cognitive impairments, helping 25+ students. He also engages in community volunteering and awareness initiatives.",
+      "Yes. He led a team to victory at Smart India Hackathon 2024 among more than 500 teams, won at the A.I.U. Anveshan 2024 research convention across 100-plus universities, and ranked among the top 0.2% of more than 56,000 entries at Google Cloud Agentic AI Day 2025.",
   },
   {
     id: "faq-7",
+    question: "What technologies and skills does Yashaswee specialize in?",
+    answer:
+      "Yashaswee works primarily with TypeScript, React, Next.js, Node.js, Python, PostgreSQL, Docker, AWS, and Google Cloud. His experience includes scalable SaaS applications, real-time systems, AI-powered products, accessible interfaces, cloud deployment, product design, problem solving, technical leadership, and collaborative delivery.",
+  },
+  {
+    id: "faq-8",
+    question: "How does Yashaswee balance technical work with leadership?",
+    answer:
+      "He has served as Head of Divisions at Wissen, leading a 105-plus member organization and helping deliver events that reached more than 30,000 students. As a project lead and founder, he combines system design and implementation with planning, mentorship, communication, and ownership of measurable outcomes.",
+  },
+  {
+    id: "faq-9",
+    question: "What drives Yashaswee’s work beyond academics?",
+    answer:
+      "Yashaswee is motivated by technology that creates practical social and economic value. Bolchaal applied AI to speech therapy for children with cognitive impairments, Classing explored AI-enabled education, and his founder work at Final Take (Data First Marketing) used analytics to improve growth outcomes for startups and creators.",
+  },
+  {
+    id: "faq-10",
+    question: "What is Yashaswee’s education status?",
+    answer:
+      "Yashaswee completed his Bachelor of Technology in Computer Science and Engineering at Lovely Professional University in July 2026. He is continuing his Bachelor of Science in Data Science through the Indian Institute of Technology Madras, with a focus on analysis, machine learning, and statistical modeling.",
+  },
+  {
+    id: "faq-11",
+    question: "What work experience does Yashaswee have?",
+    answer:
+      "Yashaswee founded Final Take, also known as Data First Marketing, helping startups and creators improve acquisition and conversion through analytics. He has also led divisions at Wissen, owned engineering delivery across award-winning projects, mentored peers, and built products used in education, developer tooling, design, and accessibility.",
+  },
+  {
+    id: "faq-12",
     question: "Why should someone collaborate or work with Yashaswee?",
     answer:
-      "Because he combines innovation, execution, and impact. Whether it’s building scalable tech, winning hackathons, or leading community-driven initiatives, Yashaswee consistently turns ideas into tangible results that benefit both organizations and society.",
+      "Collaborators work with an engineer who combines product thinking, technical depth, and operational ownership. Yashaswee has turned ideas into shipped products, led large teams, validated AI systems with real users, and delivered award-winning outcomes. He communicates clearly and works toward reliable, accessible, measurable results.",
   },
 ];

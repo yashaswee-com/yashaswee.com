@@ -187,7 +187,10 @@ const Achievements = ({
               <div key={index}>
                 {row.type === "first" ? (
                   // First row - single achievement with image
-                  <div className="border-muted2 relative flex flex-col border-b border-solid lg:flex-row">
+                  <div
+                    id={row.achievement.id}
+                    className="border-muted2 relative flex flex-col border-b border-solid lg:flex-row"
+                  >
                     <div className="border-muted2 flex flex-col justify-between p-10 lg:w-full">
                       <div>
                         <h2 className="text-xl font-semibold">
@@ -248,7 +251,10 @@ const Achievements = ({
                 ) : (
                   // Second row - two achievements without images
                   <div className="border-muted2 relative flex flex-col border-b border-solid lg:flex-row">
-                    <div className="border-muted2 flex flex-col justify-between border-b border-solid p-10 lg:w-1/2 lg:border-r lg:border-b-0">
+                    <div
+                      id={row.achievement1.id}
+                      className="border-muted2 flex flex-col justify-between border-b border-solid p-10 lg:w-1/2 lg:border-r lg:border-b-0"
+                    >
                       <div>
                         <h2 className="text-xl font-semibold">
                           {formatText(
@@ -271,7 +277,10 @@ const Achievements = ({
                       </div>
                     </div>
                     {row.achievement2 && (
-                      <div className="flex flex-col justify-between p-10 lg:w-1/2">
+                      <div
+                        id={row.achievement2.id}
+                        className="flex flex-col justify-between p-10 lg:w-1/2"
+                      >
                         <div>
                           <h2 className="text-xl font-semibold">
                             {formatText(

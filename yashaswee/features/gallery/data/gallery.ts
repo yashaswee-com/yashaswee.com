@@ -15,7 +15,7 @@ export const GALLERY_ITEMS: GalleryItem[] = [
     thumbnailUrl:
       "https://res.cloudinary.com/dmkku8emk/image/upload/v1764505326/aiu-anveshan-north-2025-venue-winning_d5nkyg.png",
     category: "Competition",
-    href: "/achievements#aiu-anveshan-2025-north-zone",
+    href: "/achievements#achievement-0",
   },
   {
     id: "gallery-1",
@@ -31,7 +31,7 @@ export const GALLERY_ITEMS: GalleryItem[] = [
     thumbnailUrl:
       "https://res.cloudinary.com/dmkku8emk/image/upload/v1756921743/section-of-the-year_wjs5xd.png",
     category: "Academic Excellence",
-    href: "/achievements#section-of-the-year-2023",
+    href: "/achievements#achievement-10",
   },
   {
     id: "gallery-2",
@@ -46,7 +46,7 @@ export const GALLERY_ITEMS: GalleryItem[] = [
     thumbnailUrl:
       "https://res.cloudinary.com/dmkku8emk/image/upload/v1756922250/innotek_cqkxzt.png",
     category: "Innovation",
-    href: "/achievements#innotek-2025",
+    href: "/achievements",
   },
   {
     id: "gallery-3",
@@ -62,7 +62,7 @@ export const GALLERY_ITEMS: GalleryItem[] = [
     thumbnailUrl:
       "https://res.cloudinary.com/dmkku8emk/image/upload/v1756888342/internnation_kzqoal.png",
     category: "Representation",
-    href: "/achievements#internnation-tour",
+    href: "/achievements#achievement-9",
   },
   {
     id: "gallery-4",
@@ -77,7 +77,7 @@ export const GALLERY_ITEMS: GalleryItem[] = [
     thumbnailUrl:
       "https://res.cloudinary.com/dmkku8emk/image/upload/v1756929900/aiu-anveshan_f2xdgb.png",
     category: "Hackathon",
-    href: "/achievements#aiu-anveshan-2024",
+    href: "/achievements#achievement-2",
   },
   {
     id: "gallery-5",
@@ -93,7 +93,7 @@ export const GALLERY_ITEMS: GalleryItem[] = [
     thumbnailUrl:
       "https://res.cloudinary.com/dmkku8emk/image/upload/v1756927461/round-2-results-naukri-campus-young-turks_g77cyf.png",
     category: "Hackathon",
-    href: "/achievements#naukri-campus-young-turks",
+    href: "/achievements",
   },
   {
     id: "gallery-6",
@@ -109,6 +109,6 @@ export const GALLERY_ITEMS: GalleryItem[] = [
     thumbnailUrl:
       "https://res.cloudinary.com/dmkku8emk/image/upload/v1756921742/achiever-meet_nytwam.png",
     category: "Hackathon",
-    href: "/achievements#achiever-meet",
+    href: "/achievements",
   },
 ];

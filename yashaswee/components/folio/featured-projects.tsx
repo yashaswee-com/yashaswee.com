@@ -1,6 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
+import Link from "next/link";
 
 import { ArrowUpRight } from "@/components/icons";
 import { Card, CardContent } from "@/components/ui/card";
@@ -15,6 +16,7 @@ import { resolveCollectionData } from "@/lib/state/resolve-data-state";
 import { useLocale } from "@/components/providers/locale-provider";
 import { DataState } from "@/lib/enums";
 import { CldImageWrapper } from "@/components/ui/cld-image";
+import { projectSlug } from "@/lib/portfolio/project-routes";
 
 import { RainbowButton } from "../magicui/rainbow-button";
 import { HeadingWithIcon } from "../ui/heading";
@@ -110,8 +112,10 @@ const FeaturedProjects = (props: ProjectsProps) => {
               {description}
             </p>
           </div>
-          <RainbowButton variant="outline" className="mt-8 w-fit">
-            View All Projects <ArrowUpRight className="ml-2 h-4 w-4" />
+          <RainbowButton asChild variant="outline" className="mt-8 w-fit">
+            <Link href="/projects">
+              View All Projects <ArrowUpRight className="ml-2 h-4 w-4" />
+            </Link>
           </RainbowButton>
         </div>
 
@@ -120,7 +124,7 @@ const FeaturedProjects = (props: ProjectsProps) => {
           {featuredProjects.slice(0, 2).map((project) => (
             <motion.a
               key={project.id}
-              href={project.url}
+              href={`/projects/${projectSlug(project.title)}`}
               whileHover={{ opacity: 0.8 }}
               className="group block overflow-hidden rounded-xl"
             >
@@ -151,7 +155,7 @@ const FeaturedProjects = (props: ProjectsProps) => {
             {featuredProjects.slice(2).map((project) => (
               <motion.a
                 key={project.id}
-                href={project.url}
+                href={`/projects/${projectSlug(project.title)}`}
                 whileHover={{ opacity: 0.8 }}
                 className="group block overflow-hidden rounded-xl"
               >

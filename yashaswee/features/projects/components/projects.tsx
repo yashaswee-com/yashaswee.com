@@ -30,6 +30,7 @@ import { ContentState } from "@/components/ui/content-state";
 import { DataState, ProjectStatus } from "@/lib/enums";
 import { resolveCollectionData } from "@/lib/state/resolve-data-state";
 import { useLocale, interpolate } from "@/components/providers/locale-provider";
+import { projectSlug } from "@/lib/portfolio/project-routes";
 
 import { useProjectsQuery } from "../hooks/use-projects-query";
 import { PROJECTS } from "../data/project";
@@ -202,6 +203,12 @@ const Projects = ({ projects: projectsProp }: ProjectProps) => {
                           config.textLengths.projectDescription
                         )}
                       </p>
+                      <a
+                        href={`/projects/${projectSlug(tab.title)}`}
+                        className="mt-3 inline-flex font-medium text-primary underline-offset-4 hover:underline"
+                      >
+                        Read the {tab.title} case study
+                      </a>
                       <Accordion
                         type="single"
                         className="w-full"

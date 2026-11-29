@@ -128,11 +128,15 @@ const CarouselHero = ({ tagline, items: itemsProp }: GalleryProps) => {
       <div className="container">
         <div className="mb-8 flex flex-col justify-between md:mb-14 md:flex-row md:items-end lg:mb-16">
           <div>
-            <h2 className="text-4xl italic font-semibold md:mb-4 md:text-4xl lg:mb-6">
+            <h1 className="text-4xl italic font-semibold md:mb-4 md:text-4xl lg:mb-6">
               {content.hero.greeting} ‎
               <AuroraText>{EDUCATOR.fullName}</AuroraText>{" "}
-              <span className="wave font-normal">👋</span>‎ ‎{content.hero.from}{" "}
-              {EDUCATOR.country}
+              <span className="wave font-normal" aria-hidden="true">
+                👋
+              </span>
+              <span className="block text-2xl not-italic md:text-3xl">
+                Full-Stack &amp; AI Software Engineer in Phagwara, India
+              </span>
               <Button
                 size="icon"
                 variant="ghost"
@@ -142,11 +146,11 @@ const CarouselHero = ({ tagline, items: itemsProp }: GalleryProps) => {
               >
                 <Volume2 className="h-4 w-4" />
               </Button>
-            </h2>
-            <a className="group flex items-center gap-1 text-sm font-medium md:text-base lg:text-lg italic mt-2">
+            </h1>
+            <p className="mt-2 flex items-center gap-1 text-sm font-medium italic md:text-base lg:text-lg">
               {displayTagline}
-              <ArrowUpRight className="size-4 transition-transform group-hover:translate-x-1" />
-            </a>
+              <ArrowUpRight className="size-4" aria-hidden="true" />
+            </p>
           </div>
           <div className="mt-8 flex shrink-0 items-center justify-start gap-2">
             <Button

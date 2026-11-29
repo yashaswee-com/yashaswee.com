@@ -10,7 +10,7 @@ export const EDUCATION: EducationItem[] = [
     priority: 1,
     title: "Bachelors of Technology in Computer Science and Engineering",
     description:
-      "Pursuing undergraduate studies with coursework in Probability and Statistics, Predictive Analytics, Data Management, and Generative Artificial Intelligence.",
+      "Completed undergraduate studies with coursework in Probability and Statistics, Predictive Analytics, Data Management, and Generative Artificial Intelligence.",
     organization: "Lovely Professional University",
     icon: "lovely-professional-university_qo3y9i",
     duration: "Aug 2022 – Jul 2026",
@@ -22,7 +22,7 @@ export const EDUCATION: EducationItem[] = [
     priority: 2,
     title: "Bachelors of Sciences in Data Science",
     description:
-      "Pursuing undergraduate studies in Data Science with a focus on data analysis, machine learning, and statistical modeling.",
+      "Completing undergraduate studies in Data Science with a focus on data analysis, machine learning, and statistical modeling.",
     organization: "Indian Institute of Technology, Madras",
     icon: "iitm_w6praa",
     duration: "Aug 2022 – Jul 2026",

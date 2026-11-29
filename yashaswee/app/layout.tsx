@@ -16,6 +16,7 @@ import { ServiceWorkerRegistration } from "@/components/service-worker-registrat
 import { generateMetadata as generateSiteMetadata, config } from "@/lib/config";
 import { SITE } from "@/features/constants";
 import { Locale } from "@/lib/enums";
+import { FAQS } from "@/features/faqs";
 
 const displayFont = localFont({
   src: [
@@ -93,6 +94,17 @@ const structuredData = {
       jobTitle: "Software Engineer",
       description: SITE.description,
       email: `mailto:${config.brand.email}`,
+      telephone: config.brand.phone,
+      address: {
+        "@type": "PostalAddress",
+        addressLocality: "Phagwara",
+        addressRegion: "Punjab",
+        addressCountry: "IN",
+      },
+      homeLocation: {
+        "@type": "Place",
+        name: "Phagwara, Punjab, India",
+      },
       sameAs: [config.brand.linkedin, config.brand.github, config.brand.medium],
       knowsAbout: [
         "Software Engineering",
@@ -110,6 +122,18 @@ const structuredData = {
       description: SITE.description,
       inLanguage: [Locale.English, Locale.Hindi, Locale.Spanish],
       publisher: { "@id": `${config.baseURL}/#person` },
+    },
+    {
+      "@type": "FAQPage",
+      "@id": `${config.baseURL}/#faq`,
+      mainEntity: FAQS.map((faq) => ({
+        "@type": "Question",
+        name: faq.question,
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: faq.answer,
+        },
+      })),
     },
   ],
 };

@@ -1,5 +1,6 @@
 import { Project } from "@/types";
 import { ProjectStatus } from "@/lib/enums";
+import { baseURL } from "@/lib/config";
 
 export const PROJECTS: Project[] = [
   {
@@ -592,7 +593,7 @@ export const PROJECTS: Project[] = [
         role: "Full Stack Developer & Designer",
       },
     ],
-    url: "https://yashaswee.in",
+    url: baseURL,
     progress: 100,
     accordion: [
       {
@@ -1092,7 +1093,7 @@ export const FEATURED_PROJECTS: Project[] = [
         role: "Full Stack Developer & Designer",
       },
     ],
-    url: "https://yashaswee.in",
+    url: baseURL,
     progress: 100,
     accordion: [
       {

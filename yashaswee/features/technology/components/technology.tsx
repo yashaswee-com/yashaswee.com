@@ -101,7 +101,7 @@ const TechnologyIcon = ({
       {iconClass ? (
         <img
           src={`https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/${iconClass.replace(/^devicon-(.+)-(original|plain)(-wordmark)?$/, "$1")}/${iconClass.replace(/^devicon-/, "")}.svg`}
-          alt=""
+          alt={`${label} logo`}
           width={24}
           height={24}
           loading="lazy"
@@ -268,14 +268,14 @@ const Technology = ({
                     <ArrowUpRight className="size-4 -translate-x-2 translate-y-2 opacity-0 transition-all group-hover:translate-x-0 group-hover:translate-y-0 group-hover:opacity-100" />
                   </div>
                   <div className="mt-4">
-                    <h3 className="mb-1 font-semibold">
+                    <div className="mb-1 font-semibold">
                       <LinkPreview
                         url={tech.href}
                         className="mb-1 font-semibold text-primary"
                       >
                         {tech.label}
                       </LinkPreview>{" "}
-                    </h3>
+                    </div>
                     <p className="text-sm text-muted-foreground">
                       {tech.description}
                     </p>

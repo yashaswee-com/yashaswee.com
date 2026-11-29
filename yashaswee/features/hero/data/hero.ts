@@ -38,7 +38,7 @@ export const HERO_ITEMS: HeroItem[] = [
       "https://res.cloudinary.com/dmkku8emk/image/upload/v1756929898/100scholarship_jj2tn2.png",
     thumbnailUrl:
       "https://res.cloudinary.com/dmkku8emk/image/upload/v1756929898/100scholarship_jj2tn2.png",
-    title: "Granted 100% Study Scholrship",
+    title: "Granted 100% Study Scholarship",
     description:
       "Granted 100% Study Scholarship for pursuing Under Graduation based on exceptional Performance in A.I.U's Anveshan",
     featured: true,

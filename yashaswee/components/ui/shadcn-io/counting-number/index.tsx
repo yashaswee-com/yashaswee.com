@@ -87,9 +87,8 @@ function CountingNumber({
 
   const finalIntLength = Math.floor(Math.abs(number)).toString().length;
   const initialText = padStart
-    ? "0".padStart(finalIntLength, "0") +
-      (decimals > 0 ? decimalSeparator + "0".repeat(decimals) : "")
-    : "0" + (decimals > 0 ? decimalSeparator + "0".repeat(decimals) : "");
+    ? numberStr.padStart(finalIntLength, "0")
+    : numberStr.replace(".", decimalSeparator);
 
   return (
     <span

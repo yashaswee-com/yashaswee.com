@@ -108,7 +108,7 @@ export const SITE: SiteConfig = {
   url: baseURL,
   image:
     process.env.NEXT_PUBLIC_OG_IMAGE ||
-    "https://deifkwefumgah.cloudfront.net/shadcnblocks/block/placeholder-1.svg",
+    "/api/og/generate?title=Yashaswee%20Kesharwani%20%7C%20Full-Stack%20%26%20AI%20Software%20Engineer&description=Production-minded%20software%20engineering%20from%20Phagwara%2C%20India",
   section: {
     community: {
       title: "Join My Community",
@@ -144,7 +144,7 @@ export const SITE: SiteConfig = {
       icon: <FaChartBar />,
       link: {
         text: "Read the full impact report",
-        url: "https://www.shadcnblocks.com",
+        url: "/#achievements",
       },
     },
     featuredPatent: {
@@ -154,11 +154,11 @@ export const SITE: SiteConfig = {
       buttons: {
         primary: {
           text: "Learn More",
-          url: "#",
+          url: "/achievements",
         },
         secondary: {
           text: "View All Patents",
-          url: "#",
+          url: "/achievements",
         },
       },
     },
@@ -197,7 +197,7 @@ export const SITE: SiteConfig = {
       buttons: {
         primary: {
           text: "Learn More",
-          url: "#",
+          url: "/achievements",
         },
       },
     },

@@ -7,7 +7,6 @@ export const CTA: Omit<CtaProps, "buttonIcon"> = {
   description:
     "Download my resume to learn more about my experience and skills",
   buttonText: "Download Resume",
-  buttonUrl:
-    "https://drive.google.com/drive/folders/1an6MOTzWrWadL2qJhm_nP0yBu7q-O16W?usp=sharing",
+  buttonUrl: "/Yashaswee_Kesharwani_CV.pdf",
   items: ["Experience", "Projects", "Achievements", "Skills", "Education"],
 };
