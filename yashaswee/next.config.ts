@@ -36,16 +36,7 @@ const nextConfig: NextConfig = {
   poweredByHeader: false,
   generateEtags: true,
   experimental: {
-    optimizePackageImports: ["react-icons", "lucide-react"],
     webVitalsAttribution: ["CLS", "LCP"],
-  },
-  modularizeImports: {
-    "lucide-react": {
-      transform: "lucide-react/dist/esm/icons/{{kebabCase member}}",
-    },
-    "react-icons": {
-      transform: "react-icons/{{member}}",
-    },
   },
   headers: async () => [
     {

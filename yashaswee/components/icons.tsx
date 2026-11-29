@@ -1,193 +1,228 @@
 import {
-  Accessibility as LucideAccessibility,
-  AlertCircle as LucideAlertCircle,
-  AlertTriangle as LucideAlertTriangle,
-  ArrowLeft as LucideArrowLeft,
-  ArrowRight as LucideArrowRight,
-  ArrowUpRight as LucideArrowUpRight,
-  Award as LucideAward,
-  BadgeCheck as LucideBadgeCheck,
-  BarChart3 as LucideBarChart3,
-  Book as LucideBook,
-  Briefcase as LucideBriefcase,
-  Building2 as LucideBuilding2,
-  Calendar as LucideCalendar,
-  Check as LucideCheck,
-  ChevronDown as LucideChevronDown,
-  ChevronRight as LucideChevronRight,
-  ChevronUp as LucideChevronUp,
-  Circle as LucideCircle,
-  Code as LucideCode,
-  Download as LucideDownload,
-  ExternalLink as LucideExternalLink,
-  Figma as LucideFigma,
-  FileText as LucideFileText,
-  Gem as LucideGem,
-  GraduationCap as LucideGraduationCap,
-  Heart as LucideHeart,
-  HeartHandshake as LucideHeartHandshake,
-  HelpCircle as LucideHelpCircle,
-  Home as LucideHome,
-  Image as LucideImage,
-  Inbox as LucideInbox,
-  Keyboard as LucideKeyboard,
-  LayoutDashboard as LucideLayoutDashboard,
-  Leaf as LucideLeaf,
-  Lightbulb as LucideLightbulb,
-  ListChecks as LucideListChecks,
-  Lock as LucideLock,
-  Mail as LucideMail,
-  Menu as LucideMenu,
-  MessageSquare as LucideMessageSquare,
-  Monitor as LucideMonitor,
-  Moon as LucideMoon,
-  Newspaper as LucideNewspaper,
-  Play as LucidePlay,
-  RefreshCw as LucideRefreshCw,
-  Search as LucideSearch,
-  Settings2 as LucideSettings2,
-  Star as LucideStar,
-  Sun as LucideSun,
-  SunDim as LucideSunDim,
-  Target as LucideTarget,
-  Trophy as LucideTrophy,
-  Type as LucideType,
-  User as LucideUser,
-  Users as LucideUsers,
-  Volume2 as LucideVolume2,
-  Wifi as LucideWifi,
-  X as LucideX,
-  Zap as LucideZap,
-} from "lucide-react";
-import {
-  FaAward as FontAwesomeAward,
-  FaCamera as FontAwesomeCamera,
-  FaCertificate as FontAwesomeCertificate,
-  FaChartBar as FontAwesomeChartBar,
-  FaChrome as FontAwesomeChrome,
-  FaClock as FontAwesomeClock,
-  FaCode as FontAwesomeCode,
-  FaCogs as FontAwesomeCogs,
-  FaComments as FontAwesomeComments,
-  FaDownload as FontAwesomeDownload,
-  FaEnvelope as FontAwesomeEnvelope,
-  FaGithub as FontAwesomeGithub,
-  FaGraduationCap as FontAwesomeGraduationCap,
-  FaHeart as FontAwesomeHeart,
-  FaHome as FontAwesomeHome,
-  FaLinkedin as FontAwesomeLinkedin,
-  FaLinkedinIn as FontAwesomeLinkedinIn,
-  FaMedium as FontAwesomeMedium,
-  FaNewspaper as FontAwesomeNewspaper,
-  FaPaperPlane as FontAwesomePaperPlane,
-  FaPhone as FontAwesomePhone,
-  FaProjectDiagram as FontAwesomeProjectDiagram,
-  FaQuestionCircle as FontAwesomeQuestionCircle,
-  FaStar as FontAwesomeStar,
-  FaTrophy as FontAwesomeTrophy,
-  FaUser as FontAwesomeUser,
-  FaUsers as FontAwesomeUsers,
-  FaUserTie as FontAwesomeUserTie,
-} from "react-icons/fa";
-import {
-  RocketIcon as RadixRocketIcon,
-  StarIcon as RadixStarIcon,
-} from "@radix-ui/react-icons";
+  forwardRef,
+  type CSSProperties,
+  type ComponentPropsWithoutRef,
+} from "react";
+
+export const iconPalette = {
+  primary: "#FFFFFF",
+  secondary: "#2F88FF",
+} as const;
+
+const spriteUrl = "/icons/iconpark-sprite.svg";
+
+type IconParkSymbol =
+  | "AlarmClock"
+  | "ApplicationMenu"
+  | "ArrowLeft"
+  | "ArrowRight"
+  | "ArrowRightUp"
+  | "BadgeTwo"
+  | "Book"
+  | "BookOpen"
+  | "Briefcase"
+  | "BrowserChrome"
+  | "BuildingTwo"
+  | "Calendar"
+  | "Camera"
+  | "Caution"
+  | "Certificate"
+  | "ChartHistogram"
+  | "Check"
+  | "CheckCorrect"
+  | "Close"
+  | "Code"
+  | "Connection"
+  | "CooperativeHandshake"
+  | "Dashboard"
+  | "Diamond"
+  | "Down"
+  | "Download"
+  | "Figma"
+  | "FileText"
+  | "Github"
+  | "Heart"
+  | "Help"
+  | "Home"
+  | "Inbox"
+  | "Keyboard"
+  | "Leaf"
+  | "Lightning"
+  | "Link"
+  | "LinkOut"
+  | "ListCheckbox"
+  | "Lock"
+  | "Mail"
+  | "MessageOne"
+  | "Monitor"
+  | "Moon"
+  | "NewspaperFolding"
+  | "People"
+  | "PeopleSafe"
+  | "Phone"
+  | "Picture"
+  | "Play"
+  | "Refresh"
+  | "Right"
+  | "Rocket"
+  | "Round"
+  | "School"
+  | "Search"
+  | "Send"
+  | "SettingTwo"
+  | "Star"
+  | "Sun"
+  | "Sunny"
+  | "Target"
+  | "Text"
+  | "Tips"
+  | "Trophy"
+  | "Up"
+  | "User"
+  | "UserBusiness"
+  | "VolumeUp"
+  | "Wifi";
+
+export type IconProps = Omit<
+  ComponentPropsWithoutRef<"svg">,
+  "children" | "color"
+> & {
+  size?: number | string;
+};
+
+type IconStyle = CSSProperties & {
+  "--icon-primary": string;
+  "--icon-secondary": string;
+};
+
+function createIcon(symbol: IconParkSymbol, displayName: string) {
+  const Icon = forwardRef<SVGSVGElement, IconProps>(
+    (
+      { size = "1em", width, height, style, "aria-label": ariaLabel, ...props },
+      ref
+    ) => (
+      <svg
+        ref={ref}
+        width={width ?? size}
+        height={height ?? size}
+        viewBox="0 0 48 48"
+        fill="none"
+        aria-hidden={ariaLabel ? undefined : true}
+        aria-label={ariaLabel}
+        focusable="false"
+        style={
+          {
+            "--icon-primary": iconPalette.primary,
+            "--icon-secondary": iconPalette.secondary,
+            ...style,
+          } as IconStyle
+        }
+        {...props}
+      >
+        <use href={`${spriteUrl}#${symbol}`} />
+      </svg>
+    )
+  );
+
+  Icon.displayName = displayName;
+  return Icon;
+}
 
 /**
- * The only place icon implementations are selected.
- * Update a value here to change that icon everywhere on the website.
+ * Low-level adapter for the current SVG sprite.
+ * A different icon library only requires rebuilding the sprite and changing
+ * the symbol values below; consumers keep using the stable exported names.
  */
 export const iconRegistry = {
-  Accessibility: LucideAccessibility,
-  AlertCircle: LucideAlertCircle,
-  AlertTriangle: LucideAlertTriangle,
-  ArrowLeft: LucideArrowLeft,
-  ArrowRight: LucideArrowRight,
-  ArrowUpRight: LucideArrowUpRight,
-  Award: LucideAward,
-  BadgeCheck: LucideBadgeCheck,
-  BarChart3: LucideBarChart3,
-  Book: LucideBook,
-  Briefcase: LucideBriefcase,
-  Building2: LucideBuilding2,
-  Calendar: LucideCalendar,
-  Check: LucideCheck,
-  ChevronDown: LucideChevronDown,
-  ChevronRight: LucideChevronRight,
-  ChevronUp: LucideChevronUp,
-  Circle: LucideCircle,
-  Code: LucideCode,
-  Download: LucideDownload,
-  ExternalLink: LucideExternalLink,
-  Figma: LucideFigma,
-  FileText: LucideFileText,
-  Gem: LucideGem,
-  GraduationCap: LucideGraduationCap,
-  Heart: LucideHeart,
-  HeartHandshake: LucideHeartHandshake,
-  HelpCircle: LucideHelpCircle,
-  Home: LucideHome,
-  Image: LucideImage,
-  Inbox: LucideInbox,
-  Keyboard: LucideKeyboard,
-  LayoutDashboard: LucideLayoutDashboard,
-  Leaf: LucideLeaf,
-  Lightbulb: LucideLightbulb,
-  ListChecks: LucideListChecks,
-  Lock: LucideLock,
-  Mail: LucideMail,
-  Menu: LucideMenu,
-  MessageSquare: LucideMessageSquare,
-  Monitor: LucideMonitor,
-  Moon: LucideMoon,
-  Newspaper: LucideNewspaper,
-  Play: LucidePlay,
-  RefreshCw: LucideRefreshCw,
-  Search: LucideSearch,
-  Settings2: LucideSettings2,
-  Star: LucideStar,
-  Sun: LucideSun,
-  SunDim: LucideSunDim,
-  Target: LucideTarget,
-  Trophy: LucideTrophy,
-  Type: LucideType,
-  User: LucideUser,
-  Users: LucideUsers,
-  Volume2: LucideVolume2,
-  Wifi: LucideWifi,
-  X: LucideX,
-  Zap: LucideZap,
-  FaAward: FontAwesomeAward,
-  FaCamera: FontAwesomeCamera,
-  FaCertificate: FontAwesomeCertificate,
-  FaChartBar: FontAwesomeChartBar,
-  FaChrome: FontAwesomeChrome,
-  FaClock: FontAwesomeClock,
-  FaCode: FontAwesomeCode,
-  FaCogs: FontAwesomeCogs,
-  FaComments: FontAwesomeComments,
-  FaDownload: FontAwesomeDownload,
-  FaEnvelope: FontAwesomeEnvelope,
-  FaGithub: FontAwesomeGithub,
-  FaGraduationCap: FontAwesomeGraduationCap,
-  FaHeart: FontAwesomeHeart,
-  FaHome: FontAwesomeHome,
-  FaLinkedin: FontAwesomeLinkedin,
-  FaLinkedinIn: FontAwesomeLinkedinIn,
-  FaMedium: FontAwesomeMedium,
-  FaNewspaper: FontAwesomeNewspaper,
-  FaPaperPlane: FontAwesomePaperPlane,
-  FaPhone: FontAwesomePhone,
-  FaProjectDiagram: FontAwesomeProjectDiagram,
-  FaQuestionCircle: FontAwesomeQuestionCircle,
-  FaStar: FontAwesomeStar,
-  FaTrophy: FontAwesomeTrophy,
-  FaUser: FontAwesomeUser,
-  FaUsers: FontAwesomeUsers,
-  FaUserTie: FontAwesomeUserTie,
-  RocketIcon: RadixRocketIcon,
-  StarIcon: RadixStarIcon,
+  Accessibility: createIcon("PeopleSafe", "Accessibility"),
+  AlertCircle: createIcon("Caution", "AlertCircle"),
+  AlertTriangle: createIcon("Caution", "AlertTriangle"),
+  ArrowLeft: createIcon("ArrowLeft", "ArrowLeft"),
+  ArrowRight: createIcon("ArrowRight", "ArrowRight"),
+  ArrowUpRight: createIcon("ArrowRightUp", "ArrowUpRight"),
+  Award: createIcon("BadgeTwo", "Award"),
+  BadgeCheck: createIcon("CheckCorrect", "BadgeCheck"),
+  BarChart3: createIcon("ChartHistogram", "BarChart3"),
+  Book: createIcon("BookOpen", "Book"),
+  Briefcase: createIcon("Briefcase", "Briefcase"),
+  Building2: createIcon("BuildingTwo", "Building2"),
+  Calendar: createIcon("Calendar", "Calendar"),
+  Check: createIcon("Check", "Check"),
+  ChevronDown: createIcon("Down", "ChevronDown"),
+  ChevronRight: createIcon("Right", "ChevronRight"),
+  ChevronUp: createIcon("Up", "ChevronUp"),
+  Circle: createIcon("Round", "Circle"),
+  Code: createIcon("Code", "Code"),
+  Download: createIcon("Download", "Download"),
+  ExternalLink: createIcon("LinkOut", "ExternalLink"),
+  Figma: createIcon("Figma", "Figma"),
+  FileText: createIcon("FileText", "FileText"),
+  Gem: createIcon("Diamond", "Gem"),
+  GraduationCap: createIcon("School", "GraduationCap"),
+  Heart: createIcon("Heart", "Heart"),
+  HeartHandshake: createIcon("CooperativeHandshake", "HeartHandshake"),
+  HelpCircle: createIcon("Help", "HelpCircle"),
+  Home: createIcon("Home", "Home"),
+  Image: createIcon("Picture", "Image"),
+  Inbox: createIcon("Inbox", "Inbox"),
+  Keyboard: createIcon("Keyboard", "Keyboard"),
+  LayoutDashboard: createIcon("Dashboard", "LayoutDashboard"),
+  Leaf: createIcon("Leaf", "Leaf"),
+  Lightbulb: createIcon("Tips", "Lightbulb"),
+  ListChecks: createIcon("ListCheckbox", "ListChecks"),
+  Lock: createIcon("Lock", "Lock"),
+  Mail: createIcon("Mail", "Mail"),
+  Menu: createIcon("ApplicationMenu", "Menu"),
+  MessageSquare: createIcon("MessageOne", "MessageSquare"),
+  Monitor: createIcon("Monitor", "Monitor"),
+  Moon: createIcon("Moon", "Moon"),
+  Newspaper: createIcon("NewspaperFolding", "Newspaper"),
+  Play: createIcon("Play", "Play"),
+  RefreshCw: createIcon("Refresh", "RefreshCw"),
+  Search: createIcon("Search", "Search"),
+  Settings2: createIcon("SettingTwo", "Settings2"),
+  Star: createIcon("Star", "Star"),
+  Sun: createIcon("Sun", "Sun"),
+  SunDim: createIcon("Sunny", "SunDim"),
+  Target: createIcon("Target", "Target"),
+  Trophy: createIcon("Trophy", "Trophy"),
+  Type: createIcon("Text", "Type"),
+  User: createIcon("User", "User"),
+  Users: createIcon("People", "Users"),
+  Volume2: createIcon("VolumeUp", "Volume2"),
+  Wifi: createIcon("Wifi", "Wifi"),
+  X: createIcon("Close", "X"),
+  Zap: createIcon("Lightning", "Zap"),
+  FaAward: createIcon("BadgeTwo", "FaAward"),
+  FaCamera: createIcon("Camera", "FaCamera"),
+  FaCertificate: createIcon("Certificate", "FaCertificate"),
+  FaChartBar: createIcon("ChartHistogram", "FaChartBar"),
+  FaChrome: createIcon("BrowserChrome", "FaChrome"),
+  FaClock: createIcon("AlarmClock", "FaClock"),
+  FaCode: createIcon("Code", "FaCode"),
+  FaCogs: createIcon("SettingTwo", "FaCogs"),
+  FaComments: createIcon("MessageOne", "FaComments"),
+  FaDownload: createIcon("Download", "FaDownload"),
+  FaEnvelope: createIcon("Mail", "FaEnvelope"),
+  FaGithub: createIcon("Github", "FaGithub"),
+  FaGraduationCap: createIcon("School", "FaGraduationCap"),
+  FaHeart: createIcon("Heart", "FaHeart"),
+  FaHome: createIcon("Home", "FaHome"),
+  FaLinkedin: createIcon("Link", "FaLinkedin"),
+  FaLinkedinIn: createIcon("Link", "FaLinkedinIn"),
+  FaMedium: createIcon("Book", "FaMedium"),
+  FaNewspaper: createIcon("NewspaperFolding", "FaNewspaper"),
+  FaPaperPlane: createIcon("Send", "FaPaperPlane"),
+  FaPhone: createIcon("Phone", "FaPhone"),
+  FaProjectDiagram: createIcon("Connection", "FaProjectDiagram"),
+  FaQuestionCircle: createIcon("Help", "FaQuestionCircle"),
+  FaStar: createIcon("Star", "FaStar"),
+  FaTrophy: createIcon("Trophy", "FaTrophy"),
+  FaUser: createIcon("User", "FaUser"),
+  FaUsers: createIcon("People", "FaUsers"),
+  FaUserTie: createIcon("UserBusiness", "FaUserTie"),
+  RocketIcon: createIcon("Rocket", "RocketIcon"),
+  StarIcon: createIcon("Star", "StarIcon"),
 } as const;
 
 export const {

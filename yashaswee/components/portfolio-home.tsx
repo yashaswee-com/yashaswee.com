@@ -24,6 +24,17 @@ function HomeContent() {
       <ScrollProgress />
       <BannerSticky />
       <Navbar />
+      <GradualBlur
+        target="page"
+        position="top"
+        height="7rem"
+        strength={1.8}
+        layers={10}
+        curve="ease-out"
+        tint="var(--background)"
+        autoHide
+        zIndex={40}
+      />
       <main>
         {renderedPortfolioSections
           .slice(0, 1)

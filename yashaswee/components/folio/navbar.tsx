@@ -236,7 +236,7 @@ const Navbar = (props: Navbar1Props) => {
     });
 
   return (
-    <section className="sticky top-0 z-50 w-full border-b bg-background/95 p-4 backdrop-blur supports-[backdrop-filter]:bg-background/80">
+    <section className="relative z-50 w-full border-b bg-background/95 p-4 backdrop-blur supports-[backdrop-filter]:bg-background/80">
       <div className="container">
         {/* Desktop Menu */}
         <nav className="hidden justify-between xl:flex">
