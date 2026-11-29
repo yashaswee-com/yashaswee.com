@@ -318,6 +318,8 @@ export interface Project extends BaseItem {
   progress?: number;
   /** Array of accordion sections for detailed information */
   accordion?: ProjectAccordion[];
+  /** ISO timestamp when the project record was last updated */
+  updatedAt?: string;
 }
 
 /**

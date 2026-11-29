@@ -146,6 +146,7 @@ const repository = createSupabaseCollectionRepository<
       public: row.public ?? true,
       featured: row.featured ?? false,
       priority: row.priority ?? 0,
+      updatedAt: row.updated_at,
     };
   },
 });
