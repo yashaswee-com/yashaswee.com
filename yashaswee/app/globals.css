@@ -53,8 +53,16 @@ body {
   --icon-primary: var(--icon-primary-light);
 }
 
+[data-slot="button"] [data-iconpark-icon] {
+  --icon-primary: currentColor;
+}
+
 .dark [data-iconpark-icon] {
   --icon-primary: var(--icon-primary-dark);
+}
+
+.dark [data-slot="button"] [data-iconpark-icon] {
+  --icon-primary: currentColor;
 }
 
 :root {
